@@ -1,0 +1,24 @@
+# Publishes the documentation: every push to main asks the Store.Core
+# repository to rebuild the website, which pulls these files in at build time.
+#
+# Needs one secret in this repository: STORE_CORE_DISPATCH_TOKEN, a fine-grained
+# personal access token with access to D-I-Store/Store.Core and the permission
+# "Contents: Read and write" (that is what repository_dispatch requires).
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Store.Core to rebuild the website
+        env:
+          GH_TOKEN: ${{ secrets.STORE_CORE_DISPATCH_TOKEN }}
+        run: |
+          gh api repos/D-I-Store/Store.Core/dispatches \
+            -f event_type=docs-updated \
+            -f "client_payload[sha]=${{ github.sha }}"
