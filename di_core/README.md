@@ -24,6 +24,8 @@ On start, `di_core` looks at the running resources and picks one system per cate
 
 When more than one inventory runs, `ox_inventory` wins over `qs-inventory`, and both win over the ESX default inventory. When `ox_target` runs, `di_core` uses it, even if `qb-target` is also started.
 
+`di_core` is checked against qbx_core 1.24.1, es_extended 1.16.4, ox_inventory 2.48.1 and ox_target 1.18.1, and uses only functions the framework documentation does not mark as deprecated. qs-inventory is supported but not yet tested.
+
 ## What you get
 
 - **One setup for all scripts.** You configure your framework, accounts, admin check and UI once in `di_core`, and every D-I Store script follows.

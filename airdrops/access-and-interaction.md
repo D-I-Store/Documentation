@@ -90,12 +90,15 @@ For anything the options above cannot express, add a check to `Open.CanCollect` 
 Config.Interaction = {
     method = 'key',
     key = 38,         -- control id, 38 = E
-    keyLabel = 'E',   -- shown in the prompt
+    keyLabel = 'E',   -- shown in the prompt and the progress bar
+    cancelWithKey = true,
     radius = 2.5,
 }
 ```
 
 Within `radius` metres of a landed box, the player sees the prompt `[E] Loot airdrop` and presses the key to loot. The prompt does not show in a vehicle. When several boxes are close, the nearest one is used.
+
+Pressing the key again while the progress bar runs cancels the loot, and the bar shows `[E] cancel`. Right after a loot ends, the key waits half a second, so the press that cancelled does not start the next loot. `cancelWithKey = false` turns this off; a crate with `collect.canCancel = false` cannot be cancelled with the key either. Cancelling works the same with `method = 'target'`.
 
 `key` is a FiveM control id, see the [controls list](https://docs.fivem.net/docs/game-references/controls/). If you change it, set `keyLabel` to match.
 
@@ -135,7 +138,7 @@ Config.CrateDefaults = {
 |--------|---------|
 | `duration` | Seconds of looting, per box. |
 | `animation` | `{ dict, clip, flag }`, or `{ scenario = 'WORLD_HUMAN_...' }` for a scenario. `false` = no animation. |
-| `canCancel` | The player can cancel with the progress bar's cancel key. |
+| `canCancel` | The player can cancel with the interaction key (see [Key](#key)) or the progress bar's cancel key. |
 | `disable` | Controls blocked while looting. |
 
 A crate's own `animation` replaces the default animation as a whole. To use a scenario for one crate:

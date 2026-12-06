@@ -433,3 +433,13 @@ end)
 - **Duty on ESX:** a duty-only change fires `dutyChanged` and, on the server, no `jobUpdated`. On the client, ESX's job update also fires `jobUpdated`. ESX versions without a duty system count every player as on duty.
 - **Gangs:** Qbox only.
 - **Standalone:** fires only `playerLoaded` and `playerUnloaded`. See [Standalone](./standalone.md#limits-of-standalone).
+
+## Add your own system
+
+Every supported framework, inventory, target and UI system is one adapter file under `bridge/<category>/<name>/`, for example `bridge/inventory/ox_inventory/`. The folder stays editable when `di_core` is escrowed, so you can add a system `di_core` does not support yet:
+
+1. Copy the folder of an existing adapter in the same category and rename it.
+2. In the copy, call `DI.RegisterAdapter(category, name, { priority, detect, ... })` with the same functions as the adapter you copied. `detect` returns whether the system runs on this server; among the detected adapters, the one with the highest `priority` wins.
+3. List the new files in `di_core`'s `fxmanifest.lua` next to the other adapters.
+
+Nothing else changes. To force your adapter instead of the detected one, set its name in [config.lua](./configuration.md#systems).

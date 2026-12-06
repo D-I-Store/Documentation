@@ -94,12 +94,15 @@ Every option below can be set in `Config.CrateDefaults` (for all crates) or in a
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `models.falling` | `'prop_drop_armscrate_01'` | Prop while the crate falls. |
-| `models.landed` | `'prop_drop_armscrate_01b'` | Prop on the ground. |
+| `models.falling` | `'xm3_prop_xm3_box_wood03a'` | Prop while the crate falls. |
+| `models.landed` | `'xm3_prop_xm3_box_wood03a'` | Prop on the ground. |
 | `models.parachute` | `'p_cargo_chute_s'` | Parachute attached to the falling crate. `false` = no parachute. |
-| `models.parachuteOffset` | `vec3(0.0, 0.0, 0.1)` | Position of the parachute relative to the crate. |
+| `models.parachuteOffset` | `vec3(0.0, 0.0, 0.1)` | Position of the parachute relative to the crate. Raise the last value if the parachute sits inside the crate. |
 
-The defaults are GTA props. Any streamed model works. If a model cannot be loaded, the client prints a warning: without a falling model the crate skips the fall, without a landed model the box can still be looted at its spot.
+The defaults are GTA props. Any streamed model works.
+
+> [!IMPORTANT]
+> The wooden crate is a DLC prop and needs a recent game build (`sv_enforceGameBuild` in your `server.cfg`). On an older build, set `models.falling` and `models.landed` to `'prop_drop_armscrate_01b'`. If a model cannot be loaded, the client prints a warning: without a falling model the crate skips the fall, without a landed model the box can still be looted at its spot.
 
 ### fall
 
@@ -132,7 +135,7 @@ See [Rewards](./rewards.md#several-boxes-per-drop) for how loot works with sever
 |--------|---------|---------|
 | `collect.duration` | `20` | Seconds of looting, per box. |
 | `collect.animation` | `{ dict = 'mini@repair', clip = 'fixing_a_player', flag = 1 }` | Animation during the progress bar. `{ dict, clip, flag }` or `{ scenario = 'WORLD_HUMAN_...' }`. `false` = none. |
-| `collect.canCancel` | `true` | The player can cancel with the progress bar's cancel key. |
+| `collect.canCancel` | `true` | The player can cancel with the interaction key or the progress bar's cancel key. |
 | `collect.disable` | `{ move = true, car = true, combat = true }` | Controls blocked while looting. |
 
 See [Access and interaction](./access-and-interaction.md#looting) for the full loot flow.
@@ -164,7 +167,8 @@ The formats and examples are on [Access and interaction](./access-and-interactio
 |--------|---------|---------|
 | `method` | `'key'` | `'key'` (press a key near the crate) or `'target'` (ox_target or qb-target through di_core). |
 | `key` | `38` | Control id of the key, `38` is `E`. See the [FiveM controls list](https://docs.fivem.net/docs/game-references/controls/). |
-| `keyLabel` | `'E'` | Key name shown in the prompt. |
+| `keyLabel` | `'E'` | Key name shown in the prompt and the progress bar. |
+| `cancelWithKey` | `true` | Pressing the key again cancels the loot (where the crate's `collect.canCancel` allows it). |
 | `radius` | `2.5` | Metres around the crate where the prompt or target option appears. |
 | `targetIcon` | `'fa-solid fa-parachute-box'` | Icon of the target option. |
 
