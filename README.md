@@ -11,6 +11,10 @@ Installation, configuration and reference for every D-I Store resource. All of t
 - New here? [Getting started](./getting-started/README.md) takes you from download to a running resource.
 - [di_core](./di_core/README.md) is the bridge every D-I resource needs. Read it once; every script follows its settings.
 - [Airdrops](./airdrops/README.md) covers crates, rewards, call items, commands and customization.
+- [Compass & Ping](./compass/README.md) covers the compass, pings and who sees them.
+- [Banking](./banking/README.md) covers the bank screen, replacing your current bank and the configuration.
+- [Gas Station](./gas-station/README.md) covers the pump screen, your fuel system and the configuration.
+- [Item Shop](./item-shop/README.md) covers the shop window, your shops and the configuration.
 
 ## How these pages are organised
 

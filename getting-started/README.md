@@ -120,3 +120,7 @@ The test checks every `di_core` function against your running framework, invento
 
 - [di_core](../di_core/README.md): what the bridge does, its configuration, UI providers and API.
 - [Airdrops](../airdrops/README.md): set up your first D-I Store script.
+- [Compass & Ping](../compass/README.md): a compass HUD and pings for your players.
+- [Banking](../banking/README.md): the FLEECA bank in place of your framework's bank.
+- [Gas Station](../gas-station/README.md): a pump screen on top of your fuel system.
+- [Item Shop](../item-shop/README.md): a shop window for the shops you already have.
