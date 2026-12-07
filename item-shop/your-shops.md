@@ -4,11 +4,11 @@ order: 1
 
 # Your shops
 
-Item Shop only replaces the shop window. The shops themselves stay in the system you already have: their places, shopkeepers, blips, items and prices.
+Item Shop only replaces the shop window. The shops stay in the system you already have: their places, shopkeepers, blips, items and prices.
 
 ## Where they come from
 
-`Config.Source = 'auto'` looks in this order and takes the first that has shops:
+`Config.Source = 'auto'` looks in this order and takes the first source that has shops:
 
 | Source | Where the shops are read from |
 |--------|-------------------------------|
@@ -16,17 +16,17 @@ Item Shop only replaces the shop window. The shops themselves stay in the system
 | `esx_shops` | the config of esx_shops (`shared/config/shops.lua`, older versions `config.lua`) |
 | `config` | `shops.lua` of di_shops, in ox_inventory's format |
 
-The server console names the source on start. To force one, set it, for example `Config.Source = 'config'`. Item Shop reads these files, it never changes them.
+The server console names the source on start. To force one, set it, for example `Config.Source = 'config'`. Item Shop only reads these files and never changes them.
 
 ## ox_inventory
 
-ox_inventory would still open its own shop window at its counters, so it must leave its shops to Item Shop. Add this one line at the very top of `ox_inventory/data/shops.lua`:
+ox_inventory would still open its own shop window at its counters, so it must leave its shops to Item Shop. Add this line at the very top of `ox_inventory/data/shops.lua`:
 
 ```lua
 if GetResourceState('di_shops') ~= 'missing' then return {} end -- di_shops runs these shops
 ```
 
-With it, ox_inventory loads no shops while di_shops is installed, and Item Shop still reads the whole list below the line. Remove di_shops and ox_inventory's shops come back by themselves.
+ox_inventory then loads no shops while di_shops is installed, and Item Shop still reads the whole list below the line. Remove di_shops and ox_inventory's shops come back by themselves.
 
 Without the line, both windows open at every shop. The server console then warns on every start:
 
@@ -51,9 +51,9 @@ Everything of a shop carries over:
 
 ### Vending machines
 
-A shop with `model` (ox_inventory's `VendingMachineDrinks`) opens at every prop of those models on the map. With ox_target or qb-target running, the machines get the target option (unless `Config.Interaction.method` is `'key'`); otherwise the player walks up to one and gets the same `[E]` prompt as at a counter. `Config.Interaction.range` is the reach in both cases.
+A shop with `model` (ox_inventory's `VendingMachineDrinks`) opens at every prop of those models on the map. With ox_target or qb-target running, the machines get the target option (unless `Config.Interaction.method` is `'key'`). Otherwise the player walks up to one and gets the same `[E]` prompt as at a counter. `Config.Interaction.range` is the reach in both cases.
 
-The props of the map are not known to the server. When a player opens a machine, the server takes the machine's position from the player's game, checks that the model belongs to the shop and holds the player to that position on every purchase. That position is the one thing the server takes on the client's word, as with the ATMs of [Banking](../banking/configuration.md#security).
+The server does not know the props of the map. When a player opens a machine, the server takes the machine's position from the player's game, checks that the model belongs to the shop and holds the player to that position on every purchase. That position is the one thing the server takes on the client's word, as with the ATMs of [Banking](../banking/configuration.md#security).
 
 ## esx_shops
 
@@ -64,7 +64,7 @@ esx_shops must not run, or every shop is there twice. It must stay in your `reso
 
 What carries over: the zones (one shop each), their positions, items, prices, item labels, categories and blips (`Type`, `Color`, `Size`, `ShowBlip`), and `ShowMarker`. The tax of esx_shops is not added to the prices.
 
-With the ESX inventory, Item Shop registers the items of esx_shops like esx_shops does, with the `weight` of each item (or esx_shops' `Config.DefaultItemWeight`).
+With the ESX inventory, Item Shop registers the items of esx_shops as esx_shops does, with the `weight` of each item (or esx_shops' `Config.DefaultItemWeight`).
 
 > [!NOTE]
 > Very old esx_shops versions keep their items in the database table `shops`, not in the config. Item Shop skips such zones and says so in the console. Put those shops into `shops.lua` and set `Config.Source = 'config'`.
@@ -75,7 +75,7 @@ On a server without ox_inventory and esx_shops, Item Shop uses its own `shops.lu
 
 ## Stock
 
-An item with `count` (ox_inventory or `shops.lua`) runs out. Item Shop counts the stock from `count` on, until the server restarts:
+An item with `count` (ox_inventory or `shops.lua`) runs out. Item Shop counts the stock down from `count` until the server restarts:
 
 - every shop point (counter or shopkeeper) has its own stock,
 - all vending machines of a shop share one stock,
@@ -87,5 +87,5 @@ An item with `count` (ox_inventory or `shops.lua`) runs out. Item Shop counts th
 - **Vending machines:** yes, from ox_inventory's `model`.
 - **Items and prices:** yes, from the source.
 - **Job groups, grades, licenses, currencies:** yes, from ox_inventory.
-- **Stock:** yes, counted by Item Shop from the source's `count` on, per shop point (see [Stock](#stock)).
+- **Stock:** yes, counted by Item Shop from the source's `count`, per shop point (see [Stock](#stock)).
 - **The shop window:** no, that is Item Shop's.

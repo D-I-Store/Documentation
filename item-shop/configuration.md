@@ -4,7 +4,7 @@ order: 2
 
 # Configuration
 
-All settings of Item Shop live in `config.lua`. Where the shops themselves come from is on [Your shops](./your-shops.md).
+All Item Shop settings are in `config.lua`. For where the shops come from, see [Your shops](./your-shops.md).
 
 ## General options
 
@@ -27,10 +27,10 @@ Config.Look = {
 
 | Option | Meaning |
 |--------|---------|
-| `accent` | The colour of the **Pay** button and the pressed plus and minus. |
-| `highlight` | The colour of the prices and the total. |
+| `accent` | Colour of the **Pay** button and the pressed plus and minus. |
+| `highlight` | Colour of the prices and the total. |
 | `currency` | Shown with every price in money. |
-| `numberLocale` | How numbers are written: `'en-US'` shows `1,250`, `'de-DE'` shows `1.250`. |
+| `numberLocale` | Number format: `'en-US'` shows `1,250`, `'de-DE'` shows `1.250`. |
 
 ## Payment and basket
 
@@ -43,7 +43,7 @@ Config.CloseAfterBuy = true
 
 | Option | Meaning |
 |--------|---------|
-| `Config.Payment` | How items priced in money are paid. `false` hides a method; with only one left, it is picked already. Items priced in black money or an item are paid with that. |
+| `Config.Payment` | How items priced in money are paid. `false` hides a method. If only one is left, it is preselected. Items priced in black money or an item are paid with that. |
 | `Config.MaxQuantity` | The most of one item in one purchase. |
 | `Config.MaxLines` | The most different items in one purchase. |
 | `Config.CloseAfterBuy` | The window closes after paying. The notification still shows what was paid. |
@@ -64,7 +64,7 @@ Config.BuyBack = {
 }
 ```
 
-A shop in this list buys its own goods back, here for half of its price, paid in cash. The key is the shop's name in its source: the key in `shops.lua` for ox_inventory and `config`, the zone for esx_shops (`TwentyFourSeven`). The window then shows a **Buy-back** list with what the player carries; **Sell** sells all of one item. Selling keeps the basket as it is.
+A shop in this list buys its own goods back, here for half of its price, paid in cash. The list is empty by default; the entry above is an example. The key is the shop's name in its source: the key in `shops.lua` for ox_inventory and `config`, the zone for esx_shops (`TwentyFourSeven`). The window then shows a **Buy-back** list with what the player carries. **Sell** sells all of one item. Selling leaves the basket as it is.
 
 ## Interaction
 
@@ -82,7 +82,7 @@ Config.Interaction = {
 |--------|---------|
 | `method` | `'auto'` uses ox_target or qb-target where the shop has target zones, a shopkeeper or vending machines, and the key everywhere else. `'key'` or `'target'` forces one. |
 | `key`, `keyLabel` | Control id of the key (`38` is `E`) and its name in the prompt. |
-| `range` | How close the player stands to a key point or a vending machine. Also the reach of the target on a vending machine. |
+| `range` | How close the player must stand to a key point or a vending machine. Also the reach of the target on a vending machine. |
 | `targetIcon` | Icon of the target option. |
 
 ```lua
@@ -96,7 +96,7 @@ The ground marker at every key point. esx_shops zones with `ShowMarker = false` 
 
 ## The own shop list
 
-`shops.lua` holds the shops for `Config.Source = 'config'`, in ox_inventory's format, so a shop from ox_inventory can be pasted in:
+`shops.lua` holds the shops for `Config.Source = 'config'`. It uses ox_inventory's format, so you can paste in a shop from ox_inventory:
 
 ```lua
 Shops = {
@@ -142,9 +142,9 @@ The client only names the shop, the items by their place in it, how many and how
 - It prices the basket from the shop's own list, never from the window.
 - It checks again that the player stands at that shop's counter (`range` plus `rangeTolerance`), belongs to its job group and has the grade and license an item needs.
 - It checks the stock, the money and the space in the pockets before anything moves. Right before it takes the money, it sets the stock aside, so two players cannot both buy the last one.
-- It hands the items over one line at a time and counts what really arrived. Items that arrived are never taken back. What did not fit (the pockets filled up halfway, or the inventory took only part of a line) is refunded with the same payment method and goes back into stock. The player gets a message with what did not fit and what came back. When nothing fit at all, the window stays open with the basket.
+- It hands the items over one line at a time and counts what arrived. Items that arrived are never taken back. What did not fit (the pockets filled up halfway, or the inventory took only part of a line) is refunded with the same payment method and goes back into stock. The player gets a message with what did not fit and what came back. When nothing fit, the window stays open with the basket.
 - A refund that fails is always printed in red in the server console, with the player's name, server id, identifier and the amount, so you can give it back by hand. The player is told to contact your staff.
 - At a vending machine, the machine's position comes from the player's game (see [Vending machines](./your-shops.md#vending-machines)). The server checks the model and holds the player to that position.
 - A window nobody uses for 5 minutes is forgotten. Every purchase or sale counts as use. After that, the next click closes the window with a message to open it again.
 - At most `Config.MaxLines` items and `Config.MaxQuantity` of each in one purchase.
-- One request at a time; `burst` requests at once, refilled by `perSecond`. Malformed requests past `invalidLimit` within `invalidWindow` seconds are ignored for that long.
+- One request at a time. `burst` requests at once, refilled by `perSecond` per second. Malformed requests past `invalidLimit` within `invalidWindow` seconds are ignored for that long.

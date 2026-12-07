@@ -4,24 +4,26 @@ order: 1
 
 # Configuration
 
-All settings of Airdrops live in `config.lua`. This page covers the general options, the crate defaults and how each crate type overrides them, plus the security and visual settings.
+All Airdrops settings live in `config.lua`. This page covers the general options, crate types and their defaults, and the security and visual settings.
 
 ## General options
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `Config.Locale` | `'auto'` | Language of the texts. `'auto'` uses di_core's `Config.Locale`. A fixed code (`'en'`, `'de'` or your own file) sets it for the airdrop only. See [Customization](./customization.md#languages). |
+| `Config.Locale` | `'auto'` | Language of the texts. `'auto'` uses di_core's `Config.Locale`. A fixed code (`'en'`, `'de'` or your own file) applies to the airdrop only. See [Customization](./customization.md#languages). |
 | `Config.Debug` | `false` | Prints extra details to the server console, for example why an automatic drop was skipped. |
-| `Config.MaxActive` | `3` | How many drops may exist at the same time. Drops that still wait for their delay count too. A spawn above the limit is refused. |
+| `Config.MaxActive` | `3` | Drops that may exist at the same time, including drops still waiting for their delay. A spawn above the limit is refused. |
 
 ## Crate types
 
-Every drop uses one crate type from `Config.Crates`. The key of an entry is the name you use everywhere else: in `/airdrop <type>`, in `Config.AutoSpawn.crates`, in a call item's `crate` and in `exports.di_airdrop:Spawn`. Add as many types as you like.
+Every drop uses one crate type from `Config.Crates`. The key of an entry is its name everywhere else: in `/airdrop <type>`, `Config.AutoSpawn.crates`, a call item's `crate` and `exports.di_airdrop:Spawn`. Add as many types as you like.
 
 The script ships with two types:
 
 - `default`: the label `Airdrop` and a mixed loot table.
 - `military`: a higher and longer fall, a longer lifetime, 30 seconds of looting and more money.
+
+Shortened to the first rewards:
 
 ```lua
 Config.Crates = {
@@ -50,16 +52,16 @@ Config.Crates = {
 
 ## Defaults and overrides
 
-`Config.CrateDefaults` holds the settings every crate type starts from. A crate in `Config.Crates` only lists what differs. Everything you leave out comes from the defaults.
+`Config.CrateDefaults` holds the settings every crate type starts from. A crate in `Config.Crates` lists only what differs.
 
-The merge follows these rules:
+The merge rules:
 
 - **A value you set wins.** `lifetime = 15 * 60` replaces the default lifetime.
 - **A value you leave out uses the default.**
 - **`false` switches a feature off** for that crate, for example `access = false` (everyone may loot) or `models = { parachute = false }` (no parachute).
 - **Tables merge key by key.** `fall = { duration = 45 }` keeps the default `fall.height`. `collect = { duration = 30 }` keeps the default animation, cancel and disable settings.
-- **Lists replace the default list.** A crate's `rewards` list replaces the default rewards instead of adding to them.
-- **Some blocks always replace the default as a whole:** `access` and `animation` (and `requireJobsOnline` for call items). They are never mixed with the default, because mixed rules can contradict each other. For example, a crate with `access = { jobs = { 'police' } }` does not inherit the default `blacklistJobs = { 'police', 'ambulance' }`.
+- **Lists replace the default list.** A crate's `rewards` replace the default rewards instead of adding to them.
+- **`access` and `animation` always replace the default as a whole** (as does `requireJobsOnline` for call items), because mixed rules can contradict each other. A crate with `access = { jobs = { 'police' } }` does not inherit the default `blacklistJobs = { 'police', 'ambulance' }`.
 
 > [!IMPORTANT]
 > `models`, `fall` and `collect` always need values. Do not set them to `false`. To drop a crate without a fall, use `fall = { duration = 0 }`.
@@ -82,7 +84,7 @@ Config.Crates = {
 
 ## Crate options
 
-Every option below can be set in `Config.CrateDefaults` (for all crates) or in a single crate.
+Set each option in `Config.CrateDefaults` (for all crates) or in a single crate.
 
 ### label
 
@@ -111,7 +113,7 @@ The defaults are GTA props. Any streamed model works.
 | `fall.height` | `200.0` | Metres above the target where the crate starts. |
 | `fall.duration` | `30` | Seconds the fall takes. `0` = the crate lands at once. |
 
-The crate cannot be looted before the fall time is over. The server checks this.
+The server refuses any loot before the fall time is over.
 
 ### lifetime
 
@@ -151,7 +153,7 @@ See [Access and interaction](./access-and-interaction.md#looting) for the full l
 | `access.gangs` | `nil` | Allowed gangs (Qbox only). |
 | `access.requiredItem` | `nil` | An item the player must carry, for example `{ name = 'lockpick', remove = false }`. |
 
-The formats and examples are on [Access and interaction](./access-and-interaction.md#who-may-loot).
+Formats and examples: [Access and interaction](./access-and-interaction.md#who-may-loot).
 
 ### rewards
 
@@ -161,7 +163,7 @@ The formats and examples are on [Access and interaction](./access-and-interactio
 
 ## Interaction
 
-`Config.Interaction` sets how players start looting. Details are on [Access and interaction](./access-and-interaction.md#key-or-target).
+`Config.Interaction` sets how players start looting. Details: [Access and interaction](./access-and-interaction.md#key-or-target).
 
 | Option | Default | Meaning |
 |--------|---------|---------|

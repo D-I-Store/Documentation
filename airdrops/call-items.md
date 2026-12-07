@@ -4,7 +4,7 @@ order: 3
 
 # Call items
 
-A call item is a usable item that calls a crate down where the player stands, like a signal flare. You can turn any item into a call item and give each one its own crate type, cooldowns and rules.
+A call item is a usable item that calls a crate down where the player stands, like a signal flare. Any item can be one, each with its own crate type, cooldowns and rules.
 
 ## How a call works
 
@@ -53,7 +53,7 @@ Config.CallItems = {
 }
 ```
 
-Use the same item name, then restart `di_airdrop`. About 15 seconds after the start, the server console warns if the item does not exist in your inventory yet. In that case step 1 is missing.
+Use the same item name, then restart `di_airdrop`. About 15 seconds after the start, the server console warns if the item does not exist in your inventory yet: then step 1 is missing.
 
 The item name may differ per framework:
 
@@ -68,7 +68,7 @@ Config.CallItems = {
 
 ## Defaults and overrides
 
-`Config.CallItemDefaults` holds the settings every call item starts from. Each entry in `Config.CallItems` only lists what differs, with the same rules as crates (see [Configuration](./configuration.md#defaults-and-overrides)):
+`Config.CallItemDefaults` holds the settings every call item starts from. Each entry in `Config.CallItems` lists only what differs, with the same rules as crates (see [Configuration](./configuration.md#defaults-and-overrides)):
 
 - A value you leave out uses the default.
 - `false` switches a feature off, for example `use = false` or `signal = false`.
@@ -115,7 +115,7 @@ While the progress bar runs, movement, vehicle and combat controls are blocked.
 
 ### signal
 
-The signal uses the smoke effect from `Config.Flare`. It burns for the delay plus the crate's fall time, so it lasts until the crate lands. There is no signal when `delay` is `0` or when `Config.Flare.enabled` is `false`.
+The signal uses the smoke effect from `Config.Flare` and burns until the crate lands (the delay plus the crate's fall time). There is no signal when `delay` is `0` or when `Config.Flare.enabled` is `false`.
 
 ## Cooldowns
 

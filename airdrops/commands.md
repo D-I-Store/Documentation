@@ -4,7 +4,7 @@ order: 5
 
 # Commands
 
-Airdrops has two admin commands: one to spawn a drop and one to remove every drop. This page also covers automatic drops on a timer.
+Airdrops has two admin commands: one spawns a drop, one removes every drop. This page also covers automatic drops on a timer.
 
 ## Permissions
 
@@ -104,11 +104,11 @@ Config.AutoSpawn = {
 | Option | Default | Meaning |
 |--------|---------|---------|
 | `enabled` | `false` | Turn automatic drops on. |
-| `interval` | `{ min = 30, max = 45 }` | Minutes between drops. Each wait is a random whole number of minutes between `min` and `max`. |
+| `interval` | `{ min = 30, max = 45 }` | Minutes between drops: a random whole number between `min` and `max` for each wait. |
 | `minPlayers` | `1` | Players that must be online. |
 | `requireJobs` | `nil` | Players with certain jobs that must be online, for example `{ jobs = { 'police' }, count = 2, onDutyOnly = true }`. |
 | `delay` | `0` | Extra seconds before the fall starts. The announcement comes with the fall. |
-| `crates` | `{ default = 80, military = 20 }` | Crate types with a weight. A higher weight means the type is picked more often. |
+| `crates` | `{ default = 80, military = 20 }` | Crate types with a weight. A higher weight is picked more often. |
 | `locations` | five spots | Target positions. Each drop picks one at random. |
 
 ### How the timer works

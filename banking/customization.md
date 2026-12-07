@@ -4,7 +4,7 @@ order: 3
 
 # Customization
 
-Change the texts, add a language, hook your own code into Banking and change the bank screen. Everything on this page stays editable when the resource is escrowed.
+Change the texts, add a language, hook your own code into Banking and change the bank screen. Everything here stays editable when the resource is escrowed.
 
 ## What stays editable
 
@@ -18,7 +18,7 @@ Change the texts, add a language, hook your own code into Banking and change the
 
 ## Languages
 
-English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D-I Store script; a fixed code sets the language for the bank only.
+English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D-I Store script. A fixed code sets the language for the bank only.
 
 ### Add a language
 
@@ -27,9 +27,9 @@ English and German ship with the script. `Config.Locale = 'auto'` follows di_cor
 3. Set `Config.Locale = 'fr'` in `config.lua`, or in di_core's `config.lua` for all scripts.
 4. Restart `di_banking`.
 
-Keep every `%s`: it is replaced with an amount, a bank ID or a name. A text you leave out is shown in English. The bank screen gets its texts from the same file, so there is nothing to translate in `html/`.
+Keep every `%s`: it is replaced with an amount, a bank ID or a name. A text you leave out shows in English. The bank screen takes its texts from the same file, so there is nothing to translate in `html/`.
 
-The history lines are written on the server when the screen opens, in the language set in `Config.Locale`. Every player sees them in that language, and changing it also changes the old lines.
+The server writes the history lines when the screen opens, in the language set in `Config.Locale`. Every player sees them in that language, and changing it also changes the old lines.
 
 ## Server hooks
 
@@ -38,9 +38,9 @@ The history lines are written on the server when the screen opens, in the langua
 | Hook | When it runs |
 |------|--------------|
 | `Open.CanUseBank(src, point)` | Before the bank opens, after every built-in check. `point` is `{ kind = 'atm', position }` or `{ kind = 'branch', id }`. Return `false` and a message to refuse. |
-| `Open.CanMoveMoney(src, action, amount, target)` | Before a deposit, withdrawal or transfer. `action` is `'deposit'`, `'withdraw'` or `'transfer'`; `target` is the recipient's server id for a transfer. Return `false` and a message to refuse. |
+| `Open.CanMoveMoney(src, action, amount, target)` | Before a deposit, withdrawal or transfer. `action` is `'deposit'`, `'withdraw'` or `'transfer'`. `target` is the recipient's server id for a transfer. Return `false` and a message to refuse. |
 | `Open.OnTransaction(src, data)` | After money moved, for your logs or a Discord webhook. `data` holds `action`, `amount`, `bankId` and, for a transfer, `targetSrc` and `targetBankId`. |
-| `Open.IsDead(src)` | Whether the player counts as dead or downed. By default the ped's health, Qbox's death metadata (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. If your death script uses another check, add it here and in `OpenClient.IsDead`. |
+| `Open.IsDead(src)` | Whether the player counts as dead or downed. By default it checks the ped's health, Qbox's death metadata (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. If your death script uses another check, add it here and in `OpenClient.IsDead`. |
 
 Example: no bank at night.
 
@@ -59,7 +59,7 @@ end
 | Hook | When it runs |
 |------|--------------|
 | `OpenClient.CanOpenBank(kind)` | Before the bank opens. Return `false` to block it, for example while handcuffed. |
-| `OpenClient.IsDead()` | Whether the player counts as dead or downed: then the bank does not open, before any animation plays, and an open screen closes. The same checks as `Open.IsDead` on the server; change both together. |
+| `OpenClient.IsDead()` | Whether the player counts as dead or downed. Then the bank does not open, before any animation plays, and an open screen closes. The same checks as `Open.IsDead` on the server: change both together. |
 | `OpenClient.Progress(options)` | The short bar before the screen ([Opening animation](./configuration.md#opening-animation)). Uses di_core's progress bar by default. |
 | `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The `[E] Use the ATM` prompt in key mode. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | The screen opened or closed, for example to hide your HUD meanwhile. `OnClose` also runs when `di_banking` stops while the screen is open. |
@@ -96,7 +96,7 @@ exports.di_banking:CloseBank()   -- closes it
 
 ## The bank screen
 
-The screen is a small Vue app. `html/` holds the built files the game loads; `web/` holds the source. The name, the accent colour, the currency and the quick amounts come from `config.lua`, so most changes need no rebuild.
+The screen is a small Vue app. `html/` holds the built files the game loads, `web/` the source. The name, the accent colour, the currency and the quick amounts come from `config.lua`, so most changes need no rebuild.
 
 To change the screen itself:
 
@@ -106,4 +106,4 @@ pnpm install
 pnpm build
 ```
 
-The build writes `html/` again. `pnpm dev` opens the screen in a normal browser with sample data, to work on its look without the game.
+The build writes `html/` again. `pnpm dev` opens the screen in a normal browser with sample data, so you can work on its look without the game.

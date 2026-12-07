@@ -17,7 +17,7 @@ Join the server and type in the chat:
 In the F8 console, type it without the slash: `dicore_selftest`.
 
 - Run it in-game. The test needs a player with a loaded character. From the server console it only prints `Run /dicore_selftest in-game, it needs a player.`
-- The command needs the ace `command.dicore_selftest`. Admins usually have it already, because the default Qbox and ESX `server.cfg` files grant `command` to `group.admin`. To allow it explicitly:
+- The command needs the ace `command.dicore_selftest`. Admins usually have it, because the default Qbox and ESX `server.cfg` files grant `command` to `group.admin`. To allow it explicitly:
 
 ```bash
 add_ace group.admin command.dicore_selftest allow
@@ -62,11 +62,11 @@ The result is printed to the **server console**, one line per check:
 ```
 
 - `PASS` (green) means the function works on your server. `FAIL` (red) means it does not.
-- The text after `|` is the detail: the detected name, the value that was read, or the values before, during and after a round trip (`before -> during -> after`).
+- The text after `|` is the detail: the detected name, the value that was read, or the values of a round trip (`before -> during -> after`).
 - The last line counts the passed checks. It is green when all checks passed and red otherwise.
 - You also get an in-game notification with the same count, titled `di_core selftest`.
 
-A check named `... (skipped)` always passes. It tells you that the feature does not exist on your server, for example `client target: none running (optional, skipped)`.
+A check named `... (skipped)` always passes. It means the feature does not exist on your server, for example `client target: none running (optional, skipped)`.
 
 If the test itself breaks, you see `FAIL selftest crashed` with the error as detail.
 

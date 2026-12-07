@@ -4,7 +4,7 @@ order: 2
 
 # Rewards
 
-Every crate type has a loot table in `rewards`. This page explains money and item rewards, how chance and amount are rolled, item names per framework and how loot works when a drop brings several boxes.
+Every crate type has a loot table in `rewards`. This page explains money and item rewards, chance and amount, item names per framework and loot with several boxes per drop.
 
 ## The loot table
 
@@ -35,17 +35,17 @@ Config.Crates = {
 | `amount` | A fixed amount, used instead of `min` when `min` is not set. |
 | `chance` | Chance from `0.0` to `1.0` that this entry drops. Leave it out for `1.0` (always). |
 
-A crate's `rewards` list replaces the list in `Config.CrateDefaults`. It is never added to it. The default list in `Config.CrateDefaults` is empty.
+A crate's `rewards` list replaces the list in `Config.CrateDefaults`, which is empty by default.
 
 ## Chance and amount
 
 The loot of a box is rolled once, when the crate starts to fall. For every entry:
 
-1. The entry passes its `chance`. With `chance = 0.25` it drops in about one of four crates.
+1. The entry must pass its `chance`. With `chance = 0.25` it drops in about one of four crates.
 2. The amount is a random whole number between `min` and `max`, both included.
 3. An amount of `0` drops nothing.
 
-Several entries can drop at the same time. A crate with the table above always gives cash and water, and sometimes bread, bandages and dirty money as well.
+Several entries can drop at once. The table above always gives cash and water, and sometimes bread, bandages and dirty money as well.
 
 ## Money rewards
 
@@ -56,7 +56,7 @@ Several entries can drop at the same time. A crate with the table above always g
 `account` is one of the account names from di_core's `Config.Accounts` (`cash`, `bank`, `black`). di_core maps them to your framework, for example `cash` to `money` on ESX. Without `account`, the money goes to `cash`.
 
 > [!WARNING]
-> If the account name is unknown to your framework, the money cannot be paid. The server console prints a warning and the money is dropped, so the box does not stay unlootable. Check `Config.Accounts` in di_core when you see this warning.
+> If your framework does not know the account name, the money cannot be paid. The server console prints a warning and the money is discarded, so the box does not stay unlootable. Check `Config.Accounts` in di_core when you see this warning.
 
 ## Item rewards
 
@@ -64,9 +64,7 @@ Several entries can drop at the same time. A crate with the table above always g
 { type = 'item', name = 'bandage', min = 1, max = 2, chance = 0.5 }
 ```
 
-`name` is the item name exactly as your inventory knows it.
-
-Items your inventory does not know are skipped. The server console prints a warning once per item name.
+`name` is the item name exactly as your inventory knows it. Items your inventory does not know are skipped, and the server console warns once per item name.
 
 ### Item names per framework
 
@@ -76,7 +74,7 @@ When your framework or inventory uses different names for the same item, give on
 { type = 'item', name = { esx = 'bread', qbox = 'burger', default = 'water' }, min = 1, max = 3 }
 ```
 
-The script uses the name for the framework di_core runs on (`esx` or `qbox`). `default` is used when the running framework has no entry. An entry without a name for the running framework and without `default` is skipped.
+The script uses the name for the framework di_core runs on (`esx` or `qbox`), or `default` when that framework has no entry. With neither, the entry is skipped.
 
 The same format works for a crate's `requiredItem` and for the item of a call item.
 
@@ -107,7 +105,7 @@ Config.Crates = {
 - The drop has one blip and one announcement.
 - The drop ends when every box is empty, or when its `lifetime` runs out.
 
-To turn several boxes on for every crate type, set it in the defaults:
+For every crate type, set it in the defaults:
 
 ```lua
 Config.CrateDefaults = {

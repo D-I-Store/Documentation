@@ -4,7 +4,7 @@ order: 4
 
 # API
 
-This page lists every function and event that `di_core` offers to scripts. You need it when you write your own script on top of `di_core` or connect another resource to it. Every function behaves the same on Qbox, ESX and standalone, except where a note says otherwise.
+Every function and event `di_core` offers to scripts. You need this page when you write a script on top of `di_core` or connect another resource to it. Functions behave the same on Qbox, ESX and standalone unless a note says otherwise.
 
 ## Using di_core in a script
 
@@ -15,7 +15,7 @@ dependencies { 'ox_lib', 'di_core' }
 shared_scripts { '@ox_lib/init.lua', '@di_core/import.lua' }
 ```
 
-`import.lua` creates a global `DI` table in your script. Every `DI.<Name>(...)` call goes to the `di_core` export of the same name, on the side (server or client) where you call it. If no resource named `di_core` exists, your script stops with an error that says so.
+`import.lua` creates a global `DI` table in your script. Every `DI.<Name>(...)` call goes to the `di_core` export of the same name, on the side (server or client) where you call it. If no resource named `di_core` exists, your script stops with an error.
 
 ```lua
 -- server
@@ -179,7 +179,7 @@ Gangs exist on Qbox only. On ESX and standalone, `GetGang` returns `nil`, `SetGa
 
 ### Money
 
-`account` is a `di_core` account name such as `'cash'`, `'bank'` or `'black'` (see [Accounts](./configuration.md#accounts)). Without an account, `'cash'` is used. Amounts are rounded down to whole numbers.
+`account` is a `di_core` account name such as `'cash'`, `'bank'` or `'black'` (see [Accounts](./configuration.md#accounts)). The default is `'cash'`. Amounts are rounded down to whole numbers.
 
 | Function | Returns |
 |----------|---------|
@@ -242,7 +242,7 @@ How `metadata` is matched depends on the inventory:
 
 `kind` is `'inform'` (default), `'success'`, `'error'` or `'warning'`. `'info'` and `'warn'` are accepted as well. Any other value becomes `'inform'`. `duration` is in milliseconds.
 
-`Notify` sends the client event `di_core:client:notify` with the arguments `(message, kind, duration, title)`. You can trigger it yourself from any server script:
+`Notify` sends the client event `di_core:client:notify` with the arguments `(message, kind, duration, title)`. You can trigger it from any server script:
 
 ```lua
 TriggerClientEvent('di_core:client:notify', source, 'Saved', 'success', 5000, 'Garage')
@@ -327,7 +327,7 @@ end
 
 ### Target
 
-Target functions need `ox_target` or `qb-target`. Without one, they log an error and return `nil`. Everything a script adds is removed automatically when that script stops.
+Target functions need `ox_target` or `qb-target`. Without one, they log an error and return `nil`. Everything a script adds is removed when that script stops.
 
 | Function | Returns |
 |----------|---------|
@@ -365,7 +365,7 @@ A target option:
 }
 ```
 
-Options without a `name` get one (`di_core_option_<n>`). The returned names are the ones you pass to `RemoveLocalEntity` or `RemoveModel` to remove single options.
+Options without a `name` get one (`di_core_option_<n>`). Pass the returned names to `RemoveLocalEntity` or `RemoveModel` to remove single options.
 
 > [!NOTE]
 > qb-target uses one interaction distance per zone, entity or model. `di_core` takes the largest `distance` of the options, at least `2.0`. In `canInteract`, `coords` is `nil` on qb-target when there is no entity.
@@ -406,7 +406,7 @@ In `moneyChanged`, `account` is the `di_core` name (`'cash'`, not ESX's `'money'
 
 ### Event helpers
 
-With `@di_core/import.lua`, you register handlers without typing event names. The helper picks the server or client event for the side you call it on.
+With `@di_core/import.lua`, you register handlers without event names. Each helper picks the server or client event for the side you call it on.
 
 | Helper | Server callback | Client callback |
 |--------|-----------------|-----------------|
@@ -426,7 +426,7 @@ end)
 
 ## Framework differences
 
-`di_core` makes the frameworks look the same where it can. These differences come from the frameworks themselves:
+`di_core` makes the frameworks look the same where it can. These differences come from the frameworks:
 
 - **moneyChanged:** on Qbox, `di_core` passes qbx_core's own money events on, including `set`. On the ESX server, `set` is passed on only when no `add` or `remove` for the same account follows in the same tick. On the ESX client, `di_core` compares the balance before and after, so the event is always `add` or `remove`.
 - **metadataChanged:** on the ESX server, only changes made through `SetMetadata` are reported, because ESX fires no server event for metadata. On the ESX client, every change ESX sends is reported.
@@ -436,10 +436,10 @@ end)
 
 ## Add your own system
 
-Every supported framework, inventory, target and UI system is one adapter file under `bridge/<category>/<name>/`, for example `bridge/inventory/ox_inventory/`. The folder stays editable when `di_core` is escrowed, so you can add a system `di_core` does not support yet:
+Every supported framework, inventory, target and UI system is one adapter folder under `bridge/<category>/<name>/`, for example `bridge/inventory/ox_inventory/`. The folder stays editable when `di_core` is escrowed, so you can add a system `di_core` does not support yet:
 
 1. Copy the folder of an existing adapter in the same category and rename it.
-2. In the copy, call `DI.RegisterAdapter(category, name, { priority, detect, ... })` with the same functions as the adapter you copied. `detect` returns whether the system runs on this server; among the detected adapters, the one with the highest `priority` wins.
+2. In the copy, call `DI.RegisterAdapter(category, name, { priority, detect, ... })` with the same functions as the adapter you copied. `detect` returns whether the system runs on this server. Among the detected adapters, the one with the highest `priority` wins. A UI adapter fills `DI.UI.<name>` instead, as the copied file shows.
 3. List the new files in `di_core`'s `fxmanifest.lua` next to the other adapters.
 
-Nothing else changes. To force your adapter instead of the detected one, set its name in [config.lua](./configuration.md#systems).
+Nothing else changes. To force your adapter over the detected one, set its name in [config.lua](./configuration.md#systems).

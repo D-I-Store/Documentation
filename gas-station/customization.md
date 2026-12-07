@@ -4,7 +4,7 @@ order: 3
 
 # Customization
 
-Change the texts, add a language, hook your own code into Gas Station and change the pump screen. Everything on this page stays editable when the resource is escrowed.
+Change the texts, add a language, hook your own code into Gas Station and change the pump screen. Everything here stays editable when the resource is escrowed.
 
 ## What stays editable
 
@@ -20,7 +20,13 @@ Change the texts, add a language, hook your own code into Gas Station and change
 
 English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D-I Store script.
 
-To add a language, copy `locales/en.lua`, name the copy after the language code (for example `locales/fr.lua`), change `Locales.en` to `Locales.fr`, translate the texts and set `Config.Locale = 'fr'`. Keep every `%s`. The pump screen gets its texts from the same file.
+To add a language:
+
+1. Copy `locales/en.lua` and name the copy after the language code, for example `locales/fr.lua`.
+2. In the copy, change `Locales.en` to `Locales.fr` and translate the texts. Keep every `%s`.
+3. Set `Config.Locale = 'fr'`.
+
+The pump screen gets its texts from the same file.
 
 ## Server hooks
 
@@ -30,7 +36,7 @@ To add a language, copy `locales/en.lua`, name the copy after the language code 
 |------|--------------|
 | `Open.CanRefuel(src, vehicle, netId)` | When the screen opens and before a fill is paid, after every built-in check. Return `false` and a message to refuse, for example to let only the owner fill a car. |
 | `Open.Charge(src, method, price, reason)` | Takes the money. `method` is `'cash'` or `'bank'`. Change it to pay another way, such as a company card. |
-| `Open.Refund(src, method, price, reason)` | Gives the money back when the fuel, or part of it, could not go in after it was paid. Return `true` when it was given back; otherwise the money is logged as owed. |
+| `Open.Refund(src, method, price, reason)` | Gives the money back when the paid fuel, or part of it, could not go in. Return `true` when it was given back; otherwise the money is logged as owed. |
 | `Open.OnRefuel(src, data)` | After a fill, for your logs. `data` holds `fuel`, `litres`, `price`, `method`, `netId` and `plate`: the litres that went in and the price paid after any refund. |
 | `Open.OnOwed(data)` | Money a player is owed that was not given back on its own (see [Refunds](./configuration.md#refunds)), for example for a Discord webhook. `data` holds `identifier`, `src`, `method`, `amount`, `fuel`, `litres`, `plate` and `reason`. |
 

@@ -5,18 +5,18 @@ icon: i-lucide-compass
 
 # Compass & Ping
 
-Compass & Ping (`di_compass`) puts a compass at the top of the screen and lets your players ping: one key marks the spot they look at, and it shows in the world, on the map and on the compass for them and their team.
+Compass & Ping (`di_compass`) puts a compass at the top of the screen and gives your players a ping key. A ping marks the spot they look at in the world, on the map and on the compass, for them and their team.
 
 ## Features
 
-- A compass strip at the top centre, drawn by the game itself every frame, so it turns with the camera without any delay. It follows the camera on foot, in a vehicle and in first person, and keeps its size at any resolution.
-- One key to ping (the mouse wheel button by default, players can rebind it). On another player on foot it is an enemy ping, anywhere else a location ping. The same key on your own ping takes it down again, even through a wall.
-- A ping in the world is a diamond over the spot, visible through walls at one size at any distance, with the distance under it and, for teammates, the pinger's name. It pops in with a pulse, fades out at the end and lights the spot softly.
+- A compass strip at the top centre. The game draws it every frame, so it turns with the camera without delay: on foot, in a vehicle and in first person. It keeps its size at any resolution.
+- One key to ping (default: the mouse wheel button, players can rebind it). On another player on foot it is an enemy ping, anywhere else a location ping. The same key on your own ping takes it down, even through a wall.
+- In the world, a ping is a diamond over the spot. It shows through walls, at one size at any distance, with the distance under it and, for teammates, the pinger's name. It pops in with a pulse, fades out at the end and lights the spot softly.
 - Every ping shows on the compass at its direction with its distance, and as a flashing blip on the minimap and the pause map.
 - You decide who sees a player's pings: the same job, the same gang, everyone nearby, everyone, or your own party script.
-- The server checks every ping: the player must be alive and close enough, and the cooldown, a limit of pings per few seconds, the number of live pings per player and a request budget stop spam.
-- Players can hide their own compass with `/compass`.
-- English and German texts included, and you can add your own language.
+- The server checks every ping: the player must be alive and close enough. A cooldown, a limit of pings per few seconds, a limit of live pings per player and a request budget stop spam.
+- Players hide their own compass with `/compass`.
+- English and German included. You can add your own language.
 
 ## Requirements
 
@@ -25,7 +25,7 @@ Compass & Ping (`di_compass`) puts a compass at the top of the screen and lets y
 
 ## Installation
 
-1. Put the resource into your `resources` folder. Keep the folder name `di_compass`: the exports and events use that name.
+1. Put the resource into your `resources` folder. Keep the folder name `di_compass`: the exports and events use it.
 2. Start it after `ox_lib` and `di_core` in your `server.cfg`:
 
 ```bash
@@ -36,7 +36,7 @@ ensure di_compass
 
 3. Restart your server.
 
-Notifications follow the settings in di_core (`Config.UI`), the same as every other D-I Store script. The language follows di_core's `Config.Locale` unless you set one for the compass (see [Customization](./customization.md#languages)).
+Notifications follow di_core's `Config.UI`, like every D-I Store script. The language follows di_core's `Config.Locale` unless you set one for the compass (see [Customization](./customization.md#languages)).
 
 > [!NOTE]
 > These files stay editable when the resource is escrowed: `config.lua`, `locales/*.lua`, `server/open.lua`, `client/open.lua`, `client/textures.lua` and `client/atlas.lua`.
@@ -46,7 +46,7 @@ Notifications follow the settings in di_core (`Config.UI`), the same as every ot
 Join your server and load a character. The compass appears at the top of the screen.
 
 1. Look at the ground a few metres away and press the mouse wheel button. A blue diamond marks the spot, with its distance under it, a blip on the map and a marker on the compass.
-2. Put the crosshair on the diamond and press the mouse wheel button again: the ping is gone.
+2. Put the crosshair on the diamond and press the button again. The ping is gone.
 3. Ask a second player with the same job to ping. You see their ping with their name under it.
 
 > [!TIP]

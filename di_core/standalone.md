@@ -4,7 +4,7 @@ order: 3
 
 # Standalone
 
-When neither Qbox nor ESX runs, `di_core` works standalone with FiveM natives only. This page explains what works on its own and how you connect your own money, job and item systems in `custom/server.lua`.
+When neither Qbox nor ESX runs, `di_core` works standalone with FiveM natives only. This page shows what works on its own and how you connect your own money, job and item systems in `custom/server.lua`.
 
 ## When standalone is used
 
@@ -32,7 +32,7 @@ The console says so on start:
 | Gangs | Not supported. `SupportsGangs()` is `false`. |
 | Items | Work when an inventory resource runs (for example `ox_inventory`). Without one, item functions return nothing. |
 | Money, jobs, usable items | Do not exist without a framework. Connect your own system with `DI.Standalone`, see below. |
-| Offline players | For a player who is offline, `GetOfflinePlayer` returns a result only when `di_core` has stored metadata for that identifier. Its money is always `0`. |
+| Offline players | `GetOfflinePlayer` returns an offline player only when `di_core` has stored metadata for that identifier. Its money is always `0`. |
 
 Anything you do not connect reports nothing: no money, no job. The first time a script asks for it, the console logs one note, for example:
 
@@ -84,7 +84,7 @@ DI.Standalone = {
 
 ### Money
 
-Accounts arrive with the `di_core` names (`'cash'`, `'bank'`, `'black'`, and any other name a script uses). The `amount` is always a whole number above `0` (`setMoney`: `0` or more).
+Accounts arrive with the `di_core` names (`'cash'`, `'bank'`, `'black'`, and any other name a script uses). `amount` is always a whole number above `0` (`setMoney`: `0` or more).
 
 | Hook | Return | Used by |
 |------|--------|---------|
@@ -96,7 +96,7 @@ Accounts arrive with the `di_core` names (`'cash'`, `'bank'`, `'black'`, and any
 > [!IMPORTANT]
 > `RemoveMoney` first checks the balance through `getMoney` and refuses when the player has too little. Without `getMoney`, every balance is `0`, so `RemoveMoney` always fails. Implement `getMoney` together with `removeMoney`.
 
-Only the exact value `true` counts as success. Any other return value is treated as a failure.
+Only the exact value `true` counts as success. Any other return value is a failure.
 
 To keep an account as an inventory item on a standalone server, map it in `Config.Accounts` with the key `standalone`, for example `black = { qbox = { item = 'black_money' }, esx = 'black_money', standalone = { item = 'black_money' } }`. `di_core` then uses the inventory for that account instead of your money hooks. See [Accounts](./configuration.md#accounts).
 
@@ -140,7 +140,7 @@ end,
 |------|---------|
 | `registerUsableItem(item, cb)` | `RegisterUsableItem` |
 
-A script calls `RegisterUsableItem(item, cb)`, and `di_core` passes the item name and the script's callback to your hook. Call `cb(src, { name = item })` when a player uses the item. You can add `metadata` and `slot` to that table if your inventory knows them.
+When a script calls `RegisterUsableItem(item, cb)`, `di_core` passes the item name and the script's callback to your hook. Call `cb(src, { name = item })` when a player uses the item. You can add `metadata` and `slot` to that table if your inventory knows them.
 
 ## Limits of standalone
 

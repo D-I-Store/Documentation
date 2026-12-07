@@ -8,7 +8,7 @@ Change the texts, add a language and hook your own code into Airdrops. Everythin
 
 ## What stays editable
 
-These files are excluded from escrow, so you can always change them:
+These files are excluded from escrow:
 
 | File | What it holds |
 |------|---------------|
@@ -17,7 +17,7 @@ These files are excluded from escrow, so you can always change them:
 | `server/open.lua` | Server hooks: extra loot rules, spawn and loot callbacks, death check. |
 | `client/open.lua` | Client hooks: notifications, announcement, progress bar, prompt, landing callback. |
 
-Everything else is part of the escrowed code.
+Everything else is escrowed.
 
 ## Languages
 
@@ -28,7 +28,7 @@ Config.Locale = 'auto'  -- the language set in di_core (Config.Locale there)
 Config.Locale = 'de'    -- German for the airdrop only
 ```
 
-`'auto'` follows di_core, so one setting there covers every D-I Store script. A fixed code sets the language for the airdrop only. If there is no file for the code, the script uses English and prints a warning in the console.
+`'auto'` follows di_core, so one setting there covers every D-I Store script. A fixed code applies to the airdrop only. If there is no file for the code, the script uses English and prints a warning in the console.
 
 ### Add a language
 
@@ -49,7 +49,7 @@ Locales.fr = {
 
 Keep every `%s`: it is replaced with a name, an amount, a number of seconds or a street. The new file is loaded automatically.
 
-A text you leave out is shown in English. The console names each missing text once, so you can see what is left to translate.
+A text you leave out is shown in English. The console names each missing text once.
 
 ### Texts
 
@@ -57,6 +57,7 @@ A text you leave out is shown in English. The console names each missing text on
 |-----|--------------|
 | `prompt` | `Loot airdrop` |
 | `progress` | `Looting %s ...` |
+| `progress_cancel` | `Looting %s ... [%s] cancel` |
 | `dropping` | `%s is coming down. Get to it before the others do!` |
 | `dropping_street` | `%s is coming down at %s. Get to it before the others do!` |
 | `collected` | `You looted %s.` |
@@ -183,7 +184,7 @@ end
 
 ## Client hooks
 
-`client/open.lua` holds the functions that show things to the player. By default they use di_core, so notifications, the progress bar and the prompt look the same as in every other D-I Store script (di_core's `Config.UI`). Change them only if the airdrop should look different.
+`client/open.lua` holds the functions that show things to the player. By default they use di_core, so notifications, the progress bar and the prompt look like every other D-I Store script (di_core's `Config.UI`). Change them only if the airdrop should look different.
 
 | Hook | When it runs |
 |------|--------------|

@@ -5,11 +5,11 @@ icon: i-lucide-cpu
 
 # di_core
 
-`di_core` is the free bridge that every D-I Store script needs. It detects your framework, inventory and target, and gives every script one API for all of them, so the same script runs on your server without edits.
+`di_core` is the free bridge every D-I Store script needs. It detects your framework, inventory and target and gives scripts one API for all of them, so the same script runs on your server without edits.
 
 ## What di_core detects
 
-On start, `di_core` looks at the running resources and picks one system per category. You can also fix the choice in [config.lua](./configuration.md#systems).
+On start, `di_core` picks one system per category from the running resources. You can fix the choice in [config.lua](./configuration.md#systems).
 
 | Category | Supported | Resource |
 |----------|-----------|----------|
@@ -22,14 +22,14 @@ On start, `di_core` looks at the running resources and picks one system per cate
 | Target (optional) | ox_target | `ox_target` |
 | | qb-target | `qb-target` |
 
-When more than one inventory runs, `ox_inventory` wins over `qs-inventory`, and both win over the ESX default inventory. When `ox_target` runs, `di_core` uses it, even if `qb-target` is also started.
+When several inventories run, `ox_inventory` wins over `qs-inventory`, and both win over the ESX default inventory. `ox_target` wins over `qb-target`.
 
-`di_core` is checked against qbx_core 1.24.1, es_extended 1.16.4, ox_inventory 2.48.1 and ox_target 1.18.1, and uses only functions the framework documentation does not mark as deprecated. qs-inventory is supported but not yet tested.
+`di_core` is checked against qbx_core 1.24.1, es_extended 1.16.4, ox_inventory 2.48.1 and ox_target 1.18.1. It uses only functions the framework documentation does not mark as deprecated. qs-inventory is supported but not yet tested.
 
 ## What you get
 
-- **One setup for all scripts.** You configure your framework, accounts, admin check and UI once in `di_core`, and every D-I Store script follows.
-- **Your own UI.** Notifications, progress bars and prompts go through one place. Use ox_lib, ESX, Qbox, a client event or your own functions. See [UI providers](./ui-providers.md).
+- **One setup for all scripts.** Configure framework, accounts, admin check and UI once in `di_core`. Every D-I Store script follows.
+- **Your own UI.** Notifications, progress bars and prompts go through one place: ox_lib, ESX, Qbox, a client event or your own functions. See [UI providers](./ui-providers.md).
 - **Account mapping.** Scripts use the names `cash`, `bank` and `black`. `di_core` translates them for your framework, including money that is an inventory item.
 - **Standalone support.** Without a framework, `di_core` works with FiveM natives and lets you connect your own money and job systems. See [Standalone](./standalone.md).
 - **A language setting.** `Config.Locale` sets the language of every D-I Store script whose own locale is `'auto'`.
@@ -37,7 +37,7 @@ When more than one inventory runs, `ox_inventory` wins over `qs-inventory`, and 
 
 ## Editable files
 
-D-I Store resources can be protected with Cfx asset escrow. These files of `di_core` always stay editable:
+D-I Store resources can be protected with Cfx asset escrow. These `di_core` files always stay editable:
 
 - `config.lua`
 - `import.lua`

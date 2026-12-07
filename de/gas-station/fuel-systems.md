@@ -1,0 +1,70 @@
+---
+order: 1
+---
+
+# Dein Tank-System
+
+Gas Station ersetzt nur das, was an der Zapfsäule passiert. Dein Tank-System behält den Rest: den Füllstand jedes Fahrzeugs, den Verbrauch, die Tankanzeige und seine Blips. Ein bezahlter Tankvorgang landet dort.
+
+## Welches genutzt wird
+
+`Config.FuelSystem = 'auto'` findet das laufende Tank-System, in dieser Reihenfolge:
+
+| Tank-System | Wie getankt wird |
+|-------------|------------------|
+| `ox_fuel` | Der Server setzt den `fuel`-State des Fahrzeugs, wie ox_fuel selbst. Ein Fahrzeug, das noch niemand gefahren hat, hat keinen State: Der Server legt ihn an, mit dem Füllstand des Spiels plus der bezahlten Menge. |
+| `LegacyFuel` | über dessen `SetFuel`-Export |
+| `cdn-fuel` | über dessen `SetFuel`-Export |
+| `ps-fuel` | über dessen `SetFuel`-Export |
+| `lj-fuel` | über dessen `SetFuel`-Export |
+| `qs-fuelstations` | über dessen `SetFuel`-Export |
+| `native` | Der Füllstand des Spiels, wenn kein Tank-Script läuft. Das Spiel führt ihn in Litern, bis zum `fPetrolTankVolume` im Handling des Fahrzeugs. Gas Station rechnet ihn in Prozent um und zurück. |
+
+Die Serverkonsole nennt beim Start das genutzte System. Um eines zu erzwingen, trag seinen Namen ein, zum Beispiel `Config.FuelSystem = 'LegacyFuel'`. Ist diese Ressource nicht gestartet, warnt die Konsole beim Start in Rot:
+
+```bash
+[di_fuel] Config.FuelSystem is "LegacyFuel", but that resource is stopped. Fills cannot go into it until it runs: start it before di_fuel, or set Config.FuelSystem = 'auto'.
+```
+
+Schlägt der `SetFuel`-Export eines Tank-Scripts fehl, gilt der Tankvorgang als nicht getankt und der Spieler bekommt sein Geld zurück (siehe [Erstattungen](./configuration.md#erstattungen)). Die F8-Konsole des Spielers zeigt den Fehler.
+
+## Alte Zapfsäulen-Interaktion abschalten
+
+Beide Scripts reagieren auf dieselben Zapfsäulen. Schalte die Zapfsäulen-Interaktion des alten ab, sonst sehen Spieler an jeder Zapfsäule zwei Hinweise. Das Tank-System selbst läuft weiter.
+
+### ox_fuel
+
+Setze in `ox_fuel/config.lua`:
+
+```lua
+ox_target = true,
+pumpModels = {},
+```
+
+ox_fuel bietet dann an den Zapfsäulen nichts mehr an, weder im Tastenmodus noch mit Target. Seine Blips (`showBlips`) und der Verbrauch bleiben.
+
+> [!NOTE]
+> ox_fuel verkauft und befüllt seinen Benzinkanister an den Zapfsäulen. Ohne die Zapfsäulen-Interaktion fällt auch das weg.
+
+### LegacyFuel
+
+Leere in `LegacyFuel/config.lua` die Liste der Zapfsäulen:
+
+```lua
+Config.PumpModels = {}
+```
+
+### cdn-fuel, ps-fuel, lj-fuel, qs-fuelstations
+
+Diese öffnen ihre Zapfsäulen über eigene Zonen oder Menüs. Schalte ihre Zapfsäulen-Interaktion so ab, wie es ihre Dokumentation beschreibt. Ihr Füllstand und ihre Exports `GetFuel` / `SetFuel` funktionieren weiter. Mehr braucht Gas Station nicht.
+
+## Ohne Tank-Script
+
+Auf einem Server ohne Tank-Script (eine reine ESX-Legacy-Installation hat keines) nutzt Gas Station den Füllstand des Spiels (`native`) und zeigt eigene Blips an den Tankstellen aus `Config.Stations`. Das Spiel führt diesen Füllstand in Litern, bis zum Tankvolumen im Handling des Fahrzeugs (65 bei den meisten Autos). Ein neues Fahrzeug startet voll. GTA verbraucht von sich aus keinen Kraftstoff: Installiere ein Tank-Script, wenn Fahrzeuge leer laufen sollen.
+
+## Was übernommen wird
+
+- **Füllstände:** ja, sie bleiben in deinem Tank-System.
+- **Verbrauch und Tankanzeige:** ja, beides behält dein Tank-System.
+- **Blips:** ja, dein Tank-System behält seine eigenen.
+- **Preise:** nein. Gas Station nutzt seine eigenen `Config.Prices`. Stell sie auf das ein, was deine Spieler gewohnt sind.

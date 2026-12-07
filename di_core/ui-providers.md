@@ -40,7 +40,7 @@ Anything a provider does not offer falls back to ox_lib. A provider name `di_cor
 
 ### ox_lib
 
-The default. Notifications use `lib.notify`, prompts use `lib.showTextUI`. Progress uses `lib.progressBar`, or `lib.progressCircle` when `progressStyle = 'circle'`. All progress options of ox_lib work.
+The default. Progress uses `lib.progressBar`, or `lib.progressCircle` when `progressStyle = 'circle'`. All progress options of ox_lib work.
 
 ### esx
 
@@ -94,7 +94,7 @@ Each entry has these fields:
 | `types` | `notify` only: maps the `di_core` types (`inform`, `success`, `error`, `warning`) to your resource's type names. A type without a mapping is sent as it is. |
 | `server` | `true` sends a server event instead of a client event. |
 
-Inside `args`, these placeholders are filled in. Anything else is sent as written, and tables are filled in the same way, so one table argument works too.
+Inside `args`, these placeholders are filled in. Anything else is sent as written. Tables are filled in the same way, so one table argument works too.
 
 | Placeholder | Value |
 |-------------|-------|

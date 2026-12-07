@@ -4,7 +4,7 @@ order: 3
 
 # Customization
 
-Change the texts, add a language, hook your own code into Item Shop and change the shop window. Everything on this page stays editable when the resource is escrowed.
+Change the texts, add a language, hook your own code into Item Shop and change the shop window. Everything here stays editable when the resource is escrowed.
 
 ## What stays editable
 
@@ -21,7 +21,13 @@ Change the texts, add a language, hook your own code into Item Shop and change t
 
 English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D-I Store script.
 
-To add a language, copy `locales/en.lua`, name the copy after the language code (for example `locales/fr.lua`), change `Locales.en` to `Locales.fr`, translate the texts and set `Config.Locale = 'fr'`. Keep every `%s`. The shop window gets its texts from the same file. Item names come from your inventory, shop names from the source.
+To add a language:
+
+1. Copy `locales/en.lua` and name the copy after the language code, for example `locales/fr.lua`.
+2. In the copy, change `Locales.en` to `Locales.fr` and translate the texts. Keep every `%s`.
+3. Set `Config.Locale = 'fr'`.
+
+The shop window gets its texts from the same file. Item names come from your inventory, shop names from the source.
 
 ## Server hooks
 
@@ -32,7 +38,7 @@ To add a language, copy `locales/en.lua`, name the copy after the language code 
 | `Open.CanShop(src, shopType)` | When a shop opens and before every purchase, after every built-in check. Return `false` and a message to refuse. |
 | `Open.HasLicense(src, license)` | Whether the player holds an item's license. Qbox: the `licences` metadata; ESX: esx_license (or the `user_licenses` table). Change it for your own license system. |
 | `Open.Charge(src, currency, method, amount, reason)` | Takes the money. `currency` is `'money'` (then `method` is `'cash'` or `'bank'`), `'black_money'` or an item name. |
-| `Open.Refund(src, currency, method, amount, reason)` | Gives money back: the price of items that did not fit into the pockets after they were paid, or the part already taken when a payment in several currencies fails. Return `true` when it is given back. `false` or an error is printed in the server console as a failed refund. |
+| `Open.Refund(src, currency, method, amount, reason)` | Gives money back: the price of paid items that did not fit into the pockets, or the part already taken when a payment in several currencies fails. Return `true` when it is given back. `false` or an error is printed in the server console as a failed refund. |
 | `Open.Balance(src, currency, method)` | What the player has of a currency, checked before charging. |
 | `Open.Payout(src, amount, reason)` | Pays for goods sold back (cash by default). |
 | `Open.OnBuy(src, data)` | After a purchase, for your logs. `data` holds `shop`, `lines` (`name`, `quantity`, `price`, `currency`) with what the player got, `totals` with what they paid in the end (refunds taken off) and `method`. |

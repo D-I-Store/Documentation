@@ -4,11 +4,11 @@ order: 3
 
 # Customization
 
-Change the texts, add a language and hook your own code into Compass & Ping. Everything on this page stays editable when the resource is escrowed.
+Change the texts, add a language and hook your own code into Compass & Ping. Everything here stays editable when the resource is escrowed.
 
 ## What stays editable
 
-These files are excluded from escrow, so you can always change them:
+These files are excluded from escrow:
 
 | File | What it holds |
 |------|---------------|
@@ -18,7 +18,7 @@ These files are excluded from escrow, so you can always change them:
 | `client/open.lua` | Client hooks: notifications, extra ping and compass rules, the death check, a callback per ping. |
 | `client/textures.lua`, `client/atlas.lua` | The compass picture and where each part of it lies. See [The compass picture](#the-compass-picture). |
 
-Everything else is part of the escrowed code.
+Everything else is escrowed.
 
 ## Languages
 
@@ -29,7 +29,7 @@ Config.Locale = 'auto'  -- the language set in di_core (Config.Locale there)
 Config.Locale = 'de'    -- German for the compass only
 ```
 
-`'auto'` follows di_core, so one setting there covers every D-I Store script. If there is no file for the code, the script uses English and prints a warning in the console.
+`'auto'` follows di_core, so one setting there covers every D-I Store script. If no file exists for the code, the script uses English and prints a warning in the console.
 
 ### Add a language
 
@@ -38,10 +38,10 @@ Config.Locale = 'de'    -- German for the compass only
 3. Set `Config.Locale = 'nl'` in `config.lua`, or in di_core's `config.lua` for all scripts.
 4. Restart `di_compass`.
 
-Keep every `%s`: it is replaced with a number. A text you leave out is shown in English, and the console names it once.
+Keep every `%s`: it is replaced with a number. A text you leave out shows in English, and the console names it once.
 
 > [!NOTE]
-> The compass draws the distance from its own picture, which holds the digits, a space and the letters `m` and `м`. If your `distance` text uses other letters, they show under the diamond in the world but not on the compass.
+> The compass draws the distance from its own picture, which holds the digits, a space and the letters `m` and `м`. Other letters in your `distance` text show under the diamond in the world, but not on the compass.
 
 ### Texts
 
@@ -56,7 +56,7 @@ Keep every `%s`: it is replaced with a number. A text you leave out is shown in 
 | `compass_command` | `Show or hide the compass` |
 | `ping_rate_limited` | `Too many pings. Wait a moment.` |
 
-`keybind` is the name of the key in **Settings > Key Bindings > FiveM**. `ping_rate_limited` is the notice for a player past `Config.Ping.rateLimit`.
+`keybind` is the key's name in **Settings > Key Bindings > FiveM**. `ping_rate_limited` is the notice for a player past `Config.Ping.rateLimit`.
 
 ## Server hooks
 
@@ -66,8 +66,8 @@ Keep every `%s`: it is replaced with a number. A text you leave out is shown in 
 |------|--------------|
 | `Open.CanPing(src, kind, position)` | Before a ping is placed, after every built-in check. Return `false` to refuse, for example while the player is handcuffed. |
 | `Open.GetAudience(src)` | When a ping is placed. Returns extra server ids that see it. See [Who sees a ping](./sharing.md#your-own-party-or-squad-script). |
-| `Open.OnPing(src, mark, recipients)` | After a ping was placed. `mark` holds `id`, `ownerId`, `ownerName`, `kind`, `position`, `durationMs` and `onMate`; `recipients` the server ids that got it. Strangers among them got the mark without the name (see [Teammates and strangers](./sharing.md#teammates-and-strangers)). `onMate` is `true` on an enemy ping that marked a teammate and became a location ping. |
-| `Open.IsDead(src)` | Whether the player counts as dead. By default it checks the ped's health, Qbox's death metadata and the `isDead` / `dead` state bags. Add your death script's check here if it uses another. |
+| `Open.OnPing(src, mark, recipients)` | After a ping was placed. `mark` holds `id`, `ownerId`, `ownerName`, `kind`, `position`, `durationMs` and `onMate`. `recipients` holds the server ids that got it. Strangers among them got the mark without the name (see [Teammates and strangers](./sharing.md#teammates-and-strangers)). `onMate` is `true` on an enemy ping that marked a teammate and became a location ping. |
+| `Open.IsDead(src)` | Whether the player counts as dead. By default it checks the ped's health, Qbox's death metadata and the `isDead` / `dead` state bags. If your death script uses another check, add it here. |
 
 ## Client hooks
 
@@ -79,7 +79,7 @@ Keep every `%s`: it is replaced with a number. A text you leave out is shown in 
 | `OpenClient.CanPing()` | Before the ping key does anything. Return `false` to block it. |
 | `OpenClient.CanShowCompass()` | Twice a second. Return `false` to hide the compass, for example when your HUD's compass setting is off. |
 | `OpenClient.IsDead()` | Whether this player is dead or downed. By default it checks the ped's health, the `isDead` / `dead` state bags and Qbox's death metadata (`isdead`, `inlaststand`), like `Open.IsDead` on the server. |
-| `OpenClient.OnPing(mark)` | A ping reached this player, their own included. `mark` is the same as in `Open.OnPing`; `ownerName` is empty when this player is a stranger to the pinger. |
+| `OpenClient.OnPing(mark)` | A ping reached this player, their own included. `mark` is the same as in `Open.OnPing`. `ownerName` is empty when this player is a stranger to the pinger. |
 
 ## Exports and events
 
@@ -111,7 +111,7 @@ exports.di_compass:GetPings(source)     -- list of { id, kind, position, expires
 
 ## The compass picture
 
-The compass is one picture, `textures/compass.png`, drawn pixel for pixel. `client/atlas.lua` says where each part of it lies: the strip, the needle and the digits. The two belong together: a picture with a different layout needs a new atlas.
+The compass is one picture, `textures/compass.png`, drawn pixel for pixel. `client/atlas.lua` says where each part lies: the strip, the needle and the digits. A picture with a different layout needs a new atlas.
 
 The pictures are embedded in `client/textures.lua`, because the FiveM client for GTA V Enhanced cannot load a resource file as a texture. After you change a picture in `textures/`, embed it again:
 
@@ -119,4 +119,4 @@ The pictures are embedded in `client/textures.lua`, because the FiveM client for
 powershell -ExecutionPolicy Bypass -File textures\embed.ps1
 ```
 
-The colours of the pings come from `Config.Kinds`, not from the picture.
+The ping colours come from `Config.Kinds`, not from the picture.

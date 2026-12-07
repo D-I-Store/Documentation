@@ -4,7 +4,7 @@ order: 1
 
 # Configuration
 
-All settings of `di_core` live in `config.lua`. This page lists every option with its default and what it does. Restart `di_core` (and the D-I Store scripts after it) when you change the file.
+Every option in `di_core`'s `config.lua`, with its default and what it does. Restart `di_core` (and the D-I Store scripts after it) when you change the file.
 
 ## Overview
 
@@ -27,7 +27,7 @@ All settings of `di_core` live in `config.lua`. This page lists every option wit
 Config.Debug = false
 ```
 
-Set it to `true` to print debug lines, for example which adapter `di_core` picked for each category (`using framework adapter "qbox"`). Leave it off on a live server.
+`true` prints debug lines, for example which adapter `di_core` picked for each category (`using framework adapter "qbox"`). Leave it off on a live server.
 
 ## Locale
 
@@ -35,7 +35,7 @@ Set it to `true` to print debug lines, for example which adapter `di_core` picke
 Config.Locale = 'en'
 ```
 
-The language of every D-I Store script whose own `Config.Locale` is `'auto'`. German (`'de'`) and English (`'en'`) ship with every script. Any other language code works once a script has a file for it in its `locales/` folder. Texts missing from that file fall back to English.
+The language of every D-I Store script whose own `Config.Locale` is `'auto'`. Every script ships German (`'de'`) and English (`'en'`). Any other language code works once a script has a file for it in its `locales/` folder. Texts missing from that file fall back to English.
 
 Scripts read this value with `GetLocale()`, see [API](./api.md#info).
 
@@ -84,7 +84,7 @@ Config.UI = {
 | `textUI` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'event'`, `'custom'` |
 | `events` | okokNotify and cd_drawtextui examples | Event definitions for the `'event'` provider |
 
-Anything a provider does not offer falls back to ox_lib. The providers, the `events` table and your own functions are explained on [UI providers](./ui-providers.md).
+Anything a provider does not offer falls back to ox_lib. [UI providers](./ui-providers.md) explains the providers, the `events` table and your own functions.
 
 ## Admins
 
@@ -110,12 +110,12 @@ Config.Accounts = {
 }
 ```
 
-Scripts always use the names on the left (`cash`, `bank`, `black`). Each entry tells `di_core` what that account is called in each framework:
+Scripts always use the names on the left (`cash`, `bank`, `black`). Each entry says what that account is called in each framework:
 
 - A **string** is a framework account, for example `'money'` on ESX.
-- **`{ item = 'name' }`** means the money is an inventory item. `di_core` then reads, adds and removes that item instead of a framework account. By default, black money on Qbox is the `black_money` item.
+- **`{ item = 'name' }`** means the money is an inventory item. `di_core` reads, adds and removes that item instead of a framework account. By default, black money on Qbox is the `black_money` item.
 
-The keys inside each entry are framework names: `qbox`, `esx` and, if you need it, `standalone`. A framework without a key gets the account name unchanged. Account names that are not in `Config.Accounts` at all are passed to the framework unchanged too.
+The keys inside each entry are framework names: `qbox`, `esx` and, if you need it, `standalone`. A framework without a key gets the account name unchanged. Account names that are not in `Config.Accounts` are passed to the framework unchanged too.
 
 You can add accounts. Every account listed here appears in `GetAccounts()` and in `player.money`.
 
@@ -139,4 +139,4 @@ Config.SelfTest = {
 }
 ```
 
-The item that `/dicore_selftest` adds and removes once for the item round trip. It must exist in your inventory. See [Selftest](./selftest.md).
+The item `/dicore_selftest` adds and removes once for the item round trip. It must exist in your inventory. See [Selftest](./selftest.md).

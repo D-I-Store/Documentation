@@ -4,11 +4,11 @@ order: 4
 
 # Access and interaction
 
-This page covers who may loot a crate, how players start looting (key or target) and what happens during the loot. The rules are set per crate type, the interaction for all crates.
+Who may loot a crate, how players start looting (key or target) and what happens during a loot. Access rules are set per crate type, the interaction for all crates.
 
 ## Who may loot
 
-The `access` block of a crate decides who may loot it. Set it in `Config.CrateDefaults` for every crate, or in one crate to change only that one.
+A crate's `access` block decides who may loot it. Set it in `Config.CrateDefaults` for every crate, or in a single crate.
 
 ```lua
 Config.CrateDefaults = {
@@ -24,7 +24,7 @@ Config.CrateDefaults = {
 
 - `access = false` lets everyone loot.
 - A field left at `nil` is not used as a rule.
-- A crate that sets its own `access` replaces the whole default block. Nothing is mixed in from the default, not even `blacklistJobs`.
+- A crate's own `access` replaces the whole default block. Nothing is mixed in from the default, not even `blacklistJobs`.
 
 ### Jobs and grades
 
@@ -44,7 +44,7 @@ With `onDutyOnly = true`, a player with an allowed job must also be on duty.
 access = { blacklistJobs = { 'police', 'ambulance' } }
 ```
 
-Players with one of these jobs can never loot, whatever the other rules say. The default blacklist keeps police and ambulance away from the loot.
+Players with one of these jobs can never loot, whatever the other rules say. By default these are police and ambulance.
 
 ### Gangs
 
@@ -53,7 +53,7 @@ access = { gangs = { 'ballas', 'vagos' } }
 access = { gangs = { ballas = 2 } }  -- from gang grade 2 up
 ```
 
-`gangs` uses the same formats as `jobs`. Gangs only exist on Qbox. ESX has no gang system, so a crate with a gang rule cannot be looted on ESX.
+`gangs` uses the same formats as `jobs`. Gangs exist on Qbox only. ESX has no gang system, so a crate with a gang rule cannot be looted on ESX.
 
 ### Required item
 
@@ -98,7 +98,7 @@ Config.Interaction = {
 
 Within `radius` metres of a landed box, the player sees the prompt `[E] Loot airdrop` and presses the key to loot. The prompt does not show in a vehicle. When several boxes are close, the nearest one is used.
 
-Pressing the key again while the progress bar runs cancels the loot, and the bar shows `[E] cancel`. Right after a loot ends, the key waits half a second, so the press that cancelled does not start the next loot. `cancelWithKey = false` turns this off; a crate with `collect.canCancel = false` cannot be cancelled with the key either. Cancelling works the same with `method = 'target'`.
+Pressing the key again while the progress bar runs cancels the loot, and the bar shows `[E] cancel`. Right after a loot ends, the key waits half a second, so the press that cancelled does not start the next loot. `cancelWithKey = false` turns this off. A crate with `collect.canCancel = false` cannot be cancelled with the key either. Cancelling works the same with `method = 'target'`.
 
 `key` is a FiveM control id, see the [controls list](https://docs.fivem.net/docs/game-references/controls/). If you change it, set `keyLabel` to match.
 
@@ -163,7 +163,7 @@ The loot also stops when the player dies, gets into a vehicle, or the box disapp
 
 ### Several players at one box
 
-Several players can loot the same box at the same time. The first one to finish gets the loot. The others are stopped and see `<label> has been looted.` Players within 30 metres of the box get the same message.
+Several players can loot the same box at the same time. The first to finish gets the loot. The others are stopped and see `<label> has been looted.` Players within 30 metres of the box get the same message.
 
 ### Death and vehicles
 
