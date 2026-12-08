@@ -128,4 +128,8 @@ The test checks every `di_core` function against your framework, inventory and t
 - [Lifeinvader](../lifeinvader/README.md): paid ads every player sees.
 - [Garage](../garage/README.md): a garage screen for the garages you already have.
 - [Character Creator](../char-creator/README.md): the screen your players build their character on.
+- [Farming](../farming/README.md): farming routes with gathering, processing and selling.
+- [Drug Plants](../drug-plants/README.md): plants your players grow anywhere on the map, with packing and buyers.
+- [Meth Cooking](../meth-cooking/README.md): a lab in a camper and a cook your players steer, with packing and buyers.
 - [Radial Menu](../radial-menu/README.md): the actions of your server on one key.
+- [Phone](../phone/README.md): a phone with calls, messages, a bank, dispatch, a radio, a camera and social apps.

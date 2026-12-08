@@ -19,7 +19,11 @@ Installation, Konfiguration und Referenz für jede Ressource von D-I Store. Alle
 - [Lifeinvader](./lifeinvader/README.md): bezahlte Anzeigen, Preise, Büros, Team und die Konfiguration.
 - [Garage](./garage/README.md): der Garagen-Bildschirm, deine Garagen und die Konfiguration.
 - [Character Creator](./char-creator/README.md): der Creator, wie er den deines Frameworks ersetzt, wo Aussehen gespeichert werden und die Konfiguration.
+- [Farming](./farming/README.md): Routen zum Sammeln, Verarbeiten und Verkaufen, die Konfiguration und die Items.
+- [Drug Plants](./drug-plants/README.md): Pflanzen, die deine Spieler anbauen, die Items, die Sorten und die Konfiguration.
+- [Meth Cooking](./meth-cooking/README.md): das Labor im Camper, die Items, wie die Anzeigen funktionieren und die Konfiguration.
 - [Radial Menu](./radial-menu/README.md): der Ring, deine Menü-Einträge, Einträge aus anderen Scripts und die Konfiguration.
+- [Phone](./phone/README.md): die Apps, dein Handy ersetzen, Fotos und die Konfiguration.
 
 ## Aufbau der Seiten
 
