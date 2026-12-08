@@ -133,3 +133,4 @@ The test checks every `di_core` function against your framework, inventory and t
 - [Meth Cooking](../meth-cooking/README.md): a lab in a camper and a cook your players steer, with packing and buyers.
 - [Radial Menu](../radial-menu/README.md): the actions of your server on one key.
 - [Phone](../phone/README.md): a phone with calls, messages, a bank, dispatch, a radio, a camera and social apps.
+- [Police Tablet](../police-tablet/README.md): a tablet for police, FIB, army, medics, mechanics and the DMV.

@@ -24,6 +24,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D-I Store. Alle
 - [Meth Cooking](./meth-cooking/README.md): das Labor im Camper, die Items, wie die Anzeigen funktionieren und die Konfiguration.
 - [Radial Menu](./radial-menu/README.md): der Ring, deine Menü-Einträge, Einträge aus anderen Scripts und die Konfiguration.
 - [Phone](./phone/README.md): die Apps, dein Handy ersetzen, Fotos und die Konfiguration.
+- [Polizei-Tablet](./police-tablet/README.md): das Tablet, seine Abteilungen und Apps und die Konfiguration.
 
 ## Aufbau der Seiten
 

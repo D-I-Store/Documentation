@@ -303,6 +303,11 @@ Behalte den Teil für `'items'`, wenn du den Hook änderst, sonst macht das Item
 -- Die Nummer eines Spielers, der online ist, so wie sie angezeigt wird ("555-0142"), oder nil.
 exports.di_phone:GetPhoneNumber(source)
 
+-- Die Nummer eines Charakters, online oder nicht, so wie sie angezeigt wird ("555-0142"), oder nil,
+-- wenn er nie ein Handy hatte. identifier = die citizenid auf Qbox, der ESX-Identifier. Liest die
+-- Datenbank: Rufe es aus einem Thread auf.
+exports.di_phone:GetPhoneNumberByIdentifier('ABC12345')
+
 -- Die Server-ID des Spielers mit dieser Nummer, der online ist, oder nil.
 exports.di_phone:GetSourceByNumber('555-0142')
 
@@ -362,6 +367,37 @@ local id, reason = exports.di_phone:SendDispatch({
 ```
 
 Er gibt die ID des Notrufs zurück, oder `false` und `'service'`, `'text'` oder `'coords'`. Mit `source` füllen Name, Nummer und Position des Spielers, was fehlt, und der Notruf erscheint in seiner eigenen Liste. Es gilt keine Wartezeit.
+
+Die Notrufe lassen sich auch auf einem anderen Bildschirm bearbeiten, zum Beispiel auf dem [Polizei-Tablet](../police-tablet/README.md). Diese Exports handeln als der Spieler `src`, prüfen bei jedem Aufruf, ob er Mitglied des Dienstes des Notrufs ist (`Open.IsDispatchMember`), und brauchen kein Handy:
+
+```lua
+-- Die Dienste, in denen der Spieler gerade Mitglied ist, in der Reihenfolge von Config.Dispatch.services:
+-- { { id = 'police', name = 'Los Santos\nPolice Department' }, ... }. Der Name behält seinen Zeilenumbruch.
+local services = exports.di_phone:GetDispatchServices(src)
+
+-- Jeder Notruf dieser Dienste, die neuesten zuerst, so wie die Mitglieder ihn sehen:
+-- { { id, service, status, name, number, text, at, acceptedBy, acceptedAt }, ... }
+-- status ist 'open', 'accepted' oder 'done'.
+local calls = exports.di_phone:GetDispatchCalls(src)
+
+-- Nimmt einen offenen Notruf an oder schließt einen angenommenen ab. Gibt den Notruf wie oben
+-- zurück, oder false und einen Grund.
+local call, reason = exports.di_phone:AcceptDispatch(src, id)
+local call, reason = exports.di_phone:CloseDispatch(src, id)
+
+-- Woher ein Notruf kam, für einen Wegpunkt: { x, y, z }, oder false und ein Grund.
+local position, reason = exports.di_phone:GetDispatchPosition(src, id)
+```
+
+| Grund | Bedeutung |
+|-------|-----------|
+| `'dispatch_error_member'` | Der Spieler ist kein Mitglied des Dienstes des Notrufs. |
+| `'dispatch_error_gone'` | Kein Notruf hat (mehr) diese ID, oder `src` oder `id` ist keine gültige Zahl. |
+| `'dispatch_error_taken'` | `AcceptDispatch`: Der Notruf ist nicht mehr offen, jemand hat ihn zuerst angenommen. |
+| `'dispatch_error_not_accepted'` | `CloseDispatch`: Nur ein angenommener Notruf lässt sich abschließen. |
+| `'dispatch_error_position'` | `GetDispatchPosition`: Der Notruf hat keine Position. |
+
+Annehmen und Abschließen wirken genau wie in der App: Die anderen Mitglieder und der Anrufer sehen die Änderung, der Anrufer bekommt ein Banner (`Config.Dispatch.notifySender`), und `Open.OnDispatchUpdate` und `Open.Log` laufen. Unter "übernommen von" steht der Name des Charakters.
 
 ### Fraktion
 
@@ -424,7 +460,17 @@ exports.di_phone:OpenCamera(false)
 
 ## Events
 
-Das Handy hört auf das lokale Server-Event `di_lifeinvader:server:changed` und liest dann die Anzeigen neu (siehe [LifeInvader](#lifeinvader)). Eigene Events löst es nicht aus: Für das, was auf einem Handy passiert, nutze `Open.Log` und die Hooks oben.
+Das Handy hört auf das lokale Server-Event `di_lifeinvader:server:changed` und liest dann die Anzeigen neu (siehe [LifeInvader](#lifeinvader)).
+
+Es löst ein lokales Server-Event aus: `di_phone:server:dispatchChanged`, sobald ein Notruf erstellt, angenommen oder abgeschlossen wird. Es trägt den Notruf so, wie die Mitglieder ihn sehen (`id`, `service`, `status`, `name`, `number`, `text`, `at`, `acceptedBy`, `acceptedAt`), ohne die Position. Notrufe, deren Zeit abläuft, verschwinden ohne das Event. Ein Client kann es nicht senden, andere Ressourcen können ihm also trauen:
+
+```lua
+AddEventHandler('di_phone:server:dispatchChanged', function(call)
+    print(('Notruf #%s von %s ist jetzt %s'):format(call.id, call.service, call.status))
+end)
+```
+
+Für alles andere, was auf einem Handy passiert, nutze `Open.Log` und die Hooks oben.
 
 ## Der Bildschirm
 

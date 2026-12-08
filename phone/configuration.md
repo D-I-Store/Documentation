@@ -245,6 +245,8 @@ Config.Dispatch = {
         { id = 'fib', name = 'Federal Investigation\nBureau', image = 'fib', jobs = { 'fib' }, duty = true },
         { id = 'medical', name = 'Central Los Santos\nMedical Center', image = 'medical', jobs = { 'ambulance' }, duty = true },
         { id = 'dmv', name = 'Department of Motor Vehicles', image = 'dmv', jobs = { 'dmv' }, duty = false },
+        { id = 'mechanic', name = 'Los Santos\nCustoms', image = '', jobs = { 'mechanic' }, duty = true },
+        { id = 'army', name = 'San Andreas\nArmy', image = '', jobs = { 'army' }, duty = true },
     },
     textLimit = 500,
     cooldown = 30,

@@ -303,6 +303,11 @@ Keep the part for `'items'` when you change the hook, or the Items icon does not
 -- The number of an online player as shown ("555-0142"), or nil.
 exports.di_phone:GetPhoneNumber(source)
 
+-- The number of a character, online or not, as shown ("555-0142"), or nil when they never had
+-- a phone. identifier = the citizenid on Qbox, the ESX identifier. Reads the database: call it
+-- from a thread.
+exports.di_phone:GetPhoneNumberByIdentifier('ABC12345')
+
 -- The server id of the online player with this number, or nil.
 exports.di_phone:GetSourceByNumber('555-0142')
 
@@ -361,6 +366,36 @@ local id, reason = exports.di_phone:SendDispatch({
 ```
 
 It returns the id of the call, or `false` and `'service'`, `'text'` or `'coords'`. With `source`, the player's name, number and position fill what is left out, and the call shows in their own list. No cooldown applies.
+
+The calls can also be worked on from another screen, for example the [Police Tablet](../police-tablet/README.md). These exports act as the player `src`, check on every call that they are a member of the call's service (`Open.IsDispatchMember`) and need no phone:
+
+```lua
+-- The services the player is a member of right now, in the order of Config.Dispatch.services:
+-- { { id = 'police', name = 'Los Santos\nPolice Department' }, ... }. The name keeps its line break.
+local services = exports.di_phone:GetDispatchServices(src)
+
+-- Every call of those services, newest first, as the members see it:
+-- { { id, service, status, name, number, text, at, acceptedBy, acceptedAt }, ... }
+-- status is 'open', 'accepted' or 'done'.
+local calls = exports.di_phone:GetDispatchCalls(src)
+
+-- Accepts an open call, or closes an accepted one. Returns the call as above, or false and a reason.
+local call, reason = exports.di_phone:AcceptDispatch(src, id)
+local call, reason = exports.di_phone:CloseDispatch(src, id)
+
+-- Where a call came from, for a waypoint: { x, y, z }, or false and a reason.
+local position, reason = exports.di_phone:GetDispatchPosition(src, id)
+```
+
+| Reason | Meaning |
+|--------|---------|
+| `'dispatch_error_member'` | The player is no member of the call's service. |
+| `'dispatch_error_gone'` | No call has this id (any more), or `src` or `id` is no valid number. |
+| `'dispatch_error_taken'` | `AcceptDispatch`: the call is not open any more, someone accepted it first. |
+| `'dispatch_error_not_accepted'` | `CloseDispatch`: only an accepted call can be closed. |
+| `'dispatch_error_position'` | `GetDispatchPosition`: the call has no position. |
+
+Accepting and closing work exactly as in the app: the other members and the caller see the change, the caller gets a banner (`Config.Dispatch.notifySender`), and `Open.OnDispatchUpdate` and `Open.Log` run. The name shown under "accepted by" is the player's character name.
 
 ### Faction
 
@@ -423,7 +458,17 @@ exports.di_phone:OpenCamera(false)
 
 ## Events
 
-The phone listens to the local server event `di_lifeinvader:server:changed` and reads the ads again then (see [LifeInvader](#lifeinvader)). It fires no events of its own: for what happens on a phone, use `Open.Log` and the hooks above.
+The phone listens to the local server event `di_lifeinvader:server:changed` and reads the ads again then (see [LifeInvader](#lifeinvader)).
+
+It fires one local server event: `di_phone:server:dispatchChanged`, whenever a dispatch call is made, accepted or closed. It carries the call as the members see it (`id`, `service`, `status`, `name`, `number`, `text`, `at`, `acceptedBy`, `acceptedAt`), without the position. Calls that run out of time go without the event. A client cannot send it, so other resources can trust it:
+
+```lua
+AddEventHandler('di_phone:server:dispatchChanged', function(call)
+    print(('Call #%s of %s is now %s'):format(call.id, call.service, call.status))
+end)
+```
+
+For everything else that happens on a phone, use `Open.Log` and the hooks above.
 
 ## The screen
 
