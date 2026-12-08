@@ -180,6 +180,16 @@ if not ok then
 end
 ```
 
+### Ereignis
+
+Sobald sich die laufenden Anzeigen ändern (eine Anzeige wird aufgegeben, entfernt oder läuft ab), löst der Server ein lokales Ereignis ohne Daten aus. Andere Ressourcen auf dem Server können dann `GetAds` neu lesen; di_phone macht das, um neue Anzeigen sofort zu zeigen:
+
+```lua
+AddEventHandler('di_lifeinvader:server:changed', function()
+    local ads = exports.di_lifeinvader:GetAds()
+end)
+```
+
 ## Der Bildschirm
 
 Der Bildschirm ist eine kleine Vue-App: `html/` enthält die gebauten Dateien, die das Spiel lädt, `web/` den Quellcode. Name, Logo, Farben und Größe kommen aus der `config.lua` und die Texte aus `locales/`, die meisten Änderungen brauchen also keinen neuen Build.

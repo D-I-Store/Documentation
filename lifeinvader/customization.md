@@ -180,6 +180,16 @@ if not ok then
 end
 ```
 
+### Event
+
+Whenever the running ads change (an ad is placed, removed or runs out), the server fires a local event without data. Other resources on the server can read `GetAds` again then; di_phone does this to show new ads at once:
+
+```lua
+AddEventHandler('di_lifeinvader:server:changed', function()
+    local ads = exports.di_lifeinvader:GetAds()
+end)
+```
+
 ## The screen
 
 The screen is a small Vue app: `html/` holds the built files the game loads, `web/` the source. The name, the logo, the colours and the size come from `config.lua` and the texts from `locales/`, so most changes need no rebuild.
