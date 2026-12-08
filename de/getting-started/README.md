@@ -124,3 +124,8 @@ Der Test prüft jede Funktion von `di_core` gegen dein Framework, Inventar und T
 - [Banking](../banking/README.md): die FLEECA-Bank anstelle der Bank deines Frameworks.
 - [Gas Station](../gas-station/README.md): ein Zapfsäulen-Bildschirm für dein Tank-System.
 - [Item Shop](../item-shop/README.md): ein Shop-Fenster für die Shops, die du schon hast.
+- [ID Card](../id-card/README.md): ein Ausweis, den deine Spieler einander zeigen.
+- [Lifeinvader](../lifeinvader/README.md): bezahlte Anzeigen, die jeder Spieler sieht.
+- [Garage](../garage/README.md): ein Garagen-Bildschirm für die Garagen, die du schon hast.
+- [Character Creator](../char-creator/README.md): der Bildschirm, auf dem deine Spieler ihren Charakter bauen.
+- [Radial Menu](../radial-menu/README.md): die Aktionen deines Servers auf einer Taste.

@@ -1,0 +1,76 @@
+---
+order: 19
+icon: i-lucide-circle-dot
+---
+
+# Radial Menu
+
+Radial Menu (`di_radialmenu`) legt die Aktionen deines Servers auf eine Taste. Der Spieler hält die Taste, zeigt auf eine Aktion und lässt los. Die Einträge kommen aus deiner Config und aus deinen anderen Scripts.
+
+## Funktionen
+
+- Der Ring: ein gleich großes Stück pro Aktion, das Stück unter der Maus leuchtet, die Mitte nennt es.
+- Taste halten, zeigen, loslassen: Die Aktion läuft. Ein kurzes Antippen lässt das Menü für einen Klick offen.
+- Der Spieler läuft und fährt weiter, während das Menü offen ist.
+- Maus, Mausrad oder die Pfeiltasten mit Enter. Escape, Rücktaste, ein Rechtsklick oder ein Klick in die Mitte gehen zurück oder schließen.
+- Untermenüs, so tief du willst. Mehr Einträge, als ein Ring fasst, wandern in ein Stück "Mehr".
+- Ein Eintrag löst ein Client-Event, ein Server-Event, einen Befehl, einen Export oder deine eigene Funktion aus.
+- Ein Eintrag erscheint nur, wenn er passt: ein Job, eine Gang, im Dienst, im Fahrzeug, als Fahrer, zu Fuß, solange eine andere Ressource läuft, oder solange der Spieler einen Spieler oder ein Fahrzeug in der Nähe ansieht.
+- Sofort nutzbar: das Fahrzeug (Motor, Türen, Sitze) und der Ausweis, wenn [ID Card](../id-card/README.md) läuft.
+- Kein Menü für tote, bewusstlose oder gefesselte Spieler, und es schließt sich, wenn ein Spieler es wird.
+- Andere Scripts fügen eigene Einträge mit Exports hinzu und entfernen sie wieder.
+- Jedes kostenlose Font-Awesome-Symbol über seinen Namen, oder deine eigenen Bilder. Akzentfarbe und Größe in der Config.
+- Englische und deutsche Texte sind dabei. Du kannst eine eigene Sprache hinzufügen.
+
+## Voraussetzungen
+
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib).
+
+## Installation
+
+1. Lege die Ressource in deinen `resources`-Ordner. Behalte den Ordnernamen `di_radialmenu`.
+2. Starte sie in deiner `server.cfg` nach `ox_lib` und `di_core`:
+
+```bash
+ensure ox_lib
+ensure di_core
+ensure di_radialmenu
+```
+
+3. Starte deinen Server neu.
+
+> [!NOTE]
+> Diese Dateien bleiben bearbeitbar, wenn die Ressource per Escrow geschützt ist: `config.lua`, `locales/*.lua` und `client/open.lua`. Die Bilder in `images/` und das Menü (`html/`, sein Quellcode in `web/`) sind nie per Escrow geschützt.
+
+> [!WARNING]
+> Die Menü-Taste ist standardmäßig `F1`, dieselbe Taste wie bei qb-radialmenu. Läuft auf deinem Server ein anderes Radialmenü, stoppe es oder gib einem der beiden eine andere Taste.
+
+## Schnellstart
+
+1. Setz dich in ein Fahrzeug und halte `F1`. Das Menü öffnet sich, der Cursor steht in der Mitte.
+2. Bewege die Maus Richtung **Fahrzeug** und lass `F1` los. Das Untermenü öffnet sich: Motor, Türen und Sitze.
+3. Klicke auf **Motor an / aus**. Das Menü schließt sich und der Motor geht aus.
+4. Tippe `F1` nur kurz an, statt es zu halten: Das Menü bleibt offen und wartet auf einen Klick. `F1` noch einmal schließt es.
+5. Jeder Spieler legt seine eigene Taste fest, unter **Einstellungen > Tastenbelegung > FiveM**.
+
+Zu Fuß zeigt das Menü den Ausweis, wenn ID Card läuft. Gibt es keinen Eintrag zu zeigen, macht die Taste nichts. Als Nächstes fügst du eigene Einträge hinzu: [Menü-Einträge](./menu-items.md).
+
+## So bedient ein Spieler das Menü
+
+| Eingabe | Was passiert |
+|---------|--------------|
+| Menü-Taste halten, zeigen, loslassen | Löst den Eintrag aus, auf den die Maus zeigt. Loslassen in der Mitte schließt das Menü. |
+| Menü-Taste antippen | Öffnet das Menü und lässt es offen. |
+| Linksklick auf ein Stück | Löst den Eintrag aus oder öffnet sein Untermenü. |
+| Linksklick in die Mitte, Rechtsklick, Rücktaste | Eine Ebene zurück. Ganz oben: schließt das Menü. |
+| Mausrad, Pfeiltasten | Bewegen die Markierung. Enter löst den Eintrag aus. |
+| Escape, die Menü-Taste noch einmal | Schließen das Menü. |
+
+Das Menü schließt sich von selbst, wenn der Spieler stirbt, bewusstlos oder gefesselt wird oder das Pausenmenü öffnet.
+
+## Seiten
+
+- [Menü-Einträge](./menu-items.md): deine eigenen Einträge, was sie tun, wann sie erscheinen, Einträge aus anderen Scripts.
+- [Konfiguration](./configuration.md): die Taste, Halten oder Klicken, das Aussehen, der Spieler und das Fahrzeug im Blick.
+- [Anpassung](./customization.md): Sprachen, deine eigenen Symbole, Hooks, Exports und das Menü selbst.

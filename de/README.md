@@ -15,6 +15,11 @@ Installation, Konfiguration und Referenz für jede Ressource von D-I Store. Alle
 - [Banking](./banking/README.md): das Bank-Fenster, der Ersatz für deine bisherige Bank und die Konfiguration.
 - [Gas Station](./gas-station/README.md): der Zapfsäulen-Bildschirm, dein Tank-System und die Konfiguration.
 - [Item Shop](./item-shop/README.md): das Shop-Fenster, deine Shops und die Konfiguration.
+- [ID Card](./id-card/README.md): der Ausweis, wer ihn sieht, Lizenzen und die Konfiguration.
+- [Lifeinvader](./lifeinvader/README.md): bezahlte Anzeigen, Preise, Büros, Team und die Konfiguration.
+- [Garage](./garage/README.md): der Garagen-Bildschirm, deine Garagen und die Konfiguration.
+- [Character Creator](./char-creator/README.md): der Creator, wie er den deines Frameworks ersetzt, wo Aussehen gespeichert werden und die Konfiguration.
+- [Radial Menu](./radial-menu/README.md): der Ring, deine Menü-Einträge, Einträge aus anderen Scripts und die Konfiguration.
 
 ## Aufbau der Seiten
 

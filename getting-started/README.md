@@ -124,3 +124,8 @@ The test checks every `di_core` function against your framework, inventory and t
 - [Banking](../banking/README.md): the FLEECA bank in place of your framework's bank.
 - [Gas Station](../gas-station/README.md): a pump screen on top of your fuel system.
 - [Item Shop](../item-shop/README.md): a shop window for the shops you already have.
+- [ID Card](../id-card/README.md): an ID card your players show each other.
+- [Lifeinvader](../lifeinvader/README.md): paid ads every player sees.
+- [Garage](../garage/README.md): a garage screen for the garages you already have.
+- [Character Creator](../char-creator/README.md): the screen your players build their character on.
+- [Radial Menu](../radial-menu/README.md): the actions of your server on one key.

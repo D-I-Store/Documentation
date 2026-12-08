@@ -15,6 +15,11 @@ Installation, configuration and reference for every D-I Store resource. All of t
 - [Banking](./banking/README.md): the bank screen, replacing your current bank and the configuration.
 - [Gas Station](./gas-station/README.md): the pump screen, your fuel system and the configuration.
 - [Item Shop](./item-shop/README.md): the shop window, your shops and the configuration.
+- [ID Card](./id-card/README.md): the card, who sees it, licenses and the configuration.
+- [Lifeinvader](./lifeinvader/README.md): paid ads, prices, offices, staff and the configuration.
+- [Garage](./garage/README.md): the garage screen, your garages and the configuration.
+- [Character Creator](./char-creator/README.md): the creator, replacing your framework's creator, where looks are stored and the configuration.
+- [Radial Menu](./radial-menu/README.md): the ring, your menu items, items from other scripts and the configuration.
 
 ## How these pages are organised
 
