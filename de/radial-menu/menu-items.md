@@ -15,12 +15,21 @@ Die Einträge des Menüs sind die Liste `Config.Items` in der `config.lua`. Ein 
 | Feld | Bedeutung |
 |------|-----------|
 | `id` | Ein eigener Name, eindeutig in seinem Menü. |
-| `label` | Der Text in der Mitte: dein eigener Text oder der Name eines Textes in `locales/`. |
-| `description` | Eine zweite Zeile unter dem Label. Optional. |
-| `icon` | Ein kostenloses [Font-Awesome](https://fontawesome.com/search?ic=free&s=solid)-Symbol (Solid) über seinen Namen, zum Beispiel `'car'` (`'fa-solid fa-car'` geht auch). Oder dein eigenes Bild, zum Beispiel `'images/my_icon.png'`. Siehe [Deine eigenen Symbole](./customization.md#deine-eigenen-symbole). |
+| `label` | Der Text in der Mitte: dein eigener Text, der Name eines Textes in `locales/` oder eine Funktion `function(ctx) ... end`, die eines der beiden zurückgibt. |
+| `description` | Eine zweite Zeile unter dem Label, in denselben Formen. Optional. |
+| `icon` | Ein kostenloses [Font-Awesome](https://fontawesome.com/search?ic=free&s=solid)-Symbol über seinen Namen, zum Beispiel `'car'` (`'fa-solid fa-car'` geht auch), oder eine Marke als `'fab fa-discord'`. Oder dein eigenes Bild, zum Beispiel `'images/my_icon.png'`. Siehe [Deine eigenen Symbole](./customization.md#deine-eigenen-symbole). |
 | `items` | Eine Liste von Einträgen wie diesem: Der Eintrag öffnet ein Untermenü. |
 
-Ein Eintrag ohne Symbol zeigt sein Label im Ring.
+Ein Eintrag ohne Symbol zeigt sein Label im Ring, ebenso ein Eintrag, dessen Symbol nicht lädt.
+
+Eine Funktion als `description` zeigt, wie etwas gerade ist. Sie läuft bei jedem Öffnen des Menüs. Mit der Aktion `hazards` aus [Deine eigenen Aktionen](./customization.md#deine-eigenen-aktionen):
+
+```lua
+{ id = 'hazards', label = 'Warnblinker', icon = 'triangle-exclamation', vehicle = 'driver', action = 'hazards',
+  description = function(ctx)
+      return Entity(ctx.vehicle).state.hazards and 'state_on' or 'state_off'
+  end },
+```
 
 ## Was ein Eintrag tut
 
@@ -32,7 +41,7 @@ Gib einem Eintrag eines dieser Felder:
 | `serverEvent` | Ein Server-Event: `TriggerServerEvent(serverEvent, ...)`. |
 | `command` | Ein Befehl, wie im Chat getippt, ohne den Schrägstrich. `{target}` wird zur Server-ID des Spielers im Blick, oder zur Netzwerk-ID bei einem Eintrag für ein Fahrzeug. |
 | `export` | Ein Export einer anderen Ressource, geschrieben als `'ressource:Name'`. |
-| `action` | Eine Funktion oder der Name einer Funktion in der `client/open.lua`. Siehe [Deine eigenen Aktionen](./customization.md#deine-eigenen-aktionen). |
+| `action` | Eine Funktion oder der Name einer Funktion in der `client/actions.lua`. Siehe [Deine eigenen Aktionen](./customization.md#deine-eigenen-aktionen). |
 | `args` | Eine Liste von Werten für das Event, das Server-Event, den Export oder die Aktion, zum Beispiel `{ 'front', 2 }`. |
 
 ```lua
@@ -81,7 +90,7 @@ Der Spieler bewegt sich weiter, während das Menü offen ist. Deshalb werden die
 
 Mit `target` erscheint ein Eintrag nur, solange der Spieler einen Spieler oder ein Fahrzeug in der Nähe ansieht. Wie nah und wie genau, steht in [`Config.Target`](./configuration.md#der-spieler-und-das-fahrzeug-im-blick). Die Einträge eines Untermenüs bekommen das Ziel des Eintrags über ihnen.
 
-Die Mitte nennt das Ziel unter dem Label: `ID 12` für einen Spieler, das Kennzeichen für ein Fahrzeug. Ändere diese Zeile mit [`OpenClient.TargetLabel`](./customization.md#client-hooks).
+Die Mitte nennt das Ziel unter dem Label: `ID 12` für einen Spieler, das Kennzeichen für ein Fahrzeug. Ist nichts markiert, nennt sie nur das Ziel. Ändere diesen Text mit [`OpenClient.TargetLabel`](./customization.md#client-hooks).
 
 Ein Event, ein Server-Event oder ein Export eines solchen Eintrags bekommt die ID im Blick als ersten Wert, vor `args`:
 
@@ -103,7 +112,7 @@ Das Server-Event muss die ID prüfen, die es bekommt: dass der Spieler den Job h
 
 ## Der Kontext
 
-Eine Funktion eines Eintrags (`action`, `canShow`, `disabled`) bekommt eine Tabelle:
+Eine Funktion eines Eintrags (`label`, `description`, `action`, `canShow`, `disabled`) bekommt eine Tabelle:
 
 | Feld | Inhalt |
 |------|--------|
@@ -123,13 +132,52 @@ Eine Funktion eines Eintrags (`action`, `canShow`, `disabled`) bekommt eine Tabe
 
 ## Die Einträge, die das Script mitbringt
 
+### Fahrzeug
+
 | Eintrag | Erscheint | Was er tut |
 |---------|-----------|------------|
-| **Fahrzeug > Motor an / aus** | Als Fahrer | Startet oder stoppt den Motor. Zum Starten braucht es den Schlüssel, siehe [`OpenClient.HasKeys`](./customization.md#client-hooks). |
-| **Fahrzeug > Türen** | Als Fahrer | Öffnet oder schließt eine Tür, die Motorhaube oder den Kofferraum. Es erscheinen nur die Türen, die das Fahrzeug hat. |
-| **Fahrzeug > Sitze** | In einem Fahrzeug | Setzt den Spieler auf einen anderen Sitz, wenn er frei ist. Es erscheinen nur die Sitze, die das Fahrzeug hat, der eigene Sitz ist ausgegraut. |
-| **Ausweis > Ausweis zeigen** | Solange `di_idcard` läuft | Zeigt den Ausweis den Leuten neben dem Spieler. |
-| **Ausweis > Eigenen Ausweis ansehen** | Solange `di_idcard` läuft | Zeigt den Ausweis nur dem Spieler. |
+| **Motor an / aus** | Als Fahrer, nicht auf einem Fahrrad | Startet oder stoppt den Motor. Zum Starten braucht es den Schlüssel, siehe [`OpenClient.HasKeys`](./customization.md#client-hooks). Die zweite Zeile sagt **An** oder **Aus**. |
+| **Türen** | Als Fahrer | Öffnet oder schließt eine Tür, die Motorhaube oder den Kofferraum, angeordnet wie das Fahrzeug von oben. Es erscheinen nur die Türen, die das Fahrzeug hat, jede mit **Offen** oder **Zu**. |
+| **Fenster** | Als Fahrer | Fährt ein Fenster herunter oder hoch, das Fahrerfenster oben, dann im Uhrzeigersinn. Es erscheinen nur die Fenster, die das Fahrzeug hat, jedes mit **Oben** oder **Unten**. |
+| **Sitze** | In einem Fahrzeug | Setzt den Spieler auf einen anderen Sitz, wenn er frei ist und das Fahrzeug langsam genug fährt ([`Config.SeatChangeSpeed`](./configuration.md#sitz-wechseln)). Es erscheinen nur die Sitze, die das Fahrzeug hat, der eigene Sitz ist ausgegraut. |
+| **Extras** | Als Fahrer | Schaltet ein Extra des Fahrzeugs an oder aus, zum Beispiel einen Lichtbalken oder einen Dachträger. Es erscheinen nur die Extras, die das Fahrzeug hat, jedes mit **An** oder **Aus**. Die Schäden am Fahrzeug bleiben, wie sie sind. |
+
+### Kleidung
+
+Erscheint auf den Freemode-Modellen. Jedes Teil sagt in seiner zweiten Zeile, was ein Klick tut: **Ablegen** oder **Wieder anlegen**. Ein Teil, das der Spieler nicht trägt und das das Menü nicht abgelegt hat, ist ausgegraut.
+
+| Eintrag | Was er ablegt |
+|---------|---------------|
+| **Hut**, **Brille** | Den Hut oder Helm, die Brille. |
+| **Maske** | Die Maske. |
+| **Oberteil** | Jacke, Hemd und Unterhemd, bis auf die nackten Arme. |
+| **Hose**, **Schuhe** | Die Hose, die Schuhe. |
+| **Accessoires** | Ein Untermenü: Ohrringe, Kette oder Schal, Uhr, Armband, Tasche, Weste. |
+| **Alles wieder anziehen** | Legt alles wieder an, was das Menü abgelegt hat. |
+
+Die Werte für "nichts" und die Animationen stehen in [`Config.Clothing`](./configuration.md#kleidung).
+
+### Ausweis
+
+| Eintrag | Erscheint | Was er tut |
+|---------|-----------|------------|
+| **Ausweis zeigen** | Solange `di_idcard` läuft | Zeigt den Ausweis den Leuten neben dem Spieler. |
+| **Eigenen Ausweis ansehen** | Solange `di_idcard` läuft | Zeigt den Ausweis nur dem Spieler. |
+
+### Polizei und Rettungsdienst
+
+Die Job-Menüs der Polizei- und Rettungsdienst-Scripts, die ein Server schon nutzt. Jedes erscheint nur, solange sein Script läuft und der Spieler den Job hat (`police` oder `ambulance`) und im Dienst ist. Das Job-Script prüft den Spieler noch einmal: Das Menü bietet nur an. Trage weitere Jobs in `jobs` ein, wenn sie dasselbe Script nutzen, zum Beispiel `{ 'police', 'sheriff' }`.
+
+| Script | Einträge |
+|--------|----------|
+| `qbx_police` (Qbox) | Fesseln / lösen, Abführen, Ins Fahrzeug setzen, Aus dem Fahrzeug holen, Durchsuchen (für den Spieler im Blick), Notrufknopf. |
+| `esx_policejob` (ESX) | Fesseln / lösen, Abführen, Ins Fahrzeug setzen, Aus dem Fahrzeug holen (für den Spieler im Blick). |
+| `qbx_ambulancejob` (Qbox) | Zustand prüfen, Wiederbeleben, Wunden versorgen (für den Spieler im Blick), Notrufknopf. |
+| `esx_ambulancejob` (ESX) | Wiederbeleben, Kleine Wunden versorgen, Schwere Wunden versorgen, Ins Fahrzeug setzen (für den Spieler im Blick). |
+
+- Die Einträge für qbx_police und qbx_ambulancejob lösen die eigenen Client-Events dieser Scripts aus. Diese wirken auf den Spieler, der dem Polizisten oder Sanitäter am nächsten steht, wie in qbx_radialmenu.
+- Die Einträge für esx_policejob lösen seine Server-Events mit der Server-ID des Spielers im Blick aus.
+- Für esx_ambulancejob läuft die Animation in den [Aktionen `revive` und `heal`](./customization.md#deine-eigenen-aktionen) des Menüs: 13,5 Sekunden Herzdruckmassage oder 10 Sekunden Versorgen im Knien, beides kann der Spieler abbrechen. Danach bekommt sein Server-Event die Server-ID des Spielers im Blick. Vor der Animation braucht der Spieler ein Medikit (Wiederbeleben, schwere Wunden) oder einen Verband (kleine Wunden). esx_ambulancejob nimmt das Item auf dem Server (ab ESX Legacy 1.16).
 
 Entferne einen Eintrag aus `Config.Items`, um ihn aus dem Menü zu nehmen. Die Labels sind Texte in `locales/`.
 

@@ -15,12 +15,21 @@ The items of the menu are the list `Config.Items` in `config.lua`. One entry is 
 | Field | Meaning |
 |-------|---------|
 | `id` | A name of your own, unique in its menu. |
-| `label` | The text in the centre: your own text, or the name of a text in `locales/`. |
-| `description` | A second line under the label. Optional. |
-| `icon` | A free, solid [Font Awesome](https://fontawesome.com/search?ic=free&s=solid) icon by its name, for example `'car'` (`'fa-solid fa-car'` works too). Or your own picture, for example `'images/my_icon.png'`. See [Your own icons](./customization.md#your-own-icons). |
+| `label` | The text in the centre: your own text, the name of a text in `locales/`, or a function `function(ctx) ... end` that returns one of the two. |
+| `description` | A second line under the label, in the same forms. Optional. |
+| `icon` | A free [Font Awesome](https://fontawesome.com/search?ic=free&s=solid) icon by its name, for example `'car'` (`'fa-solid fa-car'` works too), or a brand as `'fab fa-discord'`. Or your own picture, for example `'images/my_icon.png'`. See [Your own icons](./customization.md#your-own-icons). |
 | `items` | A list of entries like this one: the item opens a sub menu. |
 
-An item without an icon shows its label in the ring.
+An item without an icon shows its label in the ring, and so does an item whose icon does not load.
+
+A function as `description` shows how something is right now. It runs each time the menu opens. With the `hazards` action of [Your own actions](./customization.md#your-own-actions):
+
+```lua
+{ id = 'hazards', label = 'Hazard lights', icon = 'triangle-exclamation', vehicle = 'driver', action = 'hazards',
+  description = function(ctx)
+      return Entity(ctx.vehicle).state.hazards and 'state_on' or 'state_off'
+  end },
+```
 
 ## What an item does
 
@@ -32,7 +41,7 @@ Give an item one of these:
 | `serverEvent` | A server event: `TriggerServerEvent(serverEvent, ...)`. |
 | `command` | A command, as typed into the chat without the slash. `{target}` becomes the server id of the player in view, or the network id for an item on a vehicle. |
 | `export` | An export of another resource, written as `'resource:Name'`. |
-| `action` | A function, or the name of one in `client/open.lua`. See [Your own actions](./customization.md#your-own-actions). |
+| `action` | A function, or the name of one in `client/actions.lua`. See [Your own actions](./customization.md#your-own-actions). |
 | `args` | A list of values handed to the event, server event, export or action, for example `{ 'front', 2 }`. |
 
 ```lua
@@ -81,7 +90,7 @@ The player keeps moving while the menu is open. So the conditions of an item, an
 
 With `target`, an item shows only while the player looks at a player or a vehicle close by. How close and how exactly is set in [`Config.Target`](./configuration.md#the-player-and-the-vehicle-in-view). The entries of a sub menu get the target of the item above them.
 
-The centre names the target under the label: `ID 12` for a player, the plate for a vehicle. Change that line with [`OpenClient.TargetLabel`](./customization.md#client-hooks).
+The centre names the target under the label: `ID 12` for a player, the plate for a vehicle. With nothing in focus, it names the target alone. Change that text with [`OpenClient.TargetLabel`](./customization.md#client-hooks).
 
 An event, a server event or an export of such an item gets the id in view as its first value, before `args`:
 
@@ -103,7 +112,7 @@ The server event has to check the id it gets: that the player has the job, and t
 
 ## The context
 
-A function of an item (`action`, `canShow`, `disabled`) gets a table:
+A function of an item (`label`, `description`, `action`, `canShow`, `disabled`) gets a table:
 
 | Field | Content |
 |-------|---------|
@@ -123,13 +132,52 @@ A function of an item (`action`, `canShow`, `disabled`) gets a table:
 
 ## The items that ship with the script
 
+### Vehicle
+
 | Item | Shows | What it does |
 |------|-------|--------------|
-| **Vehicle > Engine on / off** | As the driver | Starts or stops the engine. Starting it needs the keys, see [`OpenClient.HasKeys`](./customization.md#client-hooks). |
-| **Vehicle > Doors** | As the driver | Opens or shuts a door, the hood or the trunk. Only the doors the vehicle has show. |
-| **Vehicle > Seats** | Inside a vehicle | Moves the player to another seat, when it is free. Only the seats the vehicle has show, the own seat is greyed out. |
-| **ID card > Show the ID card** | While `di_idcard` runs | Shows the card to the people next to the player. |
-| **ID card > Look at your ID card** | While `di_idcard` runs | Shows the card only to the player. |
+| **Engine on / off** | As the driver, not on a bicycle | Starts or stops the engine. Starting it needs the keys, see [`OpenClient.HasKeys`](./customization.md#client-hooks). The second line says **On** or **Off**. |
+| **Doors** | As the driver | Opens or shuts a door, the hood or the trunk, laid out like the vehicle seen from above. Only the doors the vehicle has show, each with **Open** or **Closed**. |
+| **Windows** | As the driver | Rolls a window down or up, the driver's window at the top, then clockwise. Only the windows the vehicle has show, each with **Up** or **Down**. |
+| **Seats** | Inside a vehicle | Moves the player to another seat, when it is free and the vehicle is slow enough ([`Config.SeatChangeSpeed`](./configuration.md#changing-seats)). Only the seats the vehicle has show, the own seat is greyed out. |
+| **Extras** | As the driver | Turns an extra of the vehicle on or off, for example a light bar or a roof rack. Only the extras the vehicle has show, each with **On** or **Off**. The damage of the vehicle stays as it is. |
+
+### Clothing
+
+Shows on the freemode models. Each piece says on its second line what a click does: **Take off** or **Put back on**. A piece the player does not wear, and that the menu did not take off, is greyed out.
+
+| Item | What it takes off |
+|------|-------------------|
+| **Hat**, **Glasses** | The hat or helmet, the glasses. |
+| **Mask** | The mask. |
+| **Top** | Jacket, shirt and undershirt, down to the bare arms. |
+| **Trousers**, **Shoes** | The trousers, the shoes. |
+| **Accessories** | A sub menu: earrings, necklace or scarf, watch, bracelet, bag, vest. |
+| **Put everything back on** | Puts on everything the menu took off. |
+
+The values for "nothing" and the animations are in [`Config.Clothing`](./configuration.md#clothing).
+
+### ID card
+
+| Item | Shows | What it does |
+|------|-------|--------------|
+| **Show the ID card** | While `di_idcard` runs | Shows the card to the people next to the player. |
+| **Look at your ID card** | While `di_idcard` runs | Shows the card only to the player. |
+
+### Police and medic
+
+The job menus of the police and medic scripts a server already runs. Each one shows only while its script runs and the player has the job (`police` or `ambulance`) and is on duty. The job script checks the player again: the menu only offers. Add more jobs to `jobs` if they use the same script, for example `{ 'police', 'sheriff' }`.
+
+| Script | Items |
+|--------|-------|
+| `qbx_police` (Qbox) | Cuff / uncuff, Escort, Put in the vehicle, Take out of the vehicle, Search (on the player in view), Emergency button. |
+| `esx_policejob` (ESX) | Cuff / uncuff, Escort, Put in the vehicle, Take out of the vehicle (on the player in view). |
+| `qbx_ambulancejob` (Qbox) | Check their condition, Revive, Treat the wounds (on the player in view), Emergency button. |
+| `esx_ambulancejob` (ESX) | Revive, Treat small wounds, Treat serious wounds, Put in the vehicle (on the player in view). |
+
+- The items of qbx_police and qbx_ambulancejob trigger the scripts' own client events. These act on the player closest to the officer or medic, as they do in qbx_radialmenu.
+- The items of esx_policejob trigger its server events with the server id of the player in view.
+- For esx_ambulancejob the animation runs in the menu's [`revive` and `heal` actions](./customization.md#your-own-actions): CPR for 13.5 seconds or a medic's kneel for 10 seconds, which the player can cancel. Then its server event gets the server id of the player in view. Before the animation the player needs a medikit (revive, serious wounds) or a bandage (small wounds). esx_ambulancejob takes the item on the server (ESX Legacy 1.16 and newer).
 
 Remove an entry from `Config.Items` to take it out of the menu. The labels are texts in `locales/`.
 

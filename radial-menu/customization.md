@@ -12,7 +12,8 @@ Change the texts, add a language, use your own icons, hook your own code into Ra
 |------|---------------|
 | `config.lua` | Every setting and the list of items. |
 | `locales/*.lua` | The texts, one file per language. |
-| `client/open.lua` | Client hooks and the actions the items name. |
+| `client/open.lua` | Client hooks. |
+| `client/actions.lua` | The actions the items name: vehicle, clothing, treatments. |
 | `images/` | Your own icons. |
 | `html/`, `web/` | The menu and its source. |
 
@@ -42,7 +43,7 @@ A label that names no text is shown as it is.
 
 ## Your own icons
 
-Every free, solid [Font Awesome](https://fontawesome.com/search?ic=free&s=solid) icon works by its name: `icon = 'car'`.
+Every free, solid [Font Awesome](https://fontawesome.com/search?ic=free&s=solid) icon works by its name: `icon = 'car'`. A free brand icon works with `fab` in front: `icon = 'fab fa-discord'`. A Pro icon or a misspelt name does not load: the piece shows its label instead.
 
 For a picture of your own:
 
@@ -50,7 +51,7 @@ For a picture of your own:
 2. Name it in the item: `icon = 'images/garage.png'`.
 3. Restart the resource.
 
-White pictures fit best: an icon is white on the dark ring and on the lit piece. An address that starts with `https://` works too.
+White pictures fit best: an icon is white on the dark ring and on the lit piece. An address that starts with `https://` works too. A picture that does not load shows the label instead.
 
 ## Client hooks
 
@@ -58,14 +59,16 @@ White pictures fit best: an icon is white on the dark ring and on the lit piece.
 
 | Hook | When it runs |
 |------|--------------|
-| `OpenClient.CanOpen()` | Before the menu opens, a few times a second while it is open and when an item is chosen. Return `false` to keep it closed or to close it. The default refuses downed and handcuffed players. |
+| `OpenClient.CanOpen()` | Before the menu opens, a few times a second while it is open and when an item is chosen. Return `false` to keep it closed or to close it. The default refuses downed and handcuffed players. An error in it closes the menu. |
 | `OpenClient.HasKeys(vehicle)` | Before the menu starts an engine. Return `false` to refuse. The default asks qbx_vehiclekeys when it runs. |
-| `OpenClient.TargetLabel(kind, id, entity)` | Returns the second line in the centre for an item on a target. `kind` is `'player'` (`id` is the server id, `entity` the ped) or `'vehicle'` (`entity` is the vehicle). Return `nil` for no line. |
-| `OpenClient.OnSelect(item, ctx)` | Before an item does its work. Return `false` to stop it. |
+| `OpenClient.TargetLabel(kind, id, entity)` | Returns what the centre calls a target: alone while nothing is in focus, and as the second line of an item on that target. `kind` is `'player'` (`id` is the server id, `entity` the ped) or `'vehicle'` (`entity` is the vehicle). Return `nil` for no text. |
+| `OpenClient.OnSelect(item, ctx)` | Before an item does its work. Return `false` to stop it. An error in it stops the item as well. |
 | `OpenClient.OnOpen()` | The menu appeared, for example to hide your HUD. |
 | `OpenClient.OnClose()` | The menu went away. |
 
-The default `CanOpen` reads Qbox's metadata (`isdead`, `inlaststand`, `ishandcuffed`), ESX's dead flag and the state bags `isDead`, `dead`, `isCuffed`, `isHandcuffed` and `handcuffed`. Add a line for a script that uses something else:
+An error in a hook or in a function of an item is printed to the F8 console once, not every time it runs.
+
+The default `CanOpen` reads the state bags `isDead`, `dead`, `isCuffed`, `isHandcuffed` and `handcuffed`, then Qbox's metadata (`isdead`, `inlaststand`, `ishandcuffed`) on Qbox or the dead flag on ESX. Add a line for a script that uses something else:
 
 ```lua
 function OpenClient.CanOpen()
@@ -88,7 +91,28 @@ end
 
 ## Your own actions
 
-`OpenClient.Actions` in `client/open.lua` holds the functions the items name with `action = '...'`. The script ships with `engine`, `door` and `seat`. Add your own:
+`OpenClient.Actions` in `client/actions.lua` holds the functions the items name with `action = '...'`. The script ships with these:
+
+| Action | Values after `ctx` | What it does |
+|--------|--------------------|--------------|
+| `engine` | none | Starts or stops the engine, as the driver. |
+| `door` | the door: `0` front left, `1` front right, `2` rear left, `3` rear right, `4` hood, `5` trunk | Opens or shuts it, as the driver. |
+| `window` | the window: `0` front left, `1` front right, `2` rear left, `3` rear right | Rolls it down or up, as the driver. |
+| `seat` | the seat: `-1` driver, `0` front passenger, `1` rear left, `2` rear right | Moves the player there. |
+| `extra` | the extra, `1` to `14` | Turns it on or off, as the driver. |
+| `clothing` | the piece: `'hat'`, `'glasses'`, `'ear'`, `'watch'`, `'bracelet'`, `'mask'`, `'neck'`, `'bag'`, `'vest'`, `'top'`, `'pants'`, `'shoes'` | Takes it off, or puts back on what the menu took off. |
+| `dress` | none | Puts back on everything the menu took off. |
+| `revive` | the server event, the item it needs | CPR on the player in view, then the server event with their server id. |
+| `heal` | the server event, the kind, the item it needs | A medic's kneel next to the player in view, then the server event with their server id and the kind. |
+
+`revive` and `heal` fit a medic script whose actions are server events, like esx_ambulancejob. For your own:
+
+```lua
+{ id = 'revive', label = 'item_revive', icon = 'heart-pulse', target = 'player', jobs = { 'ambulance' },
+  onDuty = true, action = 'revive', args = { 'my_ems:server:revive', 'medikit' } },
+```
+
+Add your own actions to the same file:
 
 ```lua
 function OpenClient.Actions.hazards(ctx)
@@ -137,4 +161,4 @@ pnpm dev      # shows a sample menu in the browser
 pnpm build    # writes the result to ../html
 ```
 
-In the browser, the address tries the settings: `?count=8&active=2&level=0&lang=de&scale=1.2&accent=%23aa3344&dim=0`.
+In the browser, the address tries the settings: `?count=8&active=2&level=0&lang=de&scale=1.2&accent=%23aa3344&dim=0&title=ID%2012`.

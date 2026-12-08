@@ -12,7 +12,8 @@ order: 4
 |-------|-----------------|
 | `config.lua` | Jede Einstellung und die Liste der Einträge. |
 | `locales/*.lua` | Die Texte, eine Datei pro Sprache. |
-| `client/open.lua` | Client-Hooks und die Aktionen, die die Einträge nennen. |
+| `client/open.lua` | Client-Hooks. |
+| `client/actions.lua` | Die Aktionen, die die Einträge nennen: Fahrzeug, Kleidung, Behandlungen. |
 | `images/` | Deine eigenen Symbole. |
 | `html/`, `web/` | Das Menü und sein Quellcode. |
 
@@ -42,7 +43,7 @@ Ein Label, das keinen Text nennt, wird so gezeigt, wie es ist.
 
 ## Deine eigenen Symbole
 
-Jedes kostenlose [Font-Awesome](https://fontawesome.com/search?ic=free&s=solid)-Symbol (Solid) funktioniert über seinen Namen: `icon = 'car'`.
+Jedes kostenlose [Font-Awesome](https://fontawesome.com/search?ic=free&s=solid)-Symbol (Solid) funktioniert über seinen Namen: `icon = 'car'`. Ein kostenloses Marken-Symbol funktioniert mit `fab` davor: `icon = 'fab fa-discord'`. Ein Pro-Symbol oder ein falsch geschriebener Name lädt nicht: Das Stück zeigt dann sein Label.
 
 Für ein eigenes Bild:
 
@@ -50,7 +51,7 @@ Für ein eigenes Bild:
 2. Nenne es im Eintrag: `icon = 'images/garage.png'`.
 3. Starte die Ressource neu.
 
-Weiße Bilder passen am besten: Ein Symbol ist weiß auf dem dunklen Ring und auf dem leuchtenden Stück. Eine Adresse, die mit `https://` beginnt, funktioniert auch.
+Weiße Bilder passen am besten: Ein Symbol ist weiß auf dem dunklen Ring und auf dem leuchtenden Stück. Eine Adresse, die mit `https://` beginnt, funktioniert auch. Ein Bild, das nicht lädt, zeigt stattdessen das Label.
 
 ## Client-Hooks
 
@@ -58,14 +59,16 @@ Weiße Bilder passen am besten: Ein Symbol ist weiß auf dem dunklen Ring und au
 
 | Hook | Wann er läuft |
 |------|---------------|
-| `OpenClient.CanOpen()` | Bevor sich das Menü öffnet, ein paar Mal pro Sekunde, während es offen ist, und wenn ein Eintrag gewählt wird. Gib `false` zurück, um es geschlossen zu halten oder zu schließen. Der Standard lehnt bewusstlose und gefesselte Spieler ab. |
+| `OpenClient.CanOpen()` | Bevor sich das Menü öffnet, ein paar Mal pro Sekunde, während es offen ist, und wenn ein Eintrag gewählt wird. Gib `false` zurück, um es geschlossen zu halten oder zu schließen. Der Standard lehnt bewusstlose und gefesselte Spieler ab. Ein Fehler darin schließt das Menü. |
 | `OpenClient.HasKeys(vehicle)` | Bevor das Menü einen Motor startet. Gib `false` zurück, um abzulehnen. Der Standard fragt qbx_vehiclekeys, wenn es läuft. |
-| `OpenClient.TargetLabel(kind, id, entity)` | Gibt die zweite Zeile in der Mitte für einen Eintrag mit Ziel zurück. `kind` ist `'player'` (`id` ist die Server-ID, `entity` der Ped) oder `'vehicle'` (`entity` ist das Fahrzeug). Gib `nil` zurück für keine Zeile. |
-| `OpenClient.OnSelect(item, ctx)` | Bevor ein Eintrag seine Arbeit tut. Gib `false` zurück, um ihn zu stoppen. |
+| `OpenClient.TargetLabel(kind, id, entity)` | Gibt zurück, wie die Mitte ein Ziel nennt: allein, solange nichts markiert ist, und als zweite Zeile eines Eintrags für dieses Ziel. `kind` ist `'player'` (`id` ist die Server-ID, `entity` der Ped) oder `'vehicle'` (`entity` ist das Fahrzeug). Gib `nil` zurück für keinen Text. |
+| `OpenClient.OnSelect(item, ctx)` | Bevor ein Eintrag seine Arbeit tut. Gib `false` zurück, um ihn zu stoppen. Ein Fehler darin stoppt den Eintrag ebenfalls. |
 | `OpenClient.OnOpen()` | Das Menü ist erschienen, zum Beispiel um dein HUD auszublenden. |
 | `OpenClient.OnClose()` | Das Menü ist verschwunden. |
 
-Das Standard-`CanOpen` liest die Metadaten von Qbox (`isdead`, `inlaststand`, `ishandcuffed`), das Dead-Flag von ESX und die State Bags `isDead`, `dead`, `isCuffed`, `isHandcuffed` und `handcuffed`. Ergänze eine Zeile für ein Script, das etwas anderes nutzt:
+Ein Fehler in einem Hook oder in einer Funktion eines Eintrags erscheint einmal in der F8-Konsole, nicht bei jedem Aufruf.
+
+Das Standard-`CanOpen` liest die State Bags `isDead`, `dead`, `isCuffed`, `isHandcuffed` und `handcuffed`, dann auf Qbox die Metadaten (`isdead`, `inlaststand`, `ishandcuffed`) oder auf ESX das Dead-Flag. Ergänze eine Zeile für ein Script, das etwas anderes nutzt:
 
 ```lua
 function OpenClient.CanOpen()
@@ -88,7 +91,28 @@ end
 
 ## Deine eigenen Aktionen
 
-`OpenClient.Actions` in der `client/open.lua` enthält die Funktionen, die die Einträge mit `action = '...'` nennen. Das Script bringt `engine`, `door` und `seat` mit. Füge deine eigenen hinzu:
+`OpenClient.Actions` in der `client/actions.lua` enthält die Funktionen, die die Einträge mit `action = '...'` nennen. Diese bringt das Script mit:
+
+| Aktion | Werte nach `ctx` | Was sie tut |
+|--------|------------------|-------------|
+| `engine` | keine | Startet oder stoppt den Motor, als Fahrer. |
+| `door` | die Tür: `0` vorne links, `1` vorne rechts, `2` hinten links, `3` hinten rechts, `4` Motorhaube, `5` Kofferraum | Öffnet oder schließt sie, als Fahrer. |
+| `window` | das Fenster: `0` vorne links, `1` vorne rechts, `2` hinten links, `3` hinten rechts | Fährt es herunter oder hoch, als Fahrer. |
+| `seat` | der Sitz: `-1` Fahrer, `0` Beifahrer, `1` hinten links, `2` hinten rechts | Setzt den Spieler dorthin. |
+| `extra` | das Extra, `1` bis `14` | Schaltet es an oder aus, als Fahrer. |
+| `clothing` | das Teil: `'hat'`, `'glasses'`, `'ear'`, `'watch'`, `'bracelet'`, `'mask'`, `'neck'`, `'bag'`, `'vest'`, `'top'`, `'pants'`, `'shoes'` | Legt es ab oder legt wieder an, was das Menü abgelegt hat. |
+| `dress` | keine | Legt alles wieder an, was das Menü abgelegt hat. |
+| `revive` | das Server-Event, das Item, das es braucht | Herzdruckmassage beim Spieler im Blick, dann das Server-Event mit seiner Server-ID. |
+| `heal` | das Server-Event, die Art, das Item, das es braucht | Versorgen im Knien neben dem Spieler im Blick, dann das Server-Event mit seiner Server-ID und der Art. |
+
+`revive` und `heal` passen zu einem Rettungsdienst-Script, dessen Aktionen Server-Events sind, wie esx_ambulancejob. Für dein eigenes:
+
+```lua
+{ id = 'revive', label = 'item_revive', icon = 'heart-pulse', target = 'player', jobs = { 'ambulance' },
+  onDuty = true, action = 'revive', args = { 'my_ems:server:revive', 'medikit' } },
+```
+
+Füge deine eigenen Aktionen in dieselbe Datei ein:
 
 ```lua
 function OpenClient.Actions.hazards(ctx)
@@ -137,4 +161,4 @@ pnpm dev      # zeigt ein Beispielmenü im Browser
 pnpm build    # schreibt das Ergebnis nach ../html
 ```
 
-Im Browser probiert die Adresse die Einstellungen aus: `?count=8&active=2&level=0&lang=de&scale=1.2&accent=%23aa3344&dim=0`.
+Im Browser probiert die Adresse die Einstellungen aus: `?count=8&active=2&level=0&lang=de&scale=1.2&accent=%23aa3344&dim=0&title=ID%2012`.
