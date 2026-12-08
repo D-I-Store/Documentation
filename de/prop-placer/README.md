@@ -31,8 +31,8 @@ Prop Placer (`di_propplacer`) lässt dich live im Spiel mappen und lässt Spiele
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose D-I-Store-Brücke, auf Qbox, ESX oder standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose D-I-Store-Brücke, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - [oxmysql](https://github.com/overextended/oxmysql). Prop Placer speichert alles in eigenen Tabellen, die beim ersten Start angelegt werden.
 - `di_propplacer_maps`, die zweite Ressource im Download. Sie streamt die exportierten `.ymap`-Dateien.
 

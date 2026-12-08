@@ -164,6 +164,36 @@ weed_bag = { name = 'weed_bag', label = 'Abgepackte Tüte', weight = 60, type = 
 packing_table = { name = 'packing_table', label = 'Packtisch', weight = 5000, type = 'item', image = 'packing_table.png', unique = true, useable = true, shouldClose = true, description = 'Stell ihn irgendwo auf und verpacke deine Ernte.' },
 ```
 
+## QBCore
+
+QBCore bringt keines dieser Items mit. Füge sie in die Tabelle `QBCore.Shared.Items` in `qb-core/shared/items.lua` ein:
+
+```lua
+seed_meadow_green = { name = 'seed_meadow_green', label = 'Wiesengrün-Samen', weight = 10, type = 'item', image = 'seed_meadow_green.png', unique = false, useable = true, shouldClose = true, description = 'Auf Erde pflanzen und feucht halten.' },
+seed_harbour_blue = { name = 'seed_harbour_blue', label = 'Hafenblau-Samen', weight = 10, type = 'item', image = 'seed_harbour_blue.png', unique = false, useable = true, shouldClose = true, description = 'Auf Erde pflanzen und feucht halten.' },
+seed_amber_field = { name = 'seed_amber_field', label = 'Bernsteinfeld-Samen', weight = 10, type = 'item', image = 'seed_amber_field.png', unique = false, useable = true, shouldClose = true, description = 'Auf Erde pflanzen und feucht halten.' },
+seed_citrus_hill = { name = 'seed_citrus_hill', label = 'Zitrushügel-Samen', weight = 10, type = 'item', image = 'seed_citrus_hill.png', unique = false, useable = true, shouldClose = true, description = 'Auf Erde pflanzen und feucht halten.' },
+seed_dusk_violet = { name = 'seed_dusk_violet', label = 'Abendviolett-Samen', weight = 10, type = 'item', image = 'seed_dusk_violet.png', unique = false, useable = true, shouldClose = true, description = 'Auf Erde pflanzen und feucht halten.' },
+plant_water = { name = 'plant_water', label = 'Gießkanne', weight = 500, type = 'item', image = 'plant_water.png', unique = false, useable = true, shouldClose = true, description = 'Genug Wasser für eine Pflanze.' },
+plant_fertilizer = { name = 'plant_fertilizer', label = 'Dünger', weight = 500, type = 'item', image = 'plant_fertilizer.png', unique = false, useable = true, shouldClose = true, description = 'Lässt eine Pflanze eine Weile schneller wachsen.' },
+plant_pot = { name = 'plant_pot', label = 'Pflanztopf', weight = 800, type = 'item', image = 'plant_pot.png', unique = false, useable = false, shouldClose = true, description = 'Ein Topf für eine Pflanze.' },
+garden_shears = { name = 'garden_shears', label = 'Gartenschere', weight = 300, type = 'item', image = 'garden_shears.png', unique = false, useable = false, shouldClose = true, description = 'Zum Ernten von Pflanzen.' },
+weed_bud = { name = 'weed_bud', label = 'Blüte', weight = 10, type = 'item', image = 'weed_bud.png', unique = false, useable = false, shouldClose = true, description = 'Frisch geerntet.' },
+plastic_bag = { name = 'plastic_bag', label = 'Plastiktüte', weight = 5, type = 'item', image = 'plastic_bag.png', unique = false, useable = false, shouldClose = true, description = 'Eine leere Tüte.' },
+weed_bag = { name = 'weed_bag', label = 'Abgepackte Tüte', weight = 60, type = 'item', image = 'weed_bag.png', unique = false, useable = false, shouldClose = true, description = 'Fünf Blüten, verpackt und bereit zum Verkauf.' },
+packing_table = { name = 'packing_table', label = 'Packtisch', weight = 5000, type = 'item', image = 'packing_table.png', unique = true, useable = true, shouldClose = true, description = 'Stell ihn irgendwo auf und verpacke deine Ernte.' },
+```
+
+Lege die Bilder in `qb-inventory/html/images/`, benannt wie in `image` (`weed_bud.png`). Starte danach den Server neu: QBCore liest seine Items beim Start.
+
+Lass `Config.Quality.metadata` mit qb-inventory aus. Es stapelt Items mit gleichem Namen und behält die Daten des ersten, eine Blüte zeigt dann die Qualität einer älteren Ernte. Ist es an, warnt die Konsole einmal beim Start:
+
+```bash
+[di_drugplants] Config.Quality.metadata is on, but qb-inventory keeps one quality per stack: buds of another quality join the first stack and take its quality, so the quality is not kept per bag. See the documentation (Drug plants, Configuration).
+```
+
+QBCore mit ox_inventory nutzt stattdessen die Einträge für ox_inventory oben.
+
 ## ESX-Standardinventar
 
 In deiner Datenbank:

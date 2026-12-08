@@ -36,7 +36,7 @@ Der Garagen-Bildschirm nimmt seine Texte aus derselben Datei. Die Fahrzeugkatego
 | Hook | Wann er läuft |
 |------|---------------|
 | `Open.CanUse(src, action, garage, vehicle)` | Vor jeder Aktion, nach jeder eingebauten Prüfung. `action` ist `'open'` (der Bildschirm, `vehicle` ist `nil`), `'park_in'` oder `'park_out'`. Gib `false` und eine Meldung zurück, um abzulehnen. |
-| `Open.GiveKeys(src, entity, netId, vehicle)` | Ein Fahrzeug ist herausgekommen: Gib seine Schlüssel aus. Standard: qbx_vehiclekeys, qb-vehiclekeys und auf ESX das Server-Event `esx_garage:giveKeys`. |
+| `Open.GiveKeys(src, entity, netId, vehicle)` | Ein Fahrzeug ist herausgekommen: Gib seine Schlüssel aus. Standard: qbx_vehiclekeys, qb-vehiclekeys (dessen Export `GiveKeys`) und auf ESX das Server-Event `esx_garage:giveKeys`. |
 | `Open.GetFuel(entity, reported)` | Gibt den Füllstand (0 bis 100) zurück, der beim Einparken gespeichert wird. `reported` ist, was das Spiel des Spielers gelesen hat (`OpenClient.GetFuel`). Standard: der Füllstand von ox_fuel vom Server, sonst `reported`. |
 | `Open.SetFuel(entity, level, vehicle)` | Stellt den gespeicherten Füllstand wieder her, wenn ein Fahrzeug herauskommt. Standard: ox_fuel auf dem Server. Jedes andere Tank-Script wird vom Spiel des Spielers geschrieben (`OpenClient.SetFuel`). |
 | `Open.GetImpoundFee(src, vehicle, garage, fee)` | Gibt zurück, was die Verwahrstelle verlangt. `fee` ist, was `Config.Impound` daraus gemacht hat. Gib `0` für kostenlos zurück. |
@@ -57,10 +57,10 @@ Die Hooks bekommen die Garage und das Fahrzeug als Tabellen:
 | `garage.kind` | `'public'`, `'job'`, `'gang'` oder `'impound'`. |
 | `garage.vehicles` | `'car'`, `'boat'`, `'air'` oder `nil` (alles). |
 | `garage.groups`, `garage.shared`, `garage.fee` | Wer sie öffnet, ob sie ein gemeinsamer Fuhrpark ist, ihre Gebühr als Verwahrstelle. |
-| `vehicle.key` | Woran die Tabelle das Fahrzeug erkennt: seine ID auf Qbox und in der eigenen Tabelle, sein Kennzeichen auf ESX. |
+| `vehicle.key` | Woran die Tabelle das Fahrzeug erkennt: seine ID auf Qbox, QBCore und in der eigenen Tabelle, sein Kennzeichen auf ESX. |
 | `vehicle.id` | Die Fahrzeug-ID auf dem Bildschirm. `nil` auf ESX. |
 | `vehicle.plate`, `vehicle.owner` | Das Kennzeichen und der Identifier des Besitzers. |
-| `vehicle.model`, `vehicle.modelName` | Der Modell-Hash, und der Modellname, wo die Tabelle ihn hat (Qbox). |
+| `vehicle.model`, `vehicle.modelName` | Der Modell-Hash, und der Modellname, wo die Tabelle ihn hat (Qbox und QBCore). |
 | `vehicle.class` | `'car'`, `'boat'`, `'air'` oder `nil` (unbekannt). |
 | `vehicle.state`, `vehicle.garage` | `'in'`, `'out'` oder `'impound'`, und die Garage, in der es steht. |
 | `vehicle.fuel` | Der gespeicherte Füllstand, 0 bis 100. |
@@ -120,8 +120,8 @@ end
 | Hook | Wann er läuft |
 |------|---------------|
 | `OpenClient.CanOpen(garage)` | Bevor der Spieler den Bildschirm anfordert. Gib `false` zurück, um es zu blockieren, zum Beispiel in Handschellen. |
-| `OpenClient.GetProperties(vehicle)` | Liest den Zustand eines Fahrzeugs beim Einparken. Standard: das eigene Format von ESX auf ESX, das von ox_lib überall sonst. |
-| `OpenClient.SetProperties(vehicle, props)` | Stellt den gespeicherten Zustand wieder her, wo Garage das Fahrzeug selbst erzeugt hat: auf Standalone, und auf Qbox oder ESX, wenn das Framework das Fahrzeug nicht herausbringen konnte. Sonst wenden Qbox und ESX ihn selbst an. |
+| `OpenClient.GetProperties(vehicle)` | Liest den Zustand eines Fahrzeugs beim Einparken. Standard: das eigene Format von ESX auf ESX, das eigene von QBCore (`QBCore.Functions.GetVehicleProperties`) auf QBCore, das von ox_lib überall sonst. |
+| `OpenClient.SetProperties(vehicle, props)` | Stellt den gespeicherten Zustand wieder her, wo Garage das Fahrzeug selbst erzeugt hat: auf Standalone, auf QBCore (immer, wie es qb-garages macht, mit `QBCore.Functions.SetVehicleProperties`) und auf Qbox oder ESX, wenn das Framework das Fahrzeug nicht herausbringen konnte. Sonst wenden Qbox und ESX ihn selbst an. |
 | `OpenClient.GetFuel(vehicle)` | Gibt den Füllstand (0 bis 100) eines Fahrzeugs beim Einparken zurück, aus deinem Tank-Script. |
 | `OpenClient.SetFuel(vehicle, level)` | Schreibt den gespeicherten Füllstand in ein Fahrzeug, das herausgekommen ist. |
 | `OpenClient.DescribeVehicle(model, vehicle)` | Gibt den Namen und die Kategorie auf einer Karte zurück. Standard: der Name und die Fahrzeugklasse des Spiels. |
@@ -140,11 +140,21 @@ function OpenClient.DescribeVehicle(model, vehicle)
 end
 ```
 
+Auf QBCore ist die Fahrzeugliste `QBCore.Shared.Vehicles`, nach Modellname:
+
+```lua
+function OpenClient.DescribeVehicle(model, vehicle)
+    local info = vehicle.modelName and exports['qb-core']:GetShared('Vehicles', vehicle.modelName)
+    if info then return info.brand .. ' ' .. info.name, info.category end
+    return vehicle.modelName or 'Fahrzeug', ''
+end
+```
+
 ## Exports
 
 ```lua
 -- Server: die Fahrzeuge eines Spielers mit ihrem Standort, für die Garagen-App eines Handys.
--- target = eine Server-ID oder ein Identifier (citizenid auf Qbox, der ESX-Identifier).
+-- target = eine Server-ID oder ein Identifier (citizenid auf Qbox und QBCore, der ESX-Identifier).
 local vehicles = exports.di_garage:GetVehicles(source)
 -- { { plate, id, model, modelName, class, state, garage, garageLabel, fuel, note }, ... }
 -- state = 'in' | 'out' | 'impound'. garage und garageLabel sind nil bei einem ausgeparkten Fahrzeug.
@@ -163,7 +173,7 @@ exports.di_garage:OpenGarage('pillbox')      -- oder ('pillbox', 2) für den zwe
 
 `OpenGarage` ist für deine eigene Interaktion gedacht, zum Beispiel ein Radialmenü. Der Server prüft Entfernung und Zugang trotzdem.
 
-Mit der eigenen Tabelle (Standalone, oder `Config.Storage = 'own'`) verwalten diese Exports die Fahrzeuge. Auf Qbox und ESX kommen Fahrzeuge aus deinem Autohaus, und sie geben `false` zurück:
+Mit der eigenen Tabelle (Standalone, oder `Config.Storage = 'own'`) verwalten diese Exports die Fahrzeuge. Auf Qbox, QBCore und ESX kommen Fahrzeuge aus deinem Autohaus, und sie geben `false` zurück:
 
 ```lua
 -- Fügt ein Fahrzeug hinzu. Gibt seine ID zurück, oder false und 'exists', 'invalid' oder 'backend'.

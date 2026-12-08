@@ -61,7 +61,7 @@ Alle Bedingungen sind optional. Ein Eintrag erscheint, wenn jede seiner Bedingun
 |------|-----------------------|
 | `jobs` | Mit einem dieser Jobs: `'police'`, `{ 'police', 'sheriff' }` oder `{ police = 0, ambulance = 2 }` (Job zu niedrigstem Rang). |
 | `minGrade` | Ab diesem Rang, für die ersten beiden Formen von `jobs` und `gangs`. |
-| `gangs` | In einer dieser Gangs, in denselben Formen. Gangs gibt es auf Qbox. |
+| `gangs` | In einer dieser Gangs, in denselben Formen. Gangs gibt es auf Qbox und QBCore. |
 | `onDuty = true` | Nur im Dienst. |
 | `vehicle = true` | In einem Fahrzeug. |
 | `vehicle = 'driver'` | Als Fahrer eines Fahrzeugs. |
@@ -171,11 +171,14 @@ Die Job-Menüs der Polizei- und Rettungsdienst-Scripts, die ein Server schon nut
 | Script | Einträge |
 |--------|----------|
 | `qbx_police` (Qbox) | Fesseln / lösen, Abführen, Ins Fahrzeug setzen, Aus dem Fahrzeug holen, Durchsuchen (für den Spieler im Blick), Notrufknopf. |
+| `qb-policejob` (QBCore) | Fesseln / lösen, Abführen, Ins Fahrzeug setzen, Aus dem Fahrzeug holen, Durchsuchen (für den Spieler im Blick), Notrufknopf. |
 | `esx_policejob` (ESX) | Fesseln / lösen, Abführen, Ins Fahrzeug setzen, Aus dem Fahrzeug holen (für den Spieler im Blick). |
 | `qbx_ambulancejob` (Qbox) | Zustand prüfen, Wiederbeleben, Wunden versorgen (für den Spieler im Blick), Notrufknopf. |
+| `qb-ambulancejob` (QBCore) | Zustand prüfen, Wiederbeleben, Wunden versorgen (für den Spieler im Blick), Notrufknopf (nur solange qb-policejob läuft). |
 | `esx_ambulancejob` (ESX) | Wiederbeleben, Kleine Wunden versorgen, Schwere Wunden versorgen, Ins Fahrzeug setzen (für den Spieler im Blick). |
 
 - Die Einträge für qbx_police und qbx_ambulancejob lösen die eigenen Client-Events dieser Scripts aus. Diese wirken auf den Spieler, der dem Polizisten oder Sanitäter am nächsten steht, wie in qbx_radialmenu.
+- Die Einträge für qb-policejob und qb-ambulancejob (`police_qb` und `medic_qb` in `Config.Items`) machen es genauso, wie in qb-radialmenu. qb-policejob wirkt auf den nächsten Spieler im Umkreis von 2,5 m, Fesseln im Umkreis von 1,5 m und nur mit seinem Handschellen-Item (`Config.HandCuffItem` von qb-policejob). Das Durchsuchen ist sein Server-Event. Der Notrufknopf des Rettungsdienst-Menüs ist der von qb-policejob, wie in qb-radialmenu.
 - Die Einträge für esx_policejob lösen seine Server-Events mit der Server-ID des Spielers im Blick aus.
 - Für esx_ambulancejob läuft die Animation in den [Aktionen `revive` und `heal`](./customization.md#deine-eigenen-aktionen) des Menüs: 13,5 Sekunden Herzdruckmassage oder 10 Sekunden Versorgen im Knien, beides kann der Spieler abbrechen. Danach bekommt sein Server-Event die Server-ID des Spielers im Blick. Vor der Animation braucht der Spieler ein Medikit (Wiederbeleben, schwere Wunden) oder einen Verband (kleine Wunden). esx_ambulancejob nimmt das Item auf dem Server (ab ESX Legacy 1.16).
 

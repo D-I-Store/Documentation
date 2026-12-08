@@ -13,6 +13,7 @@ Gas Station ersetzt nur das, was an der Zapfsäule passiert. Dein Tank-System be
 | Tank-System | Wie getankt wird |
 |-------------|------------------|
 | `ox_fuel` | Der Server setzt den `fuel`-State des Fahrzeugs, wie ox_fuel selbst. Ein Fahrzeug, das noch niemand gefahren hat, hat keinen State: Der Server legt ihn an, mit dem Füllstand des Spiels plus der bezahlten Menge. |
+| `qb-fuel` | über dessen `SetFuel`-Export (das Tank-System des QBCore-Rezepts) |
 | `LegacyFuel` | über dessen `SetFuel`-Export |
 | `cdn-fuel` | über dessen `SetFuel`-Export |
 | `ps-fuel` | über dessen `SetFuel`-Export |
@@ -45,6 +46,19 @@ ox_fuel bietet dann an den Zapfsäulen nichts mehr an, weder im Tastenmodus noch
 
 > [!NOTE]
 > ox_fuel verkauft und befüllt seinen Benzinkanister an den Zapfsäulen. Ohne die Zapfsäulen-Interaktion fällt auch das weg.
+
+### qb-fuel
+
+qb-fuel bietet an jeder Zapfsäule über qb-target seine Zapfpistole, sein Tankmenü und seinen Benzinkanister an. Solange du das nicht abschaltest, erscheinen seine Optionen neben denen von Gas Station. Leere in `qb-fuel/Config.lua` die Liste der Zapfsäulen:
+
+```lua
+Config.PumpModels = {}
+```
+
+qb-fuel bietet dann an den Zapfsäulen nichts mehr an. Seine Blips (`Config.GasStations`), der Verbrauch und das Betanken eines Fahrzeugs mit einem Benzinkanister in der Hand bleiben.
+
+> [!NOTE]
+> qb-fuel verkauft und befüllt seinen Benzinkanister an den Zapfsäulen. Mit leerer Liste der Zapfsäulen fällt auch das weg.
 
 ### LegacyFuel
 

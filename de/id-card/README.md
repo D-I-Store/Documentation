@@ -10,7 +10,7 @@ ID Card (`di_idcard`) gibt jedem Charakter einen Personalausweis. Ein Spieler ze
 ## Funktionen
 
 - Der Ausweis: Foto, Vor- und Nachname, Herkunft, Geburtsdatum, Geschlecht, Beruf, bis zu acht Lizenz-Felder, eine Unterschrift und ein Barcode.
-- Füllt sich aus deinem Framework: Namen und Daten kommen vom Charakter, die Lizenz-Felder leuchten nach den Metadaten `licences` von Qbox oder nach esx_license.
+- Füllt sich aus deinem Framework: Namen und Daten kommen vom Charakter, die Lizenz-Felder leuchten nach den Metadaten `licences` von Qbox und QBCore oder nach esx_license.
 - Das Foto ist das Porträt, das das Spiel selbst vom Charakter macht. Du brauchst weder einen Screenshot-Dienst noch einen Upload.
 - Der Ausweis erscheint, ohne den Cursor zu nehmen. Er verschwindet nach ein paar Sekunden oder mit der Rücktaste.
 - Zeig ihn allen in der Nähe oder nur dem nächsten Spieler. `/idcard` zeigt ihn nur dem Spieler selbst.
@@ -21,8 +21,8 @@ ID Card (`di_idcard`) gibt jedem Charakter einen Personalausweis. Ein Spieler ze
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - OneSync, wie auf jedem aktuellen Server: Der Server misst, wer neben dem Spieler steht.
 
 ## Installation
@@ -49,15 +49,15 @@ ensure di_idcard
 
 ## Was jedes Framework einträgt
 
-| Zeile | Qbox | ESX | Standalone |
-|-------|------|-----|------------|
-| Vor- und Nachname | Charakter | Charakter | Der FiveM-Name |
-| Herkunft | Nationalität | `-` (siehe `Config.Card.nationality`) | `-` |
-| Geburtsdatum | Charakter | Charakter | `-` |
-| Geschlecht | Charakter | Charakter | `-` |
-| Zeile oben rechts | Citizen ID | Größe | Ausgeblendet |
-| Beruf | Name des Jobs | Name des Jobs | `-` |
-| Lizenzen | Metadaten `licences` | esx_license | Keine |
+| Zeile | Qbox | QBCore | ESX | Standalone |
+|-------|------|--------|-----|------------|
+| Vor- und Nachname | Charakter | Charakter | Charakter | Der FiveM-Name |
+| Herkunft | Nationalität | Nationalität | `-` (siehe `Config.Card.nationality`) | `-` |
+| Geburtsdatum | Charakter | Charakter | Charakter | `-` |
+| Geschlecht | Charakter | Charakter | Charakter | `-` |
+| Zeile oben rechts | Citizen ID | Citizen ID | Größe | Ausgeblendet |
+| Beruf | Name des Jobs | Name des Jobs | Name des Jobs | `-` |
+| Lizenzen | Metadaten `licences` | Metadaten `licences` | esx_license | Keine |
 
 Du kannst jede Zeile ausblenden und jede Zeile mit einem Hook selbst füllen. Siehe [Konfiguration](./configuration.md#die-zeilen-des-ausweises) und [Anpassung](./customization.md#server-hooks).
 

@@ -60,7 +60,7 @@ Weiße Bilder passen am besten: Ein Symbol ist weiß auf dem dunklen Ring und au
 | Hook | Wann er läuft |
 |------|---------------|
 | `OpenClient.CanOpen()` | Bevor sich das Menü öffnet, ein paar Mal pro Sekunde, während es offen ist, und wenn ein Eintrag gewählt wird. Gib `false` zurück, um es geschlossen zu halten oder zu schließen. Der Standard lehnt bewusstlose und gefesselte Spieler ab. Ein Fehler darin schließt das Menü. |
-| `OpenClient.HasKeys(vehicle)` | Bevor das Menü einen Motor startet. Gib `false` zurück, um abzulehnen. Der Standard fragt qbx_vehiclekeys, wenn es läuft. |
+| `OpenClient.HasKeys(vehicle)` | Bevor das Menü einen Motor startet. Gib `false` zurück, um abzulehnen. Der Standard fragt qbx_vehiclekeys, oder auf QBCore qb-vehiclekeys, wenn es läuft. |
 | `OpenClient.TargetLabel(kind, id, entity)` | Gibt zurück, wie die Mitte ein Ziel nennt: allein, solange nichts markiert ist, und als zweite Zeile eines Eintrags für dieses Ziel. `kind` ist `'player'` (`id` ist die Server-ID, `entity` der Ped) oder `'vehicle'` (`entity` ist das Fahrzeug). Gib `nil` zurück für keinen Text. |
 | `OpenClient.OnSelect(item, ctx)` | Bevor ein Eintrag seine Arbeit tut. Gib `false` zurück, um ihn zu stoppen. Ein Fehler darin stoppt den Eintrag ebenfalls. |
 | `OpenClient.OnOpen()` | Das Menü ist erschienen, zum Beispiel um dein HUD auszublenden. |
@@ -68,7 +68,7 @@ Weiße Bilder passen am besten: Ein Symbol ist weiß auf dem dunklen Ring und au
 
 Ein Fehler in einem Hook oder in einer Funktion eines Eintrags erscheint einmal in der F8-Konsole, nicht bei jedem Aufruf.
 
-Das Standard-`CanOpen` liest die State Bags `isDead`, `dead`, `isCuffed`, `isHandcuffed` und `handcuffed`, dann auf Qbox die Metadaten (`isdead`, `inlaststand`, `ishandcuffed`) oder auf ESX das Dead-Flag. Ergänze eine Zeile für ein Script, das etwas anderes nutzt:
+Das Standard-`CanOpen` liest die State Bags `isDead`, `dead`, `isCuffed`, `isHandcuffed` und `handcuffed`, dann auf Qbox und QBCore die Metadaten (`isdead`, `inlaststand`, `ishandcuffed`) oder auf ESX das Dead-Flag. Ergänze eine Zeile für ein Script, das etwas anderes nutzt:
 
 ```lua
 function OpenClient.CanOpen()

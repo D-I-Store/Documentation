@@ -168,11 +168,11 @@ end
 
 ```lua
 function Open.IsDead(src)
-    -- Ped-Gesundheit, Todes-Metadaten von Qbox (isdead / inlaststand), State Bags isDead / dead
+    -- Ped-Gesundheit, Todes-Metadaten von Qbox und QBCore (isdead / inlaststand), State Bags isDead / dead
 end
 ```
 
-Entscheidet, ob ein Spieler als tot oder am Boden gilt. Tote Spieler können nicht plündern, wenn `Config.Security.blockWhenDead` auf `true` steht. Der Standard prüft die Ped-Gesundheit, die Qbox-Metadaten `isdead` und `inlaststand` und die State Bags `isDead` und `dead`, die viele Death-Scripts setzen.
+Entscheidet, ob ein Spieler als tot oder am Boden gilt. Tote Spieler können nicht plündern, wenn `Config.Security.blockWhenDead` auf `true` steht. Der Standard prüft die Ped-Gesundheit, die Metadaten `isdead` und `inlaststand` von Qbox und QBCore und die State Bags `isDead` und `dead`, die viele Death-Scripts setzen.
 
 Beispiel: Dein Death-Script setzt die State Bag `isKnockedOut`. Füge sie vor dem letzten `return false` ein:
 

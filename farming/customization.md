@@ -40,11 +40,11 @@ A way of working you add to `Config.Styles` gets its texts here too: for a style
 | `Open.CanWork(src, action, place)` | Your own rule, after every built-in check. `action` is `'gather'`, `'process'` or `'sell'`. It runs when the work or the screen starts and again before every round and every sale. Return `false` and a message to refuse. |
 | `Open.OnRound(src, action, data)` | A round ended and paid out. For `'gather'`, `data` holds `place`, `point` and `items` (a list of `item` and `amount`). For `'process'` it holds `place`, `recipe`, `items`, `round`, `rounds` and `trunk` (`true` when the goods came from a trunk). |
 | `Open.Pay(src, place, pay, amount, reason)` | Pays for a sale. `pay` is `{ kind = 'account', account = 'cash' }` or `{ kind = 'item', item = 'black_money' }`. Return exactly `true` when paid. The goods are already taken and come back with every other answer. |
-| `Open.CanTakePay(src, place, pay, amount)` | Whether the player has room for a payment made with an item. Not asked for accounts, also not when the account is an item on your server (black money on Qbox). |
+| `Open.CanTakePay(src, place, pay, amount)` | Whether the player has room for a payment made with an item. Not asked for accounts, also not when the account is an item on your server (black money on Qbox, marked bills on QBCore). |
 | `Open.OnSold(src, data)` | After a sale, for your logs. `data` holds `place`, `lines` (`item`, `quantity`, `price`), `total` and `pay`. |
-| `Open.CanUseVehicle(src, entity, plate)` | Whether the player may process from the trunk of this vehicle. Default: the keys of qbx_vehiclekeys when it runs, otherwise the player was the last one in the driver's seat. |
+| `Open.CanUseVehicle(src, entity, plate)` | Whether the player may process from the trunk of this vehicle. Default: the keys of qbx_vehiclekeys or qb-vehiclekeys (QBCore) when one of them runs, otherwise the player was the last one in the driver's seat. |
 | `Open.Trunk.available`, `.open`, `.count`, `.canCarry`, `.add`, `.remove` | The trunk of a vehicle as an inventory. Written for ox_inventory. Change them if your inventory gives other scripts a way into its trunks. `available` says whether trunks are offered at all. A trunk that takes longer than 1.5 seconds to open is left out. |
-| `Open.IsDead(src)` | Whether the player counts as dead or downed. Default: ped health, Qbox's death metadata and the `isDead` / `dead` state bags. |
+| `Open.IsDead(src)` | Whether the player counts as dead or downed. Default: ped health, the death metadata of Qbox and QBCore and the `isDead` / `dead` state bags. |
 
 A hook that raises an error is named in the server console. The request it belonged to is then refused, and a sale it was meant to pay gives the goods back.
 

@@ -23,13 +23,13 @@ Not part of this version: planted crops that grow, animals, and levels or skills
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - An inventory di_core supports, on a standalone server too: without one there are no items to gather. Processing from a trunk needs ox_inventory; with every other inventory the goods come from the pockets.
 
 ## Installation
 
-1. Add the items of the routes to your inventory. [Items](./items.md) has ready entries for ox_inventory, qs-inventory and ESX. You can also change the item names in `routes.lua` to items you already have.
+1. Add the items of the routes to your inventory. [Items](./items.md) has ready entries for ox_inventory, qs-inventory, QBCore and ESX. You can also change the item names in `routes.lua` to items you already have.
 2. Put the resource into your `resources` folder. Keep the folder name `di_farming`.
 3. Start it after `ox_lib`, `di_core` and your inventory in your `server.cfg`:
 

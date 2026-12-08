@@ -40,7 +40,7 @@ Der Server schreibt die Zeilen des Verlaufs, wenn das Fenster öffnet, in der Sp
 | `Open.CanUseBank(src, point)` | Bevor die Bank öffnet, nach jeder eingebauten Prüfung. `point` ist `{ kind = 'atm', position }` oder `{ kind = 'branch', id }`. Gib `false` und eine Meldung zurück, um abzulehnen. |
 | `Open.CanMoveMoney(src, action, amount, target)` | Vor einer Einzahlung, Auszahlung oder Überweisung. `action` ist `'deposit'`, `'withdraw'` oder `'transfer'`. `target` ist bei einer Überweisung die Server-ID des Empfängers. Gib `false` und eine Meldung zurück, um abzulehnen. |
 | `Open.OnTransaction(src, data)` | Nachdem Geld bewegt wurde, für deine Logs oder einen Discord-Webhook. `data` enthält `action`, `amount`, `bankId` und bei einer Überweisung `targetSrc` und `targetBankId`. |
-| `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Standardmäßig prüft der Hook die Gesundheit des Peds, die Todes-Metadaten von Qbox (`isdead`, `inlaststand`) und die State Bags `isDead` / `dead`. Nutzt dein Death-Script eine andere Prüfung, ergänze sie hier und in `OpenClient.IsDead`. |
+| `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Standardmäßig prüft der Hook die Gesundheit des Peds, die Todes-Metadaten von Qbox und QBCore (`isdead`, `inlaststand`) und die State Bags `isDead` / `dead`. Nutzt dein Death-Script eine andere Prüfung, ergänze sie hier und in `OpenClient.IsDead`. |
 
 Beispiel: nachts keine Bank.
 
@@ -80,13 +80,13 @@ end
 exports.di_banking:IsBankOpen(source)
 
 -- Löscht die Bank-ID und den Verlauf eines Charakters, z. B. wenn dein Charakter-Script den
--- Charakter löscht. Erwartet den Identifier des Charakters (DI.GetIdentifier: Qbox Citizen-ID,
--- ESX char1:license). Die nächste Nutzung legt eine neue Bank-ID an. Gibt true zurück, wenn
+-- Charakter löscht. Erwartet den Identifier des Charakters (DI.GetIdentifier: Qbox und QBCore
+-- Citizen-ID, ESX char1:license). Die nächste Nutzung legt eine neue Bank-ID an. Gibt true zurück, wenn
 -- es geklappt hat.
 exports.di_banking:ResetAccount(identifier)
 ```
 
-Auf ESX und Qbox brauchst du `ResetAccount` für gelöschte Charaktere nicht, siehe [Gelöschte Charaktere](./configuration.md#gelöschte-charaktere).
+Auf ESX und Qbox brauchst du `ResetAccount` für gelöschte Charaktere nicht. Auf QBCore entfernt es die Zeilen eines gelöschten Charakters. Siehe [Gelöschte Charaktere](./configuration.md#gelöschte-charaktere).
 
 ## Client-Exports
 

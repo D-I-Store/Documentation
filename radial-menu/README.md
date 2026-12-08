@@ -20,7 +20,7 @@ Radial Menu (`di_radialmenu`) puts the actions of your server on one key. The pl
   - the vehicle: engine, doors, windows, seats and extras (only what the vehicle has)
   - clothing: take off a hat, glasses, a mask, the top, trousers, shoes or an accessory, and put it back on
   - the ID card when [ID Card](../id-card/README.md) runs
-  - the police and medic menus of qbx_police, qbx_ambulancejob, esx_policejob and esx_ambulancejob, while that script runs and the player is on duty
+  - the police and medic menus of qbx_police, qbx_ambulancejob, qb-policejob, qb-ambulancejob, esx_policejob and esx_ambulancejob, while that script runs and the player is on duty
 - No menu for dead, downed or handcuffed players, and it closes when a player becomes one.
 - Other scripts add and remove their own items with exports.
 - Any free Font Awesome icon by its name, brand icons too, or your own pictures. An icon that does not load shows the label instead. Accent colour and size in the config.
@@ -28,8 +28,8 @@ Radial Menu (`di_radialmenu`) puts the actions of your server on one key. The pl
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 
 ## Installation
 
@@ -48,7 +48,7 @@ ensure di_radialmenu
 > These files stay editable when the resource is escrowed: `config.lua`, `locales/*.lua`, `client/open.lua` and `client/actions.lua`. The pictures in `images/` and the menu (`html/`, its source in `web/`) are never escrowed.
 
 > [!WARNING]
-> The menu key is `F1` by default, the key qb-radialmenu and qbx_radialmenu use as well. Qbox ships qbx_radialmenu. If your server runs another radial menu, stop it or give one of the two another key.
+> The menu key is `F1` by default, the key qb-radialmenu and qbx_radialmenu use as well. Qbox ships qbx_radialmenu, the QBCore recipe ships qb-radialmenu (it starts with the whole `[qb]` folder: move it into a folder that is not started). If your server runs another radial menu, stop it or give one of the two another key.
 
 ## Quick start
 

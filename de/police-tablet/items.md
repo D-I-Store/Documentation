@@ -44,6 +44,16 @@ In `qs-inventory/shared/items.lua`:
 tablet = { name = 'tablet', label = 'Tablet', weight = 500, type = 'item', image = 'tablet.png', unique = true, useable = true, shouldClose = true, description = 'Das Tablet deiner Abteilung.' },
 ```
 
+## QBCore
+
+QBCore bringt ein Item `tablet` mit, markiert es aber als nicht benutzbar, deshalb bietet qb-inventory dafür kein Benutzen an. Ersetze in `qb-core/shared/items.lua` seine Zeile durch:
+
+```lua
+tablet = { name = 'tablet', label = 'Tablet', weight = 500, type = 'item', image = 'tablet.png', unique = true, useable = true, shouldClose = true, description = 'Das Tablet deiner Abteilung.' },
+```
+
+qb-inventory hat das Bild `tablet.png` schon. Starte den Server danach neu: qb-core liest seine Items beim Start.
+
 ## ESX-Standardinventar
 
 In deiner Datenbank:

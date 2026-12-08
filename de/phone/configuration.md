@@ -76,7 +76,7 @@ Config.Number = {
 | `prefix` | Die Ziffern, mit denen jede Nummer beginnt. |
 | `digits` | Wie viele zufällige Ziffern folgen (1 bis 12). Mit den Standardwerten gibt es 10.000 Nummern. Ist keine mehr frei, meldet es die Konsole: Erhöhe `digits`. |
 | `format` | Wie eine Nummer angezeigt wird: Jedes `#` nimmt eine Ziffer auf, das Präfix zuerst. Eine Nummer mit einer anderen Zahl an Ziffern erscheint als ihre Ziffern. |
-| `fromFramework` | Nur Qbox: Das Handy nutzt die Nummer, die Qbox dem Charakter gegeben hat (`charinfo.phone`), statt eine zu erzeugen. |
+| `fromFramework` | Nur Qbox und QBCore: Das Handy nutzt die Nummer, die das Framework dem Charakter gegeben hat (`charinfo.phone`), statt eine zu erzeugen. |
 
 Jeder Charakter behält seine Nummer. Ein Spieler kann eine Nummer in jeder Form eingeben: `555-0142`, `555 0142` und `5550142` sind dieselbe Nummer. Wie Nummern entstehen und wie du die Nummern deines alten Handys behältst: [Nummern](./replacing.md#nummern).
 
@@ -300,7 +300,7 @@ Config.Faction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `source` | Was die App zeigt: `'job'`, oder `'gang'` für die Gang. Gangs gibt es nur auf Qbox: ESX und Standalone zeigen den Job. |
+| `source` | Was die App zeigt: `'job'`, oder `'gang'` für die Gang. Gangs gibt es auf Qbox und QBCore: ESX und Standalone zeigen den Job. |
 | `none` | Jobs und Gangs, die als keine Fraktion zählen: Die App zeigt dann „Keine Fraktion“. |
 | `dismissJob`, `dismissJobGrade` | Wohin ein entlassenes Mitglied geht: dieser Job auf diesem Rang. |
 | `dismissGang` | Für Gangs: die Gang, in die ein entlassenes Mitglied geht. |
@@ -334,7 +334,7 @@ Config.Radio = {
 |--------|-----------|
 | `min`, `max` | Die niedrigste und die höchste Frequenz in MHz. Das Feld der App fasst 8 Zeichen, `9999.999` ist also das Höchste. |
 | `decimals` | Wie viele Nachkommastellen eine Frequenz haben darf (0 bis 3). |
-| `restricted` | Frequenzen, die für bestimmte Jobs (oder auf Qbox Gangs) reserviert sind. Siehe unten. |
+| `restricted` | Frequenzen, die für bestimmte Jobs (oder auf Qbox und QBCore Gangs) reserviert sind. Siehe unten. |
 | `favourites` | Wie viele Lieblingsfrequenzen ein Spieler behalten darf (1 bis 50). |
 | `item` | Ein Item, das ein Spieler neben dem Handy für den Funk braucht, zum Beispiel `'radio'`. `false`: Das Handy ist das Funkgerät. |
 | `leaveOnDeath` | Nimmt den Spieler aus seiner Frequenz, wenn er stirbt oder am Boden ist. |
@@ -369,7 +369,7 @@ Config.Overview = {
 |--------|-----------|
 | `maxEntries` | Die meisten Einträge, die jede Liste zeigt (1 bis 250). |
 | `maxHolders` | Die meisten Personen, die die Schlüssel-Seite für ein Fahrzeug, ein Haus oder eine Lagerhalle zeigt (1 bis 100). |
-| `tenantSlots`, `garageSlots` | qbx_properties und esx_property kennen keine Grenze für Bewohner oder Garagenplätze. Ein Haus zeigt diese Zahlen als Platz („2/5“ Bewohner, „1/2“ Fahrzeuge). Ein Haus mit mehr zeigt seine eigene Zahl. Ein Haus ohne Garage zeigt 0/0. |
+| `tenantSlots`, `garageSlots` | qbx_properties, qb-houses und esx_property kennen keine Grenze für Bewohner oder Garagenplätze. Ein Haus zeigt diese Zahlen als Platz („2/5“ Bewohner, „1/2“ Fahrzeuge). Ein Haus mit mehr zeigt seine eigene Zahl. Ein Haus ohne Garage zeigt 0/0. |
 | `pictures` | Ein eigenes Bild pro Liste, auf ihrer Karte und oben auf ihrer Seite, als Adresse (`https://` oder `nui://`): `pictures = { vehicles = 'https://your.site/car.webp' }`. |
 
 Woher die Listen kommen, steht unter [Die Apps](./apps.md#übersicht) und [Anpassung](./customization.md#übersicht).

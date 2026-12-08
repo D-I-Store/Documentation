@@ -22,9 +22,10 @@ Config.Appearance = 'auto'
 
 | Value | Meaning |
 |-------|---------|
-| `'auto'` | `'illenium'` when illenium-appearance runs, `'esx_skin'` when esx_skin runs, otherwise `'own'`. |
-| `'illenium'` | illenium-appearance's format: the `playerskins` table on Qbox, `users.skin` on ESX. Tattoos are written the way illenium-appearance's tattoo shop knows them. |
+| `'auto'` | `'illenium'` when illenium-appearance runs, `'esx_skin'` when esx_skin runs, `'qb-clothing'` when qb-clothing runs, otherwise `'own'`. |
+| `'illenium'` | illenium-appearance's format: the `playerskins` table on Qbox and QBCore, `users.skin` on ESX. Tattoos are written the way illenium-appearance's tattoo shop knows them. |
 | `'esx_skin'` | esx_skin and skinchanger's format in `users.skin`, saved through esx_skin's export. Tattoos and the hair fade are kept in the script's own storage. |
+| `'qb-clothing'` | qb-clothing's format in the `playerskins` table (QBCore). Tattoos, the hair fade, the strength of an overlay, the second hair tone, five overlays and freckles of style 0 are kept in the script's own storage. |
 | `'own'` | The script stores the whole look itself (in the resource's key-value storage, no database table) and puts it on the player when they join and respawn. |
 
 How a look is read and written is in `Open.LoadLook` and `Open.SaveLook`, see [Customization](./customization.md#server-hooks). The conversion between the formats is in `shared/formats.lua`.
@@ -44,8 +45,8 @@ Config.NewCharacter = {
 
 | Option | Meaning |
 |--------|---------|
-| `events` | Client events that ask for the creator of a new character. Qbox fires the one on the list. See [Replacing your creator](./replacing-your-creator.md). |
-| `openOnLoad` | Open the creator when a character loads without any stored look. That also catches the player who lost the connection in their first creator. `'auto'`: on Qbox, on ESX without esx_identity (esx_identity announces a character without a skin itself, on every join) and with `Config.Appearance` `'own'`. `true`: always. `false`: never. A character whose look the creator cannot edit, such as a ped model, is left alone either way. |
+| `events` | Client events that ask for the creator of a new character. Qbox and QBCore (qb-multicharacter, or qb-interior in the first apartment) fire the one on the list. See [Replacing your creator](./replacing-your-creator.md). |
+| `openOnLoad` | Open the creator when a character loads without any stored look. That also catches the player who lost the connection in their first creator. `'auto'`: on Qbox and QBCore, on ESX without esx_identity (esx_identity announces a character without a skin itself, on every join) and with `Config.Appearance` `'own'`. `true`: always. `false`: never. A character whose look the creator cannot edit, such as a ped model, is left alone either way. |
 | `lockGender` | `true`: the gender comes from the character (or from the data page) and cannot be changed in the creator. |
 | `cancel` | `true`: Escape leaves the creator of a new character without a look. With `false` there is no Cancel button. |
 | `privateBucket` | The player builds their look in a routing bucket of their own, so nobody walks through the picture. They are put back when the creator closes, or when they move more than 50 m away from where it opened. The creator holds the player in place, so only a cheat moves. |
@@ -73,7 +74,7 @@ Config.Identity = {
 
 | Option | Meaning |
 |--------|---------|
-| `enabled` | `'auto'`: shown where nothing asked before, which is standalone and ESX without esx_identity. Qbox and esx_identity ask themselves. `true`: always. `false`: never. |
+| `enabled` | `'auto'`: shown where nothing asked before, which is standalone and ESX without esx_identity. Qbox, QBCore (qb-multicharacter) and esx_identity ask themselves. `true`: always. `false`: never. |
 | `name.min`, `name.max` | Letters per name, at least and at most. |
 | `name.esxMax` | ESX keeps the first and the last name in columns of 16 letters, so on ESX a name is never longer than this. Raise it only after you widened `users.firstname` and `users.lastname`. |
 | `name.accents` | Letters like ä, é, ñ and ø are allowed. With `false` only A to Z. |
@@ -82,7 +83,7 @@ Config.Identity = {
 | `age.min`, `age.max` | The age in years, counted from the date of birth. |
 | `blockedWords` | A name that contains one of these is refused. Upper and lower case do not matter. |
 
-The server checks every field and answers with what is wrong, so the rules cannot be skipped by a changed client. What happens with the answers is in `Open.SaveIdentity`: Qbox through qbx_core, ESX the way esx_identity stores them, standalone in the script's own storage. See [Customization](./customization.md#server-hooks).
+The server checks every field and answers with what is wrong, so the rules cannot be skipped by a changed client. What happens with the answers is in `Open.SaveIdentity`: Qbox through qbx_core, QBCore in the character's `charinfo`, ESX the way esx_identity stores them, standalone in the script's own storage. See [Customization](./customization.md#server-hooks).
 
 ## Existing characters and the staff command
 
@@ -131,6 +132,8 @@ Config.Tattoos = {
 | `max` | Tattoos one character can wear, at most 100. A character that already wears more keeps them, but gets no more. |
 
 Which fades and tattoos exist is in `data/decorations.json`, see [Fades and tattoos](./customization.md#fades-and-tattoos).
+
+Tattoos from another tattoo script stay on. The creator only clears a character's tattoos and fades when the look has tattoos or a fade from the creator, or when the player changed them in the creator. Taking off every tattoo in the creator still clears them for that session.
 
 ## The starting outfit
 

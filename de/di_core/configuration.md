@@ -51,18 +51,18 @@ Config.Target = 'auto'
 
 | Option | Werte |
 |--------|-------|
-| `Config.Framework` | `'auto'`, `'qbox'`, `'esx'`, `'standalone'` |
-| `Config.Inventory` | `'auto'`, `'ox_inventory'`, `'qs_inventory'`, `'framework'` (ESX-Standardinventar) |
+| `Config.Framework` | `'auto'`, `'qbox'`, `'qbcore'`, `'esx'`, `'standalone'` |
+| `Config.Inventory` | `'auto'`, `'ox_inventory'`, `'qs_inventory'`, `'framework'` (ESX-Standardinventar, qb-inventory auf QBCore) |
 | `Config.Target` | `'auto'`, `'ox_target'`, `'qb_target'` |
 
 So entscheidet `'auto'`:
 
-- **Framework:** `qbox`, wenn `qbx_core` läuft, `esx`, wenn `es_extended` läuft, sonst `standalone`.
-- **Inventar:** zuerst `ox_inventory`, dann `qs_inventory`, dann das Inventar des Frameworks (nur ESX hat eins). Auf einem Standalone-Server ist ein fehlendes Inventar kein Fehler.
+- **Framework:** `qbox`, wenn `qbx_core` läuft, `qbcore`, wenn `qb-core` läuft, `esx`, wenn `es_extended` läuft, sonst `standalone`. Qbox meldet sich auch unter dem Namen `qb-core`, deshalb ist ein Qbox-Server immer `qbox`.
+- **Inventar:** zuerst `ox_inventory`, dann `qs_inventory`, dann das Inventar des Frameworks (das ESX-Standardinventar oder qb-inventory auf QBCore). Auf einem Standalone-Server ist ein fehlendes Inventar kein Fehler.
 - **Target:** zuerst `ox_target`, dann `qb_target`. Das Target ist bei jedem Framework optional.
 
 > [!WARNING]
-> Ein fester Wert gilt unverändert, ohne Prüfung, ob die Ressource läuft. Ein Name, den `di_core` nicht kennt, lässt die Kategorie inaktiv. Beim Framework und beim Inventar auf Qbox oder ESX gibt die Konsole dann `unknown <category> "<name>" in config.lua` aus.
+> Ein fester Wert gilt unverändert, ohne Prüfung, ob die Ressource läuft. Ein Name, den `di_core` nicht kennt, lässt die Kategorie inaktiv. Beim Framework und beim Inventar auf Qbox, QBCore oder ESX gibt die Konsole dann `unknown <category> "<name>" in config.lua` aus.
 
 ## UI
 
@@ -78,7 +78,7 @@ Config.UI = {
 
 | Schlüssel | Standard | Werte |
 |-----------|----------|-------|
-| `notify` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'qbox'`, `'event'`, `'custom'` |
+| `notify` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'qbox'`, `'qbcore'`, `'event'`, `'custom'` |
 | `progress` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'custom'` |
 | `progressStyle` | `'bar'` | `'bar'`, `'circle'` (nur ox_lib) |
 | `textUI` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'event'`, `'custom'` |
@@ -98,38 +98,56 @@ Diese beiden Optionen steuern `IsAdmin()`. Ein Spieler zählt als Admin, wenn:
 - das Ace aus `Config.AdminAce` für ihn erlaubt ist, oder
 - bei ESX seine Gruppe mit `true` in `Config.AdminGroups` steht.
 
-Das Standard-Ace `command` funktioniert ohne weiteres Zutun, weil die Standard-`server.cfg` von Qbox und ESX `command` an `group.admin` vergibt. Setze `Config.AdminAce` auf `false`, um nur ESX-Gruppen zu nutzen. Qbox und Standalone haben keine Gruppen und nutzen deshalb nur das Ace.
+Das Standard-Ace `command` funktioniert ohne weiteres Zutun, weil die Standard-`server.cfg` von Qbox, QBCore und ESX `command` an `group.admin` vergibt. Setze `Config.AdminAce` auf `false`, um nur ESX-Gruppen zu nutzen. Qbox, QBCore und Standalone haben keine Gruppen und nutzen deshalb nur das Ace. Die Standard-`server.cfg` von QBCore vergibt `command` außerdem an `qbcore.god`.
 
 ## Konten
 
 ```lua
 Config.Accounts = {
-    cash  = { qbox = 'cash', esx = 'money' },
-    bank  = { qbox = 'bank', esx = 'bank' },
-    black = { qbox = { item = 'black_money' }, esx = 'black_money' },
+    cash  = { qbox = 'cash', qbcore = 'cash', esx = 'money' },
+    bank  = { qbox = 'bank', qbcore = 'bank', esx = 'bank' },
+    black = { qbox = { item = 'black_money' }, qbcore = { item = 'markedbills', worth = true }, esx = 'black_money' },
 }
 ```
 
 Scripts nutzen immer die Namen links (`cash`, `bank`, `black`). Jeder Eintrag sagt, wie das Konto im jeweiligen Framework heißt:
 
 - Ein **String** ist ein Framework-Konto, zum Beispiel `'money'` bei ESX.
-- **`{ item = 'name' }`** bedeutet: Das Geld ist ein Inventar-Item. `di_core` liest dieses Item dann, fügt es hinzu und entfernt es, statt ein Framework-Konto zu nutzen. Standardmäßig ist Schwarzgeld bei Qbox das Item `black_money`.
+- **`{ item = 'name' }`** bedeutet: Das Geld ist ein Inventar-Item. `di_core` liest dieses Item dann, fügt es hinzu und entfernt es, statt ein Framework-Konto zu nutzen. Ein Item ist 1 wert. Standardmäßig ist Schwarzgeld bei Qbox das Item `black_money`.
+- **`{ item = 'name', worth = true }`** bedeutet: Das Geld sind Beutel eines Items, die ihren Wert jeweils im Metadaten-Feld `worth` tragen. Standardmäßig ist Schwarzgeld bei QBCore das eigene Markierte Geld von QBCore (`markedbills`, der Wert steht in `info.worth`).
 
-Die Schlüssel in jedem Eintrag sind Framework-Namen: `qbox`, `esx` und bei Bedarf `standalone`. Ein Framework ohne Schlüssel bekommt den Kontonamen unverändert. Kontonamen, die nicht in `Config.Accounts` stehen, gehen ebenfalls unverändert an das Framework.
+Die Schlüssel in jedem Eintrag sind Framework-Namen: `qbox`, `qbcore`, `esx` und bei Bedarf `standalone`. Ein Framework ohne Schlüssel bekommt den Kontonamen unverändert. Kontonamen, die nicht in `Config.Accounts` stehen, gehen ebenfalls unverändert an das Framework.
 
 Du kannst Konten hinzufügen. Jedes Konto, das hier steht, erscheint in `GetAccounts()` und in `player.money`.
 
 ```lua
 Config.Accounts = {
-    cash  = { qbox = 'cash', esx = 'money' },
-    bank  = { qbox = 'bank', esx = 'bank' },
-    black = { qbox = { item = 'black_money' }, esx = 'black_money' },
-    crypto = { qbox = 'crypto' },
+    cash  = { qbox = 'cash', qbcore = 'cash', esx = 'money' },
+    bank  = { qbox = 'bank', qbcore = 'bank', esx = 'bank' },
+    black = { qbox = { item = 'black_money' }, qbcore = { item = 'markedbills', worth = true }, esx = 'black_money' },
+    crypto = { qbox = 'crypto', qbcore = 'crypto' },
 }
 ```
 
 > [!NOTE]
-> Ein Item-Konto braucht ein Inventar. Ohne Inventar ist sein Kontostand `0`, und Hinzufügen oder Entfernen schlägt fehl.
+> Ein Item-Konto braucht ein Inventar. Ohne Inventar ist sein Kontostand `0`, und Hinzufügen oder Entfernen schlägt fehl. Item-Konten von Offline-Spielern sind nicht verfügbar: Das Geld eines Offline-Spielers enthält nur Framework-Konten.
+
+### Schwarzgeld auf QBCore
+
+Mit dem Standardeintrag ist Schwarzgeld auf QBCore Markiertes Geld, so wie QBCore es in seinen eigenen Scripts auszahlt:
+
+- Der Kontostand ist die Summe von `worth` über alle Beutel `markedbills`, die der Spieler trägt.
+- Eine Auszahlung fügt einen neuen Beutel mit dem Betrag als `worth` hinzu.
+- Eine Zahlung nimmt Beutel, bis der Betrag gedeckt ist, und gibt das Wechselgeld als einen neuen Beutel zurück. Es gilt alles oder nichts: Schlägt ein Schritt fehl, gehen die schon genommenen Beutel zurück und die Zahlung scheitert.
+- Ein Beutel ohne `worth` zählt `0`.
+
+Führt dein Server Schwarzgeld stattdessen als Konto, trage es in `QBCore.Config.Money.MoneyTypes` in `qb-core/config.lua` ein (zum Beispiel `blackmoney = 0`) und ordne es zu:
+
+```lua
+black = { qbox = { item = 'black_money' }, qbcore = 'blackmoney', esx = 'black_money' },
+```
+
+QBCore lässt das Bankkonto unter null fallen (bis `QBCore.Config.Money.MinusLimit`). `di_core` nicht: `RemoveMoney` lehnt jeden Betrag über dem Kontostand ab, wie auf Qbox und ESX.
 
 ## Selbsttest
 
@@ -139,4 +157,4 @@ Config.SelfTest = {
 }
 ```
 
-Das Item, das `/dicore_selftest` für den Item-Test einmal hinzufügt und wieder entfernt. Es muss in deinem Inventar existieren. Siehe [Selbsttest](./selftest.md).
+Das Item, das `/dicore_selftest` für den Item-Test einmal hinzufügt und wieder entfernt. Es muss in deinem Inventar existieren. Fehlt es, aber das Item `water_bottle` existiert (der Name in den Standard-Items von QBCore), nutzt der Selbsttest `water_bottle`. Siehe [Selbsttest](./selftest.md).

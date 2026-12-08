@@ -13,6 +13,7 @@ Garage only replaces the garage menu. The garages stay in the system you already
 | Source | Where the garages are read from |
 |--------|---------------------------------|
 | `qbx_garages` | the running qbx_garages (Qbox), with every garage another script registers there |
+| `qb-garages` | the `config.lua` of qb-garages (QBCore) |
 | `esx_garage` | the `config.lua` of esx_garage (ESX) |
 | `config` | `garages.lua` of di_garage |
 
@@ -22,7 +23,7 @@ The vehicles are a separate matter. `Config.Storage = 'auto'` works on the table
 
 | Framework | Table |
 |-----------|-------|
-| Qbox | `player_vehicles` |
+| Qbox, QBCore | `player_vehicles` |
 | ESX | `owned_vehicles` |
 | Standalone | its own table (`di_garage_vehicles`), created on the first start |
 
@@ -67,6 +68,69 @@ Vehicles are stored as qbx_garages stores them: `state`, `garage`, `fuel`, `engi
 > [!NOTE]
 > If qbx_garages is installed but stopped, Garage reads the garages from its `config/server.lua` and says so in the console. Garages other scripts register (houses) are missing then.
 
+## qb-garages (QBCore)
+
+qb-garages must not run: it has no switch for its own menu, so every garage would be there twice. It must stay in your `resources` folder, because Garage reads its `config.lua` from there.
+
+- The default QBCore `server.cfg` starts the whole `[qb]` folder (`ensure [qb]`). Move `qb-garages` into a folder that is not started, for example `resources/[disabled]/qb-garages`.
+- If you start it with its own line, remove `ensure qb-garages`.
+
+If it still runs, the console warns:
+
+```bash
+[di_garage] qb-garages is running too: players see every garage twice. Stop qb-garages (see the documentation: Garage, Your garages).
+```
+
+What carries over from `Config.Garages`:
+
+| qb-garages | In Garage |
+|------------|-----------|
+| key (`motelgarage`) | the garage's id |
+| `label` | the name on the screen and the prompt |
+| `takeVehicle` | where the garage opens |
+| `spawnPoint` | the parking spots vehicles come out on |
+| `putVehicle` | where it opens from the driver's seat (without one: the first parking spot) |
+| `showBlip`, `blipName`, `blipNumber`, `blipColor` | the blip |
+| `type` | `public`, `job`, `gang`, and `depot` as an impound that only gives vehicles back, for a fee |
+| `category` | with `Config.ClassSystem = true`: what the garage takes, only boats (class 14), only aircraft (15, 16), only vehicles on wheels, or everything when the list mixes them. With `false` (qb-garages' default) every vehicle parks in every garage, as in qb-garages. |
+| `job` | the job (job garage) or the gang (gang garage) that opens it |
+| `jobType` | job garages: also every job of this type, for example `leo` for every police job |
+| `Config.SharedGarages` | `false`: a vehicle only comes out of the garage it was parked in |
+| `Config.AutoRespawn` | `true`: vehicles left outside go back to their garage when the server starts (see below) |
+
+A gang garage without `job`, or a job garage with neither `job` nor `jobType`, is open to everyone. The console names it on start:
+
+```bash
+[di_garage] garage "ballas" of qb-garages is a gang garage without a job: everyone opens it
+```
+
+Vehicles are stored as qb-garages stores them: `state`, `garage`, `fuel`, `engine`, `body`, `mods` and `depotprice` in `player_vehicles`, with QBCore's meaning:
+
+| `player_vehicles` | Means |
+|-------------------|-------|
+| `state = 0` | out |
+| `state = 1` | in the garage named in `garage` |
+| `state = 2` | seized by the police. Only qb-policejob gives it back: Garage does not list it. |
+| `depotprice` above 0 | at the impound, for that price |
+
+**Vehicles left outside.** qb-garages' `Config.AutoRespawn` puts them back when qb-garages starts. Garage does the same with `Config.Impound.returnOnStart = 'auto'` (the default), which follows `AutoRespawn`: a vehicle left outside goes back to the garage it was last parked in, for free. This only happens when the server starts and no player is online yet. A restart of `di_garage` on a running server does nothing and says so in the console. Vehicles that still stand in the world, vehicles at the impound (`depotprice` above 0), seized vehicles (`state = 2`) and vehicles without a garage stay where they are. See [The impound](./configuration.md#the-impound).
+
+**Older qb-garages versions** are read too:
+
+| qb-garages | Layout |
+|------------|--------|
+| 2021 | `Garages`, `JobGarages`, `GangGarages` and `Depots`, as `Config.*` or as globals. `SharedGarages` shares job and gang garages, `SharedPublicGarages` public garages. |
+| 2022 to 2023 | `type` and `vehicle` (`car`, `air`, `sea`, `rig`). A garage always takes only that kind (`rig` counts as cars). |
+| since 2023-10 | `type` and `category`, with `Config.ClassSystem` |
+
+Garage creates a vehicle on the server and puts its stored state back with `QBCore.Functions.SetVehicleProperties`, as qb-garages does. Park in reads the state with `QBCore.Functions.GetVehicleProperties`. The keys come from qb-vehiclekeys (its `GiveKeys` export). qbx_vehiclekeys is used instead when it runs.
+
+What is not carried over:
+
+- **House garages of qb-houses.** qb-houses hands them to qb-garages in the player's game, and Garage does not read them (nor the `HouseGarages` table of old versions).
+- **The classes of `Config.ClassSystem`.** With it on, Garage only tells cars, boats and aircraft apart. A list such as `rig` counts as cars.
+- **`Config.Warp`, `Config.FuelResource`, `Config.VisuallyDamageCars`.** They belong to its own menu. For warping and fuel, use `Config.Spawn` and `Config.FuelSystem` (see [Configuration](./configuration.md)).
+
 ## esx_garage (ESX)
 
 esx_garage must not run, or every garage is there twice. It must stay in your `resources` folder, because Garage reads its config from there.
@@ -104,7 +168,7 @@ Key scripts for esx_garage listen to the server event `esx_garage:giveKeys`. Gar
 
 Garage uses its own list in `garages.lua`. It ships with public garages in the city, Sandy Shores and Paleto Bay, a boathouse, a hangar, a police garage and three impounds. The format is described in [Configuration](./configuration.md#the-own-garage-list).
 
-On Qbox and ESX the vehicles still live in the framework's table, so vehicles from your vehicle shop show up by themselves.
+On Qbox, QBCore and ESX the vehicles still live in the framework's table, so vehicles from your vehicle shop show up by themselves.
 
 On standalone there is no vehicle shop that Garage knows. Vehicles get into its own table in two ways:
 
@@ -125,6 +189,6 @@ A shared garage works as in qbx_garages: a vehicle belongs to its fleet from the
 
 **Impounds** only give vehicles back. They list the vehicles that were impounded, and the ones that are out but no longer stand anywhere in the world (after a server restart, for example). The fee is on the button and is taken before the vehicle comes out. If the vehicle cannot be brought out, the fee goes back.
 
-A garage for boats or aircraft only takes and lists that kind of vehicle. The kind comes from your vehicle list (Qbox: the shared vehicles of qbx_core, ESX: the `type` column). For a model that list does not name, the vehicle itself is looked at when it is parked in. Such a vehicle comes out of the garage it was parked into, and counts as a car everywhere else.
+A garage for boats or aircraft only takes and lists that kind of vehicle. The kind comes from your vehicle list (Qbox: the shared vehicles of qbx_core, QBCore: `QBCore.Shared.Vehicles`, ESX: the `type` column). For a model that list does not name, the vehicle itself is looked at when it is parked in. Such a vehicle comes out of the garage it was parked into, and counts as a car everywhere else.
 
 The server checks every request on its own: that the player may open the garage and stands at it, that the vehicle is theirs (or the garage shares it), that it really is in this garage or really stands at it with the right plate and model, and that no second copy of it exists in the world. A vehicle in the world is not only known by the plate it shows, which a player's game can repaint: Garage notes every vehicle it brings out, and reads the name the framework gives its vehicles (qbx_core's `vehicleid`, the plate ESX writes on an owned vehicle).

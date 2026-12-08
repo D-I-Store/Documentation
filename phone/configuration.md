@@ -76,7 +76,7 @@ Config.Number = {
 | `prefix` | The digits every number starts with. |
 | `digits` | How many random digits follow (1 to 12). With the defaults there are 10,000 numbers. When none is left, the console says so: raise `digits`. |
 | `format` | How a number is shown: every `#` takes one digit, the prefix first. A number with another count of digits is shown as its digits. |
-| `fromFramework` | Qbox only: the phone uses the number Qbox gave the character (`charinfo.phone`) instead of making one. |
+| `fromFramework` | Qbox and QBCore only: the phone uses the number the framework gave the character (`charinfo.phone`) instead of making one. |
 
 Every character keeps their number. A player can type a number in any form: `555-0142`, `555 0142` and `5550142` are the same number. How numbers are made and how to keep the numbers of your old phone: [Numbers](./replacing.md#numbers).
 
@@ -300,7 +300,7 @@ Config.Faction = {
 
 | Option | Meaning |
 |--------|---------|
-| `source` | What the app shows: `'job'`, or `'gang'` for the gang. Gangs exist on Qbox only: ESX and standalone show the job. |
+| `source` | What the app shows: `'job'`, or `'gang'` for the gang. Gangs exist on Qbox and QBCore: ESX and standalone show the job. |
 | `none` | Jobs and gangs that count as no faction: the app says "No faction" for them. |
 | `dismissJob`, `dismissJobGrade` | Where a dismissed member goes: this job at this grade. |
 | `dismissGang` | For gangs: the gang a dismissed member goes to. |
@@ -334,7 +334,7 @@ Config.Radio = {
 |--------|---------|
 | `min`, `max` | The lowest and the highest frequency in MHz. The field of the app holds 8 characters, so `9999.999` is the most. |
 | `decimals` | How many digits a frequency may have after the point (0 to 3). |
-| `restricted` | Frequencies kept for some jobs (or, on Qbox, gangs). See below. |
+| `restricted` | Frequencies kept for some jobs (or, on Qbox and QBCore, gangs). See below. |
 | `favourites` | How many favourite frequencies a player may keep (1 to 50). |
 | `item` | An item a player needs besides the phone to use the radio, for example `'radio'`. `false`: the phone is the radio. |
 | `leaveOnDeath` | Takes the player off their frequency when they die or are downed. |
@@ -369,7 +369,7 @@ Config.Overview = {
 |--------|---------|
 | `maxEntries` | The most entries each list shows (1 to 250). |
 | `maxHolders` | The most people the keys page shows for one vehicle, house or warehouse (1 to 100). |
-| `tenantSlots`, `garageSlots` | qbx_properties and esx_property know no limit of tenants or garage places. A house shows these numbers as the room ("2/5" tenants, "1/2" vehicles). A house with more shows its own count. A house without a garage shows 0/0. |
+| `tenantSlots`, `garageSlots` | qbx_properties, qb-houses and esx_property know no limit of tenants or garage places. A house shows these numbers as the room ("2/5" tenants, "1/2" vehicles). A house with more shows its own count. A house without a garage shows 0/0. |
 | `pictures` | An own picture per list, shown on its card and at the top of its page, as an address (`https://` or `nui://`): `pictures = { vehicles = 'https://your.site/car.webp' }`. |
 
 Where the lists come from is in [The apps](./apps.md#overview) and [Customization](./customization.md#overview).

@@ -46,7 +46,7 @@ Jeder Teil ist optional. Ein Filter lässt durch, wenn **irgendein** Teil passt.
 |------|-------------|
 | `jobs` | Der Spieler einen dieser Jobs hat, im genannten Rang oder höher (Rang 0–100). |
 | `gangs` | Dasselbe für Gangs. |
-| `identifiers` | Die Charakter-ID des Spielers (die citizenid auf Qbox, der ESX-Identifier) oder einer seiner FiveM-Identifier (`license:...`, `discord:...`) auf der Liste steht. |
+| `identifiers` | Die Charakter-ID des Spielers (die citizenid auf Qbox und QBCore, der ESX-Identifier) oder einer seiner FiveM-Identifier (`license:...`, `discord:...`) auf der Liste steht. |
 | `items` | Der Spieler mindestens eines dieser Items dabei hat. |
 | `ace` | `IsPlayerAceAllowed` dieses Ace erlaubt. |
 | `admin` | di_core den Spieler als Admin zählt. |

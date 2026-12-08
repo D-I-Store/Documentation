@@ -109,7 +109,7 @@ Config.Contact = {
 
 Der Server legt den Kontakt fest. Ein Spieler kann keine andere Nummer eintippen, und der Bildschirm zeigt den Kontakt als gesperrtes Feld.
 
-Die Telefonnummer kommt aus dem Hook `Open.GetPhoneNumber` in der `server/open.lua`. Standardmäßig liest er die Nummer aus den Charakterdaten des Frameworks. Qbox speichert eine für jeden Charakter. ESX speichert keine: Der Standard findet nur dann eine Nummer, wenn ein Handy-Script nach Art von esx_phone `phoneNumber` am Spieler setzt. Für jedes andere Handy-Script änderst du den Hook, zum Beispiel:
+Die Telefonnummer kommt aus dem Hook `Open.GetPhoneNumber` in der `server/open.lua`. Standardmäßig liest er die Nummer aus den Charakterdaten des Frameworks. Qbox und QBCore speichern eine für jeden Charakter (`charinfo.phone`). ESX speichert keine: Der Standard findet nur dann eine Nummer, wenn ein Handy-Script nach Art von esx_phone `phoneNumber` am Spieler setzt. Für jedes andere Handy-Script änderst du den Hook, zum Beispiel:
 
 ```lua
 function Open.GetPhoneNumber(src, player)

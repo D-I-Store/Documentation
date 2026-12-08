@@ -60,7 +60,7 @@ White pictures fit best: an icon is white on the dark ring and on the lit piece.
 | Hook | When it runs |
 |------|--------------|
 | `OpenClient.CanOpen()` | Before the menu opens, a few times a second while it is open and when an item is chosen. Return `false` to keep it closed or to close it. The default refuses downed and handcuffed players. An error in it closes the menu. |
-| `OpenClient.HasKeys(vehicle)` | Before the menu starts an engine. Return `false` to refuse. The default asks qbx_vehiclekeys when it runs. |
+| `OpenClient.HasKeys(vehicle)` | Before the menu starts an engine. Return `false` to refuse. The default asks qbx_vehiclekeys, or qb-vehiclekeys on QBCore, when it runs. |
 | `OpenClient.TargetLabel(kind, id, entity)` | Returns what the centre calls a target: alone while nothing is in focus, and as the second line of an item on that target. `kind` is `'player'` (`id` is the server id, `entity` the ped) or `'vehicle'` (`entity` is the vehicle). Return `nil` for no text. |
 | `OpenClient.OnSelect(item, ctx)` | Before an item does its work. Return `false` to stop it. An error in it stops the item as well. |
 | `OpenClient.OnOpen()` | The menu appeared, for example to hide your HUD. |
@@ -68,7 +68,7 @@ White pictures fit best: an icon is white on the dark ring and on the lit piece.
 
 An error in a hook or in a function of an item is printed to the F8 console once, not every time it runs.
 
-The default `CanOpen` reads the state bags `isDead`, `dead`, `isCuffed`, `isHandcuffed` and `handcuffed`, then Qbox's metadata (`isdead`, `inlaststand`, `ishandcuffed`) on Qbox or the dead flag on ESX. Add a line for a script that uses something else:
+The default `CanOpen` reads the state bags `isDead`, `dead`, `isCuffed`, `isHandcuffed` and `handcuffed`, then the metadata (`isdead`, `inlaststand`, `ishandcuffed`) on Qbox and QBCore or the dead flag on ESX. Add a line for a script that uses something else:
 
 ```lua
 function OpenClient.CanOpen()

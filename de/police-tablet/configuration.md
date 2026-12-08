@@ -238,13 +238,13 @@ Alle Abteilungen mit der Personen-App teilen sich ein Strafgesetzbuch.
 
 ```lua
 Config.Licenses = {
-    { key = 'car', icon = 'car', qbox = 'driver', esx = 'drive' },
-    { key = 'truck', icon = 'truck', qbox = false, esx = 'drive_truck' },
-    { key = 'bike', icon = 'bike', qbox = false, esx = 'drive_bike' },
-    { key = 'boat', icon = 'boat', qbox = false, esx = false },
-    { key = 'heli', icon = 'heli', qbox = false, esx = false },
-    { key = 'plane', icon = 'plane', qbox = false, esx = false },
-    { key = 'weapon', icon = 'weapon', qbox = 'weapon', esx = 'weapon' },
+    { key = 'car', icon = 'car', qbox = 'driver', qbcore = 'driver', esx = 'drive' },
+    { key = 'truck', icon = 'truck', qbox = false, qbcore = false, esx = 'drive_truck' },
+    { key = 'bike', icon = 'bike', qbox = false, qbcore = false, esx = 'drive_bike' },
+    { key = 'boat', icon = 'boat', qbox = false, qbcore = false, esx = false },
+    { key = 'heli', icon = 'heli', qbox = false, qbcore = false, esx = false },
+    { key = 'plane', icon = 'plane', qbox = false, qbcore = false, esx = false },
+    { key = 'weapon', icon = 'weapon', qbox = 'weapon', qbcore = 'weapon', esx = 'weapon' },
 }
 ```
 
@@ -256,22 +256,29 @@ Die Lizenz-Kacheln einer Person, in ihrer Reihenfolge. Jede Kachel:
 | `icon` | `'car'`, `'truck'`, `'bike'`, `'boat'`, `'heli'`, `'plane'`, `'weapon'`, `'taxi'`, `'hunting'` oder `'business'`. |
 | `label` | Optional: der Text unter der Kachel. Ohne ihn kommt der Text aus den Sprachdateien (`msg_license_<key>`) und folgt so der Sprache. |
 | `qbox` | Der Name in `metadata.licences` von Qbox, oder `false`: Qbox hat keine solche Lizenz. |
+| `qbcore` | Der Name in `metadata.licences` von QBCore, oder `false`. Weggelassen: derselbe wie bei `qbox`. |
 | `esx` | Der `type` in der Tabelle `user_licenses` von ESX (esx_license), oder `false`. |
 
 Wo die Lizenzen liegen:
 
 | Framework | Wo |
 |-----------|----|
-| Qbox | `metadata.licences` des Charakters. Über di_core, solange er online ist, sonst in der Tabelle `players`. |
+| Qbox, QBCore | `metadata.licences` des Charakters. Über di_core, solange er online ist, sonst in der Tabelle `players`. |
 | ESX | Die Tabelle `user_licenses` von esx_license, online oder nicht. |
 | Standalone | Die eigene Tabelle `di_tablet_licenses` des Tablets, unter dem Schlüssel der Kachel. Fülle sie mit dem Export `SetLicense`, siehe [Anpassung](./customization.md#server-exports). |
 
 Eine Kachel, für die das Framework keine Lizenz hat, wird immer als nicht vorhanden gezeigt. Das Tablet entzieht Lizenzen nur: Sie zu vergeben ist die Arbeit deines Lizenz- oder Fahrschul-Scripts. Um sie von woanders zu lesen, ändere `Open.GetLicenses` und `Open.RemoveLicenses` in `server/open/licenses.lua`.
 
-Beispiel: ein Jagdschein, den Qbox unter `hunting` führt.
+Beispiel: ein Jagdschein, den Qbox unter `hunting` führt. Ohne `qbcore` nutzt QBCore denselben Namen.
 
 ```lua
 { key = 'hunting', icon = 'hunting', qbox = 'hunting', esx = 'hunting' },
+```
+
+QBCore kennt außerdem eine Lizenz `business`. Sie hat standardmäßig keine Kachel. So zeigst du sie:
+
+```lua
+{ key = 'business', icon = 'business', qbox = false, qbcore = 'business', esx = false },
 ```
 
 ## Fahndungsfotos

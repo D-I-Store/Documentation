@@ -139,7 +139,7 @@ Der Server kürzt die Runden auf das, wofür die Waren wirklich reichen, und auf
 
 Mit ox_inventory listet der Bildschirm auch die Fahrzeuge, die höchstens `Config.Processing.vehicleRange` Meter vom Arbeiter entfernt stehen und die der Spieler nutzen darf. Ein Klick auf eines arbeitet aus seinem Kofferraum: Die Waren verlassen den Kofferraum und die Produkte gehen hinein.
 
-- Welche Fahrzeuge der Spieler nutzen darf, entscheidet `Open.CanUseVehicle` (`server/open.lua`): die Schlüssel von qbx_vehiclekeys, wenn es läuft, sonst saß der Spieler zuletzt auf dem Fahrersitz. Trag dort dein eigenes Schlüssel-Script ein.
+- Welche Fahrzeuge der Spieler nutzen darf, entscheidet `Open.CanUseVehicle` (`server/open.lua`): die Schlüssel von qbx_vehiclekeys oder qb-vehiclekeys (QBCore), wenn eines davon läuft, sonst saß der Spieler zuletzt auf dem Fahrersitz. Trag dort dein eigenes Schlüssel-Script ein.
 - Fährt das Fahrzeug weg, stoppt die Arbeit am Ende der laufenden Runde.
 - Mit jedem anderen Inventar zeigt der Bildschirm nur die Taschen. `Open.Trunk` in `server/open.lua` enthält die Funktionen, die du änderst, wenn dein Inventar das kann.
 
@@ -164,7 +164,7 @@ Mit ox_inventory listet der Bildschirm auch die Fahrzeuge, die höchstens `Confi
 | `label`, `ped`, `scenario`, `coords` | | Wie bei einem Arbeiter. |
 | `description` | eine Standardzeile | Die Zeile unter dem Titel des Bildschirms. |
 | `buys` | (Pflicht) | Was er kauft: `item`, `min` und `max`. Der Preis einer Einheit wird zwischen den beiden ausgelost, beide eingeschlossen. `price = 20` setzt einen festen Preis. |
-| `pay` | `'cash'` | Wie er bezahlt. Ein Konto: `'cash'`, `'bank'`, `'black'` oder jedes Konto aus `Config.Accounts` von di_core. Eine Liste von Konten (`{ 'cash', 'bank' }`): Der Spieler wählt. Ein Item: `{ item = 'black_money' }`, ein Item pro Geldeinheit. |
+| `pay` | `'cash'` | Wie er bezahlt. Ein Konto: `'cash'`, `'bank'`, `'black'` oder jedes Konto aus `Config.Accounts` von di_core. Eine Liste von Konten (`{ 'cash', 'bank' }`): Der Spieler wählt. Ein Item: `{ item = 'black_money' }`, ein Item pro Geldeinheit. Nicht `markedbills` von QBCore, siehe [Markiertes Geld](./items.md#markiertes-geld). |
 | `limit` | keins | Die meisten Einheiten, die er pro Stunde kauft: `200` (pro Spieler) oder `{ amount = 200, per = 'everyone' }` (alle Spieler zusammen). |
 | `range` | `Config.Selling.range` | Meter um den Ankäufer, in denen der Bildschirm öffnet. |
 | `blip`, `groups` | keine | Siehe unten. |
@@ -199,7 +199,7 @@ groups = { 'lumber', 'miner' }        -- einer davon, jeder Rang
 groups = { lumber = 0, ballas = 2 }   -- Name = Mindestrang
 ```
 
-Jobs und Gangs zählen beide (Gangs gibt es nur auf Qbox). Ein Spieler ohne Zugang sieht weder den Blip noch den Prop, den Ped oder den Hinweis, und der Server lehnt die Arbeit ab. Der Zugang folgt einem Jobwechsel sofort.
+Jobs und Gangs zählen beide (Gangs gibt es nur auf Qbox und QBCore). Ein Spieler ohne Zugang sieht weder den Blip noch den Prop, den Ped oder den Hinweis, und der Server lehnt die Arbeit ab. Der Zugang folgt einem Jobwechsel sofort.
 
 ## Blips
 
@@ -244,7 +244,7 @@ Config.Look = {
 
 ### Bilder
 
-`Config.ImagePath = 'auto'` zeigt die Bilder des Inventars: `nui://ox_inventory/web/images/<item>.png` oder `nui://qs-inventory/html/images/<item>.png`. Ohne beides sucht es in `images/` von di_farming. Setze deinen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_images/items/%s.webp'`. Dem Script liegen keine Bilder bei: Ein Item ohne Bild zeigt ein Kisten-Symbol.
+`Config.ImagePath = 'auto'` zeigt die Bilder des Inventars: `nui://ox_inventory/web/images/<item>.png`, `nui://qs-inventory/html/images/<item>.png` oder, mit qb-inventory, die Datei aus dem Feld `image` des Items in den Shared Items von qb-core (in `nui://qb-inventory/html/images/`). Ohne eines davon sucht es in `images/` von di_farming. Setze deinen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_images/items/%s.webp'`. Dem Script liegen keine Bilder bei: Ein Item ohne Bild zeigt ein Kisten-Symbol.
 
 ## Sammeln
 

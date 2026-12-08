@@ -39,7 +39,7 @@ See [The apps](./apps.md) for what each app does and which rank may do what.
 
 - One open file per person. Charges come from your penal code and keep the label, fine and jail time the law had when they were filed.
 - Wanted status for people and vehicles, with a title, a reason and a history of every change.
-- Takes licenses away: Qbox's licences, ESX's `user_licenses` (esx_license), or a table of its own on standalone.
+- Takes licenses away: the licences of Qbox and QBCore, ESX's `user_licenses` (esx_license), or a table of its own on standalone.
 - Remarks and mugshots on every person. The server uploads the mugshot, so the key of the upload service never reaches a player's game.
 - A minimum rank for every action, per department if you want.
 - Two officers working on the same person at once never get in each other's way.
@@ -49,17 +49,17 @@ See [The apps](./apps.md) for what each app does and which rank may do what.
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql). The tablet keeps its data in tables of its own, created on the first start.
 
 Optional:
 
 | Resource | What it adds |
 |----------|--------------|
-| [di_phone](../phone/README.md) | The Dispatch app, and the phone numbers on the person profiles. Without it the Dispatch app does not show, and a profile shows the framework's number (Qbox's `charinfo.phone`, ESX's `phone_number` column when your `users` table has one). |
+| [di_phone](../phone/README.md) | The Dispatch app, and the phone numbers on the person profiles. Without it the Dispatch app does not show, and a profile shows the framework's number (`charinfo.phone` on Qbox and QBCore, ESX's `phone_number` column when your `users` table has one). |
 | [screenshot-basic](https://github.com/citizenfx/screenshot-basic) | Needed for mugshots, together with an upload service, see [Mugshots](./configuration.md#mugshots). Without it there is no camera button. |
-| [di_garage](../garage/README.md) | The vehicles on a standalone server. On Qbox and ESX the tablet reads the framework's vehicle table. |
+| [di_garage](../garage/README.md) | The vehicles on a standalone server. On Qbox, QBCore and ESX the tablet reads the framework's vehicle table. |
 
 ## Installation
 
@@ -75,7 +75,7 @@ ensure di_phone
 ensure di_tablet
 ```
 
-3. Add the item `tablet` to your inventory. The frameworks do not ship it. On ox_inventory, in `ox_inventory/data/items.lua`:
+3. Add the item `tablet` to your inventory. Qbox and ESX do not ship it. QBCore ships it, but not usable: see [Items](./items.md#qbcore). On ox_inventory, in `ox_inventory/data/items.lua`:
 
 ```lua
 ['tablet'] = { label = 'Tablet', weight = 500, stack = false, close = true },
@@ -115,7 +115,7 @@ With `Config.RequireDuty = true` (the default), a member must be on duty to open
 
 ## Pages
 
-- [Items](./items.md): the tablet item for ox_inventory, qs-inventory and the ESX inventory.
+- [Items](./items.md): the tablet item for ox_inventory, qs-inventory, QBCore and the ESX inventory.
 - [Configuration](./configuration.md): departments and their apps, ranks, the penal code, licenses, mugshots and limits.
 - [The apps](./apps.md): what each app does for the officers, and which rank may do what.
 - [Customization](./customization.md): languages, hooks for fines, jail and logs, exports, events and the tables.

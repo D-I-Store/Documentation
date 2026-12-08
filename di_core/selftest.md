@@ -17,16 +17,16 @@ Join the server and type in the chat:
 In the F8 console, type it without the slash: `dicore_selftest`.
 
 - Run it in-game. The test needs a player with a loaded character. From the server console it only prints `Run /dicore_selftest in-game, it needs a player.`
-- The command needs the ace `command.dicore_selftest`. Admins usually have it, because the default Qbox and ESX `server.cfg` files grant `command` to `group.admin`. To allow it explicitly:
+- The command needs the ace `command.dicore_selftest`. Admins usually have it, because the default Qbox, QBCore and ESX `server.cfg` files grant `command` to `group.admin`. To allow it explicitly:
 
 ```bash
 add_ace group.admin command.dicore_selftest allow
 ```
 
-The test item comes from `Config.SelfTest.item` (default `'water'`). It must exist in your inventory. See [Configuration](./configuration.md#selftest).
+The test item comes from `Config.SelfTest.item` (default `'water'`). It must exist in your inventory. When it does not and `water_bottle` exists (the name in QBCore's default items), the test uses `water_bottle`. See [Configuration](./configuration.md#selftest).
 
 > [!CAUTION]
-> The test changes your character for a moment and sets everything back afterwards: it adds and removes `1` cash and `1` bank, sets cash to `+5` and back, toggles your duty and back, writes and clears the metadata key `di_core_selftest`, adds and removes one test item, and creates and removes a target zone where you stand. Run it on a test character, not on a player's character.
+> The test changes your character for a moment and sets everything back afterwards: it adds and removes `1` cash and `1` bank, sets cash to `+5` and back, adds and removes `1` black money when black money is an inventory item (one bag of marked bills worth `1` on QBCore), toggles your duty and back, writes and clears the metadata key `di_core_selftest`, adds and removes one test item, and creates and removes a target zone where you stand. Run it on a test character, not on a player's character.
 
 ## What it checks
 
@@ -36,12 +36,12 @@ The test item comes from `Config.SelfTest.item` (default `'water'`). It must exi
 | Player | `GetPlayer`, `GetRawPlayer`, `GetIdentifier`, `GetName`, `GetCharInfo`, `GetPlayerByIdentifier`, `GetOfflinePlayer` (online path), the player is in `GetPlayers`, `IsLoaded`. |
 | Jobs | `GetJob`, `HasJob` in all three filter forms, `HasJob` rejects a job you do not have, `GetJobs` and `DoesJobExist` contain your job and grade, `GetPlayersByJob` finds you. |
 | Duty | `SetDuty` toggles your duty and back, and `dutyChanged` fired. Skipped when your job is `unemployed`. |
-| Gangs | On Qbox: `GetGang`, `HasGang`, `GetGangs` is not empty. On ESX and standalone: `GetGang` returns `nil` and `SetGang` refuses. |
-| Money | `AddMoney` and `RemoveMoney` round trips for `cash` and `bank`, `SetMoney` round trip for `cash`, `RemoveMoney` refuses an overdraft, `AddMoney` refuses a negative amount, `GetAccounts`, and `moneyChanged` fired. |
+| Gangs | On Qbox and QBCore: `GetGang`, `HasGang`, `GetGangs` is not empty. On ESX and standalone: `GetGang` returns `nil` and `SetGang` refuses. |
+| Money | `AddMoney` and `RemoveMoney` round trips for `cash` and `bank`, `SetMoney` round trip for `cash`, `RemoveMoney` refuses an overdraft, `AddMoney` refuses a negative amount, an `AddMoney`/`RemoveMoney` round trip for `black` when it is an inventory item that exists, `GetAccounts`, and `moneyChanged` fired. |
 | Metadata | `GetMetadata` returns a table, `SetMetadata`/`GetMetadata` round trip, and `metadataChanged` fired. |
 | Items | `GetItemLabel`, `GetItems` contains the test item, `AddItem`/`RemoveItem` round trip, `GetInventory` shows the item, `HasItem`, `RemoveItem` refuses a missing amount, `CanCarryItem`. Skipped without an inventory. |
 | Permissions | `IsAdmin` and `HasPermission` return a boolean. |
-| Client | The client sees the same framework, inventory, identifier, job, duty, cash and item count as the server. `GetCharInfo`, `GetMetadata`, `GetRawPlayerData`, `HasJob` work on the client, and the client received `moneyChanged` events. |
+| Client | The client sees the same framework, inventory, identifier, job, duty, cash, black money (when it is an item) and item count as the server. `GetCharInfo`, `GetMetadata`, `GetRawPlayerData`, `HasJob` work on the client, and the client received `moneyChanged` events. |
 | Target | A box zone can be added and removed. Skipped when no target resource runs. |
 
 On standalone, the job checks are skipped when no `getJob` hook returns a job, and the money checks are skipped when your money hooks do not work. See [Standalone](./standalone.md).

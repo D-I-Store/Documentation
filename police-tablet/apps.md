@@ -12,7 +12,7 @@ Every person and every vehicle gets a number of the tablet the first time it is 
 
 ## Persons
 
-**Citizen search** finds people by first and last name (upper and lower case do not matter) or by `#ID`. A search needs at least `Config.Limits.search` characters and shows up to 30 people with name, `#ID`, gender, birthday and status. On Qbox and ESX it reads every character of the framework, online or not. On standalone it knows every player who joined while the tablet ran, under their FiveM name.
+**Citizen search** finds people by first and last name (upper and lower case do not matter) or by `#ID`. A search needs at least `Config.Limits.search` characters and shows up to 30 people with name, `#ID`, gender, birthday and status. On Qbox, QBCore and ESX it reads every character of the framework, online or not. On standalone it knows every player who joined while the tablet ran, under their FiveM name.
 
 A click on a row opens the person's profile.
 
@@ -79,7 +79,7 @@ The two histories together show the 50 newest entries of a person.
 
 ## Vehicles
 
-**Vehicle search** finds vehicles by plate or by `#ID`. On Qbox it also finds them by model, for example "buffalo". Up to 30 vehicles show with name, `#ID`, plate, owner and status. It finds owned vehicles of the framework (Qbox's `player_vehicles`, ESX's `owned_vehicles`, di_garage on standalone), and every plate the tablet already knows, for example one a speed camera set wanted.
+**Vehicle search** finds vehicles by plate or by `#ID`. On Qbox and QBCore it also finds them by model, for example "buffalo". Up to 30 vehicles show with name, `#ID`, plate, owner and status. It finds owned vehicles of the framework (`player_vehicles` of Qbox and QBCore, ESX's `owned_vehicles`, di_garage on standalone), and every plate the tablet already knows, for example one a speed camera set wanted.
 
 The profile shows the vehicle's name, plate, `#ID`, colour, model, status and owner. A click on the owner opens their profile when the department has the Persons app. **Change Status** works as for a person: it is a police action, so it needs the rank `status` and the Persons app. The Vehicle History lists every status change. A vehicle profile also opens from the list of a person's vehicles.
 
@@ -109,7 +109,7 @@ These are the same calls as in the app on the phone. A call accepted on a tablet
 
 Every member of the officer's own job: name, rank, online or offline, on or off duty. Online members come first, then by rank, highest first. With the Persons app, a click on a member opens their profile.
 
-Members who are offline come from the framework: Qbox's `players` table (the main job of a character) and ESX's `users` table. On standalone the list only holds members who are online.
+Members who are offline come from the framework: the `players` table of Qbox and QBCore (the main job of a character) and ESX's `users` table. On standalone the list only holds members who are online.
 
 ## Ranks
 

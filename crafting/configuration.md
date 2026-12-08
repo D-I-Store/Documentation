@@ -48,7 +48,7 @@ Config.Distance = {
 
 ## Pictures
 
-`Config.ImagePath = 'auto'` shows the inventory's own pictures: `nui://ox_inventory/web/images/<item>.png` or `nui://qs-inventory/html/images/<item>.png`. When neither runs, it uses the `images/` folder of di_crafting: put your pictures there as `<item>.png` (`lockpick.png`). The folder ships empty, with a short README. Set your own path with `%s` for the item name, for example `'nui://my_inventory/html/images/%s.png'`. An item without a picture shows a box icon.
+`Config.ImagePath = 'auto'` shows the inventory's own pictures: `nui://ox_inventory/web/images/<item>.png`, `nui://qs-inventory/html/images/<item>.png` or, with qb-inventory, the file named in the item's `image` field in qb-core's shared items (in `nui://qb-inventory/html/images/`). When none of them runs, it uses the `images/` folder of di_crafting: put your pictures there as `<item>.png` (`lockpick.png`). The folder ships empty, with a short README. Set your own path with `%s` for the item name, for example `'nui://my_inventory/html/images/%s.png'`. An item without a picture shows a box icon.
 
 ## Orders
 
@@ -96,11 +96,11 @@ Config.Vehicles = {
 
 Delivery into a trunk needs an inventory with trunks that other scripts can fill: ox_inventory. With every other inventory no vehicles are offered (see `Open.TrunkSupported` in [Customization](./customization.md#server-hooks)).
 
-When delivery is on, the screen shows a tile for every own vehicle that is spawned and stands within `radius` of the bench: the vehicle's name, its plate and, on Qbox and with di_garage, its number (`# 519`). The player picks one before the start. When the order is claimed, the product goes into its trunk. If the vehicle has driven off or its trunk is full, the claim is refused and **Claim into inventory** is offered.
+When delivery is on, the screen shows a tile for every own vehicle that is spawned and stands within `radius` of the bench: the vehicle's name, its plate and, on Qbox, QBCore and with di_garage, its number (`# 519`). The player picks one before the start. When the order is claimed, the product goes into its trunk. If the vehicle has driven off or its trunk is full, the claim is refused and **Claim into inventory** is offered.
 
 A trunk has 3 seconds to answer. When it answers late, the player sees `No answer from the server.` The order then waits at its bench until the answer comes: it still counts toward `Config.Orders.max`, and claiming or cancelling it is refused with `Your last delivery is still on its way. Try again in a moment.` Once the trunk has answered, the product is in the trunk, or the order is back at the bench and can be claimed again.
 
-Which vehicles count as own is decided in `Open.OwnedVehicles` (`server/open.lua`): Qbox's `player_vehicles`, ESX's `owned_vehicles`, and on standalone di_garage's table while di_garage runs.
+Which vehicles count as own is decided in `Open.OwnedVehicles` (`server/open.lua`): `player_vehicles` of Qbox and QBCore, ESX's `owned_vehicles`, and on standalone di_garage's table while di_garage runs.
 
 ## Security
 
@@ -152,7 +152,7 @@ Config.Stations = {
 | `blip` | none | `{ sprite = 446, color = 5, scale = 0.7, label = nil }`, a map marker. Without `label`, the blip shows the locale text `msg_blip` ("Workbench"). `false` or no `blip`: none. |
 | `recipes` | (required) | The ids of `Config.Recipes` offered here, in this order. |
 | `jobs` | none | Only for these jobs, see [Jobs and gangs](#jobs-and-gangs). |
-| `gangs` | none | Only for these gangs (Qbox). |
+| `gangs` | none | Only for these gangs (Qbox, QBCore). |
 | `item` | none | An item the player must carry to use the bench: a key, a card. It is not used up. |
 
 A player outside the bench's jobs and gangs sees neither its blip nor its prop nor its prompt. A bench with an `item` stays visible: the player without the item gets `You cannot use this.` when trying to open it.
@@ -224,7 +224,7 @@ A running order keeps what it was started with. When you remove a recipe from a 
 jobs = 'mechanic'                    -- one job, any grade
 jobs = { 'mechanic', 'police' }      -- any of them, any grade
 jobs = { mechanic = 2 }              -- name = lowest grade
-gangs = { ballas = 2, vagos = 0 }    -- the same for gangs (Qbox)
+gangs = { ballas = 2, vagos = 0 }    -- the same for gangs (Qbox, QBCore)
 ```
 
 Without `jobs` and `gangs`, everyone may use it. With both, either one will do. Access follows a change of job or gang at once: the bench appears or disappears, and an open screen of a bench the player may no longer use closes.

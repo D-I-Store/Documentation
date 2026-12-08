@@ -4,19 +4,19 @@ order: 3
 
 # Standalone
 
-When neither Qbox nor ESX runs, `di_core` works standalone with FiveM natives only. This page shows what works on its own and how you connect your own money, job and item systems in `custom/server.lua`.
+When no Qbox, QBCore or ESX runs, `di_core` works standalone with FiveM natives only. This page shows what works on its own and how you connect your own money, job and item systems in `custom/server.lua`.
 
 ## When standalone is used
 
 `di_core` runs standalone when:
 
-- `Config.Framework = 'auto'` and neither `qbx_core` nor `es_extended` runs, or
+- `Config.Framework = 'auto'` and none of `qbx_core`, `qb-core` and `es_extended` runs, or
 - `Config.Framework = 'standalone'`.
 
 The console says so on start:
 
 ```bash
-[di_core] running standalone: no framework found (Qbox / ESX). See custom/server.lua for money and jobs.
+[di_core] running standalone: no framework found (Qbox / QBCore / ESX). See custom/server.lua for money and jobs.
 [di_core] v0.4.0 ready | framework: standalone | inventory: none
 ```
 
@@ -98,7 +98,7 @@ Accounts arrive with the `di_core` names (`'cash'`, `'bank'`, `'black'`, and any
 
 Only the exact value `true` counts as success. Any other return value is a failure.
 
-To keep an account as an inventory item on a standalone server, map it in `Config.Accounts` with the key `standalone`, for example `black = { qbox = { item = 'black_money' }, esx = 'black_money', standalone = { item = 'black_money' } }`. `di_core` then uses the inventory for that account instead of your money hooks. See [Accounts](./configuration.md#accounts).
+To keep an account as an inventory item on a standalone server, map it in `Config.Accounts` with the key `standalone`, for example `black = { qbox = { item = 'black_money' }, qbcore = { item = 'markedbills', worth = true }, esx = 'black_money', standalone = { item = 'black_money' } }`. `di_core` then uses the inventory for that account instead of your money hooks. See [Accounts](./configuration.md#accounts).
 
 ### Jobs
 

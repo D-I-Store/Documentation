@@ -37,7 +37,7 @@ A text you leave out shows in English. The screen takes its texts from the same 
 |------|--------------|
 | `Open.HasPhone(src)` | Whether the player holds a phone. Default: `Config.Open.item` in the inventory, or always when it is `false`. Change it for phones as items with metadata, or a phone that can be taken away. |
 | `Open.CanUse(src, name)` | Before every request of the phone, after every built-in check. `name` is the request (`'messages:send'`, `'bank:transfer'`, `'call:start'`, ...). Return `false` and a message to refuse, for example no phone in jail. |
-| `Open.IsDead(src)` | Whether the player counts as dead or downed. No phone then. Default: the ped's health, Qbox's death metadata (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. Change `OpenClient.IsDead` the same way. |
+| `Open.IsDead(src)` | Whether the player counts as dead or downed. No phone then. Default: the ped's health, the death metadata of Qbox and QBCore (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. Change `OpenClient.IsDead` the same way. |
 | `Open.NewNumber(src, player)` | The number a new phone gets, as digits, or `nil` to let the phone make one. `player` is di_core's player. See [Numbers](./replacing.md#numbers). |
 | `Open.GetAvatar(src, player)` | The picture of a player in Settings, as an address, or `nil` for the default face. For example a mugshot your character script stores. |
 | `Open.IsStaff(src)` | Whether the player is staff in the social apps. Default: the ace `di_phone.staff`, or di_core's admins. |
@@ -112,8 +112,8 @@ end
 
 | Hook | When it runs |
 |------|--------------|
-| `Open.BankFindCharacters(firstName, lastName)` | A transfer looks for the receiver. Returns every character with that name, online or not, as `{ identifier, firstName, lastName }`. Default: Qbox's `players` and ESX's `users` table. Standalone: `{}` (only online players). |
-| `Open.BankCreditOffline(identifier, amount)` | Puts money on the account of a character who is offline. Return exactly `true` when it is there; anything else gives the sender the money back. Default: the bank value of Qbox's `players.money` or ESX's `users.accounts`. |
+| `Open.BankFindCharacters(firstName, lastName)` | A transfer looks for the receiver. Returns every character with that name, online or not, as `{ identifier, firstName, lastName }`. Default: the `players` table of Qbox and QBCore and ESX's `users` table. Standalone: `{}` (only online players). |
+| `Open.BankCreditOffline(identifier, amount)` | Puts money on the account of a character who is offline. Return exactly `true` when it is there; anything else gives the sender the money back. Default: the bank value of `players.money` (Qbox and QBCore) or ESX's `users.accounts`. |
 | `Open.BankOtherHistory(identifier, limit)` | Lines of another bank script, shown next to the phone's own. Default: di_banking's history while it runs. |
 
 ### Camera
@@ -148,8 +148,8 @@ end
 
 | Hook | When it runs |
 |------|--------------|
-| `Open.FactionMembers(kind, name, limit)` | Every member of a job or gang, online or not, as `{ identifier, name, grade }`. Default: Qbox's `players` table (the main job of a character) and ESX's `users` table. |
-| `Open.FactionSetGrade(kind, name, identifier, grade)` | Gives an offline member another grade. Return exactly `true` when saved. Default: qbx_core's `SetJob` / `SetGang` on Qbox, the `users` table on ESX, refused on standalone. |
+| `Open.FactionMembers(kind, name, limit)` | Every member of a job or gang, online or not, as `{ identifier, name, grade }`. Default: the `players` table of Qbox and QBCore (the main job of a character) and ESX's `users` table. |
+| `Open.FactionSetGrade(kind, name, identifier, grade)` | Gives an offline member another grade. Return exactly `true` when saved. Default: qbx_core's `SetJob` / `SetGang` on Qbox, the `job` / `gang` column of the `players` table on QBCore (built as qb-core builds it; a grade QBCore does not know is refused), the `users` table on ESX, refused on standalone. On QBCore and ESX only while the member still has that job or gang. |
 | `Open.FactionDismiss(kind, name, identifier)` | Removes an offline member. Return exactly `true` when saved. Default: as above, to `Config.Faction.dismissJob` (or `dismissGang`). |
 | `Open.OnFactionPayday(kind, name, identifier, payday, src)` | A manager set a payday. `payday` is a whole number, or `nil` for the pay of the rank. Hand it to your salary script here, or let that script ask `GetFactionPayday`. |
 
@@ -176,8 +176,8 @@ TriggerEvent('di_lifeinvader:server:changed')
 
 | Hook | When it runs |
 |------|--------------|
-| `Open.OverviewVehicles(src, identifier, limit)` | The vehicles of a player. Default: di_garage, else Qbox's `player_vehicles` or ESX's `owned_vehicles`. |
-| `Open.OverviewHouses(src, identifier, limit)` | The houses of a player. Default: qbx_properties or esx_property. |
+| `Open.OverviewVehicles(src, identifier, limit)` | The vehicles of a player. Default: di_garage, else the `player_vehicles` table of Qbox and QBCore or ESX's `owned_vehicles`. |
+| `Open.OverviewHouses(src, identifier, limit)` | The houses of a player. Default: qbx_properties, qb-houses or esx_property. |
 | `Open.OverviewWarehouses(src, identifier, limit)` | The warehouses of a player. Default: none. |
 | `Open.OverviewLocate(src, kind, entry, identifier)` | Where an entry is, for the waypoint. Return `{ x, y, z }`, or `false` and a text. |
 | `Open.OverviewKeyHolders(src, kind, entry, identifier)` | Who holds a key: a list of identifiers, or of `{ identifier, name }`. |
@@ -304,7 +304,7 @@ Keep the part for `'items'` when you change the hook, or the Items icon does not
 exports.di_phone:GetPhoneNumber(source)
 
 -- The number of a character, online or not, as shown ("555-0142"), or nil when they never had
--- a phone. identifier = the citizenid on Qbox, the ESX identifier. Reads the database: call it
+-- a phone. identifier = the citizenid on Qbox and QBCore, the ESX identifier. Reads the database: call it
 -- from a thread.
 exports.di_phone:GetPhoneNumberByIdentifier('ABC12345')
 

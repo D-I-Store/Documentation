@@ -31,8 +31,8 @@ Prop Placer (`di_propplacer`) lets you map live in the game and lets players dec
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql). Prop Placer keeps everything in tables of its own, created on the first start.
 - `di_propplacer_maps`, the second resource in the download. It streams the exported `.ymap` files.
 

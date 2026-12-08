@@ -40,7 +40,7 @@ Der Zapfsäulen-Bildschirm nimmt seine Texte aus derselben Datei.
 | `Open.OnRefuel(src, data)` | Nach einem Tankvorgang, für deine Logs. `data` enthält `fuel`, `litres`, `price`, `method`, `netId` und `plate`: die getankten Liter und den bezahlten Preis nach einer Erstattung. |
 | `Open.OnOwed(data)` | Geld, das einem Spieler zusteht und nicht von selbst zurückgegeben wurde (siehe [Erstattungen](./configuration.md#erstattungen)), zum Beispiel für einen Discord-Webhook. `data` enthält `identifier`, `src`, `method`, `amount`, `fuel`, `litres`, `plate` und `reason`. |
 
-Beispiel: Auf Qbox betankt nur der Besitzer ein Auto.
+Beispiel: Auf Qbox oder QBCore betankt nur der Besitzer ein Auto.
 
 ```lua
 function Open.CanRefuel(src, vehicle, netId)

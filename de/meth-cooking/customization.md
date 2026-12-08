@@ -74,7 +74,7 @@ Die Hooks, die Exports und die Events bekommen ein Labor als Tabelle:
 | `lab.plate`, `lab.model` | Fahrzeuge: das Kennzeichen und der Modellname aus `Config.Lab.models`. |
 | `lab.id` | Feste Labore: die ID aus der Config. |
 | `lab.label` | Der Titel seines Bildschirms. |
-| `lab.owner` | Der Identifier des Spielers, der das Set eingebaut hat (citizenid auf Qbox, der ESX-Identifier). `nil` bei einem festen Labor. |
+| `lab.owner` | Der Identifier des Spielers, der das Set eingebaut hat (citizenid auf Qbox und QBCore, der ESX-Identifier). `nil` bei einem festen Labor. |
 | `lab.coords` | `{ x, y, z }`, wo es gerade steht. `nil` bei einem Fahrzeug, das nicht auf der Karte ist. |
 | `lab.cooking` | `true`, solange darin gekocht wird. |
 

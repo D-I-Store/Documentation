@@ -118,6 +118,27 @@ orange       = { name = 'orange', label = 'Orange', weight = 150, type = 'item',
 orange_juice = { name = 'orange_juice', label = 'Orange juice', weight = 400, type = 'item', image = 'orange_juice.png', unique = false, useable = false, shouldClose = false, description = 'Pressed from oranges' },
 ```
 
+## QBCore
+
+QBCore keeps its items in `qb-core/shared/items.lua`. It ships `iron` and `steel` already: keep those. Add the other ten to the table `QBCore.Shared.Items`:
+
+```lua
+axe          = { name = 'axe', label = 'Axe', weight = 2500, type = 'item', image = 'axe.png', unique = true, useable = false, shouldClose = false, description = 'For chopping wood' },
+pickaxe      = { name = 'pickaxe', label = 'Pickaxe', weight = 3000, type = 'item', image = 'pickaxe.png', unique = true, useable = false, shouldClose = false, description = 'For mining stone and ore' },
+log          = { name = 'log', label = 'Log', weight = 2000, type = 'item', image = 'log.png', unique = false, useable = false, shouldClose = false, description = 'A log of wood' },
+stone        = { name = 'stone', label = 'Stone', weight = 1500, type = 'item', image = 'stone.png', unique = false, useable = false, shouldClose = false, description = 'A block of stone' },
+iron_ore     = { name = 'iron_ore', label = 'Iron ore', weight = 1500, type = 'item', image = 'iron_ore.png', unique = false, useable = false, shouldClose = false, description = 'Ore to smelt into iron' },
+sulfur_ore   = { name = 'sulfur_ore', label = 'Sulfur ore', weight = 1000, type = 'item', image = 'sulfur_ore.png', unique = false, useable = false, shouldClose = false, description = 'Ore to refine into sulfur' },
+charcoal     = { name = 'charcoal', label = 'Charcoal', weight = 300, type = 'item', image = 'charcoal.png', unique = false, useable = false, shouldClose = false, description = 'Burnt from logs' },
+sulfur       = { name = 'sulfur', label = 'Sulfur', weight = 500, type = 'item', image = 'sulfur.png', unique = false, useable = false, shouldClose = false, description = 'Refined sulfur' },
+orange       = { name = 'orange', label = 'Orange', weight = 150, type = 'item', image = 'orange.png', unique = false, useable = false, shouldClose = false, description = 'Fresh from the tree' },
+orange_juice = { name = 'orange_juice', label = 'Orange juice', weight = 400, type = 'item', image = 'orange_juice.png', unique = false, useable = false, shouldClose = false, description = 'Pressed from oranges' },
+```
+
+Put the pictures into `qb-inventory/html/images/`, named as in `image` (`log.png`). Farming's screens show them from there too. Restart the server afterwards: QBCore reads its items at the start.
+
+QBCore with ox_inventory uses the ox_inventory entries above instead.
+
 ## ESX
 
 The ESX default inventory keeps its items in the database. Its weights are small whole numbers (a player carries 24 by default):
@@ -148,6 +169,6 @@ Add the twelve items the way your inventory documents it, without a use action.
 
 ## Marked money
 
-A buyer who should pay in black money uses `pay = 'black'` in `routes.lua`. That is di_core's black money account: the `black_money` item on Qbox, the black money account on ESX. No extra item is needed for it.
+A buyer who should pay in black money uses `pay = 'black'` in `routes.lua`. That is di_core's black money account: the `black_money` item on Qbox, marked bills on QBCore (the `markedbills` item, every bag carries its worth), the black money account on ESX. No extra item is needed for it.
 
-A buyer can also pay with any other item (`pay = { item = 'marked_bills' }`), one item per unit of money. That item must exist in your inventory.
+A buyer can also pay with any other item (`pay = { item = 'marked_bills' }`), one item per unit of money. That item must exist in your inventory. Do not use QBCore's `markedbills` that way: the buyer would hand out one bag per dollar, and none of them would carry a worth. On QBCore, pay black money with `pay = 'black'`.

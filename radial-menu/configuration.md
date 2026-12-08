@@ -100,7 +100,7 @@ Config.Clothing = {
 | `animations` | `true` plays a short animation while the player changes, on foot. |
 | `male`, `female` | The values that mean "nothing" on the two freemode models: a bare top, undershirt and arms, bare legs, bare feet. These are the game's own values. Change them only for a clothing pack that uses others. |
 
-The clothing items work on the two freemode models, the player models of Qbox, ESX and most servers. On any other ped the **Clothing** menu does not show. What the player takes off is remembered, and the menu puts exactly that back on, with its colour. If the player dresses some other way in between (a clothing shop, an outfit), the menu forgets what it kept.
+The clothing items work on the two freemode models, the player models of Qbox, QBCore, ESX and most servers. On any other ped the **Clothing** menu does not show. What the player takes off is remembered, and the menu puts exactly that back on, with its colour. If the player dresses some other way in between (a clothing shop, an outfit), the menu forgets what it kept.
 
 ## While the menu is open
 

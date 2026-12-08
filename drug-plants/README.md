@@ -22,10 +22,10 @@ Drug Plants (`di_drugplants`) lets your players grow plants anywhere on the map.
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql).
-- An inventory di_core supports: ox_inventory, qs-inventory or the ESX default inventory.
+- An inventory di_core supports: ox_inventory, qs-inventory, qb-inventory (QBCore) or the ESX default inventory.
 
 ## Installation
 
@@ -64,6 +64,6 @@ For testing, set `growTime` of a strain to `2` in `config.lua`.
 
 ## Pages
 
-- [Items](./items.md): the items the script uses, ready for ox_inventory, qs-inventory and ESX.
+- [Items](./items.md): the items the script uses, ready for ox_inventory, qs-inventory, QBCore and ESX.
 - [Configuration](./configuration.md): strains and your own plant models, planting rules, growing, the plant, police, packing and buyers.
 - [Customization](./customization.md): languages, hooks, exports and the plant card.

@@ -34,7 +34,7 @@ Two more items exist only with certain settings:
 | Item | Label | When |
 |------|-------|------|
 | `meth_tray`, `meth_bag` | Crystal Tray, Crystal Bag | With `Config.Purity.metadata = true` (ox_inventory): one tray item and one bag item carry the purity, and the six graded items above are not needed. See [Purity on the item](#purity-on-the-item). |
-| `marked_bills` | Marked Bills | Only when the buyers pay with an item (`Config.Buyers.item`). |
+| `marked_bills` | Marked Bills | Only when the buyers pay with an item (`Config.Buyers.item`). Not on QBCore, see [QBCore](#qbcore). |
 
 About 15 seconds after the start, the server console names every item the config uses that your inventory does not know.
 
@@ -198,6 +198,31 @@ meth_bag_low = { name = 'meth_bag_low', label = 'Crystal Bag (low grade)', weigh
 meth_bag_mid = { name = 'meth_bag_mid', label = 'Crystal Bag (mid grade)', weight = 100, type = 'item', image = 'meth_bag_mid.png', unique = false, useable = false, shouldClose = true, description = 'Packed and ready to sell.' },
 meth_bag_high = { name = 'meth_bag_high', label = 'Crystal Bag (high grade)', weight = 100, type = 'item', image = 'meth_bag_high.png', unique = false, useable = false, shouldClose = true, description = 'Packed and ready to sell.' },
 ```
+
+## QBCore
+
+QBCore ships none of these items. Add them to the table `QBCore.Shared.Items` in `qb-core/shared/items.lua`:
+
+```lua
+lab_kit = { name = 'lab_kit', label = 'Lab Kit', weight = 8000, type = 'item', image = 'lab_kit.png', unique = true, useable = true, shouldClose = true, description = 'Burner, glassware and hoses. Fits into the back of a camper.' },
+lab_base = { name = 'lab_base', label = 'Ashroot Base', weight = 500, type = 'item', image = 'lab_base.png', unique = false, useable = false, shouldClose = true, description = 'A grey powder. The start of every batch.' },
+lab_solvent = { name = 'lab_solvent', label = 'Greywater Solvent', weight = 800, type = 'item', image = 'lab_solvent.png', unique = false, useable = false, shouldClose = true, description = 'A canister of cloudy liquid.' },
+lab_reagent = { name = 'lab_reagent', label = 'Ember Reagent', weight = 300, type = 'item', image = 'lab_reagent.png', unique = false, useable = false, shouldClose = true, description = 'Glows faintly. Keep it away from heat until it is time.' },
+lab_salt = { name = 'lab_salt', label = 'Tarn Salt', weight = 300, type = 'item', image = 'lab_salt.png', unique = false, useable = false, shouldClose = true, description = 'Makes the crystals form.' },
+lab_gas = { name = 'lab_gas', label = 'Gas Bottle', weight = 2000, type = 'item', image = 'lab_gas.png', unique = false, useable = false, shouldClose = true, description = 'Enough gas for one batch.' },
+gas_mask = { name = 'gas_mask', label = 'Gas Mask', weight = 600, type = 'item', image = 'gas_mask.png', unique = true, useable = false, shouldClose = true, description = 'Keeps the fumes of a lab out.' },
+meth_tray_low = { name = 'meth_tray_low', label = 'Crystal Tray (low grade)', weight = 1000, type = 'item', image = 'meth_tray_low.png', unique = false, useable = true, shouldClose = true, description = 'A cloudy batch. Break it up and pack it.' },
+meth_tray_mid = { name = 'meth_tray_mid', label = 'Crystal Tray (mid grade)', weight = 1000, type = 'item', image = 'meth_tray_mid.png', unique = false, useable = true, shouldClose = true, description = 'A decent batch. Break it up and pack it.' },
+meth_tray_high = { name = 'meth_tray_high', label = 'Crystal Tray (high grade)', weight = 1000, type = 'item', image = 'meth_tray_high.png', unique = false, useable = true, shouldClose = true, description = 'A clear batch. Break it up and pack it.' },
+plastic_bag = { name = 'plastic_bag', label = 'Plastic Bag', weight = 5, type = 'item', image = 'plastic_bag.png', unique = false, useable = false, shouldClose = true, description = 'An empty bag.' },
+meth_bag_low = { name = 'meth_bag_low', label = 'Crystal Bag (low grade)', weight = 100, type = 'item', image = 'meth_bag_low.png', unique = false, useable = false, shouldClose = true, description = 'Packed and ready to sell.' },
+meth_bag_mid = { name = 'meth_bag_mid', label = 'Crystal Bag (mid grade)', weight = 100, type = 'item', image = 'meth_bag_mid.png', unique = false, useable = false, shouldClose = true, description = 'Packed and ready to sell.' },
+meth_bag_high = { name = 'meth_bag_high', label = 'Crystal Bag (high grade)', weight = 100, type = 'item', image = 'meth_bag_high.png', unique = false, useable = false, shouldClose = true, description = 'Packed and ready to sell.' },
+```
+
+Put the pictures into `qb-inventory/html/images/`, named as in `image` (`lab_kit.png`). Restart the server afterwards: QBCore reads its items at the start. QBCore with ox_inventory uses the ox_inventory entries above instead.
+
+Buyers who pay in black money on QBCore: keep `Config.Buyers.item = false` and set `account = 'black'`. di_core pays that account in QBCore's marked bills (`markedbills`). Do not set `item = 'markedbills'`: the buyer would hand out one bag per dollar, and none of them would carry a worth.
 
 ## ESX default inventory
 

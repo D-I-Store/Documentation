@@ -37,7 +37,7 @@ Ein Text, den du weglässt, erscheint auf Englisch. Der Bildschirm nimmt seine T
 |------|---------------|
 | `Open.HasPhone(src)` | Ob der Spieler ein Handy hat. Standard: `Config.Open.item` im Inventar, oder immer, wenn es `false` ist. Ändere ihn für Handys als Items mit Metadaten oder für ein Handy, das man wegnehmen kann. |
 | `Open.CanUse(src, name)` | Vor jeder Anfrage des Handys, nach jeder eingebauten Prüfung. `name` ist die Anfrage (`'messages:send'`, `'bank:transfer'`, `'call:start'`, ...). Gib `false` und eine Meldung zurück, um abzulehnen, zum Beispiel kein Handy im Gefängnis. |
-| `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Dann gibt es kein Handy. Standard: die Gesundheit des Peds, die Todes-Metadaten von Qbox (`isdead`, `inlaststand`) und die State Bags `isDead` / `dead`. Ändere `OpenClient.IsDead` genauso. |
+| `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Dann gibt es kein Handy. Standard: die Gesundheit des Peds, die Todes-Metadaten von Qbox und QBCore (`isdead`, `inlaststand`) und die State Bags `isDead` / `dead`. Ändere `OpenClient.IsDead` genauso. |
 | `Open.NewNumber(src, player)` | Die Nummer, die ein neues Handy bekommt, als Ziffern, oder `nil`, damit das Handy eine bildet. `player` ist der Spieler von di_core. Siehe [Nummern](./replacing.md#nummern). |
 | `Open.GetAvatar(src, player)` | Das Bild eines Spielers in den Einstellungen, als Adresse, oder `nil` für das Standardgesicht. Zum Beispiel ein Polizeifoto, das dein Charakter-Script speichert. |
 | `Open.IsStaff(src)` | Ob der Spieler in den sozialen Apps zum Team gehört. Standard: das Ace `di_phone.staff` oder die Admins von di_core. |
@@ -112,8 +112,8 @@ end
 
 | Hook | Wann er läuft |
 |------|---------------|
-| `Open.BankFindCharacters(firstName, lastName)` | Eine Überweisung sucht den Empfänger. Gibt jeden Charakter mit diesem Namen zurück, online oder nicht, als `{ identifier, firstName, lastName }`. Standard: die Tabelle `players` von Qbox und `users` von ESX. Standalone: `{}` (nur Spieler, die online sind). |
-| `Open.BankCreditOffline(identifier, amount)` | Bucht Geld auf das Konto eines Charakters, der offline ist. Gib genau `true` zurück, wenn es angekommen ist. Alles andere gibt dem Absender das Geld zurück. Standard: der Bankwert in `players.money` von Qbox oder `users.accounts` von ESX. |
+| `Open.BankFindCharacters(firstName, lastName)` | Eine Überweisung sucht den Empfänger. Gibt jeden Charakter mit diesem Namen zurück, online oder nicht, als `{ identifier, firstName, lastName }`. Standard: die Tabelle `players` von Qbox und QBCore und `users` von ESX. Standalone: `{}` (nur Spieler, die online sind). |
+| `Open.BankCreditOffline(identifier, amount)` | Bucht Geld auf das Konto eines Charakters, der offline ist. Gib genau `true` zurück, wenn es angekommen ist. Alles andere gibt dem Absender das Geld zurück. Standard: der Bankwert in `players.money` (Qbox und QBCore) oder `users.accounts` von ESX. |
 | `Open.BankOtherHistory(identifier, limit)` | Zeilen eines anderen Bank-Scripts, angezeigt neben den eigenen des Handys. Standard: der Verlauf von di_banking, solange es läuft. |
 
 ### Kamera
@@ -148,8 +148,8 @@ end
 
 | Hook | Wann er läuft |
 |------|---------------|
-| `Open.FactionMembers(kind, name, limit)` | Jedes Mitglied eines Jobs oder einer Gang, online oder nicht, als `{ identifier, name, grade }`. Standard: die Tabelle `players` von Qbox (der Hauptjob eines Charakters) und `users` von ESX. |
-| `Open.FactionSetGrade(kind, name, identifier, grade)` | Gibt einem Mitglied, das offline ist, einen anderen Rang. Gib genau `true` zurück, wenn es gespeichert ist. Standard: `SetJob` / `SetGang` von qbx_core auf Qbox, die Tabelle `users` auf ESX, auf Standalone abgelehnt. |
+| `Open.FactionMembers(kind, name, limit)` | Jedes Mitglied eines Jobs oder einer Gang, online oder nicht, als `{ identifier, name, grade }`. Standard: die Tabelle `players` von Qbox und QBCore (der Hauptjob eines Charakters) und `users` von ESX. |
+| `Open.FactionSetGrade(kind, name, identifier, grade)` | Gibt einem Mitglied, das offline ist, einen anderen Rang. Gib genau `true` zurück, wenn es gespeichert ist. Standard: `SetJob` / `SetGang` von qbx_core auf Qbox, die Spalte `job` / `gang` der Tabelle `players` auf QBCore (so gebaut, wie qb-core sie baut; einen Rang, den QBCore nicht kennt, lehnt es ab), die Tabelle `users` auf ESX, auf Standalone abgelehnt. Auf QBCore und ESX nur, solange das Mitglied den Job oder die Gang noch hat. |
 | `Open.FactionDismiss(kind, name, identifier)` | Entfernt ein Mitglied, das offline ist. Gib genau `true` zurück, wenn es gespeichert ist. Standard: wie oben, auf `Config.Faction.dismissJob` (oder `dismissGang`). |
 | `Open.OnFactionPayday(kind, name, identifier, payday, src)` | Ein Verwalter hat ein Gehalt gesetzt. `payday` ist eine ganze Zahl, oder `nil` für das Gehalt des Rangs. Gib es hier an dein Gehalts-Script weiter, oder lass das Script `GetFactionPayday` fragen. |
 
@@ -176,8 +176,8 @@ TriggerEvent('di_lifeinvader:server:changed')
 
 | Hook | Wann er läuft |
 |------|---------------|
-| `Open.OverviewVehicles(src, identifier, limit)` | Die Fahrzeuge eines Spielers. Standard: di_garage, sonst `player_vehicles` von Qbox oder `owned_vehicles` von ESX. |
-| `Open.OverviewHouses(src, identifier, limit)` | Die Häuser eines Spielers. Standard: qbx_properties oder esx_property. |
+| `Open.OverviewVehicles(src, identifier, limit)` | Die Fahrzeuge eines Spielers. Standard: di_garage, sonst `player_vehicles` von Qbox und QBCore oder `owned_vehicles` von ESX. |
+| `Open.OverviewHouses(src, identifier, limit)` | Die Häuser eines Spielers. Standard: qbx_properties, qb-houses oder esx_property. |
 | `Open.OverviewWarehouses(src, identifier, limit)` | Die Lagerhallen eines Spielers. Standard: keine. |
 | `Open.OverviewLocate(src, kind, entry, identifier)` | Wo ein Eintrag ist, für den Wegpunkt. Gib `{ x, y, z }` zurück, oder `false` und einen Text. |
 | `Open.OverviewKeyHolders(src, kind, entry, identifier)` | Wer einen Schlüssel hat: eine Liste von Identifiern oder von `{ identifier, name }`. |
@@ -304,7 +304,7 @@ Behalte den Teil für `'items'`, wenn du den Hook änderst, sonst macht das Item
 exports.di_phone:GetPhoneNumber(source)
 
 -- Die Nummer eines Charakters, online oder nicht, so wie sie angezeigt wird ("555-0142"), oder nil,
--- wenn er nie ein Handy hatte. identifier = die citizenid auf Qbox, der ESX-Identifier. Liest die
+-- wenn er nie ein Handy hatte. identifier = die citizenid auf Qbox und QBCore, der ESX-Identifier. Liest die
 -- Datenbank: Rufe es aus einem Thread auf.
 exports.di_phone:GetPhoneNumberByIdentifier('ABC12345')
 

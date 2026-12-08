@@ -48,7 +48,7 @@ Config.Distance = {
 
 ## Bilder
 
-`Config.ImagePath = 'auto'` zeigt die Bilder deines Inventars: `nui://ox_inventory/web/images/<item>.png` oder `nui://qs-inventory/html/images/<item>.png`. Läuft keines von beiden, nutzt es den Ordner `images/` von di_crafting: Lege deine Bilder dort als `<item>.png` ab (`lockpick.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_inventory/html/images/%s.png'`. Ein Item ohne Bild zeigt ein Kisten-Symbol.
+`Config.ImagePath = 'auto'` zeigt die Bilder deines Inventars: `nui://ox_inventory/web/images/<item>.png`, `nui://qs-inventory/html/images/<item>.png` oder, mit qb-inventory, die Datei aus dem Feld `image` des Items in den Shared Items von qb-core (in `nui://qb-inventory/html/images/`). Läuft keines davon, nutzt es den Ordner `images/` von di_crafting: Lege deine Bilder dort als `<item>.png` ab (`lockpick.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_inventory/html/images/%s.png'`. Ein Item ohne Bild zeigt ein Kisten-Symbol.
 
 ## Aufträge
 
@@ -96,11 +96,11 @@ Config.Vehicles = {
 
 Die Lieferung in einen Kofferraum braucht ein Inventar mit Kofferräumen, die andere Scripts füllen können: ox_inventory. Mit jedem anderen Inventar werden keine Fahrzeuge angeboten (siehe `Open.TrunkSupported` in [Anpassung](./customization.md#server-hooks)).
 
-Ist die Lieferung an, zeigt der Bildschirm eine Kachel für jedes eigene Fahrzeug, das gespawnt ist und im `radius` der Werkbank steht: den Namen des Fahrzeugs, sein Kennzeichen und, auf Qbox und mit di_garage, seine Nummer (`# 519`). Der Spieler wählt eines vor dem Start. Beim Abholen kommt das Produkt in seinen Kofferraum. Ist das Fahrzeug weggefahren oder sein Kofferraum voll, wird das Abholen abgelehnt und **Ins Inventar holen** angeboten.
+Ist die Lieferung an, zeigt der Bildschirm eine Kachel für jedes eigene Fahrzeug, das gespawnt ist und im `radius` der Werkbank steht: den Namen des Fahrzeugs, sein Kennzeichen und, auf Qbox, QBCore und mit di_garage, seine Nummer (`# 519`). Der Spieler wählt eines vor dem Start. Beim Abholen kommt das Produkt in seinen Kofferraum. Ist das Fahrzeug weggefahren oder sein Kofferraum voll, wird das Abholen abgelehnt und **Ins Inventar holen** angeboten.
 
 Ein Kofferraum hat 3 Sekunden für eine Antwort. Antwortet er zu spät, sieht der Spieler `Keine Antwort vom Server.` Der Auftrag wartet dann an seiner Werkbank, bis die Antwort kommt: Er zählt weiter zu `Config.Orders.max`, und Abholen oder Abbrechen wird mit `Deine letzte Lieferung ist noch unterwegs. Versuch es gleich noch einmal.` abgelehnt. Hat der Kofferraum geantwortet, ist das Produkt im Kofferraum, oder der Auftrag ist zurück an der Werkbank und lässt sich wieder abholen.
 
-Welche Fahrzeuge als eigene zählen, entscheidet `Open.OwnedVehicles` (`server/open.lua`): `player_vehicles` von Qbox, `owned_vehicles` von ESX und auf Standalone die Tabelle von di_garage, solange di_garage läuft.
+Welche Fahrzeuge als eigene zählen, entscheidet `Open.OwnedVehicles` (`server/open.lua`): `player_vehicles` von Qbox und QBCore, `owned_vehicles` von ESX und auf Standalone die Tabelle von di_garage, solange di_garage läuft.
 
 ## Sicherheit
 
@@ -152,7 +152,7 @@ Config.Stations = {
 | `blip` | keiner | `{ sprite = 446, color = 5, scale = 0.7, label = nil }`, eine Markierung auf der Karte. Ohne `label` zeigt der Blip den Locale-Text `msg_blip` ("Werkbank"). `false` oder kein `blip`: keiner. |
 | `recipes` | (Pflicht) | Die IDs aus `Config.Recipes`, die es hier gibt, in dieser Reihenfolge. |
 | `jobs` | keine | Nur für diese Jobs, siehe [Jobs und Gangs](#jobs-und-gangs). |
-| `gangs` | keine | Nur für diese Gangs (Qbox). |
+| `gangs` | keine | Nur für diese Gangs (Qbox, QBCore). |
 | `item` | keins | Ein Item, das der Spieler tragen muss, um die Werkbank zu benutzen: ein Schlüssel, eine Karte. Es wird nicht verbraucht. |
 
 Ein Spieler außerhalb der Jobs und Gangs einer Werkbank sieht weder ihren Blip noch ihren Prop noch ihren Hinweis. Eine Werkbank mit `item` bleibt sichtbar: Der Spieler ohne das Item bekommt beim Öffnen `Das darfst du nicht benutzen.`
@@ -224,7 +224,7 @@ Ein laufender Auftrag behält, womit er gestartet wurde. Entfernst du ein Rezept
 jobs = 'mechanic'                    -- ein Job, jeder Rang
 jobs = { 'mechanic', 'police' }      -- einer davon, jeder Rang
 jobs = { mechanic = 2 }              -- Name = niedrigster Rang
-gangs = { ballas = 2, vagos = 0 }    -- dasselbe für Gangs (Qbox)
+gangs = { ballas = 2, vagos = 0 }    -- dasselbe für Gangs (Qbox, QBCore)
 ```
 
 Ohne `jobs` und `gangs` darf jeder sie benutzen. Mit beiden reicht eines davon. Der Zugang folgt einem Wechsel von Job oder Gang sofort: Die Werkbank erscheint oder verschwindet, und ein offener Bildschirm einer Werkbank, die der Spieler nicht mehr benutzen darf, schließt sich.

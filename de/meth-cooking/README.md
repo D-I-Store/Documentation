@@ -26,10 +26,10 @@ Die Zutaten und das Produkt sind erfundene Items eines Spiels. Das Rezept ist ei
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - [oxmysql](https://github.com/overextended/oxmysql).
-- Ein Inventar, das di_core unterstützt: ox_inventory, qs-inventory oder das ESX-Standardinventar. Auch ein Standalone-Server braucht eines davon.
+- Ein Inventar, das di_core unterstützt: ox_inventory, qs-inventory, qb-inventory (QBCore) oder das ESX-Standardinventar. Auch ein Standalone-Server braucht eines davon.
 - OneSync, das bei aktuellen Servern der Standard ist: Der Server liest Positionen, Kennzeichen und den Motorzustand selbst.
 
 ## Installation
@@ -82,6 +82,6 @@ Mit den Standardwerten dauert eine Charge viereinhalb Minuten. Zum Testen kürzt
 
 ## Seiten
 
-- [Items](./items.md): die Items, die das Script nutzt, fertig für ox_inventory, qs-inventory und ESX, und woher die Zutaten kommen können.
+- [Items](./items.md): die Items, die das Script nutzt, fertig für ox_inventory, qs-inventory, QBCore und ESX, und woher die Zutaten kommen können.
 - [Konfiguration](./configuration.md): das Labor, Rezepte, wie die Anzeigen funktionieren, Reinheit und Gefahr, Ereignisse, Qualm und Dämpfe, Verpacken und Abnehmer.
 - [Anpassung](./customization.md): Sprachen, Hooks, Exports, Events, der Kochbildschirm und was ein manipuliertes Spiel trotzdem könnte.

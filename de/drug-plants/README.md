@@ -22,10 +22,10 @@ Mit Drug Plants (`di_drugplants`) bauen deine Spieler überall auf der Karte Pfl
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - [oxmysql](https://github.com/overextended/oxmysql).
-- Ein Inventar, das di_core unterstützt: ox_inventory, qs-inventory oder das ESX-Standardinventar.
+- Ein Inventar, das di_core unterstützt: ox_inventory, qs-inventory, qb-inventory (QBCore) oder das ESX-Standardinventar.
 
 ## Installation
 
@@ -64,6 +64,6 @@ Zum Testen setzt du `growTime` einer Sorte in der `config.lua` auf `2`.
 
 ## Seiten
 
-- [Items](./items.md): die Items, die das Script nutzt, fertig für ox_inventory, qs-inventory und ESX.
+- [Items](./items.md): die Items, die das Script nutzt, fertig für ox_inventory, qs-inventory, QBCore und ESX.
 - [Konfiguration](./configuration.md): Sorten und eigene Pflanzenmodelle, Pflanzregeln, Wachstum, die Pflanze, Polizei, Verpacken und Abnehmer.
 - [Anpassung](./customization.md): Sprachen, Hooks, Exports und die Pflanzenkarte.

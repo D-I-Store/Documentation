@@ -45,7 +45,7 @@ Config.Compass = {
 | `pingEdge` | Ein Ping, der weiter als so viele Grad zur Seite liegt, wartet am näheren Rand des Kompasses. So ist seine Richtung immer sichtbar. |
 | `edgeAlpha` | Deckkraft eines Pings am Rand, `0` bis `255`. |
 | `hideWhen` | Wann der Kompass ausgeblendet wird. `true` = ausgeblendet. Siehe unten. |
-| `requiredItem` | Item, das der Spieler bei sich tragen muss, um den Kompass zu sehen, zum Beispiel `'compass'`. `nil` = immer. Pro Framework: `{ esx = 'compass', qbox = 'compass', default = 'compass' }`. Siehe unten. |
+| `requiredItem` | Item, das der Spieler bei sich tragen muss, um den Kompass zu sehen, zum Beispiel `'compass'`. `nil` = immer. Pro Framework: `{ esx = 'compass', qbox = 'compass', qbcore = 'compass', default = 'compass' }`. Siehe unten. |
 | `toggleCommand` | Befehl, mit dem Spieler ihren eigenen Kompass aus- und einblenden. Die Wahl wird auf ihrem PC gespeichert. `false` = kein Befehl. |
 
 Der Kompass erscheint nie über dem Pausenmenü des Spiels und nur, solange der Charakter des Spielers geladen ist.
@@ -67,7 +67,7 @@ Der Kompass erscheint nie über dem Pausenmenü des Spiels und nur, solange der 
 In einer Tabelle pro Framework nutzt ein Framework, das nicht aufgeführt ist (zum Beispiel Standalone), den Schlüssel `default`. Ohne `default` brauchen Spieler auf diesem Framework kein Item.
 
 ```lua
-requiredItem = { esx = 'compass', qbox = 'compass', default = 'compass' },
+requiredItem = { esx = 'compass', qbox = 'compass', qbcore = 'compass', default = 'compass' },
 ```
 
 Die Item-Prüfung braucht ein Inventar, das di_core unterstützt. Ohne Inventar erscheint der Kompass ohne das Item, und die F8-Konsole gibt eine Warnung aus.

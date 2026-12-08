@@ -37,7 +37,7 @@ Ein Text, den du weglässt, erscheint auf Englisch. Der Bildschirm nimmt seine T
 |------|---------------|
 | `Open.HasTablet(src)` | Ob der Spieler ein Tablet hat. Bei jeder Anfrage gefragt. Standard: `Config.Open.item` im Inventar, oder immer, wenn es `false` ist. |
 | `Open.CanUse(src, name)` | Vor jeder Anfrage, nach jeder eingebauten Prüfung (Abteilung, Dienst, Rang, Item). `name` ist die Anfrage (`'persons.search'`, `'persons.charges'`, `'vehicles.status'`, ...) oder `'open'`. Gib `false` zurück, um abzulehnen. Ein zweiter Wert darf einen Sprachschlüssel nennen, der mit `msg_` beginnt, sonst liest der Beamte "Du kannst das Tablet gerade nicht benutzen." |
-| `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Dann kein Tablet. Standard: die Gesundheit des Peds, die Tod-Metadaten von Qbox (`isdead`, `inlaststand`) und die State Bags `isDead` / `dead`. Ändere `OpenClient.IsDead` genauso. |
+| `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Dann kein Tablet. Standard: die Gesundheit des Peds, die Tod-Metadaten von Qbox und QBCore (`isdead`, `inlaststand`) und die State Bags `isDead` / `dead`. Ändere `OpenClient.IsDead` genauso. |
 | `Open.OnCharges(src, person, added, removed, file)` | Anklagepunkte wurden zur offenen Akte einer Person hinzugefügt oder daraus entfernt. Siehe [Strafen und Haft](#strafen-und-haft). |
 | `Open.OnStatus(src, subject, wanted, title, reason)` | Eine Person oder ein Fahrzeug wurde zur Fahndung ausgeschrieben oder die Fahndung aufgehoben. |
 | `Open.OnLicenseRemoved(src, person, keys)` | Einer Person wurden Lizenzen entzogen. |
@@ -160,7 +160,7 @@ end
   phone = '555-0142' }       -- '', wenn unbekannt
 ```
 
-Das Tablet räumt das selbst auf: Das Geschlecht wird männlich, weiblich oder divers, ein Geburtsdatum, das es lesen kann, wird `YYYY-MM-DD`. `identifier` ist der Charakter: die citizenid auf Qbox, der ESX-Identifier, die License auf Standalone.
+Das Tablet räumt das selbst auf: Das Geschlecht wird männlich, weiblich oder divers, ein Geburtsdatum, das es lesen kann, wird `YYYY-MM-DD`. `identifier` ist der Charakter: die citizenid auf Qbox und QBCore, der ESX-Identifier, die License auf Standalone.
 
 | Hook | Wann er läuft |
 |------|---------------|
@@ -169,7 +169,7 @@ Das Tablet räumt das selbst auf: Das Geschlecht wird männlich, weiblich oder d
 | `Open.PersonPhone(identifier, person)` | Die Telefonnummer auf einem Profil, `''` für keine. Standard: `GetPhoneNumberByIdentifier` von di_phone, solange di_phone läuft, sonst `person.phone`. |
 | `Open.DepartmentMembers(job, limit)` | Die Mitglieder eines Jobs, die offline sind, für die Mitarbeiter-App: eine Liste aus `{ identifier, name, grade }`. Mitglieder, die online sind, kommen ohnehin aus dem Framework, sie mit zurückzugeben schadet also nicht. |
 
-Standard: die Tabelle `players` von Qbox (`charinfo`, die Spalte `job`), die Tabelle `users` von ESX und auf Standalone die eigene Tabelle `di_tablet_people` des Tablets, die es füllt, wenn ein Spieler auf den Server kommt (sein FiveM-Name). Auf Standalone gibt `Open.DepartmentMembers` niemanden zurück.
+Standard: die Tabelle `players` von Qbox und QBCore (`charinfo`, die Spalte `job`), die Tabelle `users` von ESX und auf Standalone die eigene Tabelle `di_tablet_people` des Tablets, die es füllt, wenn ein Spieler auf den Server kommt (sein FiveM-Name). Auf Standalone gibt `Open.DepartmentMembers` niemanden zurück.
 
 > [!NOTE]
 > Auf einem Qbox-Server mit mehreren Jobs pro Charakter findet `Open.DepartmentMembers` nur die Charaktere, die den Job als Hauptjob haben. Um jeden Inhaber zu listen, lies dort die Tabelle `player_groups` von qbx_core.
@@ -193,7 +193,7 @@ Standard: die Tabelle `players` von Qbox (`charinfo`, die Spalte `job`), die Tab
 | `Open.GetVehicles(plates)` | Die Fahrzeuge mit diesen Kennzeichen (Großbuchstaben, ohne Leerzeichen an den Enden). Kennzeichen ohne Fahrzeug mit Besitzer fehlen. |
 | `Open.PersonVehicles(identifier, limit)` | Die Fahrzeuge, die eine Person besitzt, höchstens `limit`. |
 
-Standard: `player_vehicles` von Qbox (Suche nach Kennzeichen und Modell, Namen aus der Fahrzeugliste von qbx_core), `owned_vehicles` von ESX (Suche nach Kennzeichen, Namen aus der Tabelle `vehicles` von esx_vehicleshop), auf Standalone `di_garage_vehicles` von di_garage, solange di_garage läuft, sonst keine Fahrzeuge. Kennzeichen, die das Tablet zur Fahndung ausgeschrieben hat, werden so oder so gefunden.
+Standard: die Tabelle `player_vehicles` von Qbox und QBCore (Suche nach Kennzeichen und Modell, Namen aus der Fahrzeugliste von qbx_core oder qb-core), `owned_vehicles` von ESX (Suche nach Kennzeichen, Namen aus der Tabelle `vehicles` von esx_vehicleshop), auf Standalone `di_garage_vehicles` von di_garage, solange di_garage läuft, sonst keine Fahrzeuge. Kennzeichen, die das Tablet zur Fahndung ausgeschrieben hat, werden so oder so gefunden.
 
 `paint` darf eine Farbnummer des Spiels, eine Tabelle `{ r, g, b }` oder ihr JSON-Text sein: Das Tablet macht daraus ein Farbwort.
 
@@ -263,7 +263,7 @@ Ein Fehler in einem Client-Hook wird in die Client-Konsole (F8) geschrieben, und
 ## Server-Exports
 
 ```lua
--- Ob ein Charakter zur Fahndung ausgeschrieben ist (citizenid auf Qbox, der ESX-Identifier).
+-- Ob ein Charakter zur Fahndung ausgeschrieben ist (citizenid auf Qbox und QBCore, der ESX-Identifier).
 exports.di_tablet:IsPersonWanted('ABC12345')
 
 -- Ob ein Fahrzeug zur Fahndung ausgeschrieben ist, nach Kennzeichen (Groß- und Kleinschreibung
@@ -288,7 +288,7 @@ exports.di_tablet:OpenTablet(source, { tab = 'persons', identifier = 'ABC12345' 
 
 -- Nur Standalone: gibt einem Charakter eine Lizenz in der eigenen Tabelle des Tablets
 -- (held = true) oder nimmt sie weg (held = false). key = ein Kachel-Schlüssel aus
--- Config.Licenses. Auf Qbox und ESX führt das Framework die Lizenzen: Vergib sie dort.
+-- Config.Licenses. Auf Qbox, QBCore und ESX führt das Framework die Lizenzen: Vergib sie dort.
 -- Gibt true zurück, wenn es gespeichert wurde.
 exports.di_tablet:SetLicense('license:1a2b3c...', 'car', true)
 ```
@@ -360,6 +360,8 @@ Wird ein Charakter gelöscht, entferne sein Profil, damit ein neuer Charakter mi
 ```
 
 Die Akten des Profils bleiben dann ohne Profil in `di_tablet_records` und `di_tablet_charges`, und kein Tablet zeigt sie mehr.
+
+**QBCore:** Auch hier bekommt jeder neue Charakter eine neue citizenid, es wird also nichts geerbt. qb-core löscht eine feste Liste von Tabellen über ihre Spalte `citizenid` (`playertables` in `qb-core/server/player.lua`) und findet die Profile des Tablets deshalb nicht. Um sie trotzdem zu löschen, führe die Abfragen aus dem ESX-Beispiel unten aus deinem Code zum Löschen von Charakteren aus, mit der citizenid des gelöschten Charakters.
 
 **ESX:** esx_multicharacter löscht nur Tabellen mit einer Spalte `identifier` oder `owner` und findet die Profile des Tablets deshalb nicht. Ein neuer Charakter im selben Slot würde sie erben. Führe das aus deinem Code zum Löschen von Charakteren aus, mit dem Identifier des gelöschten Charakters:
 

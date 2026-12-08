@@ -40,7 +40,7 @@ The pump screen gets its texts from the same file.
 | `Open.OnRefuel(src, data)` | After a fill, for your logs. `data` holds `fuel`, `litres`, `price`, `method`, `netId` and `plate`: the litres that went in and the price paid after any refund. |
 | `Open.OnOwed(data)` | Money a player is owed that was not given back on its own (see [Refunds](./configuration.md#refunds)), for example for a Discord webhook. `data` holds `identifier`, `src`, `method`, `amount`, `fuel`, `litres`, `plate` and `reason`. |
 
-Example: only the owner fills a car on Qbox.
+Example: only the owner fills a car on Qbox or QBCore.
 
 ```lua
 function Open.CanRefuel(src, vehicle, netId)

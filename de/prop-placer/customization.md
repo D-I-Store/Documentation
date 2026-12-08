@@ -40,7 +40,7 @@ Die Namen der Kategorien und ihrer Props stehen in der `categories.lua` (`label 
 | `Open.CanOpen(src, mode, zone)` | Bevor sich der Editor öffnet, nach den eingebauten Prüfungen (`Config.Staff.access`, oder eine Zone, in der der Spieler steht und die er einrichten darf). `mode` ist `'staff'` oder `'player'`. `zone` ist im Spielermodus der Schlüssel der Zone, sonst `nil`. | `false` lehnt ab. Ein zweiter Wert kann einen `msg_`-Schlüssel nennen, ohne ihn sieht der Spieler `msg_no_access`. | `true` |
 | `Open.CanPlace(src, prop, zone)` | Nur im Spielermodus, einmal für jedes neue Prop. Er läuft nach allen eingebauten Prüfungen (Rechte, Kategorien und Suche, Form der Zone, Reichweite, Grenzen) und vor jeder Bezahlung. `prop` ist `{ model, category, pos, rot, price }`. `model` ist bei einem reinen Licht `nil`, `category` bei einem gesuchten oder eingetippten Prop. `price` ist `{ money, account }`, `{ item }` oder `{ free = true }`. `zone` ist `{ key, label, origin, shape, bucket, owner, limits, count, counts, categories, search, prices, refund }`, wobei `owner` `true` ist, wenn `src` die Zone besitzt. | `false` lehnt ab, optional mit `msg_`-Schlüssel. | `true` |
 | `Open.CanUseDoor(src, door, allowed)` | Ein Spieler will eine eingebaute Tür ab- oder aufschließen, und wenn der Server entscheidet, wem er den Hinweis einer Tür zeigt. `door` ist `{ id, prop, model, pos, label, locked, zone }` (`zone` ist der Schlüssel der Zone oder `nil`). `allowed` ist die eingebaute Antwort. | Die endgültige Antwort, `true` oder `false`. Alles andere behält `allowed`. | `allowed` |
-| `Open.IsDead(src)` | Bei jeder Anfrage und jede Sekunde für Spieler mit offenem Editor. | `true` bei tot oder am Boden. Ein Fehler zählt als tot. | Gesundheit des Peds, die State Bags `isDead` und `dead`, die Qbox-Metadaten `isdead` und `inlaststand`. |
+| `Open.IsDead(src)` | Bei jeder Anfrage und jede Sekunde für Spieler mit offenem Editor. | `true` bei tot oder am Boden. Ein Fehler zählt als tot. | Gesundheit des Peds, die State Bags `isDead` und `dead`, die Metadaten `isdead` und `inlaststand` von Qbox und QBCore. |
 | `Open.TakePayment(src, price, reason)` | Ein Spieler setzt ein Prop, das etwas kostet. `price` ist `{ money, account }` oder `{ item }`. | Genau `true`, wenn bezahlt. | `DI.RemoveItem(src, item, 1)` oder `DI.RemoveMoney(src, account, money, reason)`. |
 | `Open.Refund(src, price, reason)` | Geld oder ein Item geht an einen Spieler zurück, der online ist: ein entferntes Prop, eine entfernte Zone, ein neuer Besitzer mit `'refund'`, eine Auszahlung beim Login. Gleicher `price` wie oben. | Genau `true`, wenn gegeben. Alles andere wird als `lost` geloggt. | `DI.AddItem(src, item, 1)` oder `DI.AddMoney(src, account, money, reason)`. |
 | `Open.Log(src, action, data)` | Etwas hat sich geändert. Siehe unten. | Wird ignoriert. | Konsole und Webhook, siehe unten. |
@@ -97,7 +97,7 @@ Trag das in die `server.cfg` ein, nie in die `config.lua`: Die `config.lua` erre
 | Hook | Wann er läuft | Rückgabe | Standard |
 |------|---------------|----------|----------|
 | `OpenClient.CanOpen(mode)` | Bevor sich der Editor öffnet. `mode` ist `'staff'` oder `'player'`. Rechte und Zonen prüft der Server selbst. | `false` lehnt ab. | `true` |
-| `OpenClient.IsDead()` | Vor dem Öffnen und alle 500 ms, solange der Editor offen ist. | `true` bei tot oder am Boden. | Ped tot, die State Bags `isDead` und `dead`, die Qbox-Metadaten `isdead` und `inlaststand`. |
+| `OpenClient.IsDead()` | Vor dem Öffnen und alle 500 ms, solange der Editor offen ist. | `true` bei tot oder am Boden. | Ped tot, die State Bags `isDead` und `dead`, die Metadaten `isdead` und `inlaststand` von Qbox und QBCore. |
 | `OpenClient.OnOpen(mode)` | Der Editor hat sich geöffnet, zum Beispiel um dein HUD auszublenden. | Wird ignoriert. | Nichts. |
 | `OpenClient.OnClose()` | Der Editor hat sich geschlossen. | Wird ignoriert. | Nichts. |
 | `OpenClient.Notify(message, kind)` | Jede Meldung: Ablehnungen, Exporte, Erstattungen, Türen. `kind` ist `'info'`, `'success'` oder `'error'`. | Wird ignoriert. | `DI.Notify` |
@@ -220,7 +220,7 @@ Prop Placer legt diese Tabellen beim ersten Start an. Der Server lädt sie beim 
 
 ### Charakter-Identifier
 
-Für ein Script, das Charaktere löscht: Diese Spalten enthalten einen Charakter-Identifier (den Wert von `DI.GetIdentifier` aus di_core, auf Qbox die citizenid):
+Für ein Script, das Charaktere löscht: Diese Spalten enthalten einen Charakter-Identifier (den Wert von `DI.GetIdentifier` aus di_core, auf Qbox und QBCore die citizenid):
 
 | Tabelle | Spalte | Was tun, wenn ein Charakter gelöscht wird |
 |---------|--------|-------------------------------------------|

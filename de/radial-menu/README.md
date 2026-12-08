@@ -20,7 +20,7 @@ Radial Menu (`di_radialmenu`) legt die Aktionen deines Servers auf eine Taste. D
   - das Fahrzeug: Motor, Türen, Fenster, Sitze und Extras (nur, was das Fahrzeug hat)
   - Kleidung: Hut, Brille, Maske, Oberteil, Hose, Schuhe oder ein Accessoire ablegen und wieder anlegen
   - der Ausweis, wenn [ID Card](../id-card/README.md) läuft
-  - die Polizei- und Rettungsdienst-Menüs von qbx_police, qbx_ambulancejob, esx_policejob und esx_ambulancejob, solange das Script läuft und der Spieler im Dienst ist
+  - die Polizei- und Rettungsdienst-Menüs von qbx_police, qbx_ambulancejob, qb-policejob, qb-ambulancejob, esx_policejob und esx_ambulancejob, solange das Script läuft und der Spieler im Dienst ist
 - Kein Menü für tote, bewusstlose oder gefesselte Spieler, und es schließt sich, wenn ein Spieler es wird.
 - Andere Scripts fügen eigene Einträge mit Exports hinzu und entfernen sie wieder.
 - Jedes kostenlose Font-Awesome-Symbol über seinen Namen, auch Marken-Symbole, oder deine eigenen Bilder. Ein Symbol, das nicht lädt, zeigt stattdessen das Label. Akzentfarbe und Größe in der Config.
@@ -28,8 +28,8 @@ Radial Menu (`di_radialmenu`) legt die Aktionen deines Servers auf eine Taste. D
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 
 ## Installation
 
@@ -48,7 +48,7 @@ ensure di_radialmenu
 > Diese Dateien bleiben bearbeitbar, wenn die Ressource per Escrow geschützt ist: `config.lua`, `locales/*.lua`, `client/open.lua` und `client/actions.lua`. Die Bilder in `images/` und das Menü (`html/`, sein Quellcode in `web/`) sind nie per Escrow geschützt.
 
 > [!WARNING]
-> Die Menü-Taste ist standardmäßig `F1`, dieselbe Taste wie bei qb-radialmenu und qbx_radialmenu. Qbox bringt qbx_radialmenu mit. Läuft auf deinem Server ein anderes Radialmenü, stoppe es oder gib einem der beiden eine andere Taste.
+> Die Menü-Taste ist standardmäßig `F1`, dieselbe Taste wie bei qb-radialmenu und qbx_radialmenu. Qbox bringt qbx_radialmenu mit, das QBCore-Rezept qb-radialmenu (es startet mit dem ganzen Ordner `[qb]`: verschiebe es in einen Ordner, der nicht gestartet wird). Läuft auf deinem Server ein anderes Radialmenü, stoppe es oder gib einem der beiden eine andere Taste.
 
 ## Schnellstart
 

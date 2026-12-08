@@ -4,7 +4,7 @@ order: 4
 
 # API
 
-Every function and event `di_core` offers to scripts. You need this page when you write a script on top of `di_core` or connect another resource to it. Functions behave the same on Qbox, ESX and standalone unless a note says otherwise.
+Every function and event `di_core` offers to scripts. You need this page when you write a script on top of `di_core` or connect another resource to it. Functions behave the same on Qbox, QBCore, ESX and standalone unless a note says otherwise.
 
 ## Using di_core in a script
 
@@ -56,13 +56,13 @@ For anything `di_core` does not cover, `GetRawPlayer` (server) and `GetRawPlayer
 ```lua
 Player = {
     source,                    -- server id, nil for offline players
-    identifier,                -- Qbox citizenid, ESX identifier, standalone license
+    identifier,                -- Qbox and QBCore citizenid, ESX identifier, standalone license
     license,
     name, firstname, lastname,
     charinfo = { firstname, lastname, birthdate, gender, nationality, phone, height },
     job = Job,                 -- or nil
-    gang = Gang,               -- or nil (Qbox only)
-    group,                     -- ESX group, nil on Qbox and standalone
+    gang = Gang,               -- or nil (Qbox and QBCore)
+    group,                     -- ESX group, nil on Qbox, QBCore and standalone
     metadata = {},             -- the framework's metadata table
     money = { cash = 0, bank = 0, black = 0 },   -- one entry per account in Config.Accounts
 }
@@ -70,7 +70,7 @@ Player = {
 
 - `gender` is `'male'`, `'female'` or `nil`.
 - `name` is the character name, usually `firstname lastname`. On standalone it is the FiveM name.
-- Not every framework fills every `charinfo` field. Qbox has no `height`, ESX has no `nationality`, standalone has an empty `charinfo`.
+- Not every framework fills every `charinfo` field. Qbox and QBCore have no `height`, ESX has no `nationality`, standalone has an empty `charinfo`.
 
 ### Job and gang
 
@@ -81,7 +81,8 @@ Gang = { name, label, grade, gradeName, gradeLabel, isBoss }
 
 - `grade` is a number.
 - On ESX, `isBoss` is `true` when the grade name is `boss`.
-- On Qbox, `gradeLabel` is the grade name.
+- On Qbox and QBCore, `gradeLabel` is the grade name.
+- On QBCore, a job without a type (`type = 'none'`) has `type = nil`, as on Qbox.
 
 ### Job info
 
@@ -94,7 +95,7 @@ JobInfo = {
 }
 ```
 
-`defaultDuty` comes from Qbox and is `nil` on ESX.
+`defaultDuty` comes from Qbox and QBCore and is `nil` on ESX.
 
 ### Item
 
@@ -125,8 +126,8 @@ All server functions take the player's server id as `src`. A string id is conver
 | Function | Returns |
 |----------|---------|
 | `GetActive()` | `{ framework, inventory, gangs, version }`: the active adapter names, whether gangs are supported and the `di_core` version. |
-| `GetFramework()` | `'qbox'`, `'esx'`, `'standalone'` or `nil`. |
-| `SupportsGangs()` | `true` on Qbox, `false` otherwise. |
+| `GetFramework()` | `'qbox'`, `'qbcore'`, `'esx'`, `'standalone'` or `nil`. |
+| `SupportsGangs()` | `true` on Qbox and QBCore, `false` otherwise. |
 | `GetLocale()` | The language code from `Config.Locale`, `'en'` when it is not set. |
 
 ### Players
@@ -134,7 +135,7 @@ All server functions take the player's server id as `src`. A string id is conver
 | Function | Returns |
 |----------|---------|
 | `GetPlayer(src)` | `Player` or `nil`. |
-| `GetRawPlayer(src)` | The Qbox player object, the ESX `xPlayer`, or on standalone `{ source, identifier, name }`. |
+| `GetRawPlayer(src)` | The Qbox or QBCore player object, the ESX `xPlayer`, or on standalone `{ source, identifier, name }`. |
 | `GetPlayerByIdentifier(identifier)` | The online `Player` with that identifier, or `nil`. |
 | `GetOfflinePlayer(identifier)` | `Player` for an online or offline player, or `nil`. `source` is `nil` when the player is offline. |
 | `GetPlayers(filter?)` | List of `Player`. `filter` is optional: `{ job = jobs, gang = gangs, onDuty = true }`. |
@@ -147,7 +148,7 @@ All server functions take the player's server id as `src`. A string id is conver
 `GetOfflinePlayer` notes:
 
 - On ESX it reads the `users` table through oxmysql and waits for the result.
-- `money` of an offline player only contains framework accounts. Item accounts (for example `black` on Qbox) are left out.
+- `money` of an offline player only contains framework accounts. Item accounts (for example `black` on Qbox and QBCore) are left out.
 - On standalone, see [Standalone](./standalone.md#what-works-without-a-framework).
 
 ### Jobs
@@ -156,7 +157,7 @@ All server functions take the player's server id as `src`. A string id is conver
 |----------|---------|
 | `GetJob(src)` | `Job` or `nil`. |
 | `HasJob(src, jobs, minGrade?)` | `true` when the player has one of the jobs at the required grade. |
-| `SetJob(src, name, grade, onDuty?)` | `true` when the job was set. Without `onDuty`, the framework's default duty applies. On ESX, a job or grade that does not exist returns `false`. |
+| `SetJob(src, name, grade, onDuty?)` | `true` when the job was set. Without `onDuty`, the framework's default duty applies. On QBCore and ESX, a job or grade that does not exist returns `false`. |
 | `IsOnDuty(src)` | `true` when the player's job is on duty. |
 | `SetDuty(src, onDuty)` | `true` when the duty was set. |
 | `GetJobs()` | All jobs: `{ [name] = JobInfo }`. |
@@ -167,7 +168,7 @@ All server functions take the player's server id as `src`. A string id is conver
 
 ### Gangs
 
-Gangs exist on Qbox only. On ESX and standalone, `GetGang` returns `nil`, `SetGang` returns `false` (with a warning in the console) and `GetGangs` returns an empty table.
+Gangs exist on Qbox and QBCore. On ESX and standalone, `GetGang` returns `nil`, `SetGang` returns `false` (with a warning in the console) and `GetGangs` returns an empty table.
 
 | Function | Returns |
 |----------|---------|
@@ -189,7 +190,7 @@ Gangs exist on Qbox only. On ESX and standalone, `GetGang` returns `nil`, `SetGa
 | `RemoveMoney(src, account, amount, reason?)` | `true` when it worked. `false` when the player has too little: nothing is removed then. |
 | `SetMoney(src, account, amount, reason?)` | `true` when it worked. `amount` must be `0` or more. |
 
-For an item account, these functions read, add and remove the item in the inventory. `SetMoney` adds or removes the difference.
+For an item account, these functions read, add and remove the item in the inventory. `SetMoney` adds or removes the difference. For a worth item (black money on QBCore, see [Black money on QBCore](./configuration.md#black-money-on-qbcore)), the balance is the sum of the bags' `worth`, `AddMoney` adds one bag, `RemoveMoney` takes bags and gives the change back as one bag, and `SetMoney` replaces every bag with one bag of the new amount.
 
 ### Metadata
 
@@ -222,9 +223,10 @@ How `metadata` is matched depends on the inventory:
 
 - **ox_inventory:** items match when they contain the given metadata (a subset match).
 - **qs-inventory:** only `AddItem` passes metadata on. Counting, removing and `CanCarryItem` ignore it.
+- **qb-inventory (QBCore):** counting and removing match items that contain the given metadata (a subset match on the item's `info`). `CanCarryItem` ignores it.
 - **ESX default inventory:** metadata is ignored. `AddItem` returns `false` for an item ESX does not know or the player cannot carry.
 
-`RegisterUsableItem` registers the item with the framework (Qbox `CreateUseableItem`, `ESX.RegisterUsableItem`). On standalone it calls your `registerUsableItem` hook, see [Standalone](./standalone.md#usable-items).
+`RegisterUsableItem` registers the item with the framework (Qbox `CreateUseableItem`, QBCore `QBCore.Functions.CreateUseableItem`, `ESX.RegisterUsableItem`). On standalone it calls your `registerUsableItem` hook, see [Standalone](./standalone.md#usable-items).
 
 ### Permissions
 
@@ -232,7 +234,7 @@ How `metadata` is matched depends on the inventory:
 |----------|---------|
 | `IsAdmin(src)` | `true` when the player has `Config.AdminAce`, or on ESX a group from `Config.AdminGroups`. See [Admins](./configuration.md#admins). |
 | `HasPermission(src, ace)` | `true` when the ace is allowed for the player. |
-| `GetGroup(src)` | The ESX group (`'user'`, `'admin'`, ...). `nil` on Qbox and standalone. |
+| `GetGroup(src)` | The ESX group (`'user'`, `'admin'`, ...). `nil` on Qbox, QBCore and standalone. |
 
 ### Notify
 
@@ -255,8 +257,8 @@ TriggerClientEvent('di_core:client:notify', source, 'Saved', 'success', 5000, 'G
 | Function | Returns |
 |----------|---------|
 | `GetActive()` | `{ framework, inventory, target, gangs, version }`. |
-| `GetFramework()` | `'qbox'`, `'esx'`, `'standalone'` or `nil`. |
-| `SupportsGangs()` | `true` on Qbox, `false` otherwise. |
+| `GetFramework()` | `'qbox'`, `'qbcore'`, `'esx'`, `'standalone'` or `nil`. |
+| `SupportsGangs()` | `true` on Qbox and QBCore, `false` otherwise. |
 | `GetLocale()` | The language code from `Config.Locale`, `'en'` when it is not set. |
 
 ### Player
@@ -382,7 +384,7 @@ Options without a `name` get one (`di_core_option_<n>`). Pass the returned names
 | `di_core:server:playerUnloaded` | `src` |
 | `di_core:server:jobUpdated` | `src, job` |
 | `di_core:server:dutyChanged` | `src, onDuty` |
-| `di_core:server:gangUpdated` | `src, gang` (Qbox only) |
+| `di_core:server:gangUpdated` | `src, gang` (Qbox and QBCore) |
 | `di_core:server:moneyChanged` | `src, account, amount, action, reason` |
 | `di_core:server:metadataChanged` | `src, key, value` |
 
@@ -396,11 +398,11 @@ Options without a `name` get one (`di_core_option_<n>`). Pass the returned names
 | `di_core:client:playerUnloaded` | none |
 | `di_core:client:jobUpdated` | `job` |
 | `di_core:client:dutyChanged` | `onDuty` |
-| `di_core:client:gangUpdated` | `gang` (Qbox only) |
+| `di_core:client:gangUpdated` | `gang` (Qbox and QBCore) |
 | `di_core:client:moneyChanged` | `account, amount, action` |
 | `di_core:client:metadataChanged` | `key, value` |
 
-On the client, `playerLoaded` waits up to 5 seconds for the framework to fill its player data. `data` is `nil` if it is still missing then.
+On the client, `playerLoaded` waits up to 5 seconds for the framework to fill its player data. `data` is `nil` if it is still missing then. It fires once per character until the next `playerUnloaded`, on every framework, even when the framework sends its own loaded event several times (QBCore does). A character switch fires it again.
 
 In `moneyChanged`, `account` is the `di_core` name (`'cash'`, not ESX's `'money'`) and `action` is `'add'`, `'remove'` or `'set'`. For `add` and `remove`, `amount` is the change. For `set`, `amount` is the new balance.
 
@@ -428,10 +430,12 @@ end)
 
 `di_core` makes the frameworks look the same where it can. These differences come from the frameworks:
 
-- **moneyChanged:** on Qbox, `di_core` passes qbx_core's own money events on, including `set`. On the ESX server, `set` is passed on only when no `add` or `remove` for the same account follows in the same tick. On the ESX client, `di_core` compares the balance before and after, so the event is always `add` or `remove`.
+- **moneyChanged:** on Qbox and QBCore, `di_core` passes the framework's own money events on, including `set`. Item accounts (black money on Qbox and QBCore) fire it only for changes made through `di_core`. On the ESX server, `set` is passed on only when no `add` or `remove` for the same account follows in the same tick. On the ESX client, `di_core` compares the balance before and after, so the event is always `add` or `remove`.
 - **metadataChanged:** on the ESX server, only changes made through `SetMetadata` are reported, because ESX fires no server event for metadata. On the ESX client, every change ESX sends is reported.
+- **metadataChanged on QBCore:** qb-core sends the metadata as a whole table. `di_core` compares it with the last one and reports every key that changed.
+- **Duty on QBCore:** a duty-only change fires `dutyChanged` and no `jobUpdated`. `SetDuty` also fires QBCore's own duty events, which qb-policejob and qb-ambulancejob listen to.
 - **Duty on ESX:** a duty-only change fires `dutyChanged` and, on the server, no `jobUpdated`. On the client, ESX's job update also fires `jobUpdated`. ESX versions without a duty system count every player as on duty.
-- **Gangs:** Qbox only.
+- **Gangs:** Qbox and QBCore.
 - **Standalone:** fires only `playerLoaded` and `playerUnloaded`. See [Standalone](./standalone.md#limits-of-standalone).
 
 ## Add your own system

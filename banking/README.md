@@ -13,7 +13,7 @@ Banking (`di_banking`) is the FLEECA bank for your server: deposit, withdraw, se
 - Deposit and withdraw cash, with quick amounts from $1,000 to $100,000 and a "Total" button.
 - Transfers to a 7-digit bank ID. Every character gets one on first use.
 - The history shows deposits, withdrawals and transfers, newest first, in the language set in `Config.Locale`.
-- Every ATM of the map, and the counters of the eight banks with a teller and a blip, where your players know them. Banking takes the places from the bank your framework ships with (esx_banking on ESX, Renewed-Banking on Qbox).
+- Every ATM of the map, and the counters of the eight banks with a teller and a blip, where your players know them. Banking takes the places from the bank your framework ships with (esx_banking on ESX, qb-banking on QBCore, Renewed-Banking on Qbox).
 - A short, cancellable animation before the screen opens: the character uses the ATM, or talks to the teller at a counter.
 - Interaction by key or target (ox_target or qb-target).
 - The server checks every request: the player must stand at the ATM or counter, be alive and have the money. A transfer that cannot be credited is booked back.
@@ -22,8 +22,8 @@ Banking (`di_banking`) is the FLEECA bank for your server: deposit, withdraw, se
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql). Banking stores bank IDs and the history in two tables of its own, created on the first start.
 
 The money stays where your framework keeps it: Banking moves the `cash` and `bank` accounts through di_core.
@@ -33,7 +33,7 @@ The money stays where your framework keeps it: Banking moves the `cash` and `ban
 
 ## Installation
 
-1. Turn off the player side of your current bank, see [Replacing your bank](./replacing.md). On Qbox, Renewed-Banking keeps running.
+1. Turn off the player side of your current bank, see [Replacing your bank](./replacing.md). On Qbox, Renewed-Banking keeps running. On QBCore, qb-banking keeps running.
 2. Put the resource into your `resources` folder. Keep the folder name `di_banking`.
 3. Start it after `ox_lib`, `oxmysql` and `di_core` in your `server.cfg`:
 
@@ -59,6 +59,6 @@ ensure di_banking
 
 ## Pages
 
-- [Replacing your bank](./replacing.md): what to turn off on Qbox and ESX.
+- [Replacing your bank](./replacing.md): what to turn off on Qbox, QBCore and ESX.
 - [Configuration](./configuration.md): the screen, features, limits, ATMs, counters and security.
 - [Customization](./customization.md): languages, hooks, exports and the bank screen.

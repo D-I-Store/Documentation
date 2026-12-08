@@ -36,7 +36,7 @@ The shop window gets its texts from the same file. Item names come from your inv
 | Hook | When it runs |
 |------|--------------|
 | `Open.CanShop(src, shopType)` | When a shop opens and before every purchase, after every built-in check. Return `false` and a message to refuse. |
-| `Open.HasLicense(src, license)` | Whether the player holds an item's license. Qbox: the `licences` metadata; ESX: esx_license (or the `user_licenses` table). Change it for your own license system. |
+| `Open.HasLicense(src, license)` | Whether the player holds an item's license. Qbox and QBCore: the `licences` metadata; ESX: esx_license (or the `user_licenses` table). Change it for your own license system. |
 | `Open.Charge(src, currency, method, amount, reason)` | Takes the money. `currency` is `'money'` (then `method` is `'cash'` or `'bank'`), `'black_money'` or an item name. |
 | `Open.Refund(src, currency, method, amount, reason)` | Gives money back: the price of paid items that did not fit into the pockets, or the part already taken when a payment in several currencies fails. Return `true` when it is given back. `false` or an error is printed in the server console as a failed refund. |
 | `Open.Balance(src, currency, method)` | What the player has of a currency, checked before charging. |

@@ -37,7 +37,7 @@ A text you leave out shows in English. The screen takes its texts from the same 
 |------|--------------|
 | `Open.HasTablet(src)` | Whether the player holds a tablet. Asked on every request. Default: `Config.Open.item` in the inventory, or always when it is `false`. |
 | `Open.CanUse(src, name)` | Before every request, after every built-in check (department, duty, rank, item). `name` is the request (`'persons.search'`, `'persons.charges'`, `'vehicles.status'`, ...) or `'open'`. Return `false` to refuse. A second value may name a locale key that starts with `msg_`, else the officer reads "You cannot use the tablet right now." |
-| `Open.IsDead(src)` | Whether the player counts as dead or downed. No tablet then. Default: the ped's health, Qbox's death metadata (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. Change `OpenClient.IsDead` the same way. |
+| `Open.IsDead(src)` | Whether the player counts as dead or downed. No tablet then. Default: the ped's health, the death metadata of Qbox and QBCore (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. Change `OpenClient.IsDead` the same way. |
 | `Open.OnCharges(src, person, added, removed, file)` | Charges were filed on a person's open file, or taken out of it. See [Fines and jail](#fines-and-jail). |
 | `Open.OnStatus(src, subject, wanted, title, reason)` | A person or a vehicle was set wanted or not wanted. |
 | `Open.OnLicenseRemoved(src, person, keys)` | Licenses were taken away from a person. |
@@ -160,7 +160,7 @@ end
   phone = '555-0142' }       -- '' when unknown
 ```
 
-The tablet tidies these up itself: the gender becomes male, female or other, a birthdate it can read becomes `YYYY-MM-DD`. `identifier` is the character: the citizenid on Qbox, the ESX identifier, the license on standalone.
+The tablet tidies these up itself: the gender becomes male, female or other, a birthdate it can read becomes `YYYY-MM-DD`. `identifier` is the character: the citizenid on Qbox and QBCore, the ESX identifier, the license on standalone.
 
 | Hook | When it runs |
 |------|--------------|
@@ -169,7 +169,7 @@ The tablet tidies these up itself: the gender becomes male, female or other, a b
 | `Open.PersonPhone(identifier, person)` | The phone number on a profile, `''` for none. Default: di_phone's `GetPhoneNumberByIdentifier` while di_phone runs, else `person.phone`. |
 | `Open.DepartmentMembers(job, limit)` | The members of a job who are offline, for the Employees app: a list of `{ identifier, name, grade }`. Members who are online come from the framework anyway, so returning them too is fine. |
 
-Default: Qbox's `players` table (`charinfo`, the `job` column), ESX's `users` table, and on standalone the tablet's own table `di_tablet_people`, which it fills when a player joins (their FiveM name). On standalone `Open.DepartmentMembers` returns nobody.
+Default: the `players` table of Qbox and QBCore (`charinfo`, the `job` column), ESX's `users` table, and on standalone the tablet's own table `di_tablet_people`, which it fills when a player joins (their FiveM name). On standalone `Open.DepartmentMembers` returns nobody.
 
 > [!NOTE]
 > On a Qbox server with several jobs per character, `Open.DepartmentMembers` only finds the characters who hold the job as their main job. To list every holder, read qbx_core's `player_groups` table there.
@@ -193,7 +193,7 @@ Default: Qbox's `players` table (`charinfo`, the `job` column), ESX's `users` ta
 | `Open.GetVehicles(plates)` | The vehicles with these plates (upper case, no spaces at the ends). Plates of no owned vehicle are left out. |
 | `Open.PersonVehicles(identifier, limit)` | The vehicles a person owns, at most `limit`. |
 
-Default: Qbox's `player_vehicles` (search by plate and model, names from qbx_core's vehicle list), ESX's `owned_vehicles` (search by plate, names from esx_vehicleshop's `vehicles` table), on standalone di_garage's `di_garage_vehicles` while di_garage runs, else no vehicles. Plates the tablet set wanted are found either way.
+Default: the `player_vehicles` table of Qbox and QBCore (search by plate and model, names from the vehicle list of qbx_core or qb-core), ESX's `owned_vehicles` (search by plate, names from esx_vehicleshop's `vehicles` table), on standalone di_garage's `di_garage_vehicles` while di_garage runs, else no vehicles. Plates the tablet set wanted are found either way.
 
 `paint` may be a colour number of the game, a `{ r, g, b }` table or its JSON text: the tablet turns it into a colour word.
 
@@ -263,7 +263,7 @@ An error in a client hook is printed to the client console (F8), and the hook is
 ## Server exports
 
 ```lua
--- Whether a character is set wanted (citizenid on Qbox, the ESX identifier).
+-- Whether a character is set wanted (citizenid on Qbox and QBCore, the ESX identifier).
 exports.di_tablet:IsPersonWanted('ABC12345')
 
 -- Whether a vehicle is set wanted, by its plate (upper and lower case and spaces at the ends
@@ -286,8 +286,8 @@ local file = exports.di_tablet:GetOpenFile('ABC12345')
 exports.di_tablet:OpenTablet(source, { tab = 'persons', identifier = 'ABC12345' })
 
 -- Standalone only: gives a character a license of the tablet's own table (held = true), or
--- takes it away (held = false). key = a tile key of Config.Licenses. On Qbox and ESX the
--- framework keeps the licenses: give them there. Returns true when it was saved.
+-- takes it away (held = false). key = a tile key of Config.Licenses. On Qbox, QBCore and ESX
+-- the framework keeps the licenses: give them there. Returns true when it was saved.
 exports.di_tablet:SetLicense('license:1a2b3c...', 'car', true)
 ```
 
@@ -358,6 +358,8 @@ When a character is deleted, remove their profile, so that a new character with 
 ```
 
 The files of the profile then stay in `di_tablet_records` and `di_tablet_charges` without a profile, and no tablet shows them any more.
+
+**QBCore:** every new character gets a new citizenid as well, so nothing is inherited. qb-core clears a fixed list of tables by their `citizenid` column (`playertables` in `qb-core/server/player.lua`), so it does not find the tablet's profiles. To clear them anyway, run the queries of the ESX example below from your character deletion code, with the citizenid of the deleted character.
 
 **ESX:** esx_multicharacter only clears tables with an `identifier` or `owner` column, so it does not find the tablet's profiles. A new character in the same slot would inherit them. Run this from your character deletion code, with the identifier of the deleted character:
 

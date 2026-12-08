@@ -13,7 +13,7 @@ Banking (`di_banking`) ist die FLEECA-Bank für deinen Server: einzahlen, auszah
 - Bargeld einzahlen und auszahlen, mit Schnellbeträgen von $1,000 bis $100,000 und einem Button „Gesamt“.
 - Überweisungen an eine 7-stellige Bank-ID. Jeder Charakter bekommt bei der ersten Nutzung eine.
 - Der Verlauf zeigt Einzahlungen, Auszahlungen und Überweisungen, die neuesten zuerst, in der Sprache aus `Config.Locale`.
-- Jeder Geldautomat der Karte und die Schalter der acht Banken mit Bankangestelltem und Blip, dort, wo deine Spieler sie kennen. Banking übernimmt die Orte von der Bank, die dein Framework mitbringt (esx_banking auf ESX, Renewed-Banking auf Qbox).
+- Jeder Geldautomat der Karte und die Schalter der acht Banken mit Bankangestelltem und Blip, dort, wo deine Spieler sie kennen. Banking übernimmt die Orte von der Bank, die dein Framework mitbringt (esx_banking auf ESX, qb-banking auf QBCore, Renewed-Banking auf Qbox).
 - Eine kurze, abbrechbare Animation, bevor das Fenster öffnet: Der Charakter benutzt den Geldautomaten oder spricht am Schalter mit dem Bankangestellten.
 - Interaktion per Taste oder Target (ox_target oder qb-target).
 - Der Server prüft jede Anfrage: Der Spieler muss am Geldautomaten oder Schalter stehen, leben und das Geld haben. Eine Überweisung, die nicht gutgeschrieben werden kann, wird zurückgebucht.
@@ -22,8 +22,8 @@ Banking (`di_banking`) ist die FLEECA-Bank für deinen Server: einzahlen, auszah
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - [oxmysql](https://github.com/overextended/oxmysql). Banking speichert Bank-IDs und den Verlauf in zwei eigenen Tabellen, die beim ersten Start angelegt werden.
 
 Das Geld bleibt dort, wo dein Framework es führt: Banking bewegt die Konten `cash` und `bank` über di_core.
@@ -33,7 +33,7 @@ Das Geld bleibt dort, wo dein Framework es führt: Banking bewegt die Konten `ca
 
 ## Installation
 
-1. Schalte die Spielerseite deiner bisherigen Bank ab, siehe [Deine Bank ersetzen](./replacing.md). Auf Qbox läuft Renewed-Banking weiter.
+1. Schalte die Spielerseite deiner bisherigen Bank ab, siehe [Deine Bank ersetzen](./replacing.md). Auf Qbox läuft Renewed-Banking weiter. Auf QBCore läuft qb-banking weiter.
 2. Lege die Ressource in deinen `resources`-Ordner. Behalte den Ordnernamen `di_banking`.
 3. Starte sie in deiner `server.cfg` nach `ox_lib`, `oxmysql` und `di_core`:
 
@@ -61,6 +61,6 @@ Die Namen im Fenster sind hier die der deutschen Sprache (`Config.Locale = 'de'`
 
 ## Seiten
 
-- [Deine Bank ersetzen](./replacing.md): was du auf Qbox und ESX abschaltest.
+- [Deine Bank ersetzen](./replacing.md): was du auf Qbox, QBCore und ESX abschaltest.
 - [Konfiguration](./configuration.md): Fenster, Funktionen, Limits, Geldautomaten, Schalter und Sicherheit.
 - [Anpassung](./customization.md): Sprachen, Hooks, Exports und das Bank-Fenster.

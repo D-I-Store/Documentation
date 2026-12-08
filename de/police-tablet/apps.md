@@ -12,7 +12,7 @@ Jede Person und jedes Fahrzeug bekommt eine Nummer des Tablets, sobald sie zum e
 
 ## Personen
 
-Die **Personensuche** findet Personen nach Vor- und Nachname (Groß- und Kleinschreibung egal) oder nach `#ID`. Eine Suche braucht mindestens `Config.Limits.search` Zeichen und zeigt bis zu 30 Personen mit Name, `#ID`, Geschlecht, Geburtsdatum und Status. Auf Qbox und ESX liest sie jeden Charakter des Frameworks, online oder nicht. Auf Standalone kennt sie jeden Spieler, der auf den Server kam, während das Tablet lief, unter seinem FiveM-Namen.
+Die **Personensuche** findet Personen nach Vor- und Nachname (Groß- und Kleinschreibung egal) oder nach `#ID`. Eine Suche braucht mindestens `Config.Limits.search` Zeichen und zeigt bis zu 30 Personen mit Name, `#ID`, Geschlecht, Geburtsdatum und Status. Auf Qbox, QBCore und ESX liest sie jeden Charakter des Frameworks, online oder nicht. Auf Standalone kennt sie jeden Spieler, der auf den Server kam, während das Tablet lief, unter seinem FiveM-Namen.
 
 Ein Klick auf eine Zeile öffnet das Profil der Person.
 
@@ -79,7 +79,7 @@ Die beiden Verläufe zeigen zusammen die 50 neuesten Einträge einer Person.
 
 ## Fahrzeuge
 
-Die **Fahrzeugsuche** findet Fahrzeuge nach Kennzeichen oder nach `#ID`. Auf Qbox findet sie sie auch nach Modell, zum Beispiel "buffalo". Bis zu 30 Fahrzeuge erscheinen mit Name, `#ID`, Kennzeichen, Besitzer und Status. Sie findet die Fahrzeuge mit Besitzer aus dem Framework (`player_vehicles` von Qbox, `owned_vehicles` von ESX, di_garage auf Standalone) und jedes Kennzeichen, das das Tablet schon kennt, zum Beispiel eines, das ein Blitzer zur Fahndung ausgeschrieben hat.
+Die **Fahrzeugsuche** findet Fahrzeuge nach Kennzeichen oder nach `#ID`. Auf Qbox und QBCore findet sie sie auch nach Modell, zum Beispiel "buffalo". Bis zu 30 Fahrzeuge erscheinen mit Name, `#ID`, Kennzeichen, Besitzer und Status. Sie findet die Fahrzeuge mit Besitzer aus dem Framework (`player_vehicles` von Qbox und QBCore, `owned_vehicles` von ESX, di_garage auf Standalone) und jedes Kennzeichen, das das Tablet schon kennt, zum Beispiel eines, das ein Blitzer zur Fahndung ausgeschrieben hat.
 
 Das Profil zeigt Name, Kennzeichen, `#ID`, Farbe, Modell, Status und Besitzer des Fahrzeugs. Ein Klick auf den Besitzer öffnet sein Profil, wenn die Abteilung die Personen-App hat. **Status ändern** funktioniert wie bei einer Person: Es ist eine Polizei-Aktion und braucht deshalb den Rang `status` und die Personen-App. Der Fahrzeugverlauf listet jede Statusänderung. Ein Fahrzeugprofil öffnet auch aus der Fahrzeugliste einer Person.
 
@@ -109,7 +109,7 @@ Es sind dieselben Notrufe wie in der App auf dem Handy. Ein Notruf, der auf eine
 
 Jedes Mitglied des eigenen Jobs des Beamten: Name, Rang, online oder offline, im oder außer Dienst. Mitglieder, die online sind, stehen oben, dann nach Rang, der höchste zuerst. Mit der Personen-App öffnet ein Klick auf ein Mitglied sein Profil.
 
-Mitglieder, die offline sind, kommen aus dem Framework: der Tabelle `players` von Qbox (der Hauptjob eines Charakters) und der Tabelle `users` von ESX. Auf Standalone enthält die Liste nur die Mitglieder, die online sind.
+Mitglieder, die offline sind, kommen aus dem Framework: der Tabelle `players` von Qbox und QBCore (der Hauptjob eines Charakters) und der Tabelle `users` von ESX. Auf Standalone enthält die Liste nur die Mitglieder, die online sind.
 
 ## Ränge
 

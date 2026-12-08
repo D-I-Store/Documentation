@@ -37,6 +37,12 @@ ox_inventory, in `ox_inventory/data/items.lua`:
 > [!IMPORTANT]
 > Do not give the item a `client` or `server` block in ox_inventory. The use must reach the framework, where Airdrops registers it.
 
+QBCore, in `qb-core/shared/items.lua` (the picture goes into `qb-inventory/html/images/`):
+
+```lua
+airdrop_flare = { name = 'airdrop_flare', label = 'Airdrop Flare', weight = 500, type = 'item', image = 'airdrop_flare.png', unique = false, useable = true, shouldClose = true, description = 'Calls a supply drop to your position' },
+```
+
 ESX default inventory, in your database:
 
 ```sql
@@ -59,7 +65,7 @@ The item name may differ per framework:
 
 ```lua
 Config.CallItems = {
-    { item = { esx = 'airdrop_flare', qbox = 'signal_flare' } },
+    { item = { esx = 'airdrop_flare', qbox = 'signal_flare', qbcore = 'airdrop_flare' } },
 }
 ```
 
@@ -99,7 +105,7 @@ Config.CallItems = {
 | `access.jobs` | `nil` | Allowed jobs. `nil` = no job rule. |
 | `access.onDutyOnly` | `false` | With `jobs`: only players on duty. |
 | `access.blacklistJobs` | `{ 'police', 'ambulance' }` | Jobs that can never use the item. |
-| `access.gangs` | `nil` | Allowed gangs (Qbox only). |
+| `access.gangs` | `nil` | Allowed gangs (Qbox and QBCore only). |
 
 The formats are the same as for crates, see [Access and interaction](./access-and-interaction.md#who-may-loot). `requiredItem` does not apply to call items.
 

@@ -90,6 +90,7 @@ With `preset = 'auto'`, Banking takes the counters, tellers and blips of the ban
 | Framework | Preset | Counters |
 |-----------|--------|----------|
 | ESX | `esx` | the eight banks of esx_banking, with its bank employee as teller and its blip colour |
+| QBCore | `qbcore` | the eight banks of qb-banking, with its blip. qb-banking has no tellers, so each counter gets one |
 | Qbox, standalone | `qbox` | the eight banks of Renewed-Banking, with its tellers and blip colour |
 
 ```lua
@@ -109,7 +110,7 @@ Config.Branches = {
 
 | Option | Meaning |
 |--------|---------|
-| `preset` | `'auto'`, `'esx'`, `'qbox'` or `'custom'` (your own list). |
+| `preset` | `'auto'`, `'esx'`, `'qbox'`, `'qbcore'` or `'custom'` (your own list). |
 | `range` | Metres from the teller where the bank opens. The player stands across the counter. |
 | `targetRadius` | Target mode only: the size in metres of the spot around the teller that the player aims at. The option still shows only within `range` of the teller. |
 | `blip` | The map blip of every counter. Values left at `nil` come from the preset. Set one to change it for every counter ([blips](https://docs.fivem.net/docs/game-references/blips/)). |
@@ -212,8 +213,9 @@ Both tables are created on the first start. Change the names only before that.
 
 ### Deleted characters
 
-A bank ID and its history belong to the character's identifier (Qbox: the citizen ID, ESX: `char1:license` and so on).
+A bank ID and its history belong to the character's identifier (Qbox and QBCore: the citizen ID, ESX: `char1:license` and so on).
 
 - **ESX:** a character's identifier is its slot, so a new character in a freed slot gets the same identifier. When es_extended loads a brand-new character, Banking deletes the bank ID and history still stored under its identifier. The new character starts with a new bank ID and an empty history. `esx_multicharacter` also deletes both rows when a character is deleted: it clears every table with an `identifier` column that existed when it started, so Banking's tables count from the second server start on.
 - **Qbox:** every new character gets a new random citizen ID, so it does not inherit a bank. The rows of a deleted character stay in the tables without harm. To delete them too, add `{'di_banking_accounts', 'identifier'}` and `{'di_banking_transactions', 'identifier'}` to `characterDataTables` in `qbx_core/config/server.lua` (with your names if you changed `Config.Database`).
+- **QBCore:** every new character gets a new random citizen ID as well, so it does not inherit a bank. The rows of a deleted character stay in the tables without harm. qb-core's list of tables it clears on a delete is fixed in its code and only knows `citizenid` columns. To delete the rows too, call the export `ResetAccount` from your character script.
 - **Other character scripts:** call the export `ResetAccount` when a character is deleted ([Customization](./customization.md#server-exports)).

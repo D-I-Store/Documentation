@@ -10,7 +10,7 @@ ID Card (`di_idcard`) gives every character an identity card. A player shows it 
 ## Features
 
 - The card: photo, first and last name, origin, date of birth, gender, job, up to eight license squares, a signature and a barcode.
-- Fills itself from your framework: names and dates come from the character, the license squares light up from Qbox's `licences` metadata or from esx_license.
+- Fills itself from your framework: names and dates come from the character, the license squares light up from the `licences` metadata of Qbox and QBCore or from esx_license.
 - The photo is the game's own portrait of the character. No screenshot service and no upload are needed.
 - The card appears without taking the cursor. It goes away after a few seconds or with Backspace.
 - Show it to everyone nearby or only to the closest player. `/idcard` shows it only to the player.
@@ -21,8 +21,8 @@ ID Card (`di_idcard`) gives every character an identity card. A player shows it 
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - OneSync, as on every current server: the server measures who stands next to the player.
 
 ## Installation
@@ -49,15 +49,15 @@ ensure di_idcard
 
 ## What each framework fills in
 
-| Line | Qbox | ESX | Standalone |
-|------|------|-----|------------|
-| First and last name | Character | Character | The FiveM name |
-| Origin | Nationality | `-` (see `Config.Card.nationality`) | `-` |
-| Date of birth | Character | Character | `-` |
-| Gender | Character | Character | `-` |
-| Top right line | Citizen ID | Height | Hidden |
-| Job | Job label | Job label | `-` |
-| Licenses | `licences` metadata | esx_license | None held |
+| Line | Qbox | QBCore | ESX | Standalone |
+|------|------|--------|-----|------------|
+| First and last name | Character | Character | Character | The FiveM name |
+| Origin | Nationality | Nationality | `-` (see `Config.Card.nationality`) | `-` |
+| Date of birth | Character | Character | Character | `-` |
+| Gender | Character | Character | Character | `-` |
+| Top right line | Citizen ID | Citizen ID | Height | Hidden |
+| Job | Job label | Job label | Job label | `-` |
+| Licenses | `licences` metadata | `licences` metadata | esx_license | None held |
 
 You can hide every line, and you can fill every line yourself with a hook. See [Configuration](./configuration.md#the-lines-of-the-card) and [Customization](./customization.md#server-hooks).
 

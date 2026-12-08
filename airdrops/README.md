@@ -25,8 +25,8 @@ Airdrops (`di_airdrop`) drops supply crates by parachute, and the first player t
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox or ESX.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - For target interaction only: ox_target or qb-target.
 
 ## Installation

@@ -238,13 +238,13 @@ All departments with the Persons app share one penal code.
 
 ```lua
 Config.Licenses = {
-    { key = 'car', icon = 'car', qbox = 'driver', esx = 'drive' },
-    { key = 'truck', icon = 'truck', qbox = false, esx = 'drive_truck' },
-    { key = 'bike', icon = 'bike', qbox = false, esx = 'drive_bike' },
-    { key = 'boat', icon = 'boat', qbox = false, esx = false },
-    { key = 'heli', icon = 'heli', qbox = false, esx = false },
-    { key = 'plane', icon = 'plane', qbox = false, esx = false },
-    { key = 'weapon', icon = 'weapon', qbox = 'weapon', esx = 'weapon' },
+    { key = 'car', icon = 'car', qbox = 'driver', qbcore = 'driver', esx = 'drive' },
+    { key = 'truck', icon = 'truck', qbox = false, qbcore = false, esx = 'drive_truck' },
+    { key = 'bike', icon = 'bike', qbox = false, qbcore = false, esx = 'drive_bike' },
+    { key = 'boat', icon = 'boat', qbox = false, qbcore = false, esx = false },
+    { key = 'heli', icon = 'heli', qbox = false, qbcore = false, esx = false },
+    { key = 'plane', icon = 'plane', qbox = false, qbcore = false, esx = false },
+    { key = 'weapon', icon = 'weapon', qbox = 'weapon', qbcore = 'weapon', esx = 'weapon' },
 }
 ```
 
@@ -256,22 +256,29 @@ The license tiles of a person, in their order. Each tile:
 | `icon` | `'car'`, `'truck'`, `'bike'`, `'boat'`, `'heli'`, `'plane'`, `'weapon'`, `'taxi'`, `'hunting'` or `'business'`. |
 | `label` | Optional: the text under the tile. Without it, the text comes from the locale files (`msg_license_<key>`), so it follows the language. |
 | `qbox` | The name in Qbox's `metadata.licences`, or `false`: Qbox has no such license. |
+| `qbcore` | The name in QBCore's `metadata.licences`, or `false`. Left out: the same as `qbox`. |
 | `esx` | The `type` in ESX's `user_licenses` table (esx_license), or `false`. |
 
 Where the licenses are kept:
 
 | Framework | Where |
 |-----------|-------|
-| Qbox | `metadata.licences` of the character. Through di_core while they are online, else in the `players` table. |
+| Qbox, QBCore | `metadata.licences` of the character. Through di_core while they are online, else in the `players` table. |
 | ESX | The `user_licenses` table of esx_license, online or not. |
 | Standalone | The tablet's own table `di_tablet_licenses`, under the tile's key. Fill it with the export `SetLicense`, see [Customization](./customization.md#server-exports). |
 
 A tile the framework has no license for always shows as not held. The tablet only takes licenses away: giving them is the work of your license or DMV script. To read them from somewhere else, change `Open.GetLicenses` and `Open.RemoveLicenses` in `server/open/licenses.lua`.
 
-Example: a hunting license that Qbox keeps under `hunting`.
+Example: a hunting license that Qbox keeps under `hunting`. Without `qbcore`, QBCore uses the same name.
 
 ```lua
 { key = 'hunting', icon = 'hunting', qbox = 'hunting', esx = 'hunting' },
+```
+
+QBCore also knows a `business` license. It has no tile by default. To show it:
+
+```lua
+{ key = 'business', icon = 'business', qbox = false, qbcore = 'business', esx = false },
 ```
 
 ## Mugshots

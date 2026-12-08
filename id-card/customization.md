@@ -49,7 +49,7 @@ title = 'Identity card',
 | Hook | When it runs |
 |------|--------------|
 | `Open.CanShow(src, mode)` | Before a card is shown, after every built-in check. `mode` is `'show'` or `'view'`. Return `false` and a message to refuse. |
-| `Open.GetLicenses(src)` | Returns the licenses the player holds as `{ name = true }`. Qbox: the `licences` metadata. ESX: esx_license (or the `user_licenses` table). Change it for your own license system. |
+| `Open.GetLicenses(src)` | Returns the licenses the player holds as `{ name = true }`. Qbox and QBCore: the `licences` metadata. ESX: esx_license (or the `user_licenses` table). Change it for your own license system. |
 | `Open.BuildCard(src, card, player)` | The card is ready and about to be shown. Change or add what it prints. `player` is di_core's player. |
 | `Open.OnShow(src, viewers, card, mode)` | After a card was shown, for your logs. `viewers` holds the server ids of the other players who see it. |
 | `Open.IsDead(src)` | Whether the player counts as dead or downed. No card is shown then. Add your death script's check here if it uses its own. |

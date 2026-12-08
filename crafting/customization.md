@@ -58,9 +58,9 @@ The screen gets its texts from the same file. When a server's locale file lacks 
 | Hook | When it runs |
 |------|--------------|
 | `Open.CanUseStation(src, station)` | Your own rule, after the built-in checks (distance, jobs, gangs, the bench's item). It runs when the screen opens and on every request. Return `false` to refuse. A second value may name a locale key that starts with `msg_`; without one, the player sees `msg_no_access`. Default: `true`. |
-| `Open.IsDead(src)` | Whether the player counts as dead or downed. No crafting then, and the screen closes. Default: ped health, Qbox's death metadata (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. Change `OpenClient.IsDead` the same way. |
+| `Open.IsDead(src)` | Whether the player counts as dead or downed. No crafting then, and the screen closes. Default: ped health, the death metadata of Qbox and QBCore (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. Change `OpenClient.IsDead` the same way. |
 | `Open.TrunkSupported()` | Whether products can go into a trunk at all. Default: `true` while ox_inventory runs. |
-| `Open.OwnedVehicles(src)` | The vehicles the player owns: a list of `{ plate = 'ABC 123', id = 519 }`. `id` is the number on the tile, `nil` for none. An entry may also carry a `label`, the name shown on the tile (without one, the game names the model). The script finds which of them are parked at the bench itself. Default: Qbox's `player_vehicles`, ESX's `owned_vehicles` (no `id` there), and on standalone `di_garage_vehicles` while di_garage runs. |
+| `Open.OwnedVehicles(src)` | The vehicles the player owns: a list of `{ plate = 'ABC 123', id = 519 }`. `id` is the number on the tile, `nil` for none. An entry may also carry a `label`, the name shown on the tile (without one, the game names the model). The script finds which of them are parked at the bench itself. Default: `player_vehicles` of Qbox and QBCore, ESX's `owned_vehicles` (no `id` there), and on standalone `di_garage_vehicles` while di_garage runs. |
 | `Open.CanCarryTrunk(plate, netId, item, count)` | Whether `count` of `item` fit into the trunk. Return exactly `true` when they fit. Written for ox_inventory. |
 | `Open.AddToTrunk(plate, netId, item, count)` | Puts the product into the trunk. Check the room yourself right before adding: the trunk may have filled up since the check of the claim. Return exactly `true` when all of it went in. Written for ox_inventory: the default asks ox_inventory's `CanCarryItem` again first, because `AddItem` answers `true` for items that do not stack even when not every unit found a slot. |
 | `Open.OnStart(src, order)` | An order started, the ingredients are taken. |
@@ -215,13 +215,15 @@ Times are `os.time()` values. One character has at most one line per bench and r
 
 ### Deleted characters
 
-`di_crafting_orders.identifier` holds the character's identifier: the citizenid on Qbox, the ESX identifier, the license on standalone.
+`di_crafting_orders.identifier` holds the character's identifier: the citizenid on Qbox and QBCore, the ESX identifier, the license on standalone.
 
 **Qbox:** every new character gets a new citizenid, so nothing is inherited. To delete the orders of a deleted character, add a line to `characterDataTables` in `qbx_core/config/server.lua`:
 
 ```lua
 {'di_crafting_orders', 'identifier'},
 ```
+
+**QBCore:** every new character gets a new citizenid too, so nothing is inherited. qb-core deletes a character only from its own list of tables (`playertables` in `qb-core/server/player.lua`), and only by a `citizenid` column, so it does not reach this table. The orders of a deleted character stay there without harm. To remove them too, delete the rows whose `identifier` is that citizenid, for example in the script that deletes your characters.
 
 **ESX:** esx_multicharacter clears the tables with an `identifier` column when it deletes a character, so it finds this table itself.
 

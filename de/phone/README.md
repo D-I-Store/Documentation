@@ -19,7 +19,7 @@ Phone (`di_phone`) ist ein vollständiges Handy für deinen Server: Anrufe mit S
 | Bank | Das Bankguthaben des Charakters, eine Überweisung an Vor- und Nachname (auch an Charaktere, die offline sind) und die Liste der Transaktionen. |
 | LifeInvader | Die laufenden Anzeigen von di_lifeinvader, mit einem Filter für Angebote und Gesuche und Buttons, um den Inserenten anzurufen oder ihm zu schreiben. |
 | Notruf | Notrufe an die Dienste deines Servers (Polizei, Rettungsdienst, ...). Mitglieder eines Dienstes nehmen die Notrufe an, schließen sie ab und setzen einen Wegpunkt. |
-| Fraktion | Der Job des Spielers (oder auf Qbox seine Gang) mit allen Mitgliedern. Ein Chef ändert Ränge, Gehälter und Rechte oder entlässt ein Mitglied. |
+| Fraktion | Der Job des Spielers (oder auf Qbox und QBCore seine Gang) mit allen Mitgliedern. Ein Chef ändert Ränge, Gehälter und Rechte oder entlässt ein Mitglied. |
 | Funk | Tritt über pma-voice einer Frequenz bei. Frequenzen lassen sich für Jobs reservieren, mit Favoriten und Push-to-Talk. |
 | Übersicht | Die Fahrzeuge, Häuser und Lagerhallen eines Spielers, ein Wegpunkt zu jedem und wer einen Schlüssel hat. |
 | Items | Steckt das Handy weg und öffnet das Inventar. |
@@ -45,8 +45,8 @@ Jede App lässt sich vom Home-Bildschirm nehmen, und du kannst eigene hinzufüge
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - [oxmysql](https://github.com/overextended/oxmysql). Das Handy speichert seine Daten in eigenen Tabellen, die beim ersten Start angelegt werden.
 
 Optional:
@@ -57,7 +57,7 @@ Optional:
 | [screenshot-basic](https://github.com/citizenfx/screenshot-basic) | Nötig für die Kamera-App. Ohne sie sagt die Kamera dem Spieler, dass sie screenshot-basic braucht. Die Kamera braucht außerdem einen Upload-Dienst, siehe [Fotos](./photos.md). |
 | [di_banking](../banking/README.md) | Die Bank-App zeigt auch die Einzahlungen, Auszahlungen und Überweisungen aus di_banking. |
 | [di_lifeinvader](../lifeinvader/README.md) | Die Anzeigen der LifeInvader-App. Ohne es bleibt die App leer. |
-| [di_garage](../garage/README.md) | Die Fahrzeuge der Übersicht-App. Ohne es liest die Übersicht die Fahrzeugtabelle von Qbox oder ESX. |
+| [di_garage](../garage/README.md) | Die Fahrzeuge der Übersicht-App. Ohne es liest die Übersicht die Fahrzeugtabelle von Qbox, QBCore oder ESX. |
 
 ## Installation
 
@@ -109,7 +109,7 @@ Was das Team darf, steht pro App unter [Die Apps](./apps.md#team). Um es anders 
 
 ## Seiten
 
-- [Dein Handy ersetzen](./replacing.md): was du auf Qbox und ESX abschaltest, das Handy-Item, die Nummern und was übernommen wird.
+- [Dein Handy ersetzen](./replacing.md): was du auf Qbox, QBCore und ESX abschaltest, das Handy-Item, die Nummern und was übernommen wird.
 - [Konfiguration](./configuration.md): das Handy herausholen, Nummern, die Apps auf dem Home-Bildschirm, Töne und die Einstellungen jeder App.
 - [Die Apps](./apps.md): was jede App für Spieler macht, die Grenzen und was das Team darf.
 - [Fotos](./photos.md): die Kamera, der Upload-Dienst und welche Bildadressen angezeigt werden.

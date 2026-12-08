@@ -82,7 +82,7 @@ Other scripts send calls with the `SendDispatch` export, for example a robbery a
 
 ## Faction
 
-The player's job, or on Qbox their gang with `Config.Faction.source = 'gang'`: its name, picture and members, online members first. A tap on a member calls or writes to them.
+The player's job, or on Qbox and QBCore their gang with `Config.Faction.source = 'gang'`: its name, picture and members, online members first. A tap on a member calls or writes to them.
 
 **Manage:** a boss grade, or a member with the manage right, manages the members below their own rank:
 
@@ -91,7 +91,7 @@ The player's job, or on Qbox their gang with `Config.Faction.source = 'gang'`: i
 - **Rights:** storage, bank and manage. The phone stores the storage and bank rights for your storage and bank scripts (`HasFactionRight`). The manage right opens the management page.
 - **Dismiss:** moves the member to `dismissJob` (or `dismissGang`). The member gets a banner.
 
-Online members change through the framework at once. Offline members change in the database on Qbox and ESX (`Open.FactionSetGrade`, `Open.FactionDismiss`). On standalone offline members cannot be changed.
+Online members change through the framework at once. Offline members change in the database on Qbox, QBCore and ESX (`Open.FactionSetGrade`, `Open.FactionDismiss`). On QBCore and ESX the change is written only while the member still has that job or gang. On standalone offline members cannot be changed.
 
 ## Radio
 
@@ -107,17 +107,17 @@ Three lists: vehicles, houses and warehouses the player owns. Each entry has a w
 
 | List | Where it comes from by default |
 |------|-------------------------------|
-| Vehicles | di_garage when it runs, else Qbox's `player_vehicles` or ESX's `owned_vehicles`. The waypoint leads to the vehicle when it is out, to its garage when it is parked. An impounded vehicle gets no waypoint. |
-| Houses | qbx_properties or esx_property, with the tenants and the vehicles in the house garage. |
+| Vehicles | di_garage when it runs, else the `player_vehicles` table of Qbox and QBCore or ESX's `owned_vehicles`. The waypoint leads to the vehicle when it is out, to its garage when it is parked. An impounded vehicle gets no waypoint. On QBCore without di_garage, a vehicle with a depot price (`depotprice` above 0) or seized by the police (`state = 2`) counts as impounded. Without di_garage, a vehicle parked in a garage of qb-garages gets no waypoint ("The place is not known"): qb-garages tells other scripts nothing about its garages. |
+| Houses | qbx_properties, qb-houses or esx_property, with the tenants and the vehicles in the house garage. |
 | Warehouses | Nothing. There is no common warehouse script: fill `Open.OverviewWarehouses` with yours. |
 
-**Keys:** on Qbox, the key holders of a house come from qbx_properties and those of a vehicle out in the world from qbx_vehiclekeys. The owner takes a key back with **Remove**. esx_property keys are taken back at the house itself.
+**Keys:** on Qbox, the key holders of a house come from qbx_properties and those of a vehicle out in the world from qbx_vehiclekeys. On QBCore, the key holders of a house come from qb-houses, and those of a vehicle from qb-vehiclekeys (only players who are online). The owner takes a key back with **Remove**. Keys of esx_property and qb-houses are taken back at the house itself.
 
 Every list can be read from your own scripts, see [Customization](./customization.md#overview).
 
 ## Items
 
-Not an app of its own: the icon puts the phone away and opens the inventory (ox_inventory or qs-inventory). The ESX default inventory has no export to open it: the player gets a hint to use its key.
+Not an app of its own: the icon puts the phone away and opens the inventory (ox_inventory or qs-inventory). The ESX default inventory and qb-inventory have no export to open it: the player gets a hint to use its key.
 
 ## Camera and Gallery
 

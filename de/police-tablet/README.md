@@ -39,7 +39,7 @@ Was jede App macht und welcher Rang was darf, steht unter [Die Apps](./apps.md).
 
 - Eine offene Akte pro Person. Anklagepunkte kommen aus deinem Strafgesetzbuch und behalten den Namen, die Strafe und die Haftzeit, die das Gesetz beim Vergeben hatte.
 - Fahndungsstatus für Personen und Fahrzeuge, mit Titel, Grund und einem Verlauf jeder Änderung.
-- Entzieht Lizenzen: die Lizenzen von Qbox, die `user_licenses` von ESX (esx_license) oder eine eigene Tabelle auf Standalone.
+- Entzieht Lizenzen: die Lizenzen von Qbox und QBCore, die `user_licenses` von ESX (esx_license) oder eine eigene Tabelle auf Standalone.
 - Bemerkungen und Fahndungsfotos bei jeder Person. Der Server lädt das Foto hoch, der Schlüssel des Upload-Dienstes erreicht also nie das Spiel eines Spielers.
 - Ein Mindestrang für jede Aktion, auf Wunsch pro Abteilung.
 - Zwei Beamte, die gleichzeitig an derselben Person arbeiten, kommen sich nie in die Quere.
@@ -49,17 +49,17 @@ Was jede App macht und welcher Rang was darf, steht unter [Die Apps](./apps.md).
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - [oxmysql](https://github.com/overextended/oxmysql). Das Tablet speichert seine Daten in eigenen Tabellen, die beim ersten Start angelegt werden.
 
 Optional:
 
 | Ressource | Was sie beiträgt |
 |-----------|------------------|
-| [di_phone](../phone/README.md) | Die Leitstellen-App und die Telefonnummern auf den Personenprofilen. Ohne es erscheint die Leitstelle nicht, und ein Profil zeigt die Nummer des Frameworks (`charinfo.phone` bei Qbox, die Spalte `phone_number` bei ESX, wenn deine `users`-Tabelle sie hat). |
+| [di_phone](../phone/README.md) | Die Leitstellen-App und die Telefonnummern auf den Personenprofilen. Ohne es erscheint die Leitstelle nicht, und ein Profil zeigt die Nummer des Frameworks (`charinfo.phone` bei Qbox und QBCore, die Spalte `phone_number` bei ESX, wenn deine `users`-Tabelle sie hat). |
 | [screenshot-basic](https://github.com/citizenfx/screenshot-basic) | Nötig für Fahndungsfotos, zusammen mit einem Upload-Dienst, siehe [Fahndungsfotos](./configuration.md#fahndungsfotos). Ohne es gibt es keinen Kamera-Button. |
-| [di_garage](../garage/README.md) | Die Fahrzeuge auf einem Standalone-Server. Auf Qbox und ESX liest das Tablet die Fahrzeugtabelle des Frameworks. |
+| [di_garage](../garage/README.md) | Die Fahrzeuge auf einem Standalone-Server. Auf Qbox, QBCore und ESX liest das Tablet die Fahrzeugtabelle des Frameworks. |
 
 ## Installation
 
@@ -75,7 +75,7 @@ ensure di_phone
 ensure di_tablet
 ```
 
-3. Lege das Item `tablet` in deinem Inventar an. Die Frameworks bringen es nicht mit. Bei ox_inventory in `ox_inventory/data/items.lua`:
+3. Lege das Item `tablet` in deinem Inventar an. Qbox und ESX bringen es nicht mit. QBCore bringt es mit, aber nicht benutzbar: siehe [Items](./items.md#qbcore). Bei ox_inventory in `ox_inventory/data/items.lua`:
 
 ```lua
 ['tablet'] = { label = 'Tablet', weight = 500, stack = false, close = true },
@@ -115,7 +115,7 @@ Mit `Config.RequireDuty = true` (dem Standard) muss ein Mitglied im Dienst sein,
 
 ## Seiten
 
-- [Items](./items.md): das Tablet-Item für ox_inventory, qs-inventory und das ESX-Inventar.
+- [Items](./items.md): das Tablet-Item für ox_inventory, qs-inventory, QBCore und das ESX-Inventar.
 - [Konfiguration](./configuration.md): Abteilungen und ihre Apps, Ränge, das Strafgesetzbuch, Lizenzen, Fahndungsfotos und Grenzen.
 - [Die Apps](./apps.md): was jede App für die Beamten macht und welcher Rang was darf.
 - [Anpassung](./customization.md): Sprachen, Hooks für Strafen, Haft und Logs, Exports, Events und die Tabellen.

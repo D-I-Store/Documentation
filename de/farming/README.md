@@ -23,13 +23,13 @@ Nicht Teil dieser Version: gepflanzte Felder, die wachsen, Tiere und eigene Leve
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - Ein Inventar, das di_core unterstützt, auch auf einem Standalone-Server: Ohne gibt es keine Items zum Sammeln. Verarbeiten aus dem Kofferraum braucht ox_inventory; mit jedem anderen Inventar kommen die Waren aus den Taschen.
 
 ## Installation
 
-1. Füge die Items der Routen in dein Inventar ein. [Items](./items.md) hat fertige Einträge für ox_inventory, qs-inventory und ESX. Du kannst auch die Item-Namen in `routes.lua` auf Items ändern, die du schon hast.
+1. Füge die Items der Routen in dein Inventar ein. [Items](./items.md) hat fertige Einträge für ox_inventory, qs-inventory, QBCore und ESX. Du kannst auch die Item-Namen in `routes.lua` auf Items ändern, die du schon hast.
 2. Lege die Ressource in deinen `resources`-Ordner. Behalte den Ordnernamen `di_farming`.
 3. Starte sie in deiner `server.cfg` nach `ox_lib`, `di_core` und deinem Inventar:
 

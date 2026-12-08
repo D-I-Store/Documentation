@@ -100,7 +100,7 @@ Config.Clothing = {
 | `animations` | `true` spielt eine kurze Animation, während sich der Spieler umzieht, zu Fuß. |
 | `male`, `female` | Die Werte für "nichts" auf den beiden Freemode-Modellen: nacktes Oberteil, Unterhemd und Arme, nackte Beine, nackte Füße. Das sind die Werte des Spiels. Ändere sie nur für ein Kleidungspaket, das andere nutzt. |
 
-Die Kleidungs-Einträge funktionieren auf den beiden Freemode-Modellen, den Spielermodellen von Qbox, ESX und den meisten Servern. Auf jedem anderen Ped erscheint das Menü **Kleidung** nicht. Was der Spieler ablegt, merkt sich das Menü und legt genau das wieder an, mit seiner Farbe. Zieht sich der Spieler zwischendurch anders um (ein Kleidungsladen, ein Outfit), vergisst das Menü, was es sich gemerkt hat.
+Die Kleidungs-Einträge funktionieren auf den beiden Freemode-Modellen, den Spielermodellen von Qbox, QBCore, ESX und den meisten Servern. Auf jedem anderen Ped erscheint das Menü **Kleidung** nicht. Was der Spieler ablegt, merkt sich das Menü und legt genau das wieder an, mit seiner Farbe. Zieht sich der Spieler zwischendurch anders um (ein Kleidungsladen, ein Outfit), vergisst das Menü, was es sich gemerkt hat.
 
 ## Während das Menü offen ist
 

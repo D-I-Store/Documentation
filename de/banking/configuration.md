@@ -90,6 +90,7 @@ Mit `preset = 'auto'` übernimmt Banking die Schalter, Bankangestellten und Blip
 | Framework | Preset | Schalter |
 |-----------|--------|----------|
 | ESX | `esx` | die acht Banken von esx_banking, mit dessen Bankangestelltem und Blip-Farbe |
+| QBCore | `qbcore` | die acht Banken von qb-banking, mit dessen Blip. qb-banking hat keine Bankangestellten, deshalb bekommt jeder Schalter einen |
 | Qbox, Standalone | `qbox` | die acht Banken von Renewed-Banking, mit dessen Bankangestellten und Blip-Farbe |
 
 ```lua
@@ -109,7 +110,7 @@ Config.Branches = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `preset` | `'auto'`, `'esx'`, `'qbox'` oder `'custom'` (deine eigene Liste). |
+| `preset` | `'auto'`, `'esx'`, `'qbox'`, `'qbcore'` oder `'custom'` (deine eigene Liste). |
 | `range` | Meter um den Bankangestellten, in denen die Bank öffnet. Der Spieler steht auf der anderen Seite des Schalters. |
 | `targetRadius` | Nur im Target-Modus: die Größe in Metern der Stelle um den Bankangestellten, auf die der Spieler zielt. Die Option erscheint trotzdem nur innerhalb von `range` um den Bankangestellten. |
 | `blip` | Der Blip jedes Schalters auf der Karte. Werte, die auf `nil` bleiben, kommen aus dem Preset. Setze einen, um ihn für jeden Schalter zu ändern ([Blips](https://docs.fivem.net/docs/game-references/blips/)). |
@@ -212,8 +213,9 @@ Beide Tabellen werden beim ersten Start angelegt. Ändere die Namen nur davor.
 
 ### Gelöschte Charaktere
 
-Eine Bank-ID und ihr Verlauf gehören zum Identifier des Charakters (Qbox: die Citizen-ID, ESX: `char1:license` und so weiter).
+Eine Bank-ID und ihr Verlauf gehören zum Identifier des Charakters (Qbox und QBCore: die Citizen-ID, ESX: `char1:license` und so weiter).
 
 - **ESX:** Der Identifier eines Charakters ist sein Slot. Ein neuer Charakter in einem frei gewordenen Slot bekommt also denselben Identifier. Lädt es_extended einen ganz neuen Charakter, löscht Banking die Bank-ID und den Verlauf, die noch unter seinem Identifier gespeichert sind. Der neue Charakter startet mit einer neuen Bank-ID und einem leeren Verlauf. `esx_multicharacter` löscht beide Zeilen ebenfalls, wenn ein Charakter gelöscht wird: Es leert jede Tabelle mit einer Spalte `identifier`, die bei seinem Start existiert hat. Die Tabellen von Banking zählen also ab dem zweiten Serverstart dazu.
 - **Qbox:** Jeder neue Charakter bekommt eine neue, zufällige Citizen-ID und erbt deshalb keine Bank. Die Zeilen eines gelöschten Charakters bleiben in den Tabellen und schaden nicht. Um sie mitzulöschen, füge `{'di_banking_accounts', 'identifier'}` und `{'di_banking_transactions', 'identifier'}` zu `characterDataTables` in `qbx_core/config/server.lua` hinzu (mit deinen Namen, falls du `Config.Database` geändert hast).
+- **QBCore:** Auch hier bekommt jeder neue Charakter eine neue, zufällige Citizen-ID und erbt deshalb keine Bank. Die Zeilen eines gelöschten Charakters bleiben in den Tabellen und schaden nicht. Die Liste der Tabellen, die qb-core beim Löschen leert, steht fest in seinem Code und kennt nur Spalten `citizenid`. Um die Zeilen mitzulöschen, rufe aus deinem Charakter-Script den Export `ResetAccount` auf.
 - **Andere Charakter-Scripts:** Rufe den Export `ResetAccount` auf, wenn ein Charakter gelöscht wird ([Anpassung](./customization.md#server-exports)).

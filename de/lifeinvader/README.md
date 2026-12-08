@@ -23,8 +23,8 @@ Lifeinvader (`di_lifeinvader`) bringt bezahlte Anzeigen auf deinen Server. Im An
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - OneSync, wie auf jedem aktuellen Server: Der Server misst, wie weit der Spieler vom Büro entfernt steht.
 
 > [!NOTE]
@@ -56,15 +56,15 @@ ensure di_lifeinvader
 6. Tippe `/adsmute`, um die Ankündigungen neuer Anzeigen für dich auszuschalten, und noch einmal, um sie wieder einzuschalten.
 
 > [!NOTE]
-> Die Lobby des Gebäudes ist ein Kartenteil, der geladen sein muss. [bob74_ipl](https://github.com/Bob74/bob74_ipl) lädt ihn, und beide offiziellen Server-Vorlagen bringen es mit. Ohne es legst du das Büro vor das Gebäude, siehe [Die Anzeigenbüros](./configuration.md#die-anzeigenbüros).
+> Die Lobby des Gebäudes ist ein Kartenteil, der geladen sein muss. [bob74_ipl](https://github.com/Bob74/bob74_ipl) lädt ihn, und die offiziellen Server-Vorlagen von Qbox, QBCore und ESX bringen es mit. Ohne es legst du das Büro vor das Gebäude, siehe [Die Anzeigenbüros](./configuration.md#die-anzeigenbüros).
 
 ## Was jedes Framework einträgt
 
-| | Qbox | ESX | Standalone |
-|---|------|-----|------------|
-| Kontakt einer Anzeige | Die Telefonnummer des Charakters | Der Name des Charakters, bis der Hook die Nummer deines Handy-Scripts liest | Der FiveM-Name |
-| Geld | Bargeld und Bank | Bargeld und Bank | Dein eigenes System über di_core |
-| Team | Das Ace oder die Admin-Gruppen von di_core | Das Ace oder die Admin-Gruppen von di_core | Das Ace |
+| | Qbox | QBCore | ESX | Standalone |
+|---|------|--------|-----|------------|
+| Kontakt einer Anzeige | Die Telefonnummer des Charakters | Die Telefonnummer des Charakters | Der Name des Charakters, bis der Hook die Nummer deines Handy-Scripts liest | Der FiveM-Name |
+| Geld | Bargeld und Bank | Bargeld und Bank | Bargeld und Bank | Dein eigenes System über di_core |
+| Team | Das Ace oder das Admin-Ace von di_core (`Config.AdminAce`) | Das Ace oder das Admin-Ace von di_core (`Config.AdminAce`) | Das Ace, das Admin-Ace von di_core oder die Admin-Gruppen von di_core (`Config.AdminGroups`) | Das Ace oder das Admin-Ace von di_core (`Config.AdminAce`) |
 
 Für die Telefonnummer deines Handy-Scripts änderst du einen Hook. Siehe [Der Kontakt einer Anzeige](./configuration.md#der-kontakt-einer-anzeige).
 

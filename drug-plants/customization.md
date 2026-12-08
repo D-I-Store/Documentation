@@ -55,7 +55,7 @@ The hooks, the exports and the events get a plant as a table:
 | Field | Content |
 |-------|---------|
 | `plant.id` | The plant's number. |
-| `plant.owner` | The identifier of the player who planted it (citizenid on Qbox, the ESX identifier). |
+| `plant.owner` | The identifier of the player who planted it (citizenid on Qbox and QBCore, the ESX identifier). |
 | `plant.strain`, `plant.label` | The key in `Config.Strains` and the strain's name. |
 | `plant.coords`, `plant.heading`, `plant.bucket` | Where it stands: `{ x, y, z }`, its heading and its routing bucket. |
 | `plant.status` | `'growing'`, `'dry'`, `'ripe'` or `'dead'`. `'unknown'` for a plant whose strain left the config. |
@@ -186,7 +186,7 @@ A hook in `client/open.lua` that raises an error is named in the client console 
 local plant = exports.di_drugplants:GetPlant(12)
 
 -- Server: every plant, or the plants of one player.
--- target = a server id or an identifier (citizenid on Qbox, the ESX identifier).
+-- target = a server id or an identifier (citizenid on Qbox and QBCore, the ESX identifier).
 local all = exports.di_drugplants:GetPlants()
 local mine = exports.di_drugplants:GetPlants(source)
 

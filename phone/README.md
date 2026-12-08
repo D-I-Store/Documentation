@@ -19,7 +19,7 @@ Phone (`di_phone`) is a complete phone for your server: calls with voice, messag
 | Bank | The character's bank balance, a transfer to a first and last name (also to characters who are offline) and the list of transactions. |
 | LifeInvader | The running ads of di_lifeinvader, with a filter for offers and requests and buttons to call or write the advertiser. |
 | Dispatch | Emergency calls to the services of your server (police, medics, ...). Members of a service accept and close the calls and set a waypoint. |
-| Faction | The player's job (or gang on Qbox) with every member. A boss changes ranks, paydays and rights, or dismisses a member. |
+| Faction | The player's job (or gang on Qbox and QBCore) with every member. A boss changes ranks, paydays and rights, or dismisses a member. |
 | Radio | Joins a frequency through pma-voice. Frequencies can be kept for jobs, with favourites and push to talk. |
 | Overview | The vehicles, houses and warehouses a player owns, a waypoint to each, and who holds a key. |
 | Items | Puts the phone away and opens the inventory. |
@@ -45,8 +45,8 @@ Every app can be taken off the home screen, and you can add your own. See [The a
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql). The phone keeps its data in tables of its own, created on the first start.
 
 Optional:
@@ -57,7 +57,7 @@ Optional:
 | [screenshot-basic](https://github.com/citizenfx/screenshot-basic) | Needed by the Camera app. Without it the camera tells the player that it needs screenshot-basic. The camera also needs an upload service, see [Photos](./photos.md). |
 | [di_banking](../banking/README.md) | The Bank app also lists the deposits, withdrawals and transfers made in di_banking. |
 | [di_lifeinvader](../lifeinvader/README.md) | The ads the LifeInvader app shows. Without it the app stays empty. |
-| [di_garage](../garage/README.md) | The vehicles of the Overview app. Without it, the Overview reads Qbox's or ESX's vehicle table. |
+| [di_garage](../garage/README.md) | The vehicles of the Overview app. Without it, the Overview reads the vehicle table of Qbox, QBCore or ESX. |
 
 ## Installation
 
@@ -109,7 +109,7 @@ What staff can do is listed per app in [The apps](./apps.md#staff). To decide it
 
 ## Pages
 
-- [Replacing your phone](./replacing.md): what to turn off on Qbox and ESX, the phone item, the numbers and what carries over.
+- [Replacing your phone](./replacing.md): what to turn off on Qbox, QBCore and ESX, the phone item, the numbers and what carries over.
 - [Configuration](./configuration.md): opening the phone, numbers, the apps on the home screen, sounds and the settings of every app.
 - [The apps](./apps.md): what each app does for players, the limits and what staff can do.
 - [Photos](./photos.md): the camera, the upload service and which picture addresses are shown.

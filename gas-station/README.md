@@ -10,7 +10,7 @@ Gas Station (`di_fuel`) gives your pumps a screen: choose the fuel, set the amou
 ## Features
 
 - The gas station screen: four fuels with their prices, quick buttons (25, 50, 100 %), a slider, the running pump with litres and price, stop, pay.
-- Finds your fuel system on its own: ox_fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel or qs-fuelstations. Without one it uses the game's own fuel level.
+- Finds your fuel system on its own: ox_fuel, qb-fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel or qs-fuelstations. Without one it uses the game's own fuel level.
 - Works at every pump of the map's 27 gas stations and at stations you add yourself (an MLO, an airfield, a marina). Your fuel system's blips stay.
 - Petrol, diesel, electricity and kerosene: planes and helicopters take kerosene, trucks diesel, electric cars electricity. A wrong fuel is refused.
 - The server prices every fill and checks the pump, the vehicle's distance, the engine and the driver's seat before it takes the money. Fuel that did not go in is refunded, and every refund is logged.
@@ -19,8 +19,8 @@ Gas Station (`di_fuel`) gives your pumps a screen: choose the fuel, set the amou
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - Optional: your fuel system (see [Your fuel system](./fuel-systems.md)).
 
 ## Installation
@@ -54,6 +54,6 @@ ensure di_fuel
 
 ## Pages
 
-- [Your fuel system](./fuel-systems.md): what to turn off in ox_fuel, LegacyFuel and the others.
+- [Your fuel system](./fuel-systems.md): what to turn off in ox_fuel, qb-fuel, LegacyFuel and the others.
 - [Configuration](./configuration.md): prices, payment, vehicles, tanks, pumps, rules and blips.
 - [Customization](./customization.md): languages, hooks, exports and the pump screen.

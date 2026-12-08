@@ -4,19 +4,19 @@ order: 3
 
 # Standalone
 
-Läuft weder Qbox noch ESX, arbeitet `di_core` im Standalone-Modus, nur mit FiveM-Natives. Diese Seite zeigt, was von allein funktioniert und wie du deine eigenen Geld-, Job- und Item-Systeme in `custom/server.lua` anbindest.
+Läuft kein Qbox, QBCore oder ESX, arbeitet `di_core` im Standalone-Modus, nur mit FiveM-Natives. Diese Seite zeigt, was von allein funktioniert und wie du deine eigenen Geld-, Job- und Item-Systeme in `custom/server.lua` anbindest.
 
 ## Wann Standalone genutzt wird
 
 `di_core` läuft im Standalone-Modus, wenn:
 
-- `Config.Framework = 'auto'` gesetzt ist und weder `qbx_core` noch `es_extended` läuft, oder
+- `Config.Framework = 'auto'` gesetzt ist und keins von `qbx_core`, `qb-core` und `es_extended` läuft, oder
 - `Config.Framework = 'standalone'` gesetzt ist.
 
 Die Konsole meldet das beim Start:
 
 ```bash
-[di_core] running standalone: no framework found (Qbox / ESX). See custom/server.lua for money and jobs.
+[di_core] running standalone: no framework found (Qbox / QBCore / ESX). See custom/server.lua for money and jobs.
 [di_core] v0.4.0 ready | framework: standalone | inventory: none
 ```
 
@@ -98,7 +98,7 @@ Konten kommen mit den Namen von `di_core` an (`'cash'`, `'bank'`, `'black'` und 
 
 Nur der exakte Wert `true` zählt als Erfolg. Jeder andere Rückgabewert ist ein Fehlschlag.
 
-Soll ein Konto auf einem Standalone-Server ein Inventar-Item sein, ordne es in `Config.Accounts` mit dem Schlüssel `standalone` zu, zum Beispiel `black = { qbox = { item = 'black_money' }, esx = 'black_money', standalone = { item = 'black_money' } }`. `di_core` nutzt für dieses Konto dann das Inventar statt deiner Geld-Hooks. Siehe [Konten](./configuration.md#konten).
+Soll ein Konto auf einem Standalone-Server ein Inventar-Item sein, ordne es in `Config.Accounts` mit dem Schlüssel `standalone` zu, zum Beispiel `black = { qbox = { item = 'black_money' }, qbcore = { item = 'markedbills', worth = true }, esx = 'black_money', standalone = { item = 'black_money' } }`. `di_core` nutzt für dieses Konto dann das Inventar statt deiner Geld-Hooks. Siehe [Konten](./configuration.md#konten).
 
 ### Jobs
 

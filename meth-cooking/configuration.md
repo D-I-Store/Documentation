@@ -471,7 +471,7 @@ A buyer takes every bag of `goods` the player carries, the best first, at a pric
 | `enabled` | `false` = no buyers, for a server whose own script sells the bags. |
 | `active` | How many of the places are drawn at every start. `0` = all of them. |
 | `account` | What the buyer pays in: `'cash'`, `'bank'` or `'black'`. |
-| `item` | An item to pay in instead, one piece per dollar: `'marked_bills'`. `false` = the account. |
+| `item` | An item to pay in instead, one piece per dollar: `'marked_bills'`. `false` = the account. Not QBCore's `markedbills`: there, keep `false` and pay with `account = 'black'` (see [Items](./items.md#qbcore)). |
 | `reroll` | Minutes after which a buyer rolls new prices. `0` = only at the start. |
 | `maxPerSale` | The most bags a buyer takes at once. `0` = everything. |
 | `noPolice` | The jobs of `Config.Police` cannot sell. |

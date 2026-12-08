@@ -40,7 +40,7 @@ The names of the categories and their props are in `categories.lua` (`label = { 
 | `Open.CanOpen(src, mode, zone)` | Before the editor opens, after the built-in checks (`Config.Staff.access`, or a zone the player stands in and may decorate). `mode` is `'staff'` or `'player'`. `zone` is the zone key in player mode, else `nil`. | `false` to refuse. A second value may name a `msg_` key; without one the player sees `msg_no_access`. | `true` |
 | `Open.CanPlace(src, prop, zone)` | Player mode only, once for every new prop. It runs after every built-in check (rights, categories and search, the zone's shape, reach, limits) and before any payment. `prop` is `{ model, category, pos, rot, price }`. `model` is `nil` for a bare light, `category` is `nil` for a searched or named prop. `price` is `{ money, account }`, `{ item }` or `{ free = true }`. `zone` is `{ key, label, origin, shape, bucket, owner, limits, count, counts, categories, search, prices, refund }`, where `owner` is `true` when `src` owns the zone. | `false` to refuse, optional `msg_` key. | `true` |
 | `Open.CanUseDoor(src, door, allowed)` | A player wants to lock or unlock a built-in door, and when the server decides whom to show a door's prompt. `door` is `{ id, prop, model, pos, label, locked, zone }` (`zone` is the zone key or `nil`). `allowed` is the built-in answer. | The final answer, `true` or `false`. Anything else keeps `allowed`. | `allowed` |
-| `Open.IsDead(src)` | On every request, and every second for players with the editor open. | `true` when dead or downed. An error counts as dead. | Ped health, the `isDead` and `dead` state bags, Qbox's `isdead` and `inlaststand` metadata. |
+| `Open.IsDead(src)` | On every request, and every second for players with the editor open. | `true` when dead or downed. An error counts as dead. | Ped health, the `isDead` and `dead` state bags, the `isdead` and `inlaststand` metadata of Qbox and QBCore. |
 | `Open.TakePayment(src, price, reason)` | A player places a prop that costs something. `price` is `{ money, account }` or `{ item }`. | Exactly `true` when paid. | `DI.RemoveItem(src, item, 1)` or `DI.RemoveMoney(src, account, money, reason)`. |
 | `Open.Refund(src, price, reason)` | Money or an item goes back to an online player: a removed prop, a removed zone, a new owner with `'refund'`, a payout at login. Same `price` as above. | Exactly `true` when given. Anything else is logged as `lost`. | `DI.AddItem(src, item, 1)` or `DI.AddMoney(src, account, money, reason)`. |
 | `Open.Log(src, action, data)` | Something changed. See below. | Ignored. | Console and webhook, see below. |
@@ -97,7 +97,7 @@ Put this into `server.cfg`, never into `config.lua`: `config.lua` reaches every 
 | Hook | When it runs | Return | Default |
 |------|--------------|--------|---------|
 | `OpenClient.CanOpen(mode)` | Before the editor opens. `mode` is `'staff'` or `'player'`. The server checks rights and zones itself. | `false` to refuse. | `true` |
-| `OpenClient.IsDead()` | Before opening, and every 500 ms while the editor is open. | `true` when dead or downed. | Ped dead, the `isDead` and `dead` state bags, Qbox's `isdead` and `inlaststand` metadata. |
+| `OpenClient.IsDead()` | Before opening, and every 500 ms while the editor is open. | `true` when dead or downed. | Ped dead, the `isDead` and `dead` state bags, the `isdead` and `inlaststand` metadata of Qbox and QBCore. |
 | `OpenClient.OnOpen(mode)` | The editor opened, for example to hide your HUD. | Ignored. | Nothing. |
 | `OpenClient.OnClose()` | The editor closed. | Ignored. | Nothing. |
 | `OpenClient.Notify(message, kind)` | Every message: refusals, exports, refunds, doors. `kind` is `'info'`, `'success'` or `'error'`. | Ignored. | `DI.Notify` |
@@ -220,7 +220,7 @@ Prop Placer creates these tables on the first start. The server loads them at th
 
 ### Character identifiers
 
-For a script that deletes characters, these columns hold a character identifier (the value of di_core's `DI.GetIdentifier`, the citizenid on Qbox):
+For a script that deletes characters, these columns hold a character identifier (the value of di_core's `DI.GetIdentifier`, the citizenid on Qbox and QBCore):
 
 | Table | Column | What to do when a character is deleted |
 |-------|--------|----------------------------------------|

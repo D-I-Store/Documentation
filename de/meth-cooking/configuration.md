@@ -471,7 +471,7 @@ Ein Abnehmer nimmt jede Tüte aus `goods`, die der Spieler dabeihat, die besten 
 | `enabled` | `false` = keine Abnehmer, für einen Server, dessen eigenes Script die Tüten verkauft. |
 | `active` | Wie viele der Orte bei jedem Start gezogen werden. `0` = alle. |
 | `account` | Womit der Abnehmer zahlt: `'cash'`, `'bank'` oder `'black'`. |
-| `item` | Ein Item, mit dem stattdessen gezahlt wird, ein Stück pro Dollar: `'marked_bills'`. `false` = das Konto. |
+| `item` | Ein Item, mit dem stattdessen gezahlt wird, ein Stück pro Dollar: `'marked_bills'`. `false` = das Konto. Nicht `markedbills` von QBCore: Dort bleibt es bei `false`, und du zahlst mit `account = 'black'` (siehe [Items](./items.md#qbcore)). |
 | `reroll` | Minuten, nach denen ein Abnehmer neue Preise würfelt. `0` = nur beim Start. |
 | `maxPerSale` | Die meisten Tüten, die ein Abnehmer auf einmal nimmt. `0` = alles. |
 | `noPolice` | Die Jobs aus `Config.Police` können nicht verkaufen. |

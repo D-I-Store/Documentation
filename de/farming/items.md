@@ -120,6 +120,27 @@ orange       = { name = 'orange', label = 'Orange', weight = 150, type = 'item',
 orange_juice = { name = 'orange_juice', label = 'Orange juice', weight = 400, type = 'item', image = 'orange_juice.png', unique = false, useable = false, shouldClose = false, description = 'Pressed from oranges' },
 ```
 
+## QBCore
+
+QBCore hält seine Items in `qb-core/shared/items.lua`. `iron` und `steel` bringt es schon mit: Behalte diese. Füge die anderen zehn in die Tabelle `QBCore.Shared.Items` ein:
+
+```lua
+axe          = { name = 'axe', label = 'Axe', weight = 2500, type = 'item', image = 'axe.png', unique = true, useable = false, shouldClose = false, description = 'For chopping wood' },
+pickaxe      = { name = 'pickaxe', label = 'Pickaxe', weight = 3000, type = 'item', image = 'pickaxe.png', unique = true, useable = false, shouldClose = false, description = 'For mining stone and ore' },
+log          = { name = 'log', label = 'Log', weight = 2000, type = 'item', image = 'log.png', unique = false, useable = false, shouldClose = false, description = 'A log of wood' },
+stone        = { name = 'stone', label = 'Stone', weight = 1500, type = 'item', image = 'stone.png', unique = false, useable = false, shouldClose = false, description = 'A block of stone' },
+iron_ore     = { name = 'iron_ore', label = 'Iron ore', weight = 1500, type = 'item', image = 'iron_ore.png', unique = false, useable = false, shouldClose = false, description = 'Ore to smelt into iron' },
+sulfur_ore   = { name = 'sulfur_ore', label = 'Sulfur ore', weight = 1000, type = 'item', image = 'sulfur_ore.png', unique = false, useable = false, shouldClose = false, description = 'Ore to refine into sulfur' },
+charcoal     = { name = 'charcoal', label = 'Charcoal', weight = 300, type = 'item', image = 'charcoal.png', unique = false, useable = false, shouldClose = false, description = 'Burnt from logs' },
+sulfur       = { name = 'sulfur', label = 'Sulfur', weight = 500, type = 'item', image = 'sulfur.png', unique = false, useable = false, shouldClose = false, description = 'Refined sulfur' },
+orange       = { name = 'orange', label = 'Orange', weight = 150, type = 'item', image = 'orange.png', unique = false, useable = false, shouldClose = false, description = 'Fresh from the tree' },
+orange_juice = { name = 'orange_juice', label = 'Orange juice', weight = 400, type = 'item', image = 'orange_juice.png', unique = false, useable = false, shouldClose = false, description = 'Pressed from oranges' },
+```
+
+Lege die Bilder in `qb-inventory/html/images/`, benannt wie in `image` (`log.png`). Die Bildschirme von Farming zeigen sie auch von dort. Starte den Server danach neu: QBCore liest seine Items beim Start.
+
+QBCore mit ox_inventory nutzt stattdessen die Einträge für ox_inventory oben.
+
 ## ESX
 
 Das Standard-Inventar von ESX hält seine Items in der Datenbank. Seine Gewichte sind kleine ganze Zahlen (ein Spieler trägt im Standard 24):
@@ -150,6 +171,6 @@ Füge die zwölf Items so hinzu, wie dein Inventar es beschreibt, ohne Benutzen-
 
 ## Markiertes Geld
 
-Ein Ankäufer, der in Schwarzgeld zahlen soll, nutzt `pay = 'black'` in `routes.lua`. Das ist das Schwarzgeld-Konto von di_core: das Item `black_money` auf Qbox, das Schwarzgeld-Konto auf ESX. Dafür brauchst du kein zusätzliches Item.
+Ein Ankäufer, der in Schwarzgeld zahlen soll, nutzt `pay = 'black'` in `routes.lua`. Das ist das Schwarzgeld-Konto von di_core: das Item `black_money` auf Qbox, markiertes Geld auf QBCore (das Item `markedbills`, jede Tasche trägt ihren Wert), das Schwarzgeld-Konto auf ESX. Dafür brauchst du kein zusätzliches Item.
 
-Ein Ankäufer kann auch mit jedem anderen Item bezahlen (`pay = { item = 'marked_bills' }`), ein Item pro Geldeinheit. Dieses Item muss es in deinem Inventar geben.
+Ein Ankäufer kann auch mit jedem anderen Item bezahlen (`pay = { item = 'marked_bills' }`), ein Item pro Geldeinheit. Dieses Item muss es in deinem Inventar geben. Nutze `markedbills` von QBCore nicht so: Der Ankäufer gäbe eine Tasche pro Dollar aus, und keine davon trüge einen Wert. Auf QBCore zahlst du Schwarzgeld mit `pay = 'black'`.

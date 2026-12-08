@@ -31,7 +31,7 @@ Config.Crates = {
         label = 'Airdrop',
         rewards = {
             { type = 'money', account = 'cash', min = 500, max = 1500, chance = 1.0 },
-            { type = 'item', name = 'water', min = 2, max = 4, chance = 1.0 },
+            { type = 'item', name = { qbcore = 'water_bottle', default = 'water' }, min = 2, max = 4, chance = 1.0 },
         },
     },
 
@@ -150,7 +150,7 @@ See [Access and interaction](./access-and-interaction.md#looting) for the full l
 | `access.jobs` | `nil` | Allowed jobs. `nil` = no job rule. |
 | `access.onDutyOnly` | `false` | With `jobs`: only players on duty. |
 | `access.blacklistJobs` | `{ 'police', 'ambulance' }` | Jobs that can never loot. |
-| `access.gangs` | `nil` | Allowed gangs (Qbox only). |
+| `access.gangs` | `nil` | Allowed gangs (Qbox and QBCore only). |
 | `access.requiredItem` | `nil` | An item the player must carry, for example `{ name = 'lockpick', remove = false }`. |
 
 Formats and examples: [Access and interaction](./access-and-interaction.md#who-may-loot).

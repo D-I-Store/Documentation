@@ -16,7 +16,7 @@ Config.CrateDefaults = {
         jobs = nil,                                -- allowed jobs, nil = no job rule
         onDutyOnly = false,                        -- with jobs: only on duty
         blacklistJobs = { 'police', 'ambulance' }, -- these jobs can never loot
-        gangs = nil,                               -- Qbox only
+        gangs = nil,                               -- Qbox and QBCore only
         requiredItem = nil,                        -- an item the player must carry
     },
 }
@@ -53,7 +53,7 @@ access = { gangs = { 'ballas', 'vagos' } }
 access = { gangs = { ballas = 2 } }  -- from gang grade 2 up
 ```
 
-`gangs` uses the same formats as `jobs`. Gangs exist on Qbox only. ESX has no gang system, so a crate with a gang rule cannot be looted on ESX.
+`gangs` uses the same formats as `jobs`. Gangs exist on Qbox and QBCore only. ESX has no gang system, so a crate with a gang rule cannot be looted on ESX.
 
 ### Required item
 
@@ -167,6 +167,6 @@ Several players can loot the same box at the same time. The first to finish gets
 
 ### Death and vehicles
 
-With `Config.Security.blockWhenDead = true`, dead or downed players cannot loot. The check uses the ped health, Qbox's death metadata and the `isDead` or `dead` state bags many death scripts set. If your death script uses something else, add it to `Open.IsDead` in `server/open.lua`.
+With `Config.Security.blockWhenDead = true`, dead or downed players cannot loot. The check uses the ped health, the death metadata of Qbox and QBCore and the `isDead` or `dead` state bags many death scripts set. If your death script uses something else, add it to `Open.IsDead` in `server/open.lua`.
 
 With `Config.Security.blockInVehicle = true`, players cannot loot from a vehicle.

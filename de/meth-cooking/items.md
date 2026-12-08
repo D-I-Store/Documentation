@@ -34,7 +34,7 @@ Zwei weitere Items gibt es nur mit bestimmten Einstellungen:
 | Item | Label | Wann |
 |------|-------|------|
 | `meth_tray`, `meth_bag` | Kristallblech, Kristalltüte | Mit `Config.Purity.metadata = true` (ox_inventory): Ein Blech-Item und ein Tüten-Item tragen die Reinheit, und die sechs Güte-Items oben werden nicht gebraucht. Siehe [Reinheit auf dem Item](#reinheit-auf-dem-item). |
-| `marked_bills` | Markierte Scheine | Nur wenn die Abnehmer mit einem Item zahlen (`Config.Buyers.item`). |
+| `marked_bills` | Markierte Scheine | Nur wenn die Abnehmer mit einem Item zahlen (`Config.Buyers.item`). Nicht auf QBCore, siehe [QBCore](#qbcore). |
 
 Etwa 15 Sekunden nach dem Start nennt die Server-Konsole jedes Item, das die Config nutzt und dein Inventar nicht kennt.
 
@@ -198,6 +198,31 @@ meth_bag_low = { name = 'meth_bag_low', label = 'Kristalltüte (niedrige Güte)'
 meth_bag_mid = { name = 'meth_bag_mid', label = 'Kristalltüte (mittlere Güte)', weight = 100, type = 'item', image = 'meth_bag_mid.png', unique = false, useable = false, shouldClose = true, description = 'Verpackt und bereit zum Verkauf.' },
 meth_bag_high = { name = 'meth_bag_high', label = 'Kristalltüte (hohe Güte)', weight = 100, type = 'item', image = 'meth_bag_high.png', unique = false, useable = false, shouldClose = true, description = 'Verpackt und bereit zum Verkauf.' },
 ```
+
+## QBCore
+
+QBCore bringt keines dieser Items mit. Füge sie in die Tabelle `QBCore.Shared.Items` in `qb-core/shared/items.lua` ein:
+
+```lua
+lab_kit = { name = 'lab_kit', label = 'Labor-Set', weight = 8000, type = 'item', image = 'lab_kit.png', unique = true, useable = true, shouldClose = true, description = 'Brenner, Glasgeräte und Schläuche. Passt ins Heck eines Campers.' },
+lab_base = { name = 'lab_base', label = 'Aschwurz-Basis', weight = 500, type = 'item', image = 'lab_base.png', unique = false, useable = false, shouldClose = true, description = 'Ein graues Pulver. Der Anfang jeder Charge.' },
+lab_solvent = { name = 'lab_solvent', label = 'Grauwasser-Lösung', weight = 800, type = 'item', image = 'lab_solvent.png', unique = false, useable = false, shouldClose = true, description = 'Ein Kanister mit trüber Flüssigkeit.' },
+lab_reagent = { name = 'lab_reagent', label = 'Glut-Reagenz', weight = 300, type = 'item', image = 'lab_reagent.png', unique = false, useable = false, shouldClose = true, description = 'Glimmt schwach. Halte es von Hitze fern, bis es so weit ist.' },
+lab_salt = { name = 'lab_salt', label = 'Tarnsalz', weight = 300, type = 'item', image = 'lab_salt.png', unique = false, useable = false, shouldClose = true, description = 'Lässt die Kristalle wachsen.' },
+lab_gas = { name = 'lab_gas', label = 'Gasflasche', weight = 2000, type = 'item', image = 'lab_gas.png', unique = false, useable = false, shouldClose = true, description = 'Genug Gas für eine Charge.' },
+gas_mask = { name = 'gas_mask', label = 'Gasmaske', weight = 600, type = 'item', image = 'gas_mask.png', unique = true, useable = false, shouldClose = true, description = 'Hält die Dämpfe eines Labors ab.' },
+meth_tray_low = { name = 'meth_tray_low', label = 'Kristallblech (niedrige Güte)', weight = 1000, type = 'item', image = 'meth_tray_low.png', unique = false, useable = true, shouldClose = true, description = 'Eine trübe Charge. Zerbrich sie und verpacke sie.' },
+meth_tray_mid = { name = 'meth_tray_mid', label = 'Kristallblech (mittlere Güte)', weight = 1000, type = 'item', image = 'meth_tray_mid.png', unique = false, useable = true, shouldClose = true, description = 'Eine ordentliche Charge. Zerbrich sie und verpacke sie.' },
+meth_tray_high = { name = 'meth_tray_high', label = 'Kristallblech (hohe Güte)', weight = 1000, type = 'item', image = 'meth_tray_high.png', unique = false, useable = true, shouldClose = true, description = 'Eine klare Charge. Zerbrich sie und verpacke sie.' },
+plastic_bag = { name = 'plastic_bag', label = 'Plastiktüte', weight = 5, type = 'item', image = 'plastic_bag.png', unique = false, useable = false, shouldClose = true, description = 'Eine leere Tüte.' },
+meth_bag_low = { name = 'meth_bag_low', label = 'Kristalltüte (niedrige Güte)', weight = 100, type = 'item', image = 'meth_bag_low.png', unique = false, useable = false, shouldClose = true, description = 'Verpackt und bereit zum Verkauf.' },
+meth_bag_mid = { name = 'meth_bag_mid', label = 'Kristalltüte (mittlere Güte)', weight = 100, type = 'item', image = 'meth_bag_mid.png', unique = false, useable = false, shouldClose = true, description = 'Verpackt und bereit zum Verkauf.' },
+meth_bag_high = { name = 'meth_bag_high', label = 'Kristalltüte (hohe Güte)', weight = 100, type = 'item', image = 'meth_bag_high.png', unique = false, useable = false, shouldClose = true, description = 'Verpackt und bereit zum Verkauf.' },
+```
+
+Lege die Bilder in `qb-inventory/html/images/`, benannt wie in `image` (`lab_kit.png`). Starte danach den Server neu: QBCore liest seine Items beim Start. QBCore mit ox_inventory nutzt stattdessen die Einträge für ox_inventory oben.
+
+Abnehmer, die auf QBCore in Schwarzgeld zahlen: Lass `Config.Buyers.item = false` und setze `account = 'black'`. di_core zahlt dieses Konto in den markierten Scheinen von QBCore (`markedbills`) aus. Setze nicht `item = 'markedbills'`: Der Abnehmer gäbe eine Tasche pro Dollar aus, und keine davon trüge einen Wert.
 
 ## ESX-Standardinventar
 

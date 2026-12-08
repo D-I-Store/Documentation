@@ -33,8 +33,8 @@ Config.Audience = {
 | `jobs` | Only these jobs share pings, for example `{ 'police', 'ambulance' }`. `nil` = every job. |
 | `ignoreJobs` | These jobs never share pings. `unemployed` is listed because almost everyone has it. |
 | `onDutyOnly` | With `job`: only while both players are on duty. |
-| `gang` | Players in the same gang see each other's pings (Qbox; ESX has no gangs). |
-| `ignoreGangs` | These gangs never share pings. `none` is Qbox's "no gang". |
+| `gang` | Players in the same gang see each other's pings (Qbox and QBCore; ESX has no gangs). |
+| `ignoreGangs` | These gangs never share pings. `none` is the "no gang" of Qbox and QBCore. |
 | `radius` | Also everyone within this many metres of the pinger. `0` = off. These players are strangers, see [Teammates and strangers](#teammates-and-strangers). |
 | `everyone` | Every player on the server sees every ping. Everyone who is no teammate is a stranger. |
 

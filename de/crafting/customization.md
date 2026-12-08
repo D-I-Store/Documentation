@@ -58,9 +58,9 @@ Der Bildschirm nimmt seine Texte aus derselben Datei. Fehlt einer Locale-Datei e
 | Hook | Wann er läuft |
 |------|---------------|
 | `Open.CanUseStation(src, station)` | Deine eigene Regel, nach den eingebauten Prüfungen (Entfernung, Jobs, Gangs, das Item der Werkbank). Er läuft, wenn sich der Bildschirm öffnet, und bei jeder Anfrage. Gib `false` zurück, um abzulehnen. Ein zweiter Wert darf einen Locale-Schlüssel nennen, der mit `msg_` beginnt; ohne ihn sieht der Spieler `msg_no_access`. Standard: `true`. |
-| `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Dann gibt es kein Crafting, und der Bildschirm schließt sich. Standard: die Gesundheit des Peds, die Tod-Metadaten von Qbox (`isdead`, `inlaststand`) und die State Bags `isDead` / `dead`. Ändere `OpenClient.IsDead` genauso. |
+| `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Dann gibt es kein Crafting, und der Bildschirm schließt sich. Standard: die Gesundheit des Peds, die Tod-Metadaten von Qbox und QBCore (`isdead`, `inlaststand`) und die State Bags `isDead` / `dead`. Ändere `OpenClient.IsDead` genauso. |
 | `Open.TrunkSupported()` | Ob Produkte überhaupt in einen Kofferraum können. Standard: `true`, solange ox_inventory läuft. |
-| `Open.OwnedVehicles(src)` | Die Fahrzeuge, die dem Spieler gehören: eine Liste aus `{ plate = 'ABC 123', id = 519 }`. `id` ist die Nummer auf der Kachel, `nil` für keine. Ein Eintrag darf auch ein `label` haben, den Namen auf der Kachel (ohne ihn benennt das Spiel das Modell). Welche davon an der Werkbank parken, findet das Script selbst. Standard: `player_vehicles` von Qbox, `owned_vehicles` von ESX (dort ohne `id`) und auf Standalone `di_garage_vehicles`, solange di_garage läuft. |
+| `Open.OwnedVehicles(src)` | Die Fahrzeuge, die dem Spieler gehören: eine Liste aus `{ plate = 'ABC 123', id = 519 }`. `id` ist die Nummer auf der Kachel, `nil` für keine. Ein Eintrag darf auch ein `label` haben, den Namen auf der Kachel (ohne ihn benennt das Spiel das Modell). Welche davon an der Werkbank parken, findet das Script selbst. Standard: `player_vehicles` von Qbox und QBCore, `owned_vehicles` von ESX (dort ohne `id`) und auf Standalone `di_garage_vehicles`, solange di_garage läuft. |
 | `Open.CanCarryTrunk(plate, netId, item, count)` | Ob `count` von `item` in den Kofferraum passen. Gib genau `true` zurück, wenn sie passen. Für ox_inventory geschrieben. |
 | `Open.AddToTrunk(plate, netId, item, count)` | Legt das Produkt in den Kofferraum. Prüfe den Platz selbst direkt vor dem Hinzufügen: Der Kofferraum kann sich seit der Prüfung beim Abholen gefüllt haben. Gib genau `true` zurück, wenn alles hineingegangen ist. Für ox_inventory geschrieben: Der Standard fragt vorher noch einmal `CanCarryItem` von ox_inventory, weil `AddItem` bei Items, die sich nicht stapeln, `true` antwortet, auch wenn nicht jedes Stück einen Platz gefunden hat. |
 | `Open.OnStart(src, order)` | Ein Auftrag hat begonnen, die Materialien sind genommen. |
@@ -215,13 +215,15 @@ Zeiten sind Werte von `os.time()`. Ein Charakter hat höchstens eine Zeile pro W
 
 ### Gelöschte Charaktere
 
-`di_crafting_orders.identifier` enthält den Identifier des Charakters: die citizenid auf Qbox, den ESX-Identifier, die License auf Standalone.
+`di_crafting_orders.identifier` enthält den Identifier des Charakters: die citizenid auf Qbox und QBCore, den ESX-Identifier, die License auf Standalone.
 
 **Qbox:** Jeder neue Charakter bekommt eine neue citizenid, es wird also nichts geerbt. Um die Aufträge eines gelöschten Charakters zu löschen, fügst du eine Zeile zu `characterDataTables` in `qbx_core/config/server.lua` hinzu:
 
 ```lua
 {'di_crafting_orders', 'identifier'},
 ```
+
+**QBCore:** Auch hier bekommt jeder neue Charakter eine neue citizenid, es wird also nichts geerbt. qb-core löscht einen Charakter nur aus seiner eigenen Liste von Tabellen (`playertables` in `qb-core/server/player.lua`) und nur über eine Spalte `citizenid`, diese Tabelle erreicht es also nicht. Die Aufträge eines gelöschten Charakters bleiben dort, ohne zu stören. Um sie auch zu entfernen, löschst du die Zeilen, deren `identifier` diese citizenid ist, zum Beispiel in dem Script, das deine Charaktere löscht.
 
 **ESX:** esx_multicharacter löscht beim Löschen eines Charakters die Tabellen mit einer Spalte `identifier` und findet diese Tabelle deshalb selbst.
 

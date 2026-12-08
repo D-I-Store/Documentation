@@ -32,7 +32,7 @@ Crafting zählt, nimmt und gibt diese Items nur. Items, die auf deinem Server sc
 
 ## Bilder
 
-Der Bildschirm zeigt die Bilder deines Inventars (`Config.ImagePath = 'auto'`): die von ox_inventory oder qs-inventory, benannt nach dem Item (`lockpick.png`). Läuft keines von beiden, nutzt er den Ordner `images/` von di_crafting: Lege dort für jedes Item ein Bild ab, benannt nach dem Item (`lockpick.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, siehe [Konfiguration](./configuration.md#bilder). Ein Item ohne Bild zeigt ein Kisten-Symbol.
+Der Bildschirm zeigt die Bilder deines Inventars (`Config.ImagePath = 'auto'`): die von ox_inventory, qs-inventory oder qb-inventory, benannt nach dem Item (`lockpick.png`). Läuft keines davon, nutzt er den Ordner `images/` von di_crafting: Lege dort für jedes Item ein Bild ab, benannt nach dem Item (`lockpick.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, siehe [Konfiguration](./configuration.md#bilder). Ein Item ohne Bild zeigt ein Kisten-Symbol.
 
 Die Einträge unten haben englische Namen. Ändere die `label`-Werte auf die deutschen Namen aus der Tabelle, wenn dein Server deutsch ist.
 
@@ -119,6 +119,19 @@ advancedrepairkit  = { name = 'advancedrepairkit', label = 'Advanced Repair Kit'
 ```
 
 Deine `items.lua` enthält vielleicht schon einige dieser Namen. Behalte dann deinen Eintrag und lass unseren weg, vor allem bei Items, die ein anderes Script nutzt (ein Lockpick für deine Fahrzeugschlüssel, ein Verband für dein Medizin-Script).
+
+## QBCore
+
+`qb-core/shared/items.lua` von QBCore hat zehn der zwölf Items schon. Es fehlen nur `cloth` und `lockpick_blueprint`. Füge sie in die Tabelle `QBCore.Shared.Items` ein:
+
+```lua
+cloth              = { name = 'cloth', label = 'Cloth', weight = 100, type = 'item', image = 'cloth.png', unique = false, useable = false, shouldClose = false, description = 'A piece of cloth' },
+lockpick_blueprint = { name = 'lockpick_blueprint', label = 'Lockpick Blueprint', weight = 50, type = 'item', image = 'lockpick_blueprint.png', unique = false, useable = false, shouldClose = false, description = 'Unlocks the advanced lockpick at a workbench' },
+```
+
+Lege ihre Bilder in `qb-inventory/html/images/` (`cloth.png`, `lockpick_blueprint.png`). Die anderen zehn bringen Bilder mit. Der Bildschirm nimmt jedes Bild aus dem Feld `image` des Items. Starte den Server danach neu: QBCore liest seine Items beim Start.
+
+QBCore mit ox_inventory nutzt stattdessen die Einträge für ox_inventory oben.
 
 ## ESX
 

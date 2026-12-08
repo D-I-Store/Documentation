@@ -23,8 +23,8 @@ Crafting (`di_crafting`) puts workbenches on your server where players turn mate
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql). Crafting keeps the orders in a table of its own, created on the first start.
 - An inventory di_core supports: the ingredients and the products are items.
 
@@ -37,7 +37,7 @@ Optional:
 
 ## Installation
 
-1. Add the items of the recipes to your inventory. [Items](./items.md) lists them, with ready entries for ox_inventory, qs-inventory and ESX. You can also change the item names in `config.lua` to items you already have.
+1. Add the items of the recipes to your inventory. [Items](./items.md) lists them, with ready entries for ox_inventory, qs-inventory, QBCore and ESX. You can also change the item names in `config.lua` to items you already have.
 2. Put the resource into your `resources` folder. Keep the folder name `di_crafting`.
 3. Start it after `ox_lib`, `oxmysql`, `di_core` and your inventory in your `server.cfg`:
 

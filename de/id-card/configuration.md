@@ -60,9 +60,9 @@ Config.Card = {
 | Option | Bedeutung |
 |--------|-----------|
 | `fields` | `false` blendet eine Zeile aus. Vor- und Nachname stehen immer auf dem Ausweis. |
-| `extra` | Die Zeile oben rechts. `'auto'` zeigt auf Qbox die Citizen ID, auf ESX die Größe und auf Standalone nichts. `'id'` (die Ausweisnummer), `'height'` (ESX) oder `'phone'` (Qbox) legen eine davon fest. `false` blendet die Zeile aus. |
+| `extra` | Die Zeile oben rechts. `'auto'` zeigt auf Qbox und QBCore die Citizen ID, auf ESX die Größe und auf Standalone nichts. `'id'` (die Ausweisnummer), `'height'` (ESX) oder `'phone'` (Qbox und QBCore) legen eine davon fest. `false` blendet die Zeile aus. |
 | `nationality` | Text, der als Herkunft erscheint, wenn das Framework keine hat (ESX und Standalone), zum Beispiel `'San Andreas'`. `false` zeigt `-`. |
-| `dateFormat` | Wie das Geburtsdatum geschrieben wird. `'auto'` zeigt es so, wie das Framework es speichert. Ein Muster aus `DD`, `MM` und `YYYY`, zum Beispiel `'DD.MM.YYYY'`, schreibt Daten um, die als `YYYY-MM-DD` gespeichert sind (Qbox). |
+| `dateFormat` | Wie das Geburtsdatum geschrieben wird. `'auto'` zeigt es so, wie das Framework es speichert. Ein Muster aus `DD`, `MM` und `YYYY`, zum Beispiel `'DD.MM.YYYY'`, schreibt Daten um, die als `YYYY-MM-DD` gespeichert sind (Qbox und QBCore). |
 | `hiddenJobs` | Jobs, die nicht auf dem Ausweis stehen. Die Zeile zeigt für sie `-`, zum Beispiel `{ 'unemployed' }`. |
 
 Mit `extra = 'id'` zeigt der Ausweis auf ESX oder Standalone eine 8-stellige Nummer, die aus dem Identifier des Spielers gebildet wird. Derselbe Charakter bekommt immer dieselbe Nummer, und der Identifier lässt sich daraus nicht zurücklesen.
@@ -94,7 +94,7 @@ Jede Zeile ist ein Feld auf dem Ausweis, in dieser Reihenfolge, höchstens acht.
 
 Woher die Namen kommen:
 
-- **Qbox:** die Metadaten `licences` des Spielers, zum Beispiel `driver` und `weapon`.
+- **Qbox und QBCore:** die Metadaten `licences` des Spielers, zum Beispiel `driver` und `weapon`. Die Lizenz `business` von QBCore hat kein Feld.
 - **ESX:** esx_license, zum Beispiel `drive`, `drive_bike`, `drive_truck` und `weapon`. Ohne esx_license liest das Script die Tabelle `user_licenses` über oxmysql.
 - **Standalone:** keine Lizenzen. Gib deine eigenen im Hook `Open.GetLicenses` zurück.
 
@@ -209,6 +209,8 @@ Das Item muss in deinem Inventar existieren. Ein Eintrag für die `data/items.lu
     description = 'Dein Personalausweis.',
 },
 ```
+
+Auf QBCore gibt es das Item `id_card` schon, und die Starter-Items von qb-core geben jedem neuen Charakter eines. Beim Benutzen schreibt qb-inventory außerdem seinen eigenen Ausweis in den Chat der Spieler in der Nähe. Damit nur dieser Ausweis erscheint, gib `name` ein eigenes Item, oder entferne den Zweig für `id_card` im Event `qb-inventory:server:useItem` in `qb-inventory/server/main.lua`.
 
 Der Ausweis zeigt immer den Spieler, der ihn benutzt. Ein Item, das einem anderen Spieler abgenommen wurde, zeigt den eigenen Ausweis des neuen Besitzers.
 

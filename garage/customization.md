@@ -36,7 +36,7 @@ The garage screen gets its texts from the same file. The vehicle categories on t
 | Hook | When it runs |
 |------|--------------|
 | `Open.CanUse(src, action, garage, vehicle)` | Before each action, after every built-in check. `action` is `'open'` (the screen, `vehicle` is `nil`), `'park_in'` or `'park_out'`. Return `false` and a message to refuse. |
-| `Open.GiveKeys(src, entity, netId, vehicle)` | A vehicle came out: hand out its keys. Default: qbx_vehiclekeys, qb-vehiclekeys, and on ESX the server event `esx_garage:giveKeys`. |
+| `Open.GiveKeys(src, entity, netId, vehicle)` | A vehicle came out: hand out its keys. Default: qbx_vehiclekeys, qb-vehiclekeys (its `GiveKeys` export), and on ESX the server event `esx_garage:giveKeys`. |
 | `Open.GetFuel(entity, reported)` | Returns the fuel level (0 to 100) that is stored when a vehicle is parked in. `reported` is what the player's game read (`OpenClient.GetFuel`). Default: ox_fuel's level from the server, otherwise `reported`. |
 | `Open.SetFuel(entity, level, vehicle)` | Puts the stored level back when a vehicle comes out. Default: ox_fuel on the server. Every other fuel script is written by the player's game (`OpenClient.SetFuel`). |
 | `Open.GetImpoundFee(src, vehicle, garage, fee)` | Returns what the impound charges. `fee` is what `Config.Impound` made of it. Return `0` for free. |
@@ -57,10 +57,10 @@ The hooks get the garage and the vehicle as tables:
 | `garage.kind` | `'public'`, `'job'`, `'gang'` or `'impound'`. |
 | `garage.vehicles` | `'car'`, `'boat'`, `'air'` or `nil` (everything). |
 | `garage.groups`, `garage.shared`, `garage.fee` | Who opens it, whether it is a shared fleet, its impound fee. |
-| `vehicle.key` | What the table knows the vehicle by: its id on Qbox and in the own table, its plate on ESX. |
+| `vehicle.key` | What the table knows the vehicle by: its id on Qbox, QBCore and in the own table, its plate on ESX. |
 | `vehicle.id` | The vehicle ID on the screen. `nil` on ESX. |
 | `vehicle.plate`, `vehicle.owner` | The plate and the owner's identifier. |
-| `vehicle.model`, `vehicle.modelName` | The model hash, and the model name where the table has it (Qbox). |
+| `vehicle.model`, `vehicle.modelName` | The model hash, and the model name where the table has it (Qbox and QBCore). |
 | `vehicle.class` | `'car'`, `'boat'`, `'air'` or `nil` (unknown). |
 | `vehicle.state`, `vehicle.garage` | `'in'`, `'out'` or `'impound'`, and the garage it is in. |
 | `vehicle.fuel` | The stored fuel level, 0 to 100. |
@@ -120,8 +120,8 @@ end
 | Hook | When it runs |
 |------|--------------|
 | `OpenClient.CanOpen(garage)` | Before the player asks for the screen. Return `false` to block it, for example while handcuffed. |
-| `OpenClient.GetProperties(vehicle)` | Reads the state of a vehicle when it is parked in. Default: ESX's own format on ESX, ox_lib's everywhere else. |
-| `OpenClient.SetProperties(vehicle, props)` | Puts the stored state back, where Garage created the vehicle itself: on standalone, and on Qbox or ESX when the framework could not bring the vehicle out. Otherwise Qbox and ESX apply it on their own. |
+| `OpenClient.GetProperties(vehicle)` | Reads the state of a vehicle when it is parked in. Default: ESX's own format on ESX, QBCore's own (`QBCore.Functions.GetVehicleProperties`) on QBCore, ox_lib's everywhere else. |
+| `OpenClient.SetProperties(vehicle, props)` | Puts the stored state back, where Garage created the vehicle itself: on standalone, on QBCore (always, as qb-garages does it, with `QBCore.Functions.SetVehicleProperties`), and on Qbox or ESX when the framework could not bring the vehicle out. Otherwise Qbox and ESX apply it on their own. |
 | `OpenClient.GetFuel(vehicle)` | Returns the fuel level (0 to 100) of a vehicle that is parked in, from your fuel script. |
 | `OpenClient.SetFuel(vehicle, level)` | Puts the stored level into a vehicle that came out. |
 | `OpenClient.DescribeVehicle(model, vehicle)` | Returns the name and the category on a card. Default: the game's own name and vehicle class. |
@@ -140,11 +140,21 @@ function OpenClient.DescribeVehicle(model, vehicle)
 end
 ```
 
+On QBCore the vehicle list is `QBCore.Shared.Vehicles`, by model name:
+
+```lua
+function OpenClient.DescribeVehicle(model, vehicle)
+    local info = vehicle.modelName and exports['qb-core']:GetShared('Vehicles', vehicle.modelName)
+    if info then return info.brand .. ' ' .. info.name, info.category end
+    return vehicle.modelName or 'Vehicle', ''
+end
+```
+
 ## Exports
 
 ```lua
 -- Server: the vehicles of a player with where they are, for a phone's garage app.
--- target = a server id or an identifier (citizenid on Qbox, the ESX identifier).
+-- target = a server id or an identifier (citizenid on Qbox and QBCore, the ESX identifier).
 local vehicles = exports.di_garage:GetVehicles(source)
 -- { { plate, id, model, modelName, class, state, garage, garageLabel, fuel, note }, ... }
 -- state = 'in' | 'out' | 'impound'. garage and garageLabel are nil for a vehicle that is out.
@@ -163,7 +173,7 @@ exports.di_garage:OpenGarage('pillbox')      -- or ('pillbox', 2) for the garage
 
 `OpenGarage` is for your own interaction, for example a radial menu. The server still checks the distance and the access.
 
-With the own table (standalone, or `Config.Storage = 'own'`) these manage the vehicles. On Qbox and ESX vehicles come from your vehicle shop, and these return `false`:
+With the own table (standalone, or `Config.Storage = 'own'`) these manage the vehicles. On Qbox, QBCore and ESX vehicles come from your vehicle shop, and these return `false`:
 
 ```lua
 -- Adds a vehicle. Returns its id, or false and 'exists', 'invalid' or 'backend'.

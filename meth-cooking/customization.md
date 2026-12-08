@@ -74,7 +74,7 @@ The hooks, the exports and the events get a lab as a table:
 | `lab.plate`, `lab.model` | Vehicles: the plate and the model name from `Config.Lab.models`. |
 | `lab.id` | Fixed labs: the id from the config. |
 | `lab.label` | The title of its screen. |
-| `lab.owner` | The identifier of the player who set the kit up (citizenid on Qbox, the ESX identifier). `nil` for a fixed lab. |
+| `lab.owner` | The identifier of the player who set the kit up (citizenid on Qbox and QBCore, the ESX identifier). `nil` for a fixed lab. |
 | `lab.coords` | `{ x, y, z }`, where it stands right now. `nil` for a vehicle that is not on the map. |
 | `lab.cooking` | `true` while a cook runs in it. |
 

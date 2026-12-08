@@ -46,7 +46,7 @@ Every part is optional. A filter passes when **any one** part passes.
 |------|-------------|
 | `jobs` | The player has one of these jobs, at the named grade or higher (grade 0–100). |
 | `gangs` | The same for gangs. |
-| `identifiers` | The player's character id (the citizenid on Qbox, the ESX identifier) or one of the player's FiveM identifiers (`license:...`, `discord:...`) is on the list. |
+| `identifiers` | The player's character id (the citizenid on Qbox and QBCore, the ESX identifier) or one of the player's FiveM identifiers (`license:...`, `discord:...`) is on the list. |
 | `items` | The player carries at least one of these items. |
 | `ace` | `IsPlayerAceAllowed` grants this ace. |
 | `admin` | di_core counts the player as an admin. |

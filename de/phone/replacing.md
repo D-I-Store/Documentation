@@ -27,6 +27,21 @@ Was npwd sonst noch nutzt:
 > [!TIP]
 > Qbox gibt jedem Charakter eine eigene Telefonnummer (`charinfo.phone`), und npwd zeigt diese Nummer. Setze `Config.Number.fromFramework = true` vor dem ersten Start, dann behält jeder Charakter seine bisherige Nummer. Siehe [Nummern](#nummern).
 
+## QBCore: qb-phone
+
+Das offizielle Server-Rezept von QBCore bringt qb-phone im Ordner `[qb]` mit, und seine `server.cfg` startet diesen ganzen Ordner (`ensure [qb]`). Verschiebe `qb-phone` in einen Ordner, der nicht gestartet wird, zum Beispiel `resources/[disabled]`, und starte den Server neu.
+
+Was qb-phone sonst noch nutzt:
+
+- **qb-inventory:** Das Item `phone` von QBCore lässt sich im Inventar-Fenster nicht benutzen, siehe [Das Handy-Item](#das-handy-item).
+- **qb-policejob und qb-ambulancejob:** qb-policejob schickt Polizei-Meldungen und Mails an qb-phone, qb-ambulancejob schickt Mails. Eine Strafe von `/bill`, die der Spieler nicht sofort zahlen kann, wird zu einer Rechnung in qb-phone. Ohne qb-phone kommt nichts davon an.
+- **qb-radialmenu:** Sein Eintrag **Give Contact Details** fragt qb-phone und tut ohne es nichts.
+- **qb-weapons:** Schickt über qb-phone eine Mail, wenn eine Waffenreparatur fertig ist. Ohne qb-phone zeigt die Server-Konsole in diesem Moment einen Fehler. Die Reparatur selbst funktioniert.
+- **qb-core:** Löscht die Tabellen von qb-phone mit einem Charakter. Ohne qb-phone schadet das nicht.
+
+> [!TIP]
+> QBCore gibt jedem Charakter eine eigene Telefonnummer (`charinfo.phone`), und qb-phone zeigt diese Nummer. Setze `Config.Number.fromFramework = true` vor dem ersten Start, dann behält jeder Charakter seine bisherige Nummer. Siehe [Nummern](#nummern).
+
 ## ESX
 
 Die offizielle Vorlage von ESX Legacy bringt kein Handy mit. Hast du eines hinzugefügt (gcphone, esx_phone, qs-smartphone, lb-phone, ...), stoppe es in deiner `server.cfg` oder entferne seinen Ordner aus `resources`. Schau in seiner Dokumentation nach Ressourcen, die seine Exports brauchen, und schalte deren Handy-Teile ebenfalls ab.
@@ -56,6 +71,16 @@ Das Item `phone` von ox_inventory (in `ox_inventory/data/items.lua`) ist für np
 
 Starte danach ox_inventory und das Handy neu. Taste und Befehl funktionieren auch ohne diese Änderung.
 
+### qb-inventory (QBCore)
+
+QBCore hat schon ein Item `phone`, aber es ist mit `useable = false` markiert: Das Inventar-Fenster von qb-inventory benutzt es nicht, nur die Hotbar-Tasten tun es. Setze in `qb-core/shared/items.lua` in der Zeile von `phone` `useable = true` (und `shouldClose = true`, damit sich das Inventar schließt, wenn das Handy herauskommt):
+
+```lua
+phone = { name = 'phone', label = 'Phone', weight = 700, type = 'item', image = 'phone.png', unique = true, useable = true, shouldClose = true, description = 'Neat phone ya got there' },
+```
+
+Starte danach den Server neu. Taste und Befehl funktionieren auch ohne diese Änderung.
+
 ### ESX-Standardinventar
 
 In deiner Datenbank:
@@ -80,10 +105,10 @@ Manche Server geben jedem Handy eine eigene Nummer auf dem Item. Das Handy führ
 Jeder Charakter bekommt eine Nummer, sobald das Handy ihn zum ersten Mal lädt, und behält sie. Woher sie kommt, in dieser Reihenfolge:
 
 1. Aus `Open.NewNumber` in `server/open.lua`, wenn du den Hook ausfüllst.
-2. Mit `Config.Number.fromFramework = true`: aus der Nummer, die Qbox dem Charakter gegeben hat (`charinfo.phone`).
+2. Mit `Config.Number.fromFramework = true`: aus der Nummer, die Qbox oder QBCore dem Charakter gegeben hat (`charinfo.phone`).
 3. Eine zufällige freie Nummer aus `Config.Number.prefix` und `digits`.
 
-Eine Nummer wird nie doppelt vergeben: Hat ein anderer Charakter sie schon, bekommt der Charakter stattdessen eine zufällige freie Nummer. Die Nummern von Qbox haben zehn Ziffern, stelle also auch die Anzeige auf zehn Ziffern, zum Beispiel:
+Eine Nummer wird nie doppelt vergeben: Hat ein anderer Charakter sie schon, bekommt der Charakter stattdessen eine zufällige freie Nummer. Die Nummern von Qbox und QBCore haben zehn Ziffern, stelle also auch die Anzeige auf zehn Ziffern, zum Beispiel:
 
 ```lua
 Config.Number.fromFramework = true
@@ -97,7 +122,7 @@ Eine Nummer, die nicht zum Format passt, erscheint als ihre Ziffern.
 
 ### Andere Scripts, die eine Nummer zeigen
 
-Scripts, die die Nummer des Frameworks lesen (zum Beispiel der Kontakt einer [Lifeinvader](../lifeinvader/README.md)-Anzeige auf Qbox), zeigen nur mit `fromFramework = true` dieselbe Nummer wie das Handy. Sonst verweise sie mit dem Export auf die Nummer des Handys:
+Scripts, die die Nummer des Frameworks lesen (zum Beispiel der Kontakt einer [Lifeinvader](../lifeinvader/README.md)-Anzeige auf Qbox oder QBCore), zeigen nur mit `fromFramework = true` dieselbe Nummer wie das Handy. Sonst verweise sie mit dem Export auf die Nummer des Handys:
 
 ```lua
 local number = exports.di_phone:GetPhoneNumber(source)  -- "555-0142", oder nil
@@ -113,7 +138,7 @@ end
 
 ## Was übernommen wird
 
-- **Nummern:** auf Qbox ja, mit `Config.Number.fromFramework = true` (siehe oben). Andere Handys führen ihre Nummern in eigenen Tabellen: Fülle `Open.NewNumber` aus, um sie dort zu lesen.
+- **Nummern:** auf Qbox und QBCore ja, mit `Config.Number.fromFramework = true` (siehe oben). Andere Handys führen ihre Nummern in eigenen Tabellen: Fülle `Open.NewNumber` aus, um sie dort zu lesen.
 - **Kontakte, Nachrichten, Anrufe, Notizen, Fotos, Beiträge:** nein. Das Handy beginnt mit eigenen, leeren Tabellen. Die Daten des alten Handys bleiben in dessen Tabellen.
 - **Geld auf der Bank:** ja. Die Bank-App zeigt das Bankkonto des Frameworks, jeder Spieler behält also sein Geld.
 - **Fahrzeuge, Häuser und Jobs:** ja. Die Apps Übersicht und Fraktion lesen sie aus deinem Framework und deinen Scripts.
@@ -146,5 +171,7 @@ characterDataTables = {
     {'di_phone_shade_messages', 'owner'},
 },
 ```
+
+**QBCore:** qb-core löscht einen Charakter aus einer festen Liste von Tabellen, und nur über deren Spalte `citizenid` (`playertables` in `qb-core/server/player.lua`). Die Tabellen des Handys nutzen andere Spalten, sie lassen sich dort also nicht eintragen. Jeder neue Charakter bekommt eine neue citizenid und erbt deshalb nie Daten des Handys. Die Zeilen eines gelöschten Charakters bleiben ohne Schaden in den Tabellen.
 
 **ESX:** esx_multicharacter leert jede Tabelle mit einer Spalte `identifier` oder `owner` von selbst. Es sucht diese Tabellen beim Start, starte den Server also einmal neu, nachdem das Handy seine Tabellen angelegt hat. Meldungen und Sperren von Amora nutzen andere Spalten und bleiben: Ein neuer Charakter im selben Slot behält sie, bis das Team die Meldungen verwirft.

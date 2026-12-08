@@ -10,7 +10,7 @@ Gas Station (`di_fuel`) gibt deinen Zapfsäulen einen Bildschirm: Kraftstoff wä
 ## Funktionen
 
 - Der Tankstellen-Bildschirm: vier Kraftstoffe mit ihren Preisen, Schnelltasten (25, 50, 100 %), ein Schieberegler, die laufende Zapfsäule mit Litern und Preis, Stoppen, Bezahlen.
-- Findet dein Tank-System von selbst: ox_fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel oder qs-fuelstations. Ohne eines nutzt es den Füllstand des Spiels.
+- Findet dein Tank-System von selbst: ox_fuel, qb-fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel oder qs-fuelstations. Ohne eines nutzt es den Füllstand des Spiels.
 - Läuft an jeder Zapfsäule der 27 Tankstellen der Karte und an Tankstellen, die du selbst hinzufügst (ein MLO, ein Flugplatz, ein Hafen). Die Blips deines Tank-Systems bleiben.
 - Benzin, Diesel, Strom und Kerosin: Flugzeuge und Helikopter tanken Kerosin, Lkw Diesel, Elektroautos Strom. Ein falscher Kraftstoff wird abgelehnt.
 - Der Server berechnet jeden Tankvorgang selbst und prüft Zapfsäule, Abstand des Fahrzeugs, Motor und Fahrersitz, bevor er das Geld nimmt. Kraftstoff, der nicht in den Tank ging, wird erstattet, und jede Erstattung wird protokolliert.
@@ -19,8 +19,8 @@ Gas Station (`di_fuel`) gibt deinen Zapfsäulen einen Bildschirm: Kraftstoff wä
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - Optional: dein Tank-System (siehe [Dein Tank-System](./fuel-systems.md)).
 
 ## Installation
@@ -54,6 +54,6 @@ ensure di_fuel
 
 ## Seiten
 
-- [Dein Tank-System](./fuel-systems.md): was du in ox_fuel, LegacyFuel und den anderen abschaltest.
+- [Dein Tank-System](./fuel-systems.md): was du in ox_fuel, qb-fuel, LegacyFuel und den anderen abschaltest.
 - [Konfiguration](./configuration.md): Preise, Bezahlung, Fahrzeuge, Tanks, Zapfsäulen, Regeln und Blips.
 - [Anpassung](./customization.md): Sprachen, Hooks, Exports und der Zapfsäulen-Bildschirm.

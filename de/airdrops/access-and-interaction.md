@@ -16,7 +16,7 @@ Config.CrateDefaults = {
         jobs = nil,                                -- erlaubte Jobs, nil = keine Job-Regel
         onDutyOnly = false,                        -- mit jobs: nur im Dienst
         blacklistJobs = { 'police', 'ambulance' }, -- diese Jobs können nie plündern
-        gangs = nil,                               -- nur Qbox
+        gangs = nil,                               -- nur Qbox und QBCore
         requiredItem = nil,                        -- ein Item, das der Spieler dabeihaben muss
     },
 }
@@ -53,7 +53,7 @@ access = { gangs = { 'ballas', 'vagos' } }
 access = { gangs = { ballas = 2 } }  -- ab Gang-Rang 2
 ```
 
-`gangs` nutzt dieselben Formate wie `jobs`. Gangs gibt es nur auf Qbox. ESX hat kein Gang-System, eine Kiste mit Gang-Regel lässt sich auf ESX also nicht plündern.
+`gangs` nutzt dieselben Formate wie `jobs`. Gangs gibt es nur auf Qbox und QBCore. ESX hat kein Gang-System, eine Kiste mit Gang-Regel lässt sich auf ESX also nicht plündern.
 
 ### Benötigtes Item
 
@@ -167,6 +167,6 @@ Mehrere Spieler können dieselbe Box gleichzeitig plündern. Wer zuerst fertig i
 
 ### Tod und Fahrzeuge
 
-Mit `Config.Security.blockWhenDead = true` können tote oder am Boden liegende Spieler nicht plündern. Die Prüfung nutzt die Ped-Gesundheit, die Todes-Metadaten von Qbox und die State Bags `isDead` oder `dead`, die viele Death-Scripts setzen. Nutzt dein Death-Script etwas anderes, ergänze es in `Open.IsDead` in `server/open.lua`.
+Mit `Config.Security.blockWhenDead = true` können tote oder am Boden liegende Spieler nicht plündern. Die Prüfung nutzt die Ped-Gesundheit, die Todes-Metadaten von Qbox und QBCore und die State Bags `isDead` oder `dead`, die viele Death-Scripts setzen. Nutzt dein Death-Script etwas anderes, ergänze es in `Open.IsDead` in `server/open.lua`.
 
 Mit `Config.Security.blockInVehicle = true` können Spieler nicht aus einem Fahrzeug plündern.

@@ -45,7 +45,7 @@ Config.Compass = {
 | `pingEdge` | A ping further round than this many degrees waits at the nearer edge of the compass, so its direction always shows. |
 | `edgeAlpha` | Opacity of a ping at the edge, `0` to `255`. |
 | `hideWhen` | When the compass hides. `true` = hidden. See below. |
-| `requiredItem` | Item the player must carry to see the compass, for example `'compass'`. `nil` = always. Per framework: `{ esx = 'compass', qbox = 'compass', default = 'compass' }`. See below. |
+| `requiredItem` | Item the player must carry to see the compass, for example `'compass'`. `nil` = always. Per framework: `{ esx = 'compass', qbox = 'compass', qbcore = 'compass', default = 'compass' }`. See below. |
 | `toggleCommand` | Command players use to hide and show their own compass. The choice is saved on their PC. `false` = no command. |
 
 The compass never shows over the game's pause menu, and only while the player's character is loaded.
@@ -67,7 +67,7 @@ The compass never shows over the game's pause menu, and only while the player's 
 In a per-framework table, a framework that is not listed (for example standalone) uses the `default` key. Without `default`, players on that framework need no item.
 
 ```lua
-requiredItem = { esx = 'compass', qbox = 'compass', default = 'compass' },
+requiredItem = { esx = 'compass', qbox = 'compass', qbcore = 'compass', default = 'compass' },
 ```
 
 The item check needs an inventory that di_core supports. Without one, the compass shows without the item and the F8 console prints one warning.

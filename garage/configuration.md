@@ -12,7 +12,7 @@ All Garage settings are in `config.lua`. For where the garages and the vehicles 
 |--------|---------|---------|
 | `Config.Locale` | `'auto'` | Language of the texts, in the game and on the garage screen. `'auto'` uses di_core's `Config.Locale`. |
 | `Config.Debug` | `false` | Prints every park in, park out and malformed request to the server console. |
-| `Config.Source` | `'auto'` | Where the garages come from: `'auto'`, `'qbx_garages'`, `'esx_garage'` or `'config'`. |
+| `Config.Source` | `'auto'` | Where the garages come from: `'auto'`, `'qbx_garages'`, `'qb-garages'`, `'esx_garage'` or `'config'`. |
 | `Config.Storage` | `'auto'` | Where the vehicles are kept: `'auto'` (your framework's table, or the own table without a framework) or `'own'` (always the own table). |
 | `Config.Database.table` | `'di_garage_vehicles'` | Name of the own table. Letters, digits and `_` only. |
 | `Config.CloseAfterParkOut` | `true` | The screen closes after a vehicle came out. |
@@ -41,7 +41,7 @@ A card shows what the server knows about the vehicle:
 |------|------------|
 | Litres (or Charge) | the vehicle has a tank: the stored fuel level as litres of the tank (see [Fuel](#fuel)) |
 | Kilometres | `Open.GetMileage` returns a number (see [Customization](./customization.md#server-hooks)) |
-| Vehicle ID | the vehicle table has a number per vehicle (Qbox and the own table, not ESX) |
+| Vehicle ID | the vehicle table has a number per vehicle (Qbox, QBCore and the own table, not ESX) |
 | Plate | always |
 | Vehicle note | `Open.GetNote` returns a text |
 
@@ -59,9 +59,9 @@ Config.Park = {
 | Option | Meaning |
 |--------|---------|
 | `range` | Metres around a garage (its point, its drop-off point and its parking spots) in which a vehicle counts as standing at the garage. Those vehicles show up under **Park in**. |
-| `sameGarage` | Whether a vehicle only comes out of the garage it was parked in. `'auto'` follows your garage script: qbx_garages yes, esx_garage its `Config.Settings.restrictToGarage`, `garages.lua` no. `true` or `false` forces it. Shared garages and impounds always list what belongs to them. |
+| `sameGarage` | Whether a vehicle only comes out of the garage it was parked in. `'auto'` follows your garage script: qbx_garages yes, qb-garages unless its `Config.SharedGarages` is `true`, esx_garage its `Config.Settings.restrictToGarage`, `garages.lua` no. `true` or `false` forces it. Shared garages and impounds always list what belongs to them. |
 | `maxListed` | The most vehicles one list shows. |
-| `tuning` | Where the mods, colours and wheels of a parked vehicle come from. `'vehicle'`: as the vehicle stands there, which is what qbx_garages and esx_garage do. `'stored'`: as the vehicle table has them, see below. |
+| `tuning` | Where the mods, colours and wheels of a parked vehicle come from. `'vehicle'`: as the vehicle stands there, which is what qbx_garages, qb-garages and esx_garage do. `'stored'`: as the vehicle table has them, see below. |
 
 With `'vehicle'` Garage works with every tuning shop, also one that does not save on its own. The price: mods are applied by the player's game, so a cheater who tunes a vehicle in their game keeps that tuning by parking it in. No garage can tell such a vehicle from one that came out of a shop.
 
@@ -93,6 +93,7 @@ Config.Impound = {
     default = 500,
     percent = 2,
     payment = { 'cash', 'bank' },
+    returnOnStart = 'auto',
 }
 ```
 
@@ -100,16 +101,23 @@ Config.Impound = {
 |--------|---------|
 | `fee` | `'auto'` takes the price your server already has (see below). A number sets one fee for every vehicle at every impound. |
 | `default` | The fee where `'auto'` finds no price. |
-| `percent` | Qbox: percent of the vehicle's list price, for a vehicle that was left outside and has no depot price. |
+| `percent` | Qbox and QBCore: percent of the vehicle's list price, for a vehicle that was left outside and has no depot price. |
 | `payment` | The accounts the fee is taken from, tried in this order. The first one with enough money pays. |
+| `returnOnStart` | Qbox and QBCore: vehicles left outside go back to the garage they were last parked in, for free, when the server starts. `'auto'` follows qb-garages' `Config.AutoRespawn` when the garages come from qb-garages, otherwise it is off. `true` or `false` force it. See below. |
 
-With `'auto'` the fee is the first of these that exists: the depot price of the vehicle (Qbox `depotprice`, or the fee set with `exports.di_garage:ImpoundVehicle`), the fee of the impound itself (`cost` in esx_garage's config, `fee` in `garages.lua`), `percent` of the list price (Qbox), and `default`. `Open.GetImpoundFee` in `server/open.lua` can change the result per player and vehicle.
+With `'auto'` the fee is the first of these that exists: the depot price of the vehicle (Qbox and QBCore `depotprice`, or the fee set with `exports.di_garage:ImpoundVehicle`), the fee of the impound itself (`cost` in esx_garage's config, `fee` in `garages.lua`), `percent` of the list price (Qbox and QBCore), and `default`. `Open.GetImpoundFee` in `server/open.lua` can change the result per player and vehicle.
+
+`returnOnStart` works on `player_vehicles` only (Qbox and QBCore). It only runs while no player is online, so on a server start. A restart of `di_garage` on a running server does nothing and says why in the console, so a vehicle someone still drives is never put back. Vehicles that still stand in the world, vehicles at the impound (a depot price above 0), seized vehicles (`state = 2`) and vehicles without a garage stay where they are. The console shows how many went back:
+
+```bash
+[di_garage] 4 vehicle(s) left outside went back to their garage
+```
 
 ## Fuel
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `Config.FuelSystem` | `'auto'` | The fuel script the level is read from when a vehicle is parked in and written to when it comes out: `'ox_fuel'`, `'LegacyFuel'`, `'cdn-fuel'`, `'ps-fuel'`, `'lj-fuel'`, `'qs-fuelstations'` or `'native'` (the game's own level). `'auto'` takes the first that runs. |
+| `Config.FuelSystem` | `'auto'` | The fuel script the level is read from when a vehicle is parked in and written to when it comes out: `'ox_fuel'`, `'qb-fuel'`, `'LegacyFuel'`, `'cdn-fuel'`, `'ps-fuel'`, `'lj-fuel'`, `'qs-fuelstations'` or `'native'` (the game's own level). `'auto'` takes the first that runs. |
 | `Config.Tanks` | see below | Tank size in litres per kind of vehicle. |
 | `Config.TankSizes` | `{}` | Tank size of single models, for example `['adder'] = 70`. |
 
@@ -202,11 +210,11 @@ Config.Blips = {
 | `fallback` | `true` gives public garages and impounds without a blip the one for their kind. Job and gang garages only show a blip they define themselves. |
 | `car`, `boat`, `air`, `impound` | The blip per kind of garage, used by `fallback` and by `blip = true` in `garages.lua`. |
 
-A garage that brings its own blip (qbx_garages, esx_garage, `garages.lua`) keeps it. A player only sees the blips of garages they may open.
+A garage that brings its own blip (qbx_garages, qb-garages, esx_garage, `garages.lua`) keeps it. A player only sees the blips of garages they may open.
 
 ## The own garage list
 
-`garages.lua` is used when the server has neither qbx_garages nor esx_garage, or with `Config.Source = 'config'`.
+`garages.lua` is used when the server has none of qbx_garages, qb-garages and esx_garage, or with `Config.Source = 'config'`.
 
 ```lua
 Garages = {
@@ -251,7 +259,7 @@ Garages = {
 | `label` | The name on the screen, the prompt and the blip. |
 | `kind` | `'public'`, `'job'`, `'gang'` or `'impound'`. |
 | `vehicles` | `'car'` (everything on wheels), `'boat'` or `'air'`. Leave it out to take everything. |
-| `groups` | Who opens a job or gang garage: a name (`'police'`), a list of names (`{ 'police', 'sheriff' }`, any grade) or names with a minimum grade (`{ police = 0, ambulance = 2 }`). Gangs exist on Qbox only. |
+| `groups` | Who opens a job or gang garage: a name (`'police'`), a list of names (`{ 'police', 'sheriff' }`, any grade) or names with a minimum grade (`{ police = 0, ambulance = 2 }`). Gangs exist on Qbox and QBCore only. |
 | `shared` | `true`: everyone who opens the garage takes out every vehicle parked in it (a fleet). Without it everyone only sees their own vehicles. |
 | `fee` | An impound's price per vehicle. |
 | `points` | One or more places of the garage. |
@@ -276,7 +284,7 @@ Config.Admin = {
 }
 ```
 
-With the own table, an admin (di_core's `Config.AdminAce`) sits in the driver's seat of a vehicle and types `/addvehicle [server id]`. The vehicle then belongs to that player, or to the admin without an id. `addCommand = false` removes the command. On Qbox and ESX the command does not exist: vehicles come from your vehicle shop.
+With the own table, an admin (di_core's `Config.AdminAce`) sits in the driver's seat of a vehicle and types `/addvehicle [server id]`. The vehicle then belongs to that player, or to the admin without an id. `addCommand = false` removes the command. On Qbox, QBCore and ESX the command does not exist: vehicles come from your vehicle shop.
 
 Impound fees need a money system: on standalone, connect yours in di_core's `custom/server.lua` (see [Standalone](../di_core/standalone.md)), or set `Config.Impound.fee = 0`.
 

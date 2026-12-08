@@ -16,8 +16,8 @@ Config.Crates = {
         label = 'Airdrop',
         rewards = {
             { type = 'money', account = 'cash', min = 500, max = 1500, chance = 1.0 },
-            { type = 'item', name = 'water', min = 2, max = 4, chance = 1.0 },
-            { type = 'item', name = { esx = 'bread', qbox = 'burger' }, min = 1, max = 3, chance = 0.5 },
+            { type = 'item', name = { qbcore = 'water_bottle', default = 'water' }, min = 2, max = 4, chance = 1.0 },
+            { type = 'item', name = { esx = 'bread', qbox = 'burger', qbcore = 'sandwich' }, min = 1, max = 3, chance = 0.5 },
             { type = 'item', name = 'bandage', min = 1, max = 2, chance = 0.5 },
             { type = 'money', account = 'black', min = 1000, max = 2500, chance = 0.25 },
         },
@@ -53,7 +53,7 @@ Mehrere Einträge können gleichzeitig droppen. Die Tabelle oben gibt immer Barg
 { type = 'money', account = 'bank', min = 1000, max = 3000, chance = 1.0 }
 ```
 
-`account` ist einer der Kontonamen aus `Config.Accounts` in di_core (`cash`, `bank`, `black`). di_core ordnet sie deinem Framework zu, zum Beispiel `cash` zu `money` auf ESX. Ohne `account` geht das Geld auf `cash`.
+`account` ist einer der Kontonamen aus `Config.Accounts` in di_core (`cash`, `bank`, `black`). di_core ordnet sie deinem Framework zu, zum Beispiel `cash` zu `money` auf ESX und `black` zu markierten Scheinen auf QBCore (eine Tasche `markedbills`, die den Betrag trägt). Ohne `account` geht das Geld auf `cash`.
 
 > [!WARNING]
 > Kennt dein Framework den Kontonamen nicht, kann das Geld nicht ausgezahlt werden. Die Serverkonsole gibt eine Warnung aus und das Geld verfällt, damit die Box nicht unplünderbar bleibt. Prüfe bei dieser Warnung `Config.Accounts` in di_core.
@@ -71,10 +71,12 @@ Mehrere Einträge können gleichzeitig droppen. Die Tabelle oben gibt immer Barg
 Wenn dein Framework oder Inventar dasselbe Item anders nennt, gib einen Namen je Framework an:
 
 ```lua
-{ type = 'item', name = { esx = 'bread', qbox = 'burger', default = 'water' }, min = 1, max = 3 }
+{ type = 'item', name = { esx = 'bread', qbox = 'burger', qbcore = 'sandwich', default = 'water' }, min = 1, max = 3 }
 ```
 
-Das Script nutzt den Namen für das Framework, auf dem di_core läuft (`esx` oder `qbox`), oder `default`, wenn dieses Framework keinen Eintrag hat. Fehlt beides, wird der Eintrag übersprungen.
+Das Script nutzt den Namen für das Framework, auf dem di_core läuft (`esx`, `qbox` oder `qbcore`), oder `default`, wenn dieses Framework keinen Eintrag hat. Fehlt beides, wird der Eintrag übersprungen.
+
+Die Standard-Items von QBCore nennen das Wasser `water_bottle` und haben weder Brot noch Burger. Deshalb geben die fertigen Beutetabellen auf QBCore `water_bottle` und `sandwich`.
 
 Dasselbe Format gilt für das `requiredItem` einer Kiste und für das Item eines Ruf-Items.
 

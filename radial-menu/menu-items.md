@@ -61,7 +61,7 @@ All conditions are optional. An item shows when every condition it has is true.
 |-------|----------------|
 | `jobs` | With one of these jobs: `'police'`, `{ 'police', 'sheriff' }` or `{ police = 0, ambulance = 2 }` (job to lowest grade). |
 | `minGrade` | From this grade on, for the first two forms of `jobs` and `gangs`. |
-| `gangs` | In one of these gangs, in the same forms. Gangs exist on Qbox. |
+| `gangs` | In one of these gangs, in the same forms. Gangs exist on Qbox and QBCore. |
 | `onDuty = true` | Only on duty. |
 | `vehicle = true` | Inside a vehicle. |
 | `vehicle = 'driver'` | As the driver of a vehicle. |
@@ -171,11 +171,14 @@ The job menus of the police and medic scripts a server already runs. Each one sh
 | Script | Items |
 |--------|-------|
 | `qbx_police` (Qbox) | Cuff / uncuff, Escort, Put in the vehicle, Take out of the vehicle, Search (on the player in view), Emergency button. |
+| `qb-policejob` (QBCore) | Cuff / uncuff, Escort, Put in the vehicle, Take out of the vehicle, Search (on the player in view), Emergency button. |
 | `esx_policejob` (ESX) | Cuff / uncuff, Escort, Put in the vehicle, Take out of the vehicle (on the player in view). |
 | `qbx_ambulancejob` (Qbox) | Check their condition, Revive, Treat the wounds (on the player in view), Emergency button. |
+| `qb-ambulancejob` (QBCore) | Check their condition, Revive, Treat the wounds (on the player in view), Emergency button (only while qb-policejob runs). |
 | `esx_ambulancejob` (ESX) | Revive, Treat small wounds, Treat serious wounds, Put in the vehicle (on the player in view). |
 
 - The items of qbx_police and qbx_ambulancejob trigger the scripts' own client events. These act on the player closest to the officer or medic, as they do in qbx_radialmenu.
+- The items of qb-policejob and qb-ambulancejob (`police_qb` and `medic_qb` in `Config.Items`) do the same, as in qb-radialmenu. qb-policejob acts on the closest player within 2.5 m, cuffing within 1.5 m and only with its handcuff item (`Config.HandCuffItem` of qb-policejob). The search is its server event. The emergency button of the medic menu is the one of qb-policejob, as in qb-radialmenu.
 - The items of esx_policejob trigger its server events with the server id of the player in view.
 - For esx_ambulancejob the animation runs in the menu's [`revive` and `heal` actions](./customization.md#your-own-actions): CPR for 13.5 seconds or a medic's kneel for 10 seconds, which the player can cancel. Then its server event gets the server id of the player in view. Before the animation the player needs a medikit (revive, serious wounds) or a bandage (small wounds). esx_ambulancejob takes the item on the server (ESX Legacy 1.16 and newer).
 

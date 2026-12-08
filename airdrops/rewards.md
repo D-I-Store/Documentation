@@ -16,8 +16,8 @@ Config.Crates = {
         label = 'Airdrop',
         rewards = {
             { type = 'money', account = 'cash', min = 500, max = 1500, chance = 1.0 },
-            { type = 'item', name = 'water', min = 2, max = 4, chance = 1.0 },
-            { type = 'item', name = { esx = 'bread', qbox = 'burger' }, min = 1, max = 3, chance = 0.5 },
+            { type = 'item', name = { qbcore = 'water_bottle', default = 'water' }, min = 2, max = 4, chance = 1.0 },
+            { type = 'item', name = { esx = 'bread', qbox = 'burger', qbcore = 'sandwich' }, min = 1, max = 3, chance = 0.5 },
             { type = 'item', name = 'bandage', min = 1, max = 2, chance = 0.5 },
             { type = 'money', account = 'black', min = 1000, max = 2500, chance = 0.25 },
         },
@@ -53,7 +53,7 @@ Several entries can drop at once. The table above always gives cash and water, a
 { type = 'money', account = 'bank', min = 1000, max = 3000, chance = 1.0 }
 ```
 
-`account` is one of the account names from di_core's `Config.Accounts` (`cash`, `bank`, `black`). di_core maps them to your framework, for example `cash` to `money` on ESX. Without `account`, the money goes to `cash`.
+`account` is one of the account names from di_core's `Config.Accounts` (`cash`, `bank`, `black`). di_core maps them to your framework, for example `cash` to `money` on ESX, and `black` to marked bills on QBCore (one `markedbills` bag that carries the amount). Without `account`, the money goes to `cash`.
 
 > [!WARNING]
 > If your framework does not know the account name, the money cannot be paid. The server console prints a warning and the money is discarded, so the box does not stay unlootable. Check `Config.Accounts` in di_core when you see this warning.
@@ -71,10 +71,12 @@ Several entries can drop at once. The table above always gives cash and water, a
 When your framework or inventory uses different names for the same item, give one name per framework:
 
 ```lua
-{ type = 'item', name = { esx = 'bread', qbox = 'burger', default = 'water' }, min = 1, max = 3 }
+{ type = 'item', name = { esx = 'bread', qbox = 'burger', qbcore = 'sandwich', default = 'water' }, min = 1, max = 3 }
 ```
 
-The script uses the name for the framework di_core runs on (`esx` or `qbox`), or `default` when that framework has no entry. With neither, the entry is skipped.
+The script uses the name for the framework di_core runs on (`esx`, `qbox` or `qbcore`), or `default` when that framework has no entry. With neither, the entry is skipped.
+
+QBCore's default items call the water `water_bottle` and have no bread or burger. That is why the ready loot tables give `water_bottle` and `sandwich` on QBCore.
 
 The same format works for a crate's `requiredItem` and for the item of a call item.
 

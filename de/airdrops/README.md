@@ -25,8 +25,8 @@ Airdrops (`di_airdrop`) wirft Versorgungskisten am Fallschirm ab, und wer eine K
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox oder ESX.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - Nur für die Target-Interaktion: ox_target oder qb-target.
 
 ## Installation

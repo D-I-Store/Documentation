@@ -14,6 +14,7 @@ Item Shop only replaces the shop window. The shops stay in the system you alread
 |--------|-------------------------------|
 | `ox_inventory` | `ox_inventory/data/shops.lua` |
 | `esx_shops` | the config of esx_shops (`shared/config/shops.lua`, older versions `config.lua`) |
+| `qb-shops` | the `config.lua` of qb-shops (QBCore) |
 | `config` | `shops.lua` of di_shops, in ox_inventory's format |
 
 The server console names the source on start. To force one, set it, for example `Config.Source = 'config'`. Item Shop only reads these files and never changes them.
@@ -41,7 +42,7 @@ Everything of a shop carries over:
 | `name`, `blip`, `locations`, `targets` | title, blip, key points, target zones |
 | `targets` with `ped` and `scenario` | the shopkeeper, with the target on him |
 | `model` | vending machines: every prop of these models on the map (see [Vending machines](#vending-machines)) |
-| `groups` (or `jobs`) | only these jobs or gangs see and open the shop: a name (`'police'`), a list of names (`{ 'police', 'sheriff' }`, any grade) or names with a minimum grade (`{ police = 0, ambulance = 2 }`). Gangs exist on Qbox only. |
+| `groups` (or `jobs`) | only these jobs or gangs see and open the shop: a name (`'police'`), a list of names (`{ 'police', 'sheriff' }`, any grade) or names with a minimum grade (`{ police = 0, ambulance = 2 }`). Gangs exist on Qbox and QBCore only. |
 | `inventory`: `price`, `count` | price, stock (see [Stock](#stock)) |
 | `inventory`: `currency` | paid in black money or with the item instead of cash |
 | `inventory`: `license`, `grade`, `metadata` | needs the license and the job grade, gets the metadata (serial numbers of weapons) |
@@ -69,13 +70,51 @@ With the ESX inventory, Item Shop registers the items of esx_shops as esx_shops 
 > [!NOTE]
 > Very old esx_shops versions keep their items in the database table `shops`, not in the config. Item Shop skips such zones and says so in the console. Put those shops into `shops.lua` and set `Config.Source = 'config'`.
 
+## qb-shops
+
+qb-shops must not run, or every shop is there twice. It must stay in your `resources` folder, because Item Shop reads its `config.lua` from there.
+
+- The default QBCore `server.cfg` starts the whole `[qb]` folder (`ensure [qb]`). Move `qb-shops` into a folder that is not started, for example `resources/[disabled]/qb-shops`.
+- If you start it with its own line, remove `ensure qb-shops`.
+
+If it still runs, the console warns:
+
+```bash
+[di_shops] qb-shops is running too: players see every shop twice. Stop qb-shops (see the documentation: Item Shop, Your shops).
+```
+
+In qb-shops every location is a shop of its own. Item Shop puts locations together that have the same product list, label, job or gang rule, blip and stock setting: they become one shop with several points. QBCore's default config gives 18 shops. The shop's name in Item Shop is the first of their keys in alphabetical order (for example `247supermarket`). `Config.BuyBack` uses that name.
+
+What carries over from `Config.Locations`:
+
+| qb-shops | In Item Shop |
+|----------|--------------|
+| `label` | the title of the window |
+| `coords` | the key point, and with a shopkeeper his place and heading |
+| `ped`, `scenario`, `radius` | the shopkeeper, with the target on him, `radius` as the target's reach |
+| `showblip`, `blipsprite`, `blipcolor`, `blipscale` | the blip |
+| `requiredJob`, `requiredGang` | only these jobs or gangs see and open the shop, in the same forms as `groups` |
+| `products`: `name`, `price` | the items and prices |
+| `products`: `requiredLicense` | needs the license (the `licences` metadata). With a list of licenses, only the first one counts. The console says so. |
+| `products`: `requiredGrade` | needs the job grade, in a shop with `requiredJob` |
+| `products`: `info` | the item's metadata |
+| `products`: `amount` with `useStock = true` | stock (see [Stock](#stock)) |
+
+What is not carried over:
+
+- **A product with its own `requiredJob` or `requiredGang`** that is stricter than the shop's own rule is left out, so it is not sold to everyone. The console names it. In QBCore's default config that is `repairkit` and `advancedrepairkit` at the hardware stores.
+- **A product with `requiredGrade` in a shop without `requiredJob`** is left out.
+- **Shops with `requiredItem`, and shops that need a job and a gang at once,** are skipped. The console names them.
+- **The saved stock and the delivery job.** qb-shops writes its stock to a file and refills it with deliveries. Item Shop counts the stock from `amount` again after every restart.
+- **`targetIcon`, `targetLabel` and `Config.UseTarget`.** The target option uses Item Shop's own text, and `Config.Interaction` decides between key and target.
+
 ## Without either
 
-On a server without ox_inventory and esx_shops, Item Shop uses its own `shops.lua`: a 24/7, a liquor store and a hardware store at the usual places of the map. Change the items to the ones your inventory knows. See [Configuration](./configuration.md#the-own-shop-list).
+On a server without ox_inventory, esx_shops and qb-shops, Item Shop uses its own `shops.lua`: a 24/7, a liquor store and a hardware store at the usual places of the map. The drinks and food carry one name per framework, QBCore's names included (`water_bottle`, `tosti`, `kurkakola`). Change the items to the ones your inventory knows. See [Configuration](./configuration.md#the-own-shop-list).
 
 ## Stock
 
-An item with `count` (ox_inventory or `shops.lua`) runs out. Item Shop counts the stock down from `count` until the server restarts:
+An item with `count` (ox_inventory or `shops.lua`) or `amount` (qb-shops with `useStock = true`) runs out. Item Shop counts the stock down from `count` until the server restarts:
 
 - every shop point (counter or shopkeeper) has its own stock,
 - all vending machines of a shop share one stock,
@@ -86,6 +125,6 @@ An item with `count` (ox_inventory or `shops.lua`) runs out. Item Shop counts th
 - **Places, shopkeepers, blips:** yes.
 - **Vending machines:** yes, from ox_inventory's `model`.
 - **Items and prices:** yes, from the source.
-- **Job groups, grades, licenses, currencies:** yes, from ox_inventory.
-- **Stock:** yes, counted by Item Shop from the source's `count`, per shop point (see [Stock](#stock)).
+- **Job groups, grades, licenses, currencies:** yes, from ox_inventory. Job and gang rules, grades and licenses from qb-shops, with the limits above.
+- **Stock:** yes, counted by Item Shop from the source's `count` (qb-shops: `amount`), per shop point (see [Stock](#stock)).
 - **The shop window:** no, that is Item Shop's.

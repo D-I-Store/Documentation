@@ -37,7 +37,7 @@ Der Creator nimmt seine Texte aus derselben Datei. Am Ende der Datei stehen die 
 |------|---------------|
 | `Open.CanOpen(src, mode)` | Bevor sich der Creator öffnet, nach allen eingebauten Prüfungen. `mode` ist `'new'` oder `'edit'`. Gib `false` und eine Meldung zurück, um abzulehnen. |
 | `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Dann gibt es keinen Creator für einen bestehenden Charakter. Ergänze hier die Prüfung deines Death-Scripts, wenn es eine eigene nutzt. |
-| `Open.LoadLook(src, system)` | Liest das gespeicherte Aussehen des Charakters. Gibt drei Werte zurück: das Aussehen im Format des Creators, den Datensatz, wie er gespeichert ist, und ob der Charakter überhaupt ein Aussehen hat. Der dritte ist auch für ein Aussehen `true`, das der Creator nicht bearbeiten kann (ein Ped-Modell): So ein Charakter bekommt den Creator eines neuen Charakters nie von selbst. `system` ist `'illenium'`, `'esx_skin'` oder `'own'`. |
+| `Open.LoadLook(src, system)` | Liest das gespeicherte Aussehen des Charakters. Gibt drei Werte zurück: das Aussehen im Format des Creators, den Datensatz, wie er gespeichert ist, und ob der Charakter überhaupt ein Aussehen hat. Der dritte ist auch für ein Aussehen `true`, das der Creator nicht bearbeiten kann (ein Ped-Modell): So ein Charakter bekommt den Creator eines neuen Charakters nie von selbst. `system` ist `'illenium'`, `'esx_skin'`, `'qb-clothing'` oder `'own'`. |
 | `Open.SaveLook(src, look, system, previous)` | Speichert ein fertiges Aussehen, das jede Prüfung bestanden hat. `previous` ist der Datensatz, den `Open.LoadLook` zurückgegeben hat. Gibt `true` und den Datensatz zurück, wie er jetzt gespeichert ist, oder `false` und einen Grund für die Konsole. |
 | `Open.SaveIdentity(src, identity)` | Speichert die Datenseite: `{ firstName, lastName, birthdate = 'YYYY-MM-DD', gender = 'male' oder 'female' }`. Ohne Datenseite ist nur `gender` gesetzt, und nur, wenn der Spieler es geändert hat. Gib `false` und einen Grund zurück, um das Speichern abzubrechen. |
 | `Open.LoadIdentity(src)` | Was der Standalone-Speicher für den Spieler enthält, für `exports.di_charcreator:GetIdentity`. |
@@ -78,7 +78,7 @@ Um Aussehen in einem eigenen System zu speichern, setze `Config.Appearance = 'ow
 |------|---------------|
 | `OpenClient.OnOpen(mode)` | Der Creator hat sich auf dem Bildschirm dieses Spielers geöffnet. Standardmäßig verschwindet die Minimap (`Config.Scene.hideRadar`). Blende hier dein HUD aus. |
 | `OpenClient.OnClose(mode, saved)` | Der Creator wurde geschlossen. |
-| `OpenClient.Sync(system, stored, look)` | Übergibt ein gespeichertes Aussehen an dein Appearance-Script, nach dem Speichern und nachdem der Spieler ohne Speichern gegangen ist. Standardmäßig legen illenium-appearance und skinchanger den Datensatz selbst an. |
+| `OpenClient.Sync(system, stored, look)` | Übergibt ein gespeichertes Aussehen an dein Appearance-Script, nach dem Speichern und nachdem der Spieler ohne Speichern gegangen ist. Standardmäßig legen illenium-appearance, skinchanger und qb-clothing den Datensatz selbst an. |
 | `OpenClient.OnModelChanged(ped)` | Ein Wechsel des Geschlechts hat dem Spieler ein anderes Modell gegeben. Sag es hier deinem Inventar, wenn es vom neuen Ped wissen muss. |
 | `OpenClient.OnSaved(mode, look)` | Ein Aussehen wurde gespeichert und liegt am Spieler an. Start-Items gehören in den Server-Hook. |
 

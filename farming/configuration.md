@@ -139,7 +139,7 @@ The server cuts the rounds to what the goods are really enough for, and to `Conf
 
 With ox_inventory, the screen also lists the vehicles that stand within `Config.Processing.vehicleRange` metres of the worker and that the player may use. A click on one works from its trunk: the goods leave the trunk and the products go into it.
 
-- Which vehicles the player may use is decided in `Open.CanUseVehicle` (`server/open.lua`): the keys of qbx_vehiclekeys when it runs, otherwise the player was the last one in the driver's seat. Put your own key script there.
+- Which vehicles the player may use is decided in `Open.CanUseVehicle` (`server/open.lua`): the keys of qbx_vehiclekeys or qb-vehiclekeys (QBCore) when one of them runs, otherwise the player was the last one in the driver's seat. Put your own key script there.
 - If the vehicle drives off, the work stops at the end of the running round.
 - With every other inventory the screen shows the pockets only. `Open.Trunk` in `server/open.lua` holds the functions to change if your inventory can do it.
 
@@ -164,7 +164,7 @@ With ox_inventory, the screen also lists the vehicles that stand within `Config.
 | `label`, `ped`, `scenario`, `coords` | | As for a worker. |
 | `description` | a standard line | The line under the title of the screen. |
 | `buys` | (required) | What he buys: `item`, `min` and `max`. The price of one unit is drawn between the two, both included. `price = 20` sets a fixed price. |
-| `pay` | `'cash'` | How he pays. An account: `'cash'`, `'bank'`, `'black'` or any account of di_core's `Config.Accounts`. A list of accounts (`{ 'cash', 'bank' }`): the player picks. An item: `{ item = 'black_money' }`, one item per unit of money. |
+| `pay` | `'cash'` | How he pays. An account: `'cash'`, `'bank'`, `'black'` or any account of di_core's `Config.Accounts`. A list of accounts (`{ 'cash', 'bank' }`): the player picks. An item: `{ item = 'black_money' }`, one item per unit of money. Not QBCore's `markedbills`, see [Marked money](./items.md#marked-money). |
 | `limit` | none | The most units he buys per hour: `200` (per player) or `{ amount = 200, per = 'everyone' }` (all players together). |
 | `range` | `Config.Selling.range` | Metres from the buyer where the screen opens. |
 | `blip`, `groups` | none | See below. |
@@ -199,7 +199,7 @@ groups = { 'lumber', 'miner' }        -- any of them, any grade
 groups = { lumber = 0, ballas = 2 }   -- name = minimum grade
 ```
 
-Jobs and gangs both count (gangs exist on Qbox only). A player without access sees neither the blip nor the prop, the ped or the prompt, and the server refuses the work. Access follows a job change at once.
+Jobs and gangs both count (gangs exist on Qbox and QBCore). A player without access sees neither the blip nor the prop, the ped or the prompt, and the server refuses the work. Access follows a job change at once.
 
 ## Blips
 
@@ -244,7 +244,7 @@ Config.Look = {
 
 ### Pictures
 
-`Config.ImagePath = 'auto'` shows the inventory's own pictures: `nui://ox_inventory/web/images/<item>.png` or `nui://qs-inventory/html/images/<item>.png`. Without either, it looks in `images/` of di_farming. Set your own path with `%s` for the item name, for example `'nui://my_images/items/%s.webp'`. No pictures ship with the script: an item without one shows a box icon.
+`Config.ImagePath = 'auto'` shows the inventory's own pictures: `nui://ox_inventory/web/images/<item>.png`, `nui://qs-inventory/html/images/<item>.png` or, with qb-inventory, the file named in the item's `image` field in qb-core's shared items (in `nui://qb-inventory/html/images/`). Without any of them, it looks in `images/` of di_farming. Set your own path with `%s` for the item name, for example `'nui://my_images/items/%s.webp'`. No pictures ship with the script: an item without one shows a box icon.
 
 ## Gathering
 

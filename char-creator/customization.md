@@ -37,7 +37,7 @@ The creator gets its texts from the same file. At the end of the file are the li
 |------|--------------|
 | `Open.CanOpen(src, mode)` | Before the creator opens, after every built-in check. `mode` is `'new'` or `'edit'`. Return `false` and a message to refuse. |
 | `Open.IsDead(src)` | Whether the player counts as dead or downed. No creator for an existing character then. Add your death script's check here if it uses its own. |
-| `Open.LoadLook(src, system)` | Reads the stored look of the player's character. Returns three values: the look in the creator's format, the record as it is stored, and whether the character has a look at all. The third is `true` also for a look the creator cannot edit (a ped model): such a character never gets the creator of a new character on its own. `system` is `'illenium'`, `'esx_skin'` or `'own'`. |
+| `Open.LoadLook(src, system)` | Reads the stored look of the player's character. Returns three values: the look in the creator's format, the record as it is stored, and whether the character has a look at all. The third is `true` also for a look the creator cannot edit (a ped model): such a character never gets the creator of a new character on its own. `system` is `'illenium'`, `'esx_skin'`, `'qb-clothing'` or `'own'`. |
 | `Open.SaveLook(src, look, system, previous)` | Stores a finished look that has passed every check. `previous` is the record `Open.LoadLook` returned. Returns `true` and the record as it is stored now, or `false` and a reason for the console. |
 | `Open.SaveIdentity(src, identity)` | Stores the data page: `{ firstName, lastName, birthdate = 'YYYY-MM-DD', gender = 'male' or 'female' }`. Without the data page only `gender` is set, and only when the player changed it. Return `false` and a reason to stop the save. |
 | `Open.LoadIdentity(src)` | What the standalone storage holds for the player, for `exports.di_charcreator:GetIdentity`. |
@@ -78,7 +78,7 @@ To store looks in a system of your own, set `Config.Appearance = 'own'` and chan
 |------|--------------|
 | `OpenClient.OnOpen(mode)` | The creator opened on this player's screen. By default the minimap goes away (`Config.Scene.hideRadar`). Hide your HUD here. |
 | `OpenClient.OnClose(mode, saved)` | The creator closed. |
-| `OpenClient.Sync(system, stored, look)` | Hands a stored look to your appearance script, after a save and after the player left without saving. By default illenium-appearance and skinchanger put the record on themselves. |
+| `OpenClient.Sync(system, stored, look)` | Hands a stored look to your appearance script, after a save and after the player left without saving. By default illenium-appearance, skinchanger and qb-clothing put the record on themselves. |
 | `OpenClient.OnModelChanged(ped)` | A gender switch gave the player another model. Tell your inventory here if it needs to know about the new ped. |
 | `OpenClient.OnSaved(mode, look)` | A look was saved and is on the player. Starter items belong into the server hook. |
 

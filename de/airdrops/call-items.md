@@ -37,6 +37,12 @@ ox_inventory, in `ox_inventory/data/items.lua`:
 > [!IMPORTANT]
 > Gib dem Item in ox_inventory keinen `client`- oder `server`-Block. Die Benutzung muss beim Framework ankommen, wo Airdrops sie registriert.
 
+QBCore, in `qb-core/shared/items.lua` (das Bild kommt nach `qb-inventory/html/images/`):
+
+```lua
+airdrop_flare = { name = 'airdrop_flare', label = 'Airdrop Flare', weight = 500, type = 'item', image = 'airdrop_flare.png', unique = false, useable = true, shouldClose = true, description = 'Calls a supply drop to your position' },
+```
+
 ESX-Standardinventar, in deiner Datenbank:
 
 ```sql
@@ -59,7 +65,7 @@ Der Item-Name darf je Framework abweichen:
 
 ```lua
 Config.CallItems = {
-    { item = { esx = 'airdrop_flare', qbox = 'signal_flare' } },
+    { item = { esx = 'airdrop_flare', qbox = 'signal_flare', qbcore = 'airdrop_flare' } },
 }
 ```
 
@@ -99,7 +105,7 @@ Config.CallItems = {
 | `access.jobs` | `nil` | Erlaubte Jobs. `nil` = keine Job-Regel. |
 | `access.onDutyOnly` | `false` | Mit `jobs`: nur Spieler im Dienst. |
 | `access.blacklistJobs` | `{ 'police', 'ambulance' }` | Jobs, die das Item nie benutzen können. |
-| `access.gangs` | `nil` | Erlaubte Gangs (nur Qbox). |
+| `access.gangs` | `nil` | Erlaubte Gangs (nur Qbox und QBCore). |
 
 Die Formate sind dieselben wie bei Kisten, siehe [Zugang und Interaktion](./access-and-interaction.md#wer-plündern-darf). `requiredItem` gilt nicht für Ruf-Items.
 

@@ -269,7 +269,7 @@ Die Qualität ist der Anteil ihres Lebens, in dem eine Pflanze Wasser hatte: Ein
 | `enabled` | `false` = jede Pflanze zählt als 100 % und die Karte zeigt keine Qualität. |
 | `grace` | Minuten ohne Wasser, die nie zählen, damit Zeit bleibt, Wasser zu holen. |
 | `minYield` | Anteil der Ernte, den eine Pflanze mit 0 % Qualität noch gibt. `0.5` = die Hälfte. |
-| `metadata` | Nur ox_inventory: schreibt die Qualität und die Sorte auf das geerntete Item (siehe [Items](./items.md#qualität-auf-dem-item)). |
+| `metadata` | Nur ox_inventory: schreibt die Qualität und die Sorte auf das geerntete Item (siehe [Items](./items.md#qualität-auf-dem-item)). Lass es auf QBCore mit qb-inventory aus: Es behält eine Qualität pro Stapel, und die Konsole warnt beim Start. |
 | `step` | Die Qualität auf dem Item wird darauf gerundet, damit Items in wenigen Gruppen stapeln. |
 
 So viele Items gibt eine Ernte:
@@ -328,7 +328,7 @@ Config.Access = {
 | `'group'` | Der Besitzer und jeder mit dem Job oder der Gang des Besitzers. |
 | `'anyone'` | Jeder, der an der Pflanze steht. |
 
-`care` umfasst Gießen und Düngen, `dig` das Ausgraben. `ignoreGroups` listet die Jobs und Gangs, die nie als Gruppe zählen: Ohne sie würden sich alle Spieler ohne Job eine teilen. Gangs gibt es nur auf Qbox.
+`care` umfasst Gießen und Düngen, `dig` das Ausgraben. `ignoreGroups` listet die Jobs und Gangs, die nie als Gruppe zählen: Ohne sie würden sich alle Spieler ohne Job eine teilen. Gangs gibt es nur auf Qbox und QBCore.
 
 ### Erntewerkzeug
 

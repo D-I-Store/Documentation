@@ -35,6 +35,7 @@ Was ein Provider nicht bietet, übernimmt ox_lib. Bei einem Provider-Namen, den 
 | `ox_lib` (Standard) | `lib.notify` | `lib.progressBar` oder `lib.progressCircle` | `lib.showTextUI` |
 | `esx` | `esx_notify` | `esx_progressbar` | `esx_textui` |
 | `qbox` | Notify von `qbx_core` | ox_lib | ox_lib |
+| `qbcore` | Notify von `qb-core` | ox_lib | ox_lib |
 | `event` | dein Client- oder Server-Event | ox_lib | dein Event |
 | `custom` | deine Funktion | deine Funktion | deine Funktion |
 
@@ -53,6 +54,13 @@ Nutzt die eigenen Ressourcen von ESX: `ESX.ShowNotification`, `ESX.Progressbar` 
 ### qbox
 
 Benachrichtigungen laufen über `Notify` von `qbx_core`. Übergibt ein Script einen Titel, ist der Titel die erste Zeile und die Nachricht die Unterzeile. Qbox selbst nutzt ox_lib für Fortschrittsbalken und Hinweise, also macht `di_core` es genauso.
+
+### qbcore
+
+Benachrichtigungen laufen über `QBCore.Functions.Notify` von `qb-core`. Übergibt ein Script einen Titel, ist der Titel die erste Zeile und die Nachricht die Unterzeile. Braucht `qb-core`.
+
+- Benachrichtigungstypen: `success`, `error` und `warning` bleiben, wie sie sind, `inform` erscheint als `primary`.
+- Fortschrittsbalken und Hinweise bleiben bei ox_lib. Die Ressource `progressbar` von QBCore und der Draw-Text von qb-core werden nicht genutzt.
 
 ### event
 

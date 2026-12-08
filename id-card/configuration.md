@@ -60,9 +60,9 @@ Config.Card = {
 | Option | Meaning |
 |--------|---------|
 | `fields` | `false` hides a line. First and last name are always printed. |
-| `extra` | The line in the top right. `'auto'` shows the citizen ID on Qbox, the height on ESX and nothing on standalone. `'id'` (the ID number), `'height'` (ESX) or `'phone'` (Qbox) force one of them. `false` hides the line. |
+| `extra` | The line in the top right. `'auto'` shows the citizen ID on Qbox and QBCore, the height on ESX and nothing on standalone. `'id'` (the ID number), `'height'` (ESX) or `'phone'` (Qbox and QBCore) force one of them. `false` hides the line. |
 | `nationality` | Text printed as origin when the framework has none (ESX and standalone), for example `'San Andreas'`. `false` prints `-`. |
-| `dateFormat` | How the date of birth is written. `'auto'` prints it as the framework stores it. A pattern from `DD`, `MM` and `YYYY`, for example `'DD.MM.YYYY'`, rewrites dates stored as `YYYY-MM-DD` (Qbox). |
+| `dateFormat` | How the date of birth is written. `'auto'` prints it as the framework stores it. A pattern from `DD`, `MM` and `YYYY`, for example `'DD.MM.YYYY'`, rewrites dates stored as `YYYY-MM-DD` (Qbox and QBCore). |
 | `hiddenJobs` | Jobs that are not printed. The line shows `-` for them, for example `{ 'unemployed' }`. |
 
 With `extra = 'id'` on ESX or standalone, the card prints an 8-digit number made from the player's identifier. The same character always gets the same number, and the identifier cannot be read back from it.
@@ -94,7 +94,7 @@ Every line is one square on the card, in this order, at most eight. A square lig
 
 Where the names come from:
 
-- **Qbox:** the `licences` metadata of the player, for example `driver` and `weapon`.
+- **Qbox and QBCore:** the `licences` metadata of the player, for example `driver` and `weapon`. QBCore's `business` license has no square.
 - **ESX:** esx_license, for example `drive`, `drive_bike`, `drive_truck` and `weapon`. Without esx_license, the script reads the `user_licenses` table through oxmysql.
 - **Standalone:** no licenses. Return your own in the `Open.GetLicenses` hook.
 
@@ -209,6 +209,8 @@ The item must exist in your inventory. An entry for ox_inventory's `data/items.l
     description = 'Your identity card.',
 },
 ```
+
+On QBCore the item `id_card` exists already, and qb-core's starter items give one to every new character. When it is used, qb-inventory also prints its own card into the chat of the players nearby. To show only this card, give `name` an item of your own, or remove the `id_card` branch of the event `qb-inventory:server:useItem` in `qb-inventory/server/main.lua`.
 
 The card always shows the player who uses it. An item taken from another player shows the new holder's own card.
 

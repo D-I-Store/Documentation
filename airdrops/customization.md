@@ -168,11 +168,11 @@ end
 
 ```lua
 function Open.IsDead(src)
-    -- ped health, Qbox death metadata (isdead / inlaststand), isDead / dead state bags
+    -- ped health, Qbox and QBCore death metadata (isdead / inlaststand), isDead / dead state bags
 end
 ```
 
-Decides whether a player counts as dead or downed. Dead players cannot loot when `Config.Security.blockWhenDead` is `true`. The default checks the ped health, Qbox's `isdead` and `inlaststand` metadata, and the `isDead` and `dead` state bags many death scripts set.
+Decides whether a player counts as dead or downed. Dead players cannot loot when `Config.Security.blockWhenDead` is `true`. The default checks the ped health, the `isdead` and `inlaststand` metadata of Qbox and QBCore, and the `isDead` and `dead` state bags many death scripts set.
 
 Example: your death script sets the state bag `isKnockedOut`. Add it before the final `return false`:
 

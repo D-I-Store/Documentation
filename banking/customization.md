@@ -40,7 +40,7 @@ The server writes the history lines when the screen opens, in the language set i
 | `Open.CanUseBank(src, point)` | Before the bank opens, after every built-in check. `point` is `{ kind = 'atm', position }` or `{ kind = 'branch', id }`. Return `false` and a message to refuse. |
 | `Open.CanMoveMoney(src, action, amount, target)` | Before a deposit, withdrawal or transfer. `action` is `'deposit'`, `'withdraw'` or `'transfer'`. `target` is the recipient's server id for a transfer. Return `false` and a message to refuse. |
 | `Open.OnTransaction(src, data)` | After money moved, for your logs or a Discord webhook. `data` holds `action`, `amount`, `bankId` and, for a transfer, `targetSrc` and `targetBankId`. |
-| `Open.IsDead(src)` | Whether the player counts as dead or downed. By default it checks the ped's health, Qbox's death metadata (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. If your death script uses another check, add it here and in `OpenClient.IsDead`. |
+| `Open.IsDead(src)` | Whether the player counts as dead or downed. By default it checks the ped's health, the death metadata of Qbox and QBCore (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. If your death script uses another check, add it here and in `OpenClient.IsDead`. |
 
 Example: no bank at night.
 
@@ -80,12 +80,12 @@ end
 exports.di_banking:IsBankOpen(source)
 
 -- Deletes a character's bank ID and history, e.g. when your character script deletes the
--- character. Takes the character's identifier (DI.GetIdentifier: Qbox citizen ID, ESX
--- char1:license). The next use makes a new bank ID. Returns true when it worked.
+-- character. Takes the character's identifier (DI.GetIdentifier: Qbox and QBCore citizen ID,
+-- ESX char1:license). The next use makes a new bank ID. Returns true when it worked.
 exports.di_banking:ResetAccount(identifier)
 ```
 
-On ESX and Qbox you do not need `ResetAccount` for deleted characters, see [Deleted characters](./configuration.md#deleted-characters).
+On ESX and Qbox you do not need `ResetAccount` for deleted characters. On QBCore it removes the rows of a deleted character. See [Deleted characters](./configuration.md#deleted-characters).
 
 ## Client exports
 

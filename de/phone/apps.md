@@ -82,7 +82,7 @@ Andere Scripts schicken Notrufe mit dem Export `SendDispatch`, zum Beispiel eine
 
 ## Fraktion
 
-Der Job des Spielers, oder auf Qbox seine Gang mit `Config.Faction.source = 'gang'`: Name, Bild und Mitglieder, die Mitglieder, die online sind, zuerst. Ein Tippen auf ein Mitglied ruft es an oder schreibt ihm.
+Der Job des Spielers, oder auf Qbox und QBCore seine Gang mit `Config.Faction.source = 'gang'`: Name, Bild und Mitglieder, die Mitglieder, die online sind, zuerst. Ein Tippen auf ein Mitglied ruft es an oder schreibt ihm.
 
 **Verwalten:** Ein Chef-Rang, oder ein Mitglied mit dem Recht zu verwalten, verwaltet die Mitglieder unter dem eigenen Rang:
 
@@ -91,7 +91,7 @@ Der Job des Spielers, oder auf Qbox seine Gang mit `Config.Faction.source = 'gan
 - **Rechte:** Lager, Bank und Verwalten. Das Handy speichert die Rechte für Lager und Bank für deine Lager- und Bank-Scripts (`HasFactionRight`). Das Recht zu verwalten öffnet die Verwaltungsseite.
 - **Entlassen:** setzt das Mitglied auf `dismissJob` (oder `dismissGang`). Das Mitglied bekommt ein Banner.
 
-Mitglieder, die online sind, ändern sich sofort über das Framework. Mitglieder, die offline sind, ändern sich auf Qbox und ESX in der Datenbank (`Open.FactionSetGrade`, `Open.FactionDismiss`). Auf Standalone lassen sich Mitglieder, die offline sind, nicht ändern.
+Mitglieder, die online sind, ändern sich sofort über das Framework. Mitglieder, die offline sind, ändern sich auf Qbox, QBCore und ESX in der Datenbank (`Open.FactionSetGrade`, `Open.FactionDismiss`). Auf QBCore und ESX wird die Änderung nur geschrieben, solange das Mitglied den Job oder die Gang noch hat. Auf Standalone lassen sich Mitglieder, die offline sind, nicht ändern.
 
 ## Funk
 
@@ -107,17 +107,17 @@ Drei Listen: die Fahrzeuge, Häuser und Lagerhallen, die dem Spieler gehören. J
 
 | Liste | Woher sie standardmäßig kommt |
 |-------|-------------------------------|
-| Fahrzeuge | di_garage, wenn es läuft, sonst `player_vehicles` von Qbox oder `owned_vehicles` von ESX. Der Wegpunkt führt zum Fahrzeug, wenn es draußen ist, und zu seiner Garage, wenn es geparkt ist. Ein abgeschlepptes Fahrzeug bekommt keinen Wegpunkt. |
-| Häuser | qbx_properties oder esx_property, mit den Bewohnern und den Fahrzeugen in der Hausgarage. |
+| Fahrzeuge | di_garage, wenn es läuft, sonst `player_vehicles` von Qbox und QBCore oder `owned_vehicles` von ESX. Der Wegpunkt führt zum Fahrzeug, wenn es draußen ist, und zu seiner Garage, wenn es geparkt ist. Ein abgeschlepptes Fahrzeug bekommt keinen Wegpunkt. Auf QBCore ohne di_garage zählt ein Fahrzeug mit Depotpreis (`depotprice` über 0) oder von der Polizei beschlagnahmt (`state = 2`) als abgeschleppt. Ohne di_garage bekommt ein Fahrzeug, das in einer Garage von qb-garages steht, keinen Wegpunkt („Der Ort ist nicht bekannt.“): qb-garages verrät anderen Scripts nichts über seine Garagen. |
+| Häuser | qbx_properties, qb-houses oder esx_property, mit den Bewohnern und den Fahrzeugen in der Hausgarage. |
 | Lagerhallen | Nichts. Es gibt kein verbreitetes Lagerhallen-Script: Fülle `Open.OverviewWarehouses` mit deinem. |
 
-**Schlüssel:** Auf Qbox kommen die Schlüsselinhaber eines Hauses von qbx_properties und die eines Fahrzeugs, das draußen steht, von qbx_vehiclekeys. Der Besitzer nimmt einen Schlüssel mit **Entfernen** zurück. Schlüssel von esx_property werden am Haus selbst zurückgenommen.
+**Schlüssel:** Auf Qbox kommen die Schlüsselinhaber eines Hauses von qbx_properties und die eines Fahrzeugs, das draußen steht, von qbx_vehiclekeys. Auf QBCore kommen die Schlüsselinhaber eines Hauses von qb-houses und die eines Fahrzeugs von qb-vehiclekeys (nur Spieler, die online sind). Der Besitzer nimmt einen Schlüssel mit **Entfernen** zurück. Schlüssel von esx_property und qb-houses werden am Haus selbst zurückgenommen.
 
 Jede Liste lässt sich aus deinen eigenen Scripts lesen, siehe [Anpassung](./customization.md#übersicht).
 
 ## Items
 
-Keine eigene App: Das Symbol steckt das Handy weg und öffnet das Inventar (ox_inventory oder qs-inventory). Das Standardinventar von ESX hat keinen Export zum Öffnen: Der Spieler bekommt den Hinweis, dessen eigene Taste zu benutzen.
+Keine eigene App: Das Symbol steckt das Handy weg und öffnet das Inventar (ox_inventory oder qs-inventory). Das Standardinventar von ESX und qb-inventory haben keinen Export zum Öffnen: Der Spieler bekommt den Hinweis, dessen eigene Taste zu benutzen.
 
 ## Kamera und Galerie
 

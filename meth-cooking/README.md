@@ -26,10 +26,10 @@ The ingredients and the product are made-up items of a game. The recipe is a lis
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql).
-- An inventory di_core supports: ox_inventory, qs-inventory or the ESX default inventory. A standalone server needs one of them too.
+- An inventory di_core supports: ox_inventory, qs-inventory, qb-inventory (QBCore) or the ESX default inventory. A standalone server needs one of them too.
 - OneSync, which current servers run by default: the server reads positions, plates and the engine state itself.
 
 ## Installation
@@ -82,6 +82,6 @@ With the default settings one batch takes four and a half minutes. For testing, 
 
 ## Pages
 
-- [Items](./items.md): the items the script uses, ready for ox_inventory, qs-inventory and ESX, and where the ingredients can come from.
+- [Items](./items.md): the items the script uses, ready for ox_inventory, qs-inventory, QBCore and ESX, and where the ingredients can come from.
 - [Configuration](./configuration.md): the lab, recipes, how the gauges work, purity and danger, events, smoke and fumes, packing and buyers.
 - [Customization](./customization.md): languages, hooks, exports, events, the cook screen, and what a modified game could still do.

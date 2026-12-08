@@ -269,7 +269,7 @@ The quality is the share of its life a plant had water: a plant that never stood
 | `enabled` | `false` = every plant counts as 100 % and the card shows no quality. |
 | `grace` | Minutes without water that never count, so there is time to fetch water. |
 | `minYield` | Share of the harvest a plant with 0 % quality still gives. `0.5` = half. |
-| `metadata` | ox_inventory only: writes the quality and the strain on the harvested item (see [Items](./items.md#quality-on-the-item)). |
+| `metadata` | ox_inventory only: writes the quality and the strain on the harvested item (see [Items](./items.md#quality-on-the-item)). Leave it off on QBCore with qb-inventory: it keeps one quality per stack, and the console warns at the start. |
 | `step` | The quality on the item is rounded to this, so items stack in a few groups. |
 
 How many items a harvest gives:
@@ -328,7 +328,7 @@ Config.Access = {
 | `'group'` | The owner, and everyone with the owner's job or gang. |
 | `'anyone'` | Everybody who stands at the plant. |
 
-`care` covers watering and fertilising, `dig` digging the plant out. `ignoreGroups` lists the jobs and gangs that never count as a group: without it, every player without a job would share one. Gangs exist on Qbox only.
+`care` covers watering and fertilising, `dig` digging the plant out. `ignoreGroups` lists the jobs and gangs that never count as a group: without it, every player without a job would share one. Gangs exist on Qbox and QBCore.
 
 ### Harvest tool
 

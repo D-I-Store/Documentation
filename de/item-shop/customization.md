@@ -36,7 +36,7 @@ Das Shop-Fenster nimmt seine Texte aus derselben Datei. Item-Namen kommen aus de
 | Hook | Wann er läuft |
 |------|---------------|
 | `Open.CanShop(src, shopType)` | Wenn ein Shop öffnet und vor jedem Kauf, nach allen eingebauten Prüfungen. Gib `false` und eine Meldung zurück, um abzulehnen. |
-| `Open.HasLicense(src, license)` | Ob der Spieler die Lizenz eines Items hat. Qbox: die Metadaten `licences`; ESX: esx_license (oder die Tabelle `user_licenses`). Ändere ihn für dein eigenes Lizenzsystem. |
+| `Open.HasLicense(src, license)` | Ob der Spieler die Lizenz eines Items hat. Qbox und QBCore: die Metadaten `licences`; ESX: esx_license (oder die Tabelle `user_licenses`). Ändere ihn für dein eigenes Lizenzsystem. |
 | `Open.Charge(src, currency, method, amount, reason)` | Nimmt das Geld. `currency` ist `'money'` (dann ist `method` `'cash'` oder `'bank'`), `'black_money'` oder ein Item-Name. |
 | `Open.Refund(src, currency, method, amount, reason)` | Gibt Geld zurück: den Preis bezahlter Items, die nicht in die Taschen gepasst haben, oder den schon genommenen Teil, wenn eine Zahlung in mehreren Währungen fehlschlägt. Gib `true` zurück, wenn es zurückgegeben wurde. `false` oder ein Fehler steht in der Serverkonsole als fehlgeschlagene Erstattung. |
 | `Open.Balance(src, currency, method)` | Was der Spieler von einer Währung hat, geprüft vor dem Abbuchen. |

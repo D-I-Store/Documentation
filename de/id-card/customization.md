@@ -49,7 +49,7 @@ title = 'Personalausweis',
 | Hook | Wann er läuft |
 |------|---------------|
 | `Open.CanShow(src, mode)` | Bevor ein Ausweis gezeigt wird, nach allen eingebauten Prüfungen. `mode` ist `'show'` oder `'view'`. Gib `false` und eine Meldung zurück, um abzulehnen. |
-| `Open.GetLicenses(src)` | Gibt die Lizenzen des Spielers als `{ name = true }` zurück. Qbox: die Metadaten `licences`. ESX: esx_license (oder die Tabelle `user_licenses`). Ändere ihn für dein eigenes Lizenzsystem. |
+| `Open.GetLicenses(src)` | Gibt die Lizenzen des Spielers als `{ name = true }` zurück. Qbox und QBCore: die Metadaten `licences`. ESX: esx_license (oder die Tabelle `user_licenses`). Ändere ihn für dein eigenes Lizenzsystem. |
 | `Open.BuildCard(src, card, player)` | Der Ausweis ist fertig und wird gleich gezeigt. Ändere oder ergänze, was auf ihm steht. `player` ist der Spieler von di_core. |
 | `Open.OnShow(src, viewers, card, mode)` | Nachdem ein Ausweis gezeigt wurde, für deine Logs. `viewers` enthält die Server-IDs der anderen Spieler, die ihn sehen. |
 | `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Dann wird kein Ausweis gezeigt. Ergänze hier die Prüfung deines Death-Scripts, wenn es eine eigene nutzt. |

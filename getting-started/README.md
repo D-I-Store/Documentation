@@ -12,13 +12,13 @@ From an empty resources folder to a running D-I Store script. Every script needs
 | What | Required | Supported |
 |------|----------|-----------|
 | FiveM server | yes | |
-| [ox_lib](https://github.com/overextended/ox_lib) | yes | |
-| Framework | no | Qbox (`qbx_core`), ESX Legacy (`es_extended`), or none (standalone) |
-| Inventory | on Qbox: yes | `ox_inventory`, `qs-inventory`, the ESX default inventory |
+| [ox_lib](https://github.com/overextended/ox_lib) | yes | The QBCore server recipe does not ship it: add it on QBCore. |
+| Framework | no | Qbox (`qbx_core`), QBCore (`qb-core`), ESX Legacy (`es_extended`), or none (standalone) |
+| Inventory | on Qbox: yes | `ox_inventory`, `qs-inventory`, `qb-inventory` (QBCore), the ESX default inventory |
 | Target | no | `ox_target`, `qb-target` |
 
-- **Framework:** without Qbox or ESX, `di_core` runs standalone with FiveM natives only. See [Standalone](../di_core/standalone.md).
-- **Inventory:** Qbox has no built-in inventory, so it needs `ox_inventory` or `qs-inventory`. ESX can use its default inventory. Standalone runs without an inventory.
+- **Framework:** without Qbox, QBCore or ESX, `di_core` runs standalone with FiveM natives only. See [Standalone](../di_core/standalone.md).
+- **Inventory:** Qbox has no built-in inventory, so it needs `ox_inventory` or `qs-inventory`. QBCore uses `qb-inventory`, its default inventory, unless `ox_inventory` or `qs-inventory` runs. ESX can use its default inventory. Standalone runs without an inventory.
 - **Target:** without one, scripts fall back to their non-target mode.
 - **oxmysql:** not a dependency. `di_core` calls it only on ESX, to read offline players from the `users` table, and ESX requires oxmysql anyway.
 
@@ -60,6 +60,21 @@ ensure di_core
 ensure di_airdrop
 ```
 
+QBCore example:
+
+```bash
+ensure oxmysql
+ensure ox_lib
+ensure qb-core
+ensure qb-inventory
+ensure qb-target
+
+ensure di_core
+ensure di_airdrop
+```
+
+The QBCore server recipe starts its resources with `ensure [qb]` and `ensure [standalone]`. Add `ensure ox_lib` before them and start `di_core` and your D-I Store scripts after them.
+
 ESX example:
 
 ```bash
@@ -95,14 +110,16 @@ Start the server and watch the console. When `di_core` is ready, it prints its v
 [di_core] v0.4.0 ready | framework: qbox | inventory: ox_inventory
 ```
 
+On QBCore with its default inventory the line reads `framework: qbcore | inventory: framework`: `framework` is the adapter that uses `qb-inventory`.
+
 The version number matches the version you downloaded. Other lines you may see:
 
 | Console line | Meaning |
 |--------------|---------|
-| `running standalone: no framework found (Qbox / ESX). See custom/server.lua for money and jobs.` | No framework runs, `di_core` works standalone. |
+| `running standalone: no framework found (Qbox / QBCore / ESX). See custom/server.lua for money and jobs.` | No framework runs, `di_core` works standalone. |
 | `no inventory resource found; scripts fall back to their non-inventory mode` | Standalone server without an inventory resource. Item functions return nothing. |
 | `no supported inventory found (supported: ...). Start it before di_core in server.cfg.` | On Qbox, no inventory resource runs. Check that `ox_inventory` or `qs-inventory` starts before `di_core`. |
-| `unknown framework "..." in config.lua` | `Config.Framework` holds a name `di_core` does not know. On Qbox and ESX, an unknown `Config.Inventory` prints the same line with `inventory`. |
+| `unknown framework "..." in config.lua` | `Config.Framework` holds a name `di_core` does not know. On Qbox, QBCore and ESX, an unknown `Config.Inventory` prints the same line with `inventory`. |
 
 Without a target resource, the client console (F8) shows `no target resource found; scripts fall back to their non-target mode`. That is expected when you run no target.
 

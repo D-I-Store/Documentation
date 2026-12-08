@@ -10,8 +10,8 @@ Garage (`di_garage`) gives your garages a garage screen: a switch for **Park in*
 ## Features
 
 - The garage screen: a column of panels on the left, the game stays visible next to it. A switch with a sliding marker, a scrolling list with one card per vehicle, and on the open card the fuel in litres of the tank, the vehicle ID, the plate, a note and the button.
-- Keeps your garages: reads the garages of qbx_garages (Qbox) or esx_garage (ESX) on its own, with their places, blips, parking spots and access rules. Without either, it uses its own `garages.lua`.
-- Works on your vehicle table: `player_vehicles` on Qbox, `owned_vehicles` on ESX. Without a framework it keeps its own table.
+- Keeps your garages: reads the garages of qbx_garages (Qbox), qb-garages (QBCore) or esx_garage (ESX) on its own, with their places, blips, parking spots and access rules. Without either, it uses its own `garages.lua`.
+- Works on your vehicle table: `player_vehicles` on Qbox and QBCore, `owned_vehicles` on ESX. Without a framework it keeps its own table.
 - Public garages, job and gang garages, shared fleets, impounds with a fee, and garages for boats and aircraft.
 - Park in stores the fuel, the engine and body health, the damage and the mods in your framework's format. Park out brings the vehicle out on a free parking spot the way your framework does it, puts everything back and hands out the keys.
 - Blips, an attendant or a marker, a key prompt or ox_target / qb-target. In a vehicle the garage opens from the driver's seat.
@@ -21,8 +21,8 @@ Garage (`di_garage`) gives your garages a garage screen: a switch for **Park in*
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib).
+- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql).
 
 ## Installation
@@ -38,6 +38,8 @@ ensure di_core
 ensure qbx_garages   # Qbox only: it keeps running
 ensure di_garage
 ```
+
+On QBCore, qb-garages must not start, but its folder stays: see [qb-garages (QBCore)](./your-garages.md#qb-garages-qbcore).
 
 4. Restart your server. The console shows where the garages come from:
 
