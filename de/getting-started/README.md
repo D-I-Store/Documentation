@@ -134,3 +134,4 @@ Der Test prüft jede Funktion von `di_core` gegen dein Framework, Inventar und T
 - [Radial Menu](../radial-menu/README.md): die Aktionen deines Servers auf einer Taste.
 - [Phone](../phone/README.md): ein Handy mit Anrufen, Nachrichten, Bank, Notruf, Funk, Kamera und sozialen Apps.
 - [Polizei-Tablet](../police-tablet/README.md): ein Tablet für Polizei, FIB, Army, Rettungsdienst, Mechaniker und DMV.
+- [Crafting](../crafting/README.md): Werkbänke mit Rezepten, Mengen und Timern.

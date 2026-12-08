@@ -25,6 +25,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D-I Store. Alle
 - [Radial Menu](./radial-menu/README.md): der Ring, deine Menü-Einträge, Einträge aus anderen Scripts und die Konfiguration.
 - [Phone](./phone/README.md): die Apps, dein Handy ersetzen, Fotos und die Konfiguration.
 - [Polizei-Tablet](./police-tablet/README.md): das Tablet, seine Abteilungen und Apps und die Konfiguration.
+- [Crafting](./crafting/README.md): die Werkbänke, die Rezepte und die Konfiguration.
 
 ## Aufbau der Seiten
 
