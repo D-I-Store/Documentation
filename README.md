@@ -26,6 +26,7 @@ Installation, configuration and reference for every D-I Store resource. All of t
 - [Phone](./phone/README.md): the apps, replacing your phone, photos and the configuration.
 - [Police Tablet](./police-tablet/README.md): the tablet, its departments and apps, and the configuration.
 - [Crafting](./crafting/README.md): the benches, the recipes and the configuration.
+- [Prop Placer](./prop-placer/README.md): mapping for staff, decorating for players, doors and the ymap export.
 
 ## How these pages are organised
 

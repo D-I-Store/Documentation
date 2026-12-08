@@ -135,3 +135,4 @@ The test checks every `di_core` function against your framework, inventory and t
 - [Phone](../phone/README.md): a phone with calls, messages, a bank, dispatch, a radio, a camera and social apps.
 - [Police Tablet](../police-tablet/README.md): a tablet for police, FIB, army, medics, mechanics and the DMV.
 - [Crafting](../crafting/README.md): crafting benches with recipes, batches and timers.
+- [Prop Placer](../prop-placer/README.md): place props live and export them as a ymap.
