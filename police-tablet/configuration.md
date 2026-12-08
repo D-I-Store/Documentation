@@ -96,7 +96,7 @@ Without `'persons'` a department can do none of the police actions: no charges, 
 
 The server checks the app of every request: a department without the app is refused, whatever its page sends.
 
-`'dispatch'` only shows while di_phone runs and the player is a member of at least one of its dispatch services (`Config.Dispatch.services` in di_phone's `config.lua`, decided by di_phone's `Open.IsDispatchMember`). The default services of di_phone cover the jobs of the default departments. For a department you add, add a service with its job in di_phone too.
+`'dispatch'` only shows while di_phone runs and the player is a member of at least one of its dispatch services (`Config.Dispatch.services` in di_phone's `config.lua`, decided by di_phone's `Open.IsDispatchMember`). The default services of di_phone cover the jobs of the default departments. For a department you add, add a service with its job in di_phone too. A department whose only app is `'dispatch'` cannot open the tablet while that app does not show: the member gets a message instead of an empty tablet.
 
 ### Emblems
 

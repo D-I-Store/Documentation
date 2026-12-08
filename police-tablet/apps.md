@@ -45,6 +45,8 @@ A person has at most one open file. It shows its number, the date it was opened,
 - **Withdraw** next to a charge takes it out of the file again, after a second click. Rank `editCharges`.
 - **Close file** closes the file after a second click. It moves to the File History and cannot be changed any more. A file without charges is deleted instead. Rank `closeFile`.
 
+Two officers can work on the same file at once. A save only adds and takes out what that officer changed, so charges another officer filed in the meantime stay in the file.
+
 A charge keeps the label, the fine and the jail time of its law as they were when it was filed. The person gets a message when charges are filed against them while they are online (`Config.NotifyTarget.charges`).
 
 > [!IMPORTANT]
@@ -91,7 +93,7 @@ The penal code of `Config.Laws`: every law with its fine and jail time. A catego
 
 ## Dispatch
 
-The emergency calls of di_phone's Dispatch app. The app only shows while di_phone runs and the officer is a member of at least one of its dispatch services.
+The emergency calls of di_phone's Dispatch app. The app only shows while di_phone runs and the officer is a member of at least one of its dispatch services. When no app is left for an officer this way, for example a department whose only app is Dispatch while di_phone is stopped, the tablet does not open and tells them so.
 
 The calls of one service show in three lists: Open, Accepted and Closed, the newest first. Each call shows the caller's name and number, the time, the text and who took it. A member of more than one service switches between them at the top.
 

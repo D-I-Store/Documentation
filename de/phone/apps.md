@@ -78,7 +78,7 @@ Notrufe an die Dienste aus `Config.Dispatch.services`.
 
 Wer Mitglied ist: die Jobs der Zeile des Dienstes, im Dienst bei `duty = true` (`Open.IsDispatchMember`). Notrufe bleiben `keepMinutes` Minuten und liegen nur im Speicher des Servers.
 
-Andere Scripts schicken Notrufe mit dem Export `SendDispatch`, zum Beispiel einen Überfallalarm.
+Andere Scripts schicken Notrufe mit dem Export `SendDispatch`, zum Beispiel einen Überfallalarm. Das [Polizei-Tablet](../police-tablet/apps.md#leitstelle) zeigt dieselben Notrufe: Ein Notruf, der auf einem Tablet angenommen oder abgeschlossen wird, ändert sich sofort auf jedem Handy, und umgekehrt.
 
 ## Fraktion
 

@@ -40,7 +40,7 @@ Jede App lässt sich vom Home-Bildschirm nehmen, und du kannst eigene hinzufüge
 - Banner mit dem Symbol der App, rote Zahlen auf den Symbolen und je vier eingebaute Klingeltöne und Benachrichtigungstöne (ohne Sounddateien).
 - Das Team entfernt Beiträge, Kommentare und Profilbilder in Picta und Squawk und sieht sich gemeldete Amora-Profile an.
 - Hooks für jede Regel, die von deinem Server abhängt: wer ein Handy hat, wer Mitglied eines Dienstes ist, woher Fahrzeuge und Häuser kommen, wohin Fotos hochgeladen werden.
-- Exports für andere Scripts: eine Nachricht, ein Banner oder einen Notruf schicken, ein Foto in die Galerie legen, ein Gehalt lesen.
+- Exports für andere Scripts: eine Nachricht, ein Banner oder einen Notruf schicken, Notrufe auf einem anderen Bildschirm bearbeiten, ein Foto in die Galerie legen, ein Gehalt lesen.
 - Englisch und Deutsch sind dabei. Du kannst eine eigene Sprache hinzufügen.
 
 ## Voraussetzungen

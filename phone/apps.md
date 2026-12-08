@@ -78,7 +78,7 @@ Emergency calls to the services of `Config.Dispatch.services`.
 
 Who is a member: the jobs of the service line, on duty when `duty = true` (`Open.IsDispatchMember`). Calls stay `keepMinutes` minutes and are kept in the server's memory only.
 
-Other scripts send calls with the `SendDispatch` export, for example a robbery alarm.
+Other scripts send calls with the `SendDispatch` export, for example a robbery alarm. The [Police Tablet](../police-tablet/apps.md#dispatch) shows the same calls: a call accepted or closed on a tablet changes on every phone at once, and the other way round.
 
 ## Faction
 

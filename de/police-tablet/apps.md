@@ -45,6 +45,8 @@ Eine Person hat höchstens eine offene Akte. Sie zeigt ihre Nummer, das Datum, a
 - **Zurückziehen** neben einem Anklagepunkt nimmt ihn nach einem zweiten Klick wieder aus der Akte. Rang `editCharges`.
 - **Akte schließen** schließt die Akte nach einem zweiten Klick. Sie wandert in den Aktenverlauf und lässt sich danach nicht mehr ändern. Eine Akte ohne Anklagepunkte wird stattdessen gelöscht. Rang `closeFile`.
 
+Zwei Beamte können gleichzeitig an derselben Akte arbeiten. Beim Speichern kommt nur hinzu oder fällt weg, was dieser Beamte geändert hat. Anklagepunkte, die ein anderer Beamter in der Zwischenzeit erfasst hat, bleiben in der Akte.
+
 Ein Anklagepunkt behält den Namen, die Strafe und die Haftzeit seines Gesetzes so, wie sie beim Vergeben waren. Die Person bekommt eine Nachricht, wenn gegen sie Anklagepunkte erfasst werden, solange sie online ist (`Config.NotifyTarget.charges`).
 
 > [!IMPORTANT]
@@ -91,7 +93,7 @@ Das Strafgesetzbuch aus `Config.Laws`: jedes Gesetz mit Strafe und Haftzeit. Ein
 
 ## Leitstelle
 
-Die Notrufe der Notruf-App von di_phone. Die App erscheint nur, solange di_phone läuft und der Beamte Mitglied in mindestens einem seiner Notruf-Dienste ist.
+Die Notrufe der Notruf-App von di_phone. Die App erscheint nur, solange di_phone läuft und der Beamte Mitglied in mindestens einem seiner Notruf-Dienste ist. Bleibt einem Beamten dadurch keine App, zum Beispiel in einer Abteilung, deren einzige App der Notruf ist, während di_phone gestoppt ist, öffnet sich das Tablet nicht und sagt ihm das.
 
 Die Notrufe eines Dienstes stehen in drei Listen: Offen, Angenommen und Abgeschlossen, die neuesten zuerst. Jeder Notruf zeigt Name und Nummer des Anrufers, die Uhrzeit, den Text und wer ihn übernommen hat. Wer Mitglied in mehr als einem Dienst ist, wechselt oben zwischen ihnen.
 

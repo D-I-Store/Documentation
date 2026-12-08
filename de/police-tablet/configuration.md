@@ -96,7 +96,7 @@ Ohne `'persons'` kann eine Abteilung keine der Polizei-Aktionen: keine Anklagepu
 
 Der Server prüft die App jeder Anfrage: Eine Abteilung ohne die App wird abgelehnt, egal was ihre Seite schickt.
 
-`'dispatch'` erscheint nur, solange di_phone läuft und der Spieler Mitglied in mindestens einem seiner Notruf-Dienste ist (`Config.Dispatch.services` in der `config.lua` von di_phone, entschieden von `Open.IsDispatchMember` in di_phone). Die Standard-Dienste von di_phone decken die Jobs der Standard-Abteilungen ab. Für eine Abteilung, die du hinzufügst, legst du in di_phone auch einen Dienst mit ihrem Job an.
+`'dispatch'` erscheint nur, solange di_phone läuft und der Spieler Mitglied in mindestens einem seiner Notruf-Dienste ist (`Config.Dispatch.services` in der `config.lua` von di_phone, entschieden von `Open.IsDispatchMember` in di_phone). Die Standard-Dienste von di_phone decken die Jobs der Standard-Abteilungen ab. Für eine Abteilung, die du hinzufügst, legst du in di_phone auch einen Dienst mit ihrem Job an. Eine Abteilung, deren einzige App `'dispatch'` ist, kann das Tablet nicht öffnen, solange diese App nicht erscheint: Das Mitglied bekommt dann eine Meldung statt eines leeren Tablets.
 
 ### Wappen
 

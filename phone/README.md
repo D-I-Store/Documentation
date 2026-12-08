@@ -40,7 +40,7 @@ Every app can be taken off the home screen, and you can add your own. See [The a
 - Banners with the app's icon, red numbers on the icons and four built-in ringtones and notification sounds (no sound files needed).
 - Staff remove posts, comments and profile pictures in Picta and Squawk, and look at reported Amora profiles.
 - Hooks for every rule that depends on your server: who holds a phone, who is a member of a service, where the vehicles and houses come from, where the photos are uploaded.
-- Exports for other scripts: send a message, a banner or a dispatch call, put a photo into the gallery, read a payday.
+- Exports for other scripts: send a message, a banner or a dispatch call, work on dispatch calls from another screen, put a photo into the gallery, read a payday.
 - English and German included. You can add your own language.
 
 ## Requirements
