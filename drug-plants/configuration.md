@@ -4,7 +4,15 @@ order: 3
 
 # Configuration
 
-All Drug Plants settings are in `config.lua`. For the items the config names, see [Items](./items.md).
+All Drug Plants settings are in `config.lua`. For the items, see [Items](./items.md).
+
+No content is preset. `Config.Strains`, `Config.Packing.recipes`, `Config.Packing.places`, `Config.Buyers.goods` and `Config.Buyers.places` ship empty, each with one complete commented example in `config.lua`: copy it, take away the `-- ` in front of its lines and change it. The settings (water, fertiliser, quality, access, police, work, security and the rest) keep their defaults. While a content table is empty, the console says so once at the start:
+
+```bash
+[di_drugplants] Config.Strains, Config.Packing.recipes, Config.Buyers.goods, Config.Buyers.places are empty: config.lua has one commented example each, the documentation explains every field (Drug Plants, Configuration).
+```
+
+The code on this page shows examples, not what ships.
 
 ## General options
 
@@ -32,14 +40,14 @@ Config.Look = {
 
 ## Strains
 
-A strain is any plant. Each entry of `Config.Strains` has a key, which is stored with every plant of that strain:
+A strain is any plant. Each entry of `Config.Strains` has a key, which is stored with every plant of that strain. The list ships empty; this is the commented example of `config.lua`:
 
 ```lua
 Config.Strains = {
-    meadow_green = {
-        label = 'Meadow Green',
-        seed = 'seed_meadow_green',
-        harvest = { item = 'weed_bud', min = 3, max = 5 },
+    green_leaf = {
+        label = 'Green Leaf',
+        seed = 'seed_green_leaf',
+        harvest = { item = 'green_leaf', min = 3, max = 5 },
         stages = { 'bkr_prop_weed_01_small_01c', 'bkr_prop_weed_med_01a', 'bkr_prop_weed_lrg_01a' },
         growTime = 60,
         waterLasts = 100,
@@ -59,15 +67,7 @@ Config.Strains = {
 | `waterLasts` | Minutes a full water level (100 %) lasts while the plant grows. `0` = the strain needs no water. |
 | `regrow` | `false` = one harvest, then the plant is gone. `true` = it grows again after every harvest. A number = it grows again that many times. |
 
-The five strains that ship with the script:
-
-| Key | Name | Harvest | Growing time | Full water lasts |
-|-----|------|---------|--------------|------------------|
-| `meadow_green` | Meadow Green | 3 to 5 | 60 min | 100 min |
-| `harbour_blue` | Harbour Blue | 4 to 6 | 75 min | 100 min |
-| `amber_field` | Amber Field | 4 to 7 | 90 min | 90 min |
-| `citrus_hill` | Citrus Hill | 5 to 7 | 105 min | 90 min |
-| `dusk_violet` | Dusk Violet | 5 to 8 | 120 min | 80 min |
+Add the seed and the harvest item of every strain to `Config.Items`, see [Items](./items.md). The example names `seed_green_leaf` and `green_leaf`, and its commented entries are in `Config.Items` too.
 
 > [!IMPORTANT]
 > Do not rename the key of a strain that is planted somewhere. Plants of a key that is gone from the config are kept in the database, but not shown, and the console says so at the start. They come back when the key does.
@@ -76,10 +76,10 @@ A strain that is not complete (no seed, no model, a seed another strain uses alr
 
 ### Your own plant models
 
-The script ships no models: the five strains stand on three plant models of the game. If your server owns a plant pack, start the pack as its own resource and put its model names into `stages`. A pack with five growth stages per plant, as an example (use the model names from your pack):
+The script ships no models: the example stands on three plant models of the game. If your server owns a plant pack, start the pack as its own resource and put its model names into `stages`. A pack with five growth stages per plant, as an example (use the model names from your pack):
 
 ```lua
-Config.Strains.meadow_green.stages = {
+Config.Strains.green_leaf.stages = {
     'yourpack_plant_green_stage1',
     'yourpack_plant_green_stage2',
     'yourpack_plant_green_stage3',
@@ -116,7 +116,7 @@ Config.Strains.tobacco = {
 }
 ```
 
-Create the items `seed_tobacco` and `tobacco_leaf` in your inventory, and add packing recipes and prices for the new harvest if you want them (see [Packing](#packing) and [Buyers](#buyers)).
+Add the items `seed_tobacco` and `tobacco_leaf` to `Config.Items`, and packing recipes and prices for the new harvest if you want them (see [Packing](#packing) and [Buyers](#buyers)).
 
 ## Planting
 
@@ -257,8 +257,9 @@ Config.Quality = {
     enabled = true,
     grace = 10,
     minYield = 0.5,
-    metadata = false,
+    metadata = true,
     step = 10,
+    unknown = 50,
 }
 ```
 
@@ -269,8 +270,9 @@ The quality is the share of its life a plant had water: a plant that never stood
 | `enabled` | `false` = every plant counts as 100 % and the card shows no quality. |
 | `grace` | Minutes without water that never count, so there is time to fetch water. |
 | `minYield` | Share of the harvest a plant with 0 % quality still gives. `0.5` = half. |
-| `metadata` | ox_inventory only: writes the quality and the strain on the harvested item (see [Items](./items.md#quality-on-the-item)). Leave it off on QBCore with qb-inventory: it keeps one quality per stack, and the console warns at the start. |
-| `step` | The quality on the item is rounded to this, so items stack in a few groups. |
+| `metadata` | Writes the quality on the harvested item as its potency (key `potency`), with the strain's key, and packing passes them on to the packed item. Works on every inventory that keeps item data: di_inventory, ox_inventory, qs-inventory and qb-inventory. The ESX default inventory keeps none: there the items carry nothing and everything else works the same. See [Items](./items.md#quality-on-the-item). `false` = plain items. |
+| `step` | The potency on the item is rounded to this, so items stack in a few groups. A larger step, fewer stacks. |
+| `unknown` | The potency packing counts for a harvest item that carries none (made before 1.1, or by a hook that writes none). `0` to `100`. |
 
 How many items a harvest gives:
 
@@ -406,8 +408,8 @@ Config.Packing = {
     maxPerRun = 20,
     recipes = {
         {
-            inputs = { { item = 'weed_bud', amount = 5 }, { item = 'plastic_bag', amount = 1 } },
-            output = { item = 'weed_bag', amount = 1 },
+            inputs = { { item = 'green_leaf', amount = 5 }, { item = 'plastic_bag', amount = 1 } },
+            output = { item = 'green_leaf_pack', amount = 1 },
             time = 8,
         },
     },
@@ -422,19 +424,21 @@ Config.Packing = {
 |--------|---------|
 | `enabled` | `false` removes packing: no places, no table. |
 | `maxPerRun` | One press packs batch after batch until the inputs run out, at most this many. `1` = one batch per press. |
-| `recipes` | Tried from the top: the first recipe the player carries everything for is packed. `time` is seconds per batch. |
-| `places` | Where to pack. `ped` (a ped model) and `blip` (`{ sprite, color, scale }`) are optional. |
+| `recipes` | Ships empty. Tried from the top: the first recipe the player carries everything for is packed. `time` is seconds per batch. |
+| `places` | Ships empty. Where to pack: `{ label, coords = vec4(...), radius }`. `ped` (a ped model) and `blip` (`{ sprite, color, scale }`) are optional. |
 | `table.item` | An item that packs wherever the player stands. It is not used up. `false` turns it off. |
 | `table.prop` | The table that stands in front of the player while they pack with the item. `false` = no prop. |
 
-Each batch takes the inputs first and gives the output second. If the output does not fit, the inputs come back.
+Each batch takes the inputs first and gives the output second. If the output does not fit, the inputs come back, with all the data they had.
+
+The packed item takes over the potency and the strain of what it is made of. Items of the same potency and strain are taken together, the best ones first. A batch of 3 items at 90 % and 2 at 60 % makes an item of 78 %, rounded to `Config.Quality.step`. A harvest item without a potency counts at `Config.Quality.unknown`. See [Items](./items.md#quality-on-the-item).
 
 A second recipe, for example a larger pack:
 
 ```lua
 {
-    inputs = { { item = 'weed_bag', amount = 10 }, { item = 'cardboard_box', amount = 1 } },
-    output = { item = 'weed_box', amount = 1 },
+    inputs = { { item = 'green_leaf_pack', amount = 10 }, { item = 'cardboard_box', amount = 1 } },
+    output = { item = 'green_leaf_box', amount = 1 },
     time = 15,
 },
 ```
@@ -453,10 +457,11 @@ Config.Buyers = {
     noPolice = true,
     groups = nil,
     goods = {
-        { item = 'weed_bud', min = 30, max = 45 },
-        { item = 'weed_bag', min = 220, max = 300 },
+        { item = 'green_leaf_pack', min = 220, max = 300 },
     },
-    places = { ... },
+    places = {
+        { id = 'stab_city', label = 'Earl', ped = 'a_m_m_hillbilly_02', coords = vec4(78.4, 3705.2, 41.08, 90.0) },
+    },
     range = 2.0,
 }
 ```
@@ -470,23 +475,13 @@ Config.Buyers = {
 | `maxPerSale` | The most of one item a buyer takes at once. `0` = everything. |
 | `noPolice` | The jobs of `Config.Police` cannot sell. |
 | `groups` | Who may sell. `nil` = everyone. Jobs or gangs: `'ballas'`, `{ 'ballas', 'vagos' }` or `{ ballas = 1 }` (name = minimum grade). |
-| `goods` | The price range per piece, in whole money. |
-| `places` | The buyers: `{ id, label, ped, coords = vec4(...), blip }`. `blip` is optional. |
+| `goods` | Ships empty. The price range per piece, in whole money. |
+| `places` | Ships empty. The buyers: `{ id, label, ped, coords = vec4(...), blip }`. `id` is a name of its own, `blip` is optional. |
 | `range` | Metres from the buyer. |
 
 A buyer takes everything of `goods` the player carries, at a price the buyer rolled inside the range. Each buyer rolls its own prices, so it can be worth the drive. A player with nothing to sell is told what the buyer pays.
 
-Seven places are set up, four of them active per start:
-
-| Id | Name | Where |
-|----|------|-------|
-| `stab_city` | Earl | Stab City |
-| `yellow_jack` | Dwayne | Yellow Jack Inn |
-| `grove` | Tyrone | Grove Street |
-| `mirror_park` | Nico | Mirror Park |
-| `la_mesa` | Kev | La Mesa |
-| `elysian` | Viktor | Elysian Island |
-| `paleto` | Jimmy | Paleto Bay |
+With more places than `active`, every start draws others, so the buyers move around. To take the coordinates of a place, stand there and use a coordinate command of your server (most frameworks and admin menus have one). The heading is the fourth number of `vec4`.
 
 The goods are taken first and the money is paid second. If the money cannot be paid, the goods come back.
 

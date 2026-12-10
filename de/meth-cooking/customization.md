@@ -30,9 +30,10 @@ Der Kochbildschirm bekommt seine Texte aus derselben Datei. Namen, die aus der C
 
 | Text | Benennt |
 |------|---------|
-| `recipe_<key>` | Ein Rezept, zum Beispiel `recipe_meth`. |
+| `recipe_<key>` | Ein Rezept, zum Beispiel `recipe_crystal`. |
 | `step_<key>` | Einen Schritt, zum Beispiel `step_heat`. |
 | `event_<key>` | Ein Ereignis, zum Beispiel `event_foam`. |
+| `grade_<key>` | Eine Güte aus `Config.Purity.grades`, zum Beispiel `grade_high`. Es ist auch das Wort im Label eines Güte-Items (`item_graded`, `Crystal Tray (hoch)`). |
 
 Ein Rezept, ein Schritt oder ein Ereignis, das du selbst hinzufügst, braucht entweder einen solchen Text in jeder Sprachdatei oder ein `label` in der Config.
 
@@ -46,8 +47,8 @@ Ein Rezept, ein Schritt oder ein Ereignis, das du selbst hinzufügst, braucht en
 | `Open.CanCook(src, lab, recipe)` | Bevor ein Kochvorgang startet, nach jeder eingebauten Prüfung und bevor die Items genommen werden. `recipe` ist der Schlüssel in `Config.Recipes`. Gib `false` und eine Meldung zurück, um abzulehnen. |
 | `Open.CanHelp(src, cook, lab)` | Bevor ein zweiter Spieler als Helfer einsteigt. `cook` ist die Server-ID des Kochs. Gib `false` und eine Meldung zurück, um abzulehnen. Im Auslieferungszustand kann jeder am Labor einsteigen, und der Koch kann ihn wegschicken. |
 | `Open.GetPurity(src, cook, purity, outcome)` | Gibt die Reinheit einer Charge zurück, die ausgegeben wird, 0 bis 100. `outcome` ist `'done'` oder `'salvaged'`. |
-| `Open.GetMetadata(src, item, purity, metadata)` | Gibt die Daten zurück, die auf dem Blech und den Tüten stehen (ox_inventory). `metadata` ist, was `Config.Purity.metadata` geschrieben hat (`{ purity, description }`), oder `nil`. Behalte `purity` darin: Das Verpacken und die Abnehmer lesen es. |
-| `Open.SupportsMetadata()` | Ob die Reinheit überhaupt auf Items stehen kann. Standard: ox_inventory läuft. |
+| `Open.GetMetadata(src, item, purity, metadata)` | Gibt die Daten zurück, die auf dem Blech und den Tüten stehen, in jedem Inventar, das Metadaten speichert. `metadata` ist, was `Config.Purity.metadata` geschrieben hat (`{ purity, description }`), oder `nil`. Behalte `purity` darin: Das Verpacken und die Abnehmer lesen es. |
+| `Open.SupportsMetadata()` | Ob die Reinheit überhaupt auf Items stehen kann. Standard: Das Inventar, das di_core nutzt, speichert Metadaten und hält zwei Reinheiten getrennt, auch wenn ein Spieler einen Stapel auf einen anderen zieht (di_inventory, ox_inventory und qb-inventory auf QBCore). Das ESX-Standardinventar und qs-inventory antworten false. |
 | `Open.HasMask(src)` | Ob ein Spieler vor den Dämpfen geschützt ist. Standard: Er hat das Masken-Item aus `Config.Fumes` dabei. |
 | `Open.Dispatch(src, reason, coords, lab)` | Mit der Chance aus `Config.Alert`. `reason` ist `'vent'`, `'smoke'` oder `'fire'`. Standardmäßig leer: Rufe hier dein Dispatch-Script auf. |
 | `Open.OnFire(src, lab, coords, outcome, destroyed)` | Das Labor hat gebrannt oder ist explodiert. `outcome` ist `'fire'` oder `'explosion'`, `destroyed` sagt, ob das Set verloren ist. Das Script hat den Kochvorgang schon beendet und den Effekt gestartet. |
@@ -164,7 +165,7 @@ Die Bleche und die Tüten sind normale Items, jedes Script, das Items ankauft, k
 Config.Buyers.enabled = false
 ```
 
-Ohne Metadaten erkennt dein Script die Reinheit am Item-Namen (`meth_bag_high`). Mit Metadaten liest es `purity` aus den Daten des Items.
+Im ESX-Standardinventar oder mit `Config.Purity.metadata = false` erkennt dein Script die Reinheit am Item-Namen (`meth_bag_high`). Mit Metadaten liest es `purity` aus den Daten des Items.
 
 Um die Abnehmer zu behalten und zu ändern, was oder wie sie zahlen:
 

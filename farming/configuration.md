@@ -6,14 +6,18 @@ order: 2
 
 The routes are in `routes.lua`: what is gathered, processed and sold, where, for how much. Every other setting is in `config.lua`.
 
+No routes are preset: every route on your server is one you build. `routes.lua` ships empty (`Routes = {}`), with one complete example route below it as a comment. The code on this page shows fields and places as examples; none of them ship as a route.
+
 ## Routes
 
-A route is a set of spots (gather), workers (process) and buyers (sell). Each of the three lists may be missing: a route can be a single buyer.
+One block per route holds everything: its items, the shop that sells its tool, the spots (gather), the workers (process) and the buyers (sell). Each list may be missing: a route can be a single buyer.
 
 ```lua
 Routes = {
     wood = {
         label = 'Lumber yard',
+        items = { ... },
+        shops = { ... },
         spots = { ... },
         workers = { ... },
         buyers = { ... },
@@ -23,27 +27,86 @@ Routes = {
 
 | Field | Meaning |
 |-------|---------|
-| `label` | The name of the route. A spot, worker or buyer without a `label` of its own uses it. |
+| `label` | The name of the route. A place without a `label` of its own uses it. A label that is not a text is named in the console, and the route's key is used. |
 | `groups` | Only these jobs or gangs, for everything in the route. See [Jobs and gangs](#jobs-and-gangs). |
+| `items` | The items of the route, handed to your inventory at the start. See [Items of a route](#items-of-a-route). |
+| `shops` | Shops that sell to the players, for example the route's tool. See [Shops](#shops). |
 | `spots`, `workers`, `buyers` | The places of the route. |
 
-To add a route, copy one of the blocks in `routes.lua`, give it a new key and change the items and places. Restart `di_farming` after a change.
+To add a route, copy the commented example at the bottom of `routes.lua` (`example`: its items, a tool seller, a spot, a worker with one recipe and a buyer, with every field) between the braces of `Routes = {}` and remove the comment marks (`--`). Give it a key of its own and change the coordinates, labels, peds, items and prices. Copy it again for every further route. Restart `di_farming` after a change.
 
-The ready routes:
+While `Routes` is empty, the console says so at the start:
 
-| Route | Gather | Process | Sell |
-|-------|--------|---------|------|
-| `wood` | Logs with an axe, 1 to 2 per round | Charcoal kiln: 2 logs become 3 charcoal | Export trader |
-| `stone` | Stone with a pickaxe, 1 to 3 per round | - | Export trader |
-| `ore` | Iron ore with a pickaxe, 1 to 2 per round, and sulfur ore in one round out of four | Foundry: 5 iron ore become 1 iron; 3 iron and 1 charcoal become 1 steel. Sulfur refinery: 4 sulfur ore become 1 sulfur | Export trader |
-| `fruit` | Oranges by hand, 1 to 3 per round | Juice press: 4 oranges become 1 orange juice | Fruit wholesaler |
-| `export` | - | - | Export trader: logs, stone, charcoal, iron, sulfur, steel |
+```bash
+[di_farming] routes.lua has no routes yet. The documentation explains how to build one (farming/configuration.md).
+```
 
-`routes.lua` also holds a `fence` route as a comment: a buyer without a blip, for two gangs only, who pays with an item and has an hourly limit.
+Take the coordinates where you stand in the game: a `vec3` for each point of a spot, a `vec4` with your heading for a worker, a buyer or a shop. Use your position at standing height; peds and props are put on the ground.
+
+A mistake in a route (a missing field, a wrong value) is named in the console at the start with its route and place. The place with the mistake is left out, or the field falls back to its default where the line says so; the rest keeps working.
 
 ### Ids
 
-Every place gets an id from its route and its position in the list: `wood_spot_1`, `ore_worker_2`, `export_buyer_1`. Hooks, exports and events name places by this id. Give a place an `id` of its own in `routes.lua` if you want a name that stays when you reorder the list.
+Every place gets an id from its route key and its position in the list. In a route with the key `wood`, for example, the first spot is `wood_spot_1`, the second worker `wood_worker_2` and the first buyer `wood_buyer_1`. Hooks, exports and events name places by this id. Give a spot, worker or buyer an `id` of its own in `routes.lua` if you want a name that stays when you reorder the list. A shop is `di_farming:<route>:<number>`, for example `di_farming:wood:1`.
+
+## Items of a route
+
+```lua
+items = {
+    log = { label = 'Log', weight = 2000 },
+    axe = { label = 'Axe', weight = 1500, description = 'Sharp' },
+},
+```
+
+| Field | Default | Meaning |
+|-------|---------|---------|
+| `label` | (required) | The name players see. |
+| `weight` | `0` | Grams. Left out: 0, and the console names it. |
+| `description` | none | A line in the inventory. |
+| `stack` | `true` | `false`: every unit gets its own slot. A tool with durability does not stack unless you set `true`. |
+| `close` | `true` | `false`: the inventory stays open when the item is used. |
+| `image` | `<name>.png` | The file name of its picture in the inventory. |
+| `durability` | none | `true`: the item carries a durability from 0 to 100, new ones start at 100. A tool that a spot wears (`toolWear`) gets it by itself. |
+| `usable` | `false` | `true`: QBCore shows "Use" for it. di_farming registers no use of its own. |
+
+At the start, di_farming hands these items to your inventory through di_core. Item names are lower case. An item your inventory already has stays exactly as it is. The rest depends on the inventory:
+
+| Inventory | What happens |
+|-----------|--------------|
+| di_inventory, qb-inventory (QBCore) | Added at the start, usable at once. |
+| ESX default inventory, ox_inventory on ESX | Written into the `items` table of your database: usable after the next server restart. |
+| ox_inventory on Qbox or standalone, qs-inventory | The console prints a block to paste into `ox_inventory/data/items.lua` or `qs-inventory/shared/items.lua`, once per start. |
+
+The script keeps running when an item is missing: only the places that hand out or take an item the inventory does not know yet cannot do so until it does. The same item in two routes is read from the first route (by key, in alphabetical order); a second spec that differs is named in the console once. An item a route uses but does not list in `items` must exist in your inventory: the console names those a moment after the start. More in [Items](./items.md).
+
+## Shops
+
+```lua
+shops = {
+    {
+        label = 'Tools',
+        ped = 's_m_m_gardener_01',
+        coords = vec4(-570.00, 5300.00, 70.20, 90.0),
+        scenario = 'WORLD_HUMAN_CLIPBOARD',
+        sells = {
+            { item = 'axe', price = 150 },
+        },
+        blip = true,
+    },
+},
+```
+
+| Field | Default | Meaning |
+|-------|---------|---------|
+| `label` | the route's | The title of the shop and of its blip (a `label` inside `blip` is not used for a shop). |
+| `ped` | none | The shopkeeper. Without one, the shop has a ground marker. |
+| `scenario` | none | A scenario the shopkeeper plays. Needs a `ped`; without one it is named in the console and left out. |
+| `coords` | (required) | Position and heading, as `vec4`. |
+| `sells` | (required) | What the shop sells: `item`, a whole `price` (0 or more) and an optional `currency`: `'money'` (default) or an item such as `'black_money'`. A line without an item name or with a wrong price is named in the console and left out. |
+| `range` | di_shops' | Metres from which the shopkeeper can be used. |
+| `blip`, `groups` | none | See [Blips](#blips) and [Jobs and gangs](#jobs-and-gangs). `blip = true` uses `Config.Blips.shop`. |
+
+The shops are put up through [di_shops](../item-shop/README.md) when it runs: they look and pay like every other shop of your server and go when di_farming stops. When di_shops starts after di_farming, or restarts, the shops are put up again then. While di_shops is stopped or still starting, the shops wait without a console line: they are tried once more after 5 seconds, and put up when di_shops starts. Without di_shops installed, the console says once that they are not put up; everything else of the route works. `Open.RegisterShop` in `server/open.lua` is the place to use another shop script.
 
 ## Spots
 
@@ -51,6 +114,7 @@ Every place gets an id from its route and its position in the list: `wood_spot_1
 {
     label = 'Ore mine',
     tool = 'pickaxe',
+    toolWear = 2,
     style = 'mine',
     gives = {
         { item = 'iron_ore', min = 1, max = 2 },
@@ -73,7 +137,10 @@ Every place gets an id from its route and its position in the list: `wood_spot_1
 |-------|---------|---------|
 | `label` | the route's | Shown in the prompt and on the blip. |
 | `tool` | `false` | The item the player must carry. It is not used up. `false` means bare hands. |
+| `toolWear` | `0` | Durability (0 to 100) the tool loses per round that gave something. At 0 the tool is broken and the work stops. `0` means the tool never wears. Another value is named in the console and wears nothing. Without a `tool` it is named too and has no effect. |
 | `style` | `'pick'` | The way of working, a name from `Config.Styles`: `'chop'`, `'mine'` or `'pick'`. |
+| `anim` | the style's | An own animation for this spot: `{ dict = '...', clip = '...', flag = 1 }`. |
+| `prop` | the style's | An own tool in the hand: a model name, `{ model, bone, pos, rot }` as in `Config.Styles`, or `false` for empty hands. |
 | `gives` | (required) | What a round gives: `item`, `min`, `max` and an optional `chance`. Without a `chance` the item comes every round; `0.25` means one round in four. |
 | `stock` | `20` | Units a point gives before it is used up. |
 | `seconds` | `6` | How long a round takes. |
@@ -81,14 +148,19 @@ Every place gets an id from its route and its position in the list: `wood_spot_1
 | `model` | none | The prop that stands at every point while it has stock: a model name, a list of names (one per point, in turn), or `false` when the place is part of the map, like a tree. |
 | `points` | (required) | The places, as `vec3`. A spot is one place or an area with several. |
 | `range` | `Config.Gather.range` | Metres from a point where the work starts and where the player has to stay. Raise it for a big prop. |
+| `id` | `<route>_spot_<n>` | An own id, see [Ids](#ids). |
 | `blip`, `groups` | none | See [Blips](#blips) and [Jobs and gangs](#jobs-and-gangs). |
 
 ### How gathering works
 
-1. The player walks up to a point and presses the key (or uses the target). The server checks the place, the job, the stock and the tool, then starts the first round.
-2. The animation of the style plays, the tool is in the hand and the progress bar runs. The server keeps the time of the round itself.
-3. When the time is over, the server checks again that the player is still there, and hands out the round. The next round starts on its own.
-4. The work ends when the player presses the cancel key (`X`), walks away, gets into a vehicle or dies, when the pockets are full, or when the point is used up. The round that was running then does not pay out.
+1. The player walks up to a point and presses the key (or uses the target). The server checks the place, the job, the stock and the tool (carried and not broken), then starts the first round.
+2. The animation of the spot (or of its style) plays, the tool is in the hand and the progress bar runs. The server keeps the time of the round itself.
+3. When the time is over, the server checks again that the player is still there, and hands out the round. A round that gave something wears the tool by `toolWear`. The next round starts on its own.
+4. The work ends when the player presses the cancel key (`X`), walks away, gets into a vehicle or dies, when the pockets are full, when the point is used up, or when the tool is gone or broken. The round that was running then does not pay out.
+
+### Tool wear
+
+The wear goes through di_core, so it works on every inventory that keeps item metadata: `metadata.durability` on di_inventory and ox_inventory, `info.quality` on qb-inventory and qs-inventory. A tool without a value counts as new (100). With several tools of the same kind, the one with the most durability is used first. A broken tool stays in the inventory; the player needs another one. The ESX default inventory keeps no metadata: there tools never wear and never break. With di_core older than 0.5.0 the console says so at the start; a held tool then counts as usable and never wears.
 
 ### Stock
 
@@ -137,11 +209,12 @@ The server cuts the rounds to what the goods are really enough for, and to `Conf
 
 ### Goods from a trunk
 
-With ox_inventory, the screen also lists the vehicles that stand within `Config.Processing.vehicleRange` metres of the worker and that the player may use. A click on one works from its trunk: the goods leave the trunk and the products go into it.
+With di_inventory, ox_inventory and qb-inventory (QBCore), the screen also lists the vehicles that stand within `Config.Processing.vehicleRange` metres of the worker and that the player may use. A click on one works from its trunk: the goods leave the trunk and the products go into it. The trunks are reached through di_core.
 
 - Which vehicles the player may use is decided in `Open.CanUseVehicle` (`server/open.lua`): the keys of qbx_vehiclekeys or qb-vehiclekeys (QBCore) when one of them runs, otherwise the player was the last one in the driver's seat. Put your own key script there.
+- A trunk that does not open within 3 seconds (the inventory may first ask the game of the vehicle's owner) is left out of the list for a minute.
 - If the vehicle drives off, the work stops at the end of the running round.
-- With every other inventory the screen shows the pockets only. `Open.Trunk` in `server/open.lua` holds the functions to change if your inventory can do it.
+- qs-inventory and the ESX default inventory give no way into trunks: the screen shows the pockets only. `Open.Trunk` in `server/open.lua` holds the functions to change if your inventory can do it.
 
 ## Buyers
 
@@ -165,6 +238,7 @@ With ox_inventory, the screen also lists the vehicles that stand within `Config.
 | `description` | a standard line | The line under the title of the screen. |
 | `buys` | (required) | What he buys: `item`, `min` and `max`. The price of one unit is drawn between the two, both included. `price = 20` sets a fixed price. |
 | `pay` | `'cash'` | How he pays. An account: `'cash'`, `'bank'`, `'black'` or any account of di_core's `Config.Accounts`. A list of accounts (`{ 'cash', 'bank' }`): the player picks. An item: `{ item = 'black_money' }`, one item per unit of money. Not QBCore's `markedbills`, see [Marked money](./items.md#marked-money). |
+| `prices` | `Config.Prices.interval` | Minutes between two draws of his prices, for example `30`, at least 1. A value below 1 becomes 1; a value that is no number above 0 uses the default. Both are named in the console. |
 | `limit` | none | The most units he buys per hour: `200` (per player) or `{ amount = 200, per = 'everyone' }` (all players together). |
 | `range` | `Config.Selling.range` | Metres from the buyer where the screen opens. |
 | `blip`, `groups` | none | See below. |
@@ -180,8 +254,8 @@ Config.Prices = {
 
 | Option | Meaning |
 |--------|---------|
-| `interval` | Minutes after which every buyer draws new prices within his ranges. The first draw happens when the resource starts. |
-| `announce` | A notification to every player when the prices change. |
+| `interval` | Minutes after which a buyer draws new prices within his ranges. The first draw happens when the resource starts. A buyer with `prices` in `routes.lua` draws on his own time. |
+| `announce` | A notification to every player when prices change. |
 
 The prices are the same for every player. The screen shows an arrow up or down on a good that got dearer or cheaper with the last draw, and the time until the next one. A screen that is open during a draw gets the new prices at once. A sale always pays the prices the screen showed: a sale sent with the prices of the draw before is refused, and the player sees the new ones first.
 
@@ -191,7 +265,7 @@ A buyer with a `limit` takes that many units per hour, all his goods counted tog
 
 ## Jobs and gangs
 
-`groups` on a route, a spot, a worker or a buyer limits it to jobs or gangs:
+`groups` on a route, a spot, a worker, a buyer or a shop limits it to jobs or gangs. Left out, `false` or `{}` means everyone (on a place: the route's groups):
 
 ```lua
 groups = 'lumber'                     -- one job or gang
@@ -203,7 +277,7 @@ Jobs and gangs both count (gangs exist on Qbox and QBCore). A player without acc
 
 ## Blips
 
-`blip = true` on a place shows the blip of its kind from `Config.Blips`. A place can bring its own: `blip = { sprite = 1, color = 2, scale = 0.8, label = 'Name' }`. Without `blip` the place has none. A spot gets one blip, at its first point.
+`blip = true` on a place shows the blip of its kind from `Config.Blips` (a shop's blip is drawn by di_shops). A place can bring its own: `blip = { sprite = 1, color = 2, scale = 0.8, label = 'Name' }`. Without `blip` the place has none, and a `blip` that is not `true`, `false` or a table is named in the console. A spot gets one blip, at its first point. A shop's blip always shows the shop's `label`.
 
 ```lua
 Config.Blips = {
@@ -211,10 +285,11 @@ Config.Blips = {
     spot = { sprite = 285, color = 25, scale = 0.6 },
     worker = { sprite = 480, color = 4, scale = 0.7 },
     buyer = { sprite = 478, color = 69, scale = 0.8 },
+    shop = { sprite = 52, color = 2, scale = 0.7 },
 }
 ```
 
-`enabled = false` turns every farming blip off.
+`enabled = false` turns every farming blip off, also the ones of the shops.
 
 ## General options
 
@@ -244,7 +319,7 @@ Config.Look = {
 
 ### Pictures
 
-`Config.ImagePath = 'auto'` shows the inventory's own pictures: `nui://ox_inventory/web/images/<item>.png`, `nui://qs-inventory/html/images/<item>.png` or, with qb-inventory, the file named in the item's `image` field in qb-core's shared items (in `nui://qb-inventory/html/images/`). Without any of them, it looks in `images/` of di_farming. Set your own path with `%s` for the item name, for example `'nui://my_images/items/%s.webp'`. No pictures ship with the script: an item without one shows a box icon.
+`Config.ImagePath = 'auto'` asks di_core for the inventory's own picture of every item: di_inventory's, ox_inventory's, qs-inventory's or, with qb-inventory, the file named in the item's `image` field. Where the inventory has none, it looks in `images/` of di_farming. Set your own path with `%s` for the item name, for example `'nui://my_images/items/%s.webp'`. No pictures ship with the script: an item without one shows a box icon.
 
 ## Gathering
 
@@ -284,7 +359,7 @@ Config.Styles = {
 | `fallback` | The animation used when the first one does not load. |
 | `prop` | The tool in the hand: `model`, `bone`, `pos` and `rot`. `false` for empty hands. |
 
-`chop`, `mine` and `pick` are ready. Add your own with any name and use it as the `style` of a spot. The prompt and the progress bar read the texts `prompt_<style>` and `progress_<style>` from the locale files; a style without them shows the texts of `gather`.
+`chop`, `mine` and `pick` are ready. Add your own with any name and use it as the `style` of a spot. A single spot can also bring its own `anim` and `prop` in `routes.lua`, without a new style. The prompt and the progress bar read the texts `prompt_<style>` and `progress_<style>` from the locale files; a style without them shows the texts of `gather`.
 
 ## Processing
 
@@ -302,7 +377,7 @@ Config.Processing = {
 |--------|---------|
 | `range` | Metres from the worker where the screen opens and where the player waits. |
 | `maxRounds` | The most rounds one start can run. |
-| `trunks` | Goods from the trunk of a vehicle near the worker (ox_inventory only). `false` turns it off for every worker. |
+| `trunks` | Goods from the trunk of a vehicle near the worker (di_inventory, ox_inventory, qb-inventory). `false` turns it off for every worker. |
 | `vehicleRange` | Metres from the worker to the vehicle. |
 | `maxVehicles` | The most vehicles the screen lists. |
 
@@ -377,7 +452,7 @@ Config.Security = {
 The client only says what the player wants: which point, which recipe and how many rounds, which goods and how many. The server does the rest:
 
 - A round is a timer on the server. The client cannot shorten it, and a round that was not waited for is never paid.
-- Before the work starts and again at the end of every round, the server checks that the player stands at the place (its range plus `rangeTolerance`), is not in a vehicle and not dead, belongs to the place's jobs or gangs and passes your own rule (`Open.CanWork`).
+- Before the work starts and again at the end of every round, the server checks that the player stands at the place (its range plus `rangeTolerance`), is not in a vehicle and not dead, belongs to the place's jobs or gangs, carries the tool unbroken and passes your own rule (`Open.CanWork`).
 - What a round gives is rolled on the server and taken out of the point's stock in the same step, so two players never get the same units.
 - Every item handed over is counted before and after. What does not arrive goes back into the stock or, at a worker, the goods come back.
 - A player does one thing at a time: one work, and no screen while working.

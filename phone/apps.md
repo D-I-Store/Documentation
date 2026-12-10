@@ -117,7 +117,7 @@ Every list can be read from your own scripts, see [Customization](./customizatio
 
 ## Items
 
-Not an app of its own: the icon puts the phone away and opens the inventory (ox_inventory or qs-inventory). The ESX default inventory and qb-inventory have no export to open it: the player gets a hint to use its key.
+Not an app of its own: the icon puts the phone away and opens the inventory through `di_core` (di_core 0.5.0 or newer): di_inventory, ox_inventory, qs-inventory or qb-inventory. On QBCore it runs qb-inventory's `inventory` command, which opens the trunk or glovebox when the player stands next to a vehicle, and nothing next to a locked one. The ESX default inventory has no export to open it: the player gets a hint to use its key.
 
 ## Camera and Gallery
 

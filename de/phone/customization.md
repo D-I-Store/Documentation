@@ -285,11 +285,9 @@ function OpenClient.OpenCustomApp(id)
     if id ~= 'items' then return end
     -- Ab hier der Standard der Datei, für das eingebaute Symbol 'items'.
     exports[Phone.Name]:ClosePhone()
-    if GetResourceState('ox_inventory') == 'started' then
-        exports.ox_inventory:openInventory()
-    elseif GetResourceState('qs-inventory') == 'started' then
-        ExecuteCommand('inventory')
-    else
+    local ok, opened = pcall(DI.OpenInventory)
+    if not ok then print('^3[di_phone] the Items app needs di_core 0.5.0 or newer: update di_core^7') end
+    if not (ok and opened) then
         DI.Notify(L('items_unavailable'), 'inform')
     end
 end

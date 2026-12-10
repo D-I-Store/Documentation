@@ -4,7 +4,7 @@ order: 1
 
 # Configuration
 
-Every option in `di_core`'s `config.lua`, with its default and what it does. Restart `di_core` (and the D-I Store scripts after it) when you change the file.
+Every option in `di_core`'s `config.lua`, with its default and what it does. Restart `di_core` when you change the file, then the scripts that use it (or the whole server). If di_farming, di_crafting, di_drugplants and di_methlab are still running, they also register their items again and rebuild their targets on their own; their config and the `di_core` version are read only at their own start.
 
 ## Overview
 
@@ -19,6 +19,9 @@ Every option in `di_core`'s `config.lua`, with its default and what it does. Res
 | `Config.AdminAce` | `'command'` | Ace that makes a player an admin. |
 | `Config.AdminGroups` | `{ admin = true, superadmin = true }` | ESX groups that count as admin. |
 | `Config.Accounts` | `cash`, `bank`, `black` | Account names scripts use, mapped to each framework. |
+| `Config.Items.writeEsx` | `true` | On ESX, writes the items scripts register into the SQL table `items`. |
+| `Config.Items.slots` | `{ qs = 40, fallback = 40 }` | Player slots of qs-inventory and of an older QBCore inventory without qb-inventory. |
+| `Config.Vehicles.qbTrunks` | qb-inventory's sizes | Trunk size per vehicle class on qb-inventory. |
 | `Config.SelfTest.item` | `'water'` | Item used by `/dicore_selftest`. |
 
 ## Debug
@@ -52,13 +55,13 @@ Config.Target = 'auto'
 | Option | Values |
 |--------|--------|
 | `Config.Framework` | `'auto'`, `'qbox'`, `'qbcore'`, `'esx'`, `'standalone'` |
-| `Config.Inventory` | `'auto'`, `'ox_inventory'`, `'qs_inventory'`, `'framework'` (ESX default inventory, qb-inventory on QBCore) |
+| `Config.Inventory` | `'auto'`, `'di_inventory'`, `'ox_inventory'`, `'qs_inventory'`, `'framework'` (ESX default inventory, qb-inventory on QBCore) |
 | `Config.Target` | `'auto'`, `'ox_target'`, `'qb_target'` |
 
 How `'auto'` decides:
 
 - **Framework:** `qbox` when `qbx_core` runs, `qbcore` when `qb-core` runs, `esx` when `es_extended` runs, otherwise `standalone`. Qbox also answers to the name `qb-core`, so a Qbox server is always `qbox`.
-- **Inventory:** `ox_inventory` first, then `qs_inventory`, then the framework's own inventory (the ESX default inventory, or qb-inventory on QBCore). On a standalone server, a missing inventory is not an error.
+- **Inventory:** `di_inventory` first (also while it is still starting; when it starts after `di_core`, `di_core` switches to it and prints one line), then `ox_inventory`, then `qs_inventory`, then the framework's own inventory (the ESX default inventory, or qb-inventory on QBCore). On a standalone server, a missing inventory is not an error.
 - **Target:** `ox_target` first, then `qb_target`. The target is optional on every framework.
 
 > [!WARNING]
@@ -148,6 +151,34 @@ black = { qbox = { item = 'black_money' }, qbcore = 'blackmoney', esx = 'black_m
 ```
 
 QBCore allows the bank account to go below zero (down to `QBCore.Config.Money.MinusLimit`). `di_core` does not: `RemoveMoney` refuses any amount above the balance, as on Qbox and ESX.
+
+## Items
+
+```lua
+Config.Items = {
+    writeEsx = true,
+    slots = { qs = 40, fallback = 40 },
+}
+```
+
+Scripts register the items they need with `RegisterItems`, see [API: Item hub](./api.md#item-hub). On ESX the items come from the SQL table `items` when the server starts: ESX reads it for its own inventory, and ox_inventory reads it when it runs on ESX. With `writeEsx = true`, `di_core` adds each missing item to that table (`INSERT IGNORE`: a row that exists is never changed), and the item is usable after the next server restart. The weight is written in the unit of the reader: whole kg (rounded up, at least 1) for the ESX default inventory, grams for ox_inventory. With `false`, nothing is written: the console prints the SQL lines and you add them yourself. Without a running oxmysql nothing is written either.
+
+`slots` is the number of player slots of qs-inventory (`qs`) and of an older QBCore inventory without qb-inventory (`fallback`). On these inventories `di_core` picks the slot for an item itself, so that items with different metadata keep their own stacks, and it uses only slots 1 to this number. Set it to the inventory's own slot setting: a smaller inventory would otherwise get items in slots the player cannot see. For `fallback`, qb-core's `QBCore.Config.Player.MaxInvSlots` wins when it exists. Without the key, both are 40. qb-inventory itself tells `di_core` its slot count.
+
+## Vehicles
+
+```lua
+Config.Vehicles = {
+    qbTrunks = {
+        [0] = { slots = 30, maxweight = 38000 },   -- Compacts
+        [1] = { slots = 40, maxweight = 50000 },   -- Sedans
+        -- ... one line per class up to 22
+        [13] = { slots = 0, maxweight = 0 },       -- Cycles: no trunk
+    },
+}
+```
+
+The trunk size per vehicle class on qb-inventory (QBCore): `slots`, and `maxweight` in grams. `Trunk` uses it for a trunk no player has opened since the start, see [API: Item hub](./api.md#item-hub). `slots = 0`, or a class left out, means the class has no trunk, and `Trunk` gives `nil`. `config.lua` ships qb-inventory's default sizes for all 23 classes: match them to the trunk sizes of your qb-inventory. Without this key (an older `config.lua`) the same defaults apply.
 
 ## Selftest
 

@@ -26,7 +26,7 @@ So ergänzt du eine Sprache:
 2. Ändere in der Kopie `Locales.en` zu `Locales.fr` und übersetze die Texte. Behalte jedes `%s`.
 3. Setze `Config.Locale = 'fr'`.
 
-Die Pflanzenkarte bekommt ihre Texte aus derselben Datei. Der Name einer Sorte ist der Text `strain_<Schlüssel>`, zum Beispiel `strain_meadow_green`. Eine Sorte ohne solchen Text zeigt das `label` ihres Config-Eintrags.
+Die Pflanzenkarte bekommt ihre Texte aus derselben Datei. Der Name einer Sorte ist der Text `strain_<Schlüssel>`, zum Beispiel `strain_green_leaf` für eine Sorte mit dem Schlüssel `green_leaf`. Eine Sorte ohne solchen Text zeigt das `label` ihres Config-Eintrags. Die Sprachdateien bringen keine Sortennamen mit, nur ein auskommentiertes Beispiel.
 
 ## Server-Hooks
 
@@ -37,7 +37,7 @@ Die Pflanzenkarte bekommt ihre Texte aus derselben Datei. Der Name einer Sorte i
 | `Open.CanPlant(src, strain, coords)` | Bevor ein Samen gepflanzt wird, nach jeder eingebauten Prüfung. `strain` ist der Schlüssel in `Config.Strains`, `coords` ist `{ x, y, z }`. Gib `false` und eine Meldung zurück, um abzulehnen. |
 | `Open.CanUse(src, action, plant)` | Vor jeder Aktion an einer Pflanze, nach jeder eingebauten Prüfung. `action` ist `'open'` (die Karte), `'water'`, `'fertilize'`, `'harvest'`, `'dig'` oder `'destroy'`. Gib `false` und eine Meldung zurück, um abzulehnen. |
 | `Open.GetHarvest(src, plant, amount)` | Gibt zurück, wie viele Items eine Ernte gibt. `amount` ist das, was die Spanne der Sorte, die Qualität und der Dünger daraus gemacht haben. |
-| `Open.GetHarvestMetadata(src, plant, metadata)` | Gibt die Daten zurück, die auf das geerntete Item geschrieben werden (ox_inventory), oder `nil` für ein normales Item. `metadata` ist das, was `Config.Quality.metadata` geschrieben hat, oder `nil`. |
+| `Open.GetHarvestMetadata(src, plant, metadata)` | Gibt die Daten zurück, die auf das geerntete Item geschrieben werden, oder `nil` für ein normales Item. `metadata` ist das, was `Config.Quality.metadata` geschrieben hat (`potency`, `strain` = der Schlüssel der Sorte, `description`), oder `nil`. Es erreicht über di_core jedes Inventar, das Item-Daten speichert. Das Verpacken liest `potency` und `strain`. Nutze keine eigenen Schlüssel des Inventars: `quality` ist bei qb-inventory und qs-inventory die Haltbarkeit. |
 | `Open.OnDestroyed(src, plant)` | Ein Polizist hat eine Pflanze vernichtet: der Platz für dein Beweis-Script. |
 | `Open.Dispatch(src, action, coords, plant)` | Mit der Chance aus `Config.Police.alert`, nach `action` = `'plant'` oder `'harvest'`. Standardmäßig leer: Rufe hier dein Dispatch-Script auf. |
 | `Open.CanProcess(src, action, place)` | Vor dem Verpacken (`action` = `'pack'`) und dem Verkaufen (`'sell'`). `place` ist der Eintrag aus der Config, oder `nil` beim Packtisch. Gib `false` und eine Meldung zurück, um abzulehnen. |
@@ -198,7 +198,7 @@ exports.di_drugplants:RemovePlant(12)
 
 -- Server: pflanzt ohne Samen und ohne die Pflanzregeln, für deine eigenen Scripts.
 -- Gibt die Nummer der Pflanze zurück, oder false und 'invalid' oder 'database'.
-local id = exports.di_drugplants:CreatePlant(source, 'meadow_green', vec3(2220.0, 5577.0, 53.8), {
+local id = exports.di_drugplants:CreatePlant(source, 'green_leaf', vec3(2220.0, 5577.0, 53.8), {
     heading = 90.0,
     bucket = 0,
     water = 100,      -- 0 bis 100
@@ -213,7 +213,7 @@ local strains = exports.di_drugplants:GetStrains()
 local buyers = exports.di_drugplants:GetBuyers()   -- { { id, label, coords, prices = { item = price } }, ... }
 
 -- Server: benutzt ein Item des Scripts für einen Spieler, für ein Inventar mit eigener Benutzen-Aktion.
-exports.di_drugplants:UseItem(source, 'seed_meadow_green')
+exports.di_drugplants:UseItem(source, 'seed_green_leaf')
 
 -- Client: die Karte, die Pflanzvorschau und die nächste Pflanze.
 exports.di_drugplants:IsCardOpen()
@@ -237,7 +237,7 @@ end
 
 ## Die Karte
 
-Die Pflanzenkarte ist eine kleine Vue-App: `html/` enthält die gebauten Dateien, die das Spiel lädt, `web/` den Quellcode. Die Farben und die Seite kommen aus der `config.lua`, die Texte aus `locales/`, die meisten Änderungen brauchen also keinen neuen Build. Das Wachstum auf der Karte wird in Lua gezählt, mit demselben Code, mit dem der Server entscheidet: Die Seite zeichnet nur, was sie bekommt.
+Die Pflanzenkarte ist eine kleine Vue-App: `html/` enthält die gebauten Dateien, die das Spiel lädt, `web/` den Quellcode. Die Farben und die Seite kommen aus der `config.lua`, die Texte aus `locales/`, die meisten Änderungen brauchen also keinen neuen Build. Das Bild des Erntewerkzeugs kommt über di_core aus deinem Inventar (siehe [Items](./items.md#bilder)). Das Wachstum auf der Karte wird in Lua gezählt, mit demselben Code, mit dem der Server entscheidet: Die Seite zeichnet nur, was sie bekommt.
 
 So änderst du die Karte selbst:
 

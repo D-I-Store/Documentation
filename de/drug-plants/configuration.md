@@ -4,7 +4,15 @@ order: 3
 
 # Konfiguration
 
-Alle Einstellungen von Drug Plants stehen in der `config.lua`. Die Items, die die Config nennt, findest du unter [Items](./items.md).
+Alle Einstellungen von Drug Plants stehen in der `config.lua`. Zu den Items siehe [Items](./items.md).
+
+Es sind keine Inhalte vorgegeben. `Config.Strains`, `Config.Packing.recipes`, `Config.Packing.places`, `Config.Buyers.goods` und `Config.Buyers.places` kommen leer, jede mit einem vollständigen auskommentierten Beispiel in der `config.lua`: Kopiere es, nimm das `-- ` vor seinen Zeilen weg und passe es an. Die Einstellungen (Wasser, Dünger, Qualität, Rechte, Polizei, Arbeit, Sicherheit und der Rest) behalten ihre Standardwerte. Solange eine Inhaltsliste leer ist, sagt die Konsole das einmal beim Start:
+
+```bash
+[di_drugplants] Config.Strains, Config.Packing.recipes, Config.Buyers.goods, Config.Buyers.places are empty: config.lua has one commented example each, the documentation explains every field (Drug Plants, Configuration).
+```
+
+Der Code auf dieser Seite zeigt Beispiele, nicht das, was mitkommt.
 
 ## Allgemeine Optionen
 
@@ -32,14 +40,14 @@ Config.Look = {
 
 ## Sorten
 
-Eine Sorte ist irgendeine Pflanze. Jeder Eintrag in `Config.Strains` hat einen Schlüssel, der mit jeder Pflanze dieser Sorte gespeichert wird:
+Eine Sorte ist irgendeine Pflanze. Jeder Eintrag in `Config.Strains` hat einen Schlüssel, der mit jeder Pflanze dieser Sorte gespeichert wird. Die Liste kommt leer; das hier ist das auskommentierte Beispiel aus der `config.lua`:
 
 ```lua
 Config.Strains = {
-    meadow_green = {
-        label = 'Meadow Green',
-        seed = 'seed_meadow_green',
-        harvest = { item = 'weed_bud', min = 3, max = 5 },
+    green_leaf = {
+        label = 'Green Leaf',
+        seed = 'seed_green_leaf',
+        harvest = { item = 'green_leaf', min = 3, max = 5 },
         stages = { 'bkr_prop_weed_01_small_01c', 'bkr_prop_weed_med_01a', 'bkr_prop_weed_lrg_01a' },
         growTime = 60,
         waterLasts = 100,
@@ -59,15 +67,7 @@ Config.Strains = {
 | `waterLasts` | Minuten, die ein voller Wasserstand (100 %) reicht, während die Pflanze wächst. `0` = die Sorte braucht kein Wasser. |
 | `regrow` | `false` = eine Ernte, dann ist die Pflanze weg. `true` = sie wächst nach jeder Ernte nach. Eine Zahl = sie wächst so oft nach. |
 
-Die fünf Sorten, die dem Script beiliegen:
-
-| Schlüssel | Name | Ernte | Wachstumszeit | Volles Wasser reicht |
-|-----------|------|-------|---------------|----------------------|
-| `meadow_green` | Wiesengrün | 3 bis 5 | 60 Min. | 100 Min. |
-| `harbour_blue` | Hafenblau | 4 bis 6 | 75 Min. | 100 Min. |
-| `amber_field` | Bernsteinfeld | 4 bis 7 | 90 Min. | 90 Min. |
-| `citrus_hill` | Zitrushügel | 5 bis 7 | 105 Min. | 90 Min. |
-| `dusk_violet` | Abendviolett | 5 bis 8 | 120 Min. | 80 Min. |
+Trage den Samen und das Ernte-Item jeder Sorte in `Config.Items` ein, siehe [Items](./items.md). Das Beispiel nennt `seed_green_leaf` und `green_leaf`, und seine auskommentierten Einträge stehen auch in `Config.Items`.
 
 > [!IMPORTANT]
 > Benenne den Schlüssel einer Sorte nicht um, von der irgendwo Pflanzen stehen. Pflanzen eines Schlüssels, den es in der Config nicht mehr gibt, bleiben in der Datenbank, werden aber nicht gezeigt, und die Konsole meldet das beim Start. Sie sind wieder da, sobald der Schlüssel es ist.
@@ -76,10 +76,10 @@ Eine unvollständige Sorte (kein Samen, kein Modell, ein Samen, den schon eine a
 
 ### Eigene Pflanzenmodelle
 
-Das Script liefert keine Modelle mit: Die fünf Sorten stehen auf drei Pflanzenmodellen des Spiels. Besitzt dein Server ein Pflanzenpaket, startest du das Paket als eigene Ressource und trägst seine Modellnamen in `stages` ein. Ein Paket mit fünf Wachstumsstufen pro Pflanze als Beispiel (nimm die Modellnamen aus deinem Paket):
+Das Script liefert keine Modelle mit: Das Beispiel steht auf drei Pflanzenmodellen des Spiels. Besitzt dein Server ein Pflanzenpaket, startest du das Paket als eigene Ressource und trägst seine Modellnamen in `stages` ein. Ein Paket mit fünf Wachstumsstufen pro Pflanze als Beispiel (nimm die Modellnamen aus deinem Paket):
 
 ```lua
-Config.Strains.meadow_green.stages = {
+Config.Strains.green_leaf.stages = {
     'yourpack_plant_green_stage1',
     'yourpack_plant_green_stage2',
     'yourpack_plant_green_stage3',
@@ -116,7 +116,7 @@ Config.Strains.tobacco = {
 }
 ```
 
-Lege die Items `seed_tobacco` und `tobacco_leaf` in deinem Inventar an, und ergänze Verpackungsrezepte und Preise für die neue Ernte, wenn du sie willst (siehe [Verpacken](#verpacken) und [Abnehmer](#abnehmer)).
+Trage die Items `seed_tobacco` und `tobacco_leaf` in `Config.Items` ein, und ergänze Verpackungsrezepte und Preise für die neue Ernte, wenn du sie willst (siehe [Verpacken](#verpacken) und [Abnehmer](#abnehmer)).
 
 ## Pflanzen
 
@@ -257,8 +257,9 @@ Config.Quality = {
     enabled = true,
     grace = 10,
     minYield = 0.5,
-    metadata = false,
+    metadata = true,
     step = 10,
+    unknown = 50,
 }
 ```
 
@@ -269,8 +270,9 @@ Die Qualität ist der Anteil ihres Lebens, in dem eine Pflanze Wasser hatte: Ein
 | `enabled` | `false` = jede Pflanze zählt als 100 % und die Karte zeigt keine Qualität. |
 | `grace` | Minuten ohne Wasser, die nie zählen, damit Zeit bleibt, Wasser zu holen. |
 | `minYield` | Anteil der Ernte, den eine Pflanze mit 0 % Qualität noch gibt. `0.5` = die Hälfte. |
-| `metadata` | Nur ox_inventory: schreibt die Qualität und die Sorte auf das geerntete Item (siehe [Items](./items.md#qualität-auf-dem-item)). Lass es auf QBCore mit qb-inventory aus: Es behält eine Qualität pro Stapel, und die Konsole warnt beim Start. |
-| `step` | Die Qualität auf dem Item wird darauf gerundet, damit Items in wenigen Gruppen stapeln. |
+| `metadata` | Schreibt die Qualität als Stärke (Schlüssel `potency`) mit dem Schlüssel der Sorte auf das geerntete Item, und das Verpacken gibt sie an das verpackte Item weiter. Das klappt mit jedem Inventar, das Item-Daten speichert: di_inventory, ox_inventory, qs-inventory und qb-inventory. Das ESX-Standardinventar speichert keine: Dort tragen die Items nichts, und alles andere läuft genauso. Siehe [Items](./items.md#qualität-auf-dem-item). `false` = schlichte Items. |
+| `step` | Die Stärke auf dem Item wird darauf gerundet, damit Items in wenigen Gruppen stapeln. Größerer Schritt, weniger Stapel. |
+| `unknown` | Die Stärke, mit der das Verpacken ein Ernte-Item ohne Stärke zählt (eines von vor 1.1 oder von einem Hook, der keine schreibt). `0` bis `100`. |
 
 So viele Items gibt eine Ernte:
 
@@ -406,8 +408,8 @@ Config.Packing = {
     maxPerRun = 20,
     recipes = {
         {
-            inputs = { { item = 'weed_bud', amount = 5 }, { item = 'plastic_bag', amount = 1 } },
-            output = { item = 'weed_bag', amount = 1 },
+            inputs = { { item = 'green_leaf', amount = 5 }, { item = 'plastic_bag', amount = 1 } },
+            output = { item = 'green_leaf_pack', amount = 1 },
             time = 8,
         },
     },
@@ -422,19 +424,21 @@ Config.Packing = {
 |--------|-----------|
 | `enabled` | `false` nimmt das Verpacken heraus: keine Orte, kein Tisch. |
 | `maxPerRun` | Ein Druck verpackt Portion um Portion, bis die Zutaten ausgehen, höchstens so viele. `1` = eine Portion pro Druck. |
-| `recipes` | Von oben geprüft: Das erste Rezept, für das der Spieler alles dabeihat, wird verpackt. `time` sind Sekunden pro Portion. |
-| `places` | Wo verpackt wird. `ped` (ein Ped-Modell) und `blip` (`{ sprite, color, scale }`) sind optional. |
+| `recipes` | Kommt leer. Von oben geprüft: Das erste Rezept, für das der Spieler alles dabeihat, wird verpackt. `time` sind Sekunden pro Portion. |
+| `places` | Kommt leer. Wo verpackt wird: `{ label, coords = vec4(...), radius }`. `ped` (ein Ped-Modell) und `blip` (`{ sprite, color, scale }`) sind optional. |
 | `table.item` | Ein Item, das überall verpackt, wo der Spieler steht. Es wird nicht verbraucht. `false` schaltet es ab. |
 | `table.prop` | Der Tisch, der vor dem Spieler steht, während er mit dem Item verpackt. `false` = kein Tisch. |
 
-Jede Portion nimmt erst die Zutaten und gibt dann das Ergebnis. Passt das Ergebnis nicht ins Inventar, kommen die Zutaten zurück.
+Jede Portion nimmt erst die Zutaten und gibt dann das Ergebnis. Passt das Ergebnis nicht ins Inventar, kommen die Zutaten zurück, mit allen Daten, die sie hatten.
+
+Das verpackte Item übernimmt die Stärke und die Sorte dessen, woraus es gemacht ist. Items gleicher Stärke und Sorte werden zusammen genommen, die besten zuerst. Eine Portion aus 3 Items mit 90 % und 2 mit 60 % ergibt ein Item mit 78 %, gerundet auf `Config.Quality.step`. Ein Ernte-Item ohne Stärke zählt mit `Config.Quality.unknown`. Siehe [Items](./items.md#qualität-auf-dem-item).
 
 Ein zweites Rezept, zum Beispiel eine größere Packung:
 
 ```lua
 {
-    inputs = { { item = 'weed_bag', amount = 10 }, { item = 'cardboard_box', amount = 1 } },
-    output = { item = 'weed_box', amount = 1 },
+    inputs = { { item = 'green_leaf_pack', amount = 10 }, { item = 'cardboard_box', amount = 1 } },
+    output = { item = 'green_leaf_box', amount = 1 },
     time = 15,
 },
 ```
@@ -453,10 +457,11 @@ Config.Buyers = {
     noPolice = true,
     groups = nil,
     goods = {
-        { item = 'weed_bud', min = 30, max = 45 },
-        { item = 'weed_bag', min = 220, max = 300 },
+        { item = 'green_leaf_pack', min = 220, max = 300 },
     },
-    places = { ... },
+    places = {
+        { id = 'stab_city', label = 'Earl', ped = 'a_m_m_hillbilly_02', coords = vec4(78.4, 3705.2, 41.08, 90.0) },
+    },
     range = 2.0,
 }
 ```
@@ -470,23 +475,13 @@ Config.Buyers = {
 | `maxPerSale` | Wie viel ein Abnehmer von einem Item höchstens auf einmal nimmt. `0` = alles. |
 | `noPolice` | Die Jobs aus `Config.Police` können nicht verkaufen. |
 | `groups` | Wer verkaufen darf. `nil` = jeder. Jobs oder Gangs: `'ballas'`, `{ 'ballas', 'vagos' }` oder `{ ballas = 1 }` (Name = Mindestrang). |
-| `goods` | Die Preisspanne pro Stück, in ganzen Beträgen. |
-| `places` | Die Abnehmer: `{ id, label, ped, coords = vec4(...), blip }`. `blip` ist optional. |
+| `goods` | Kommt leer. Die Preisspanne pro Stück, in ganzen Beträgen. |
+| `places` | Kommt leer. Die Abnehmer: `{ id, label, ped, coords = vec4(...), blip }`. `id` ist ein eigener Name, `blip` ist optional. |
 | `range` | Meter vom Abnehmer. |
 
 Ein Abnehmer nimmt alles aus `goods`, was der Spieler dabeihat, zu einem Preis, den er innerhalb der Spanne gewürfelt hat. Jeder Abnehmer würfelt eigene Preise, die Fahrt kann sich also lohnen. Ein Spieler, der nichts zu verkaufen hat, erfährt, was der Abnehmer zahlt.
 
-Sieben Orte sind eingerichtet, vier davon sind pro Start aktiv:
-
-| Id | Name | Wo |
-|----|------|----|
-| `stab_city` | Earl | Stab City |
-| `yellow_jack` | Dwayne | Yellow Jack Inn |
-| `grove` | Tyrone | Grove Street |
-| `mirror_park` | Nico | Mirror Park |
-| `la_mesa` | Kev | La Mesa |
-| `elysian` | Viktor | Elysian Island |
-| `paleto` | Jimmy | Paleto Bay |
+Hast du mehr Orte als `active`, zieht jeder Start andere, die Abnehmer wechseln also. Für die Koordinaten eines Ortes stellst du dich dorthin und nutzt einen Koordinaten-Befehl deines Servers (die meisten Frameworks und Admin-Menüs haben einen). Die Blickrichtung ist die vierte Zahl von `vec4`.
 
 Erst wird die Ware genommen, dann das Geld gezahlt. Kann das Geld nicht gezahlt werden, kommt die Ware zurück.
 

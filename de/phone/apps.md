@@ -117,7 +117,7 @@ Jede Liste lässt sich aus deinen eigenen Scripts lesen, siehe [Anpassung](./cus
 
 ## Items
 
-Keine eigene App: Das Symbol steckt das Handy weg und öffnet das Inventar (ox_inventory oder qs-inventory). Das Standardinventar von ESX und qb-inventory haben keinen Export zum Öffnen: Der Spieler bekommt den Hinweis, dessen eigene Taste zu benutzen.
+Keine eigene App: Das Symbol steckt das Handy weg und öffnet das Inventar über `di_core` (di_core 0.5.0 oder neuer): di_inventory, ox_inventory, qs-inventory oder qb-inventory. Auf QBCore führt es den Befehl `inventory` von qb-inventory aus, der neben einem Fahrzeug dessen Kofferraum oder Handschuhfach öffnet und neben einem abgeschlossenen gar nichts. Das Standardinventar von ESX hat keinen Export zum Öffnen: Der Spieler bekommt den Hinweis, dessen eigene Taste zu benutzen.
 
 ## Kamera und Galerie
 

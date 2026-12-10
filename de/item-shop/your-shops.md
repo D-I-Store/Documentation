@@ -48,7 +48,7 @@ Von einem Shop wird alles übernommen:
 | `inventory`: `license`, `grade`, `metadata` | braucht die Lizenz und den Job-Rang, bekommt die Metadaten (Seriennummern von Waffen) |
 
 > [!NOTE]
-> Der Hook `buyItem` von ox_inventory läuft bei Käufen in Item Shop nicht. Nutze stattdessen `Open.OnBuy` in `server/open.lua` (siehe [Anpassung](./customization.md)). Shops, die ein anderes Script mit `exports.ox_inventory:RegisterShop` registriert, öffnen weiterhin das Fenster von ox_inventory.
+> Der Hook `buyItem` von ox_inventory läuft bei Käufen in Item Shop nicht. Nutze stattdessen `Open.OnBuy` in `server/open.lua` (siehe [Anpassung](./customization.md)). Shops, die ein anderes Script mit `exports.ox_inventory:RegisterShop` registriert, öffnen weiterhin das Fenster von ox_inventory. Um so einen Shop in Item Shop zu bringen, registriere ihn stattdessen mit `exports.di_shops:RegisterShop` (siehe [Anpassung](./customization.md#shops-aus-deinen-eigenen-scripts)).
 
 ### Verkaufsautomaten
 

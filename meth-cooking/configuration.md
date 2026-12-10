@@ -4,7 +4,15 @@ order: 3
 
 # Configuration
 
-All Meth Cooking settings are in `config.lua`. For the items the config names, see [Items](./items.md).
+All Meth Cooking settings are in `config.lua`. For the items the config names, and `Config.Items`, see [Items](./items.md).
+
+The script ships without content: `Config.Recipes`, the packing recipes, the buyers' goods and the buyer places are empty, each with one complete commented example in `config.lua`. The settings (the lab kit, the vehicle models, the gauges, the danger, the cooldowns and the rest) have their defaults. Without a recipe the labs can be set up and opened, but nothing is cooked, and the console prints one hint at the start:
+
+```bash
+[di_methlab] no recipe to cook yet: the labs can be set up and opened, but nothing is cooked until Config.Recipes in config.lua has a recipe. config.lua holds a complete example, the documentation explains it.
+```
+
+To use the example, remove the `-- ` in front of its lines in `Config.Recipes`, `Config.Packing.recipes`, `Config.Buyers.goods`, `Config.Buyers.places` and the commented items in `Config.Items`.
 
 An entry the script cannot use (a recipe without steps, a range upside down, a buyer without coordinates) is left out and named in the server console with its place in the config. The rest still works.
 
@@ -102,11 +110,13 @@ A fixed lab cannot be taken out and is never lost in a fire. It has its own cool
 
 ## Recipes
 
-A recipe is one product. The key (`meth`) is not shown anywhere: the name on the screen is the text `recipe_<key>` of the locale files, or `label`.
+`Config.Recipes` is empty as shipped. This is the example of `config.lua` without the `-- ` in front of it: five steps, about four and a half minutes.
+
+A recipe is one product. The key (`crystal`) is not shown anywhere: the name on the screen is the text `recipe_<key>` of the locale files, or `label`.
 
 ```lua
 Config.Recipes = {
-    meth = {
+    crystal = {
         label = 'Crystal',
         ingredients = {
             { item = 'lab_base', amount = 2 },
@@ -147,7 +157,7 @@ Each step:
 
 All ingredients are taken at the start, whichever step shows them. `add` only decides at which step the cook has to press the button, and gives the cook time to bring the gauges into the new range first.
 
-A second recipe is a second entry. The screen then shows a picker. Its tray needs a packing recipe and its bags an entry in the buyers' goods, see [Packing](#packing) and [Buyers](#buyers).
+A second recipe is a second entry. The screen then shows a picker. Its tray needs a packing recipe and its bags an entry in the buyers' goods, see [Packing](#packing) and [Buyers](#buyers). Every item a recipe uses belongs into `Config.Items` as well, see [Items](./items.md).
 
 ## How the gauges work
 
@@ -171,7 +181,7 @@ Config.Gauges = {
 
 **Stir** pulls the temperature up to `pull` points towards the middle of the step's green range, at once. It rests for `cooldown` seconds as well.
 
-What this means for the default recipe:
+What this means for the example recipe:
 
 | Step | Temperature range | What holds it |
 |------|-------------------|---------------|
@@ -193,7 +203,7 @@ Config.Purity = {
     loss = 0.6,
     idleAfter = 10,
     idleLoss = 0.5,
-    metadata = false,
+    metadata = 'auto',
     step = 5,
     grades = {
         { key = 'high', from = 80 },
@@ -211,13 +221,13 @@ Purity runs from 0 to 100 %. Every second in which both gauges are in the green 
 | `loss` | Percent lost per second, for each gauge outside the green. Both outside cost twice. |
 | `idleAfter` | Seconds the cook may wait with **Add** before the wait costs purity. |
 | `idleLoss` | Percent lost per second after that. |
-| `metadata` | ox_inventory only: writes the purity on the tray and the bags. See [Items](./items.md#purity-on-the-item). |
-| `step` | With `metadata`: the purity is rounded to this, so that items stack. |
-| `grades` | Without `metadata`: a batch becomes one of these grades. From the top, the first grade whose `from` the purity reaches. The keys are part of the item names (`meth_tray_high`). |
+| `metadata` | `'auto'`: writes the purity on the tray and the bags as item metadata, through di_core, wherever the inventory keeps metadata and keeps two purities apart, also when a player drags one stack onto another: di_inventory, ox_inventory and qb-inventory (QBCore). The ESX default inventory keeps no metadata, and qs-inventory would let players merge two purities by hand: there the grades are used, and nothing fails. `false` = always the grades. `true` = as `'auto'`, and the console says so when the grades are used. See [Items](./items.md#purity-on-the-item). |
+| `step` | With metadata: the purity is rounded to this, so that items stack. |
+| `grades` | Without metadata: a batch becomes one of these grades. From the top, the first grade whose `from` the purity reaches. The keys are part of the item names (`meth_tray_high`). |
 
-With the default recipe, 230 of its 270 seconds count (5 steps, 8 seconds of settling each). One second in the green is worth 0.43 %, one second with a gauge outside costs 0.6 %.
+With the example recipe, 230 of its 270 seconds count (5 steps, 8 seconds of settling each). One second in the green is worth 0.43 %, one second with a gauge outside costs 0.6 %.
 
-In our simulated runs of the default recipe, a cook who watches the gauges all the time ends at 99 to 100 %. One who looks at the screen every second and a half and needs three seconds for an event ends at roughly 80 to 95 %, depending on how well the gauges are corrected. One who never touches the burner loses the lab within a minute.
+In our simulated runs of the example recipe, a cook who watches the gauges all the time ends at 99 to 100 %. One who looks at the screen every second and a half and needs three seconds for an event ends at roughly 80 to 95 %, depending on how well the gauges are corrected. One who never touches the burner loses the lab within a minute.
 
 ## Danger
 
@@ -409,6 +419,8 @@ These jobs cannot sell to the buyers (`Config.Buyers.noPolice`).
 
 ## Packing
 
+The packing recipes are empty as shipped. This is the example of `config.lua`, which packs the tray of the example recipe:
+
 ```lua
 Config.Packing = {
     enabled = true,
@@ -432,9 +444,11 @@ Using a tray from the inventory packs it wherever the player stands. The purity 
 | `output` | The bags. With grades the item is `item` plus `_low`, `_mid` or `_high`, or the names you list in `graded`. |
 | `time` | Seconds. |
 
-`enabled = false` turns packing off: the trays are then plain items for your own script.
+`enabled = false` turns packing off: the trays are then plain items for your own script. The script makes every tray of a packing recipe usable on its own, and marks it `usable` in `Config.Items` where you leave that out.
 
 ## Buyers
+
+The goods and the places are empty as shipped: no buyer stands anywhere until you add places. This is the example of `config.lua` with its one buyer:
 
 ```lua
 Config.Buyers = {
@@ -458,7 +472,6 @@ Config.Buyers = {
     },
     places = {
         { id = 'sandy_motel', label = 'Hank', ped = 'a_m_m_hillbilly_01', coords = vec4(1142.4, 2664.0, 38.16, 90.0) },
-        -- four more
     },
     range = 2.0,
 }

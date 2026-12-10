@@ -30,9 +30,10 @@ The cook screen gets its texts from the same file. Names that come from the conf
 
 | Text | Names |
 |------|-------|
-| `recipe_<key>` | A recipe, for example `recipe_meth`. |
+| `recipe_<key>` | A recipe, for example `recipe_crystal`. |
 | `step_<key>` | A step, for example `step_heat`. |
 | `event_<key>` | An event, for example `event_foam`. |
+| `grade_<key>` | A grade of `Config.Purity.grades`, for example `grade_high`. It is also the word in the label of a graded item (`item_graded`, `Crystal Tray (high)`). |
 
 A recipe, step or event you add yourself needs either such a text in every language file or a `label` in the config.
 
@@ -46,8 +47,8 @@ A recipe, step or event you add yourself needs either such a text in every langu
 | `Open.CanCook(src, lab, recipe)` | Before a cook starts, after every built-in check and before the items are taken. `recipe` is the key in `Config.Recipes`. Return `false` and a message to refuse. |
 | `Open.CanHelp(src, cook, lab)` | Before a second player joins a cook as the helper. `cook` is the server id of the cook. Return `false` and a message to refuse. As shipped anybody at the lab can join, and the cook can send them away. |
 | `Open.GetPurity(src, cook, purity, outcome)` | Returns the purity of a batch that is handed out, 0 to 100. `outcome` is `'done'` or `'salvaged'`. |
-| `Open.GetMetadata(src, item, purity, metadata)` | Returns the data written on the tray and the bags (ox_inventory). `metadata` is what `Config.Purity.metadata` wrote (`{ purity, description }`), or `nil`. Keep `purity` in it: packing and the buyers read it. |
-| `Open.SupportsMetadata()` | Whether the purity can be written on items at all. Default: ox_inventory runs. |
+| `Open.GetMetadata(src, item, purity, metadata)` | Returns the data written on the tray and the bags, on every inventory that keeps metadata. `metadata` is what `Config.Purity.metadata` wrote (`{ purity, description }`), or `nil`. Keep `purity` in it: packing and the buyers read it. |
+| `Open.SupportsMetadata()` | Whether the purity can be written on items at all. Default: the inventory di_core uses keeps metadata and keeps two purities apart, also when a player drags one stack onto another (di_inventory, ox_inventory, and qb-inventory on QBCore). The ESX default inventory and qs-inventory answer false. |
 | `Open.HasMask(src)` | Whether a player is protected from the fumes. Default: the mask item of `Config.Fumes` is carried. |
 | `Open.Dispatch(src, reason, coords, lab)` | With the chance of `Config.Alert`. `reason` is `'vent'`, `'smoke'` or `'fire'`. Empty by default: call your dispatch script here. |
 | `Open.OnFire(src, lab, coords, outcome, destroyed)` | The lab burned or blew up. `outcome` is `'fire'` or `'explosion'`, `destroyed` says whether the kit is lost. The script has already ended the cook and started the effect. |
@@ -164,7 +165,7 @@ The trays and the bags are normal items, so any script that buys items can sell 
 Config.Buyers.enabled = false
 ```
 
-Without metadata, your script tells the purity by the item name (`meth_bag_high`). With metadata it reads `purity` from the item's data.
+On the ESX default inventory, or with `Config.Purity.metadata = false`, your script tells the purity by the item name (`meth_bag_high`). With metadata it reads `purity` from the item's data.
 
 To keep the buyers and change what they pay or how:
 

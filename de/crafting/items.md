@@ -4,157 +4,117 @@ order: 4
 
 # Items
 
-Die fertigen Rezepte nutzen zwölf Items. Füge die, die dein Inventar nicht hat, vor dem ersten Start ein, oder ändere die Namen in `config.lua` auf Items, die du schon hast. Etwa 15 Sekunden nach dem Start nennt die Serverkonsole jedes Item der Rezepte, das dein Inventar nicht kennt.
+Crafting kommt ohne Items. Jedes Item, das deine Rezepte nennen (die Materialien, die Werkzeuge, die Baupläne, die Produkte und die Schlüssel-Items der Werkbänke), muss es in deinem Inventar geben. Dafür gibt es zwei Wege:
 
-| Item | Name | Wofür |
-|------|------|-------|
-| `steel` | Stahl | Material jedes Rezepts außer dem Verband. |
-| `iron` | Eisen | Material des Lockpicks und des Reparaturkits. |
-| `plastic` | Plastik | Material des Schraubendreher-Sets und des Advanced Lockpicks. |
-| `rubber` | Gummi | Material beider Reparaturkits. |
-| `cloth` | Stoff | Material des Verbands. |
-| `lockpick` | Lockpick | An der Werkbank hergestellt. Material des Advanced Lockpicks. |
-| `screwdriverset` | Schraubendreher-Set | An der Werkbank hergestellt. Werkzeug des Advanced Lockpicks und beider Reparaturkits. Wird nicht verbraucht. |
-| `bandage` | Verband | An der Werkbank hergestellt. |
-| `advancedlockpick` | Advanced Lockpick | An der Werkbank hergestellt. |
-| `lockpick_blueprint` | Lockpick-Bauplan | Bauplan des Advanced Lockpicks. Wird nicht verbraucht. |
-| `repairkit` | Reparaturkit | An der Mechaniker-Werkbank hergestellt. Material des erweiterten Reparaturkits. |
-| `advancedrepairkit` | Erweitertes Reparaturkit | An der Mechaniker-Werkbank hergestellt. |
+- Nutze Items, die dein Inventar schon hat: Nenne sie in deinen Rezepten, sonst ist nichts zu tun.
+- Trag neue Items in `Config.Items` ein. Bei jedem Start gehen sie an di_core, das sie deinem Inventar hinzufügt, wo das Inventar es erlaubt. Wo nicht, schreibt die Serverkonsole einen fertigen Eintrag zum Einfügen.
 
-Die auskommentierte Gang-Werkbank in `config.lua` bringt drei weitere mit: `workshop_key` (ihr Schlüssel-Item), `pistol_blueprint` und `weapon_pistol`, siehe [Konfiguration](./configuration.md#die-gang-werkbank-als-beispiel).
+Du kannst beides mischen. Einen Namen, den dein Inventar schon kennt, ändert es nie: Dein eigener Eintrag gewinnt immer.
 
-Das Script gibt keine Materialien, Werkzeuge oder Baupläne aus. Verkaufe sie in einem Shop deines Servers, oder lass die Spieler sie finden. `steel` und `iron` entstehen in [D-I Farming](../farming/README.md) in der Gießerei, die beiden Scripts greifen also ineinander.
+## Config.Items
 
-Crafting zählt, nimmt und gibt diese Items nur. Items, die auf deinem Server schon eine Benutzen-Aktion haben (`bandage`, `lockpick`, `repairkit`), behalten sie.
+```lua
+Config.Items = {
+    my_material = { label = 'My Material', weight = 100 },
+    my_tool = { label = 'My Tool', weight = 500, durability = true, description = 'Wears a little with every use.' },
+    my_product = { label = 'My Product', weight = 250, description = 'Made at a workbench.' },
+}
+```
+
+Das sind die drei Items des Beispiels in `config.lua`. Der Schlüssel ist der Name des Items: kleingeschrieben, höchstens 50 Zeichen.
+
+| Feld | Standard | Bedeutung |
+|------|----------|-----------|
+| `label` | der Name | Der Name im Inventar. |
+| `weight` | `0` | Gramm. |
+| `description` | keine | Eine Zeile unter dem Namen. |
+| `stack` | `true` (`false` mit `durability = true`) | `false`: Jedes Stück bekommt einen eigenen Slot. |
+| `close` | `true` | `false`: Das Inventar bleibt offen, wenn das Item benutzt wird. |
+| `image` | `'<name>.png'` | Der Dateiname des Bildes, siehe [Bilder](#bilder). |
+| `durability` | `false` | `true`: ein Werkzeug, das sich abnutzt, von 0 bis 100, neue bei 100. Nutze es für die Werkzeuge von Rezepten mit `wear`, siehe [Werkzeuge, die sich abnutzen](./configuration.md#werkzeuge-die-sich-abnutzen). |
+| `usable` | `false` | `true` nur, wenn ein anderes Script deines Servers dem Item eine Benutzung gibt. Crafting gibt keine. |
+
+Ein Eintrag, der diese Regeln bricht (ein Name mit Großbuchstaben, `usable`, das weder `true` noch `false` ist), wird mit einer Zeile in der Serverkonsole übersprungen.
+
+## Was dein Inventar damit macht
+
+| Inventar | Was passiert | Benutzbar |
+|----------|--------------|-----------|
+| di_inventory | Die Items werden hinzugefügt. | sofort |
+| qb-inventory (QBCore) | qb-core nimmt sie in seine Item-Liste auf, während der Server läuft. | sofort |
+| ESX-Standardinventar, ox_inventory auf ESX | Pro Item wird eine Zeile in die SQL-Tabelle `items` geschrieben (`INSERT IGNORE`, eine Zeile, die es schon gibt, bleibt also, wie sie ist). | nach dem nächsten Serverneustart |
+| ox_inventory auf Qbox, QBCore und Standalone, qs-inventory | Es wird nichts geschrieben. Die Konsole zeigt die Einträge zum Einfügen und die Datei, in die sie gehören. | sobald du sie eingefügt und neu gestartet hast |
+
+Jeder Fall ist eine Zeile in der Serverkonsole, zum Beispiel:
+
+```bash
+[di_core] di_crafting: items written to the ESX items table, usable after the next server restart: my_material, my_product, my_tool
+```
+
+Für ox_inventory und qs-inventory zeigt die Konsole den Block zum Einfügen, einmal pro Start:
+
+```bash
+[di_core] di_crafting: these items are missing in ox_inventory: my_material, my_product, my_tool. Add this block to ox_inventory/data/items.lua and restart the server:
+['my_material'] = {
+    label = 'My Material',
+    weight = 100,
+    stack = true,
+    close = true,
+},
+...
+```
+
+Füg ihn ein, starte den Server neu, und beim nächsten Start sind die Items da.
+
+Beim eigenen Inventar von ESX kommt das Gewicht als ganze Kilogramm in die Tabelle, aufgerundet, mindestens 1 (ein Spieler trägt standardmäßig 24). ox_inventory auf ESX nimmt die Gramm, wie sie sind. `Config.Items.writeEsx = false` von di_core schaltet das Schreiben aus: Die Konsole zeigt dann stattdessen die SQL-Zeilen, siehe [di_core: Items](../di_core/configuration.md#items).
+
+Items deiner Rezepte, die dein Inventar nicht kennt und die nicht in `Config.Items` stehen, nennt die Konsole etwa 15 Sekunden nach dem Start:
+
+```bash
+[di_crafting] your inventory does not know these items of the recipes: my_blueprint
+```
+
+Füge sie in `Config.Items` oder in dein Inventar ein, oder korrigiere den Namen im Rezept.
+
+> [!IMPORTANT]
+> Lass `usable` aus. Crafting zählt, nimmt und gibt Items nur. Items, die auf deinem Server schon eine Benutzen-Aktion haben, behalten sie.
+
+Das Script gibt keine Materialien, Werkzeuge oder Baupläne aus. Verkaufe sie in einem Shop deines Servers, oder lass die Spieler sie finden. Mit [D-I Farming](../farming/README.md) kannst du eine eigene Route bauen, die deine Materialien herstellt, dann greifen die beiden Scripts ineinander.
 
 > [!NOTE]
 > Um einen Auftrag abzuholen, braucht der Spieler Platz für das ganze Produkt der Menge. Ein Auftrag, der nicht passt, bleibt an der Werkbank und wartet, bis der Spieler Platz gemacht hat.
 
-## Bilder
+## Einträge von Hand
 
-Der Bildschirm zeigt die Bilder deines Inventars (`Config.ImagePath = 'auto'`): die von ox_inventory, qs-inventory oder qb-inventory, benannt nach dem Item (`lockpick.png`). Läuft keines davon, nutzt er den Ordner `images/` von di_crafting: Lege dort für jedes Item ein Bild ab, benannt nach dem Item (`lockpick.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, siehe [Konfiguration](./configuration.md#bilder). Ein Item ohne Bild zeigt ein Kisten-Symbol.
+Ohne `Config.Items` fügst du die Items so ein, wie es dein Inventar beschreibt. Eine Vorlage pro Inventar; `my_item` und `My Item` sind Platzhalter.
 
-Die Einträge unten haben englische Namen. Ändere die `label`-Werte auf die deutschen Namen aus der Tabelle, wenn dein Server deutsch ist.
-
-## ox_inventory
-
-Das ox_inventory von Qbox hat zehn der zwölf Items schon. Es fehlen nur `cloth` und `lockpick_blueprint`. In `ox_inventory/data/items.lua`:
+ox_inventory, in `ox_inventory/data/items.lua`:
 
 ```lua
-['cloth'] = {
-    label = 'Cloth',
+['my_item'] = {
+    label = 'My Item',
     weight = 100,
-},
-['lockpick_blueprint'] = {
-    label = 'Lockpick Blueprint',
-    weight = 50,
-    description = 'Unlocks the advanced lockpick at a workbench',
+    description = 'What it is',
 },
 ```
 
-Fehlen in deiner `items.lua` noch andere, füge sie hinzu:
+qs-inventory, in `qs-inventory/shared/items.lua`, und QBCore mit qb-inventory, in der Tabelle `QBCore.Shared.Items` von `qb-core/shared/items.lua`:
 
 ```lua
-['steel'] = {
-    label = 'Steel',
-    weight = 100,
-},
-['iron'] = {
-    label = 'Iron',
-    weight = 100,
-},
-['plastic'] = {
-    label = 'Plastic',
-    weight = 100,
-},
-['rubber'] = {
-    label = 'Rubber',
-    weight = 100,
-},
-['lockpick'] = {
-    label = 'Lockpick',
-    weight = 160,
-},
-['screwdriverset'] = {
-    label = 'Screwdriver Set',
-    weight = 500,
-},
-['bandage'] = {
-    label = 'Bandage',
-    weight = 115,
-},
-['advancedlockpick'] = {
-    label = 'Advanced Lockpick',
-    weight = 500,
-},
-['repairkit'] = {
-    label = 'Repair Kit',
-    weight = 2500,
-},
-['advancedrepairkit'] = {
-    label = 'Advanced Repair Kit',
-    weight = 4000,
-},
+my_item = { name = 'my_item', label = 'My Item', weight = 100, type = 'item', image = 'my_item.png', unique = false, useable = false, shouldClose = true, description = 'What it is' },
 ```
 
-Die Einträge von D-I Farming für `steel` und `iron` sind schwerer (je 1000). Behalte einen Eintrag pro Name: den, den du schon hast.
-
-## qs-inventory
-
-In `qs-inventory/shared/items.lua`:
-
-```lua
-steel              = { name = 'steel', label = 'Steel', weight = 100, type = 'item', image = 'steel.png', unique = false, useable = false, shouldClose = false, description = 'A bar of steel' },
-iron               = { name = 'iron', label = 'Iron', weight = 100, type = 'item', image = 'iron.png', unique = false, useable = false, shouldClose = false, description = 'A bar of iron' },
-plastic            = { name = 'plastic', label = 'Plastic', weight = 100, type = 'item', image = 'plastic.png', unique = false, useable = false, shouldClose = false, description = 'Plastic for crafting' },
-rubber             = { name = 'rubber', label = 'Rubber', weight = 100, type = 'item', image = 'rubber.png', unique = false, useable = false, shouldClose = false, description = 'Rubber for crafting' },
-cloth              = { name = 'cloth', label = 'Cloth', weight = 100, type = 'item', image = 'cloth.png', unique = false, useable = false, shouldClose = false, description = 'A piece of cloth' },
-lockpick           = { name = 'lockpick', label = 'Lockpick', weight = 160, type = 'item', image = 'lockpick.png', unique = false, useable = false, shouldClose = false, description = 'Opens simple locks' },
-screwdriverset     = { name = 'screwdriverset', label = 'Screwdriver Set', weight = 500, type = 'item', image = 'screwdriverset.png', unique = false, useable = false, shouldClose = false, description = 'The tool for finer work' },
-bandage            = { name = 'bandage', label = 'Bandage', weight = 115, type = 'item', image = 'bandage.png', unique = false, useable = false, shouldClose = false, description = 'Stops the bleeding' },
-advancedlockpick   = { name = 'advancedlockpick', label = 'Advanced Lockpick', weight = 500, type = 'item', image = 'advancedlockpick.png', unique = false, useable = false, shouldClose = false, description = 'For the harder locks' },
-lockpick_blueprint = { name = 'lockpick_blueprint', label = 'Lockpick Blueprint', weight = 50, type = 'item', image = 'lockpick_blueprint.png', unique = false, useable = false, shouldClose = false, description = 'Unlocks the advanced lockpick at a workbench' },
-repairkit          = { name = 'repairkit', label = 'Repair Kit', weight = 2500, type = 'item', image = 'repairkit.png', unique = false, useable = false, shouldClose = false, description = 'Gets a damaged vehicle going again' },
-advancedrepairkit  = { name = 'advancedrepairkit', label = 'Advanced Repair Kit', weight = 4000, type = 'item', image = 'advancedrepairkit.png', unique = false, useable = false, shouldClose = false, description = 'Repairs the engine and the body' },
-```
-
-Deine `items.lua` enthält vielleicht schon einige dieser Namen. Behalte dann deinen Eintrag und lass unseren weg, vor allem bei Items, die ein anderes Script nutzt (ein Lockpick für deine Fahrzeugschlüssel, ein Verband für dein Medizin-Script).
-
-## QBCore
-
-`qb-core/shared/items.lua` von QBCore hat zehn der zwölf Items schon. Es fehlen nur `cloth` und `lockpick_blueprint`. Füge sie in die Tabelle `QBCore.Shared.Items` ein:
-
-```lua
-cloth              = { name = 'cloth', label = 'Cloth', weight = 100, type = 'item', image = 'cloth.png', unique = false, useable = false, shouldClose = false, description = 'A piece of cloth' },
-lockpick_blueprint = { name = 'lockpick_blueprint', label = 'Lockpick Blueprint', weight = 50, type = 'item', image = 'lockpick_blueprint.png', unique = false, useable = false, shouldClose = false, description = 'Unlocks the advanced lockpick at a workbench' },
-```
-
-Lege ihre Bilder in `qb-inventory/html/images/` (`cloth.png`, `lockpick_blueprint.png`). Die anderen zehn bringen Bilder mit. Der Bildschirm nimmt jedes Bild aus dem Feld `image` des Items. Starte den Server danach neu: QBCore liest seine Items beim Start.
-
-QBCore mit ox_inventory nutzt stattdessen die Einträge für ox_inventory oben.
-
-## ESX
-
-Das Standard-Inventar von ESX hält seine Items in der Datenbank. Seine Gewichte sind kleine ganze Zahlen (ein Spieler trägt im Standard 24). `INSERT IGNORE` überspringt jeden Namen, den deine Tabelle schon hat:
+ESX-Standardinventar, in der Datenbank:
 
 ```sql
 INSERT IGNORE INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
-    ('steel', 'Steel', 1, 0, 1),
-    ('iron', 'Iron', 1, 0, 1),
-    ('plastic', 'Plastic', 1, 0, 1),
-    ('rubber', 'Rubber', 1, 0, 1),
-    ('cloth', 'Cloth', 1, 0, 1),
-    ('lockpick', 'Lockpick', 1, 0, 1),
-    ('screwdriverset', 'Screwdriver Set', 1, 0, 1),
-    ('bandage', 'Bandage', 1, 0, 1),
-    ('advancedlockpick', 'Advanced Lockpick', 1, 0, 1),
-    ('lockpick_blueprint', 'Lockpick Blueprint', 1, 0, 1),
-    ('repairkit', 'Repair Kit', 3, 0, 1),
-    ('advancedrepairkit', 'Advanced Repair Kit', 4, 0, 1);
+    ('my_item', 'My Item', 1, 0, 1);
 ```
 
-Starte den Server danach neu: ESX liest seine Items beim Start. ESX mit ox_inventory nutzt stattdessen die Einträge für ox_inventory oben.
+Gib einem Werkzeug einen eigenen Slot: `stack = false` bei ox_inventory, `unique = true` bei qs-inventory und QBCore. Starte den Server nach einer Änderung neu: Diese Inventare lesen ihre Items beim Start. QBCore und ESX mit ox_inventory nutzen den Eintrag für ox_inventory.
 
-## Andere Inventare
+## Bilder
 
-Füge die zwölf Items so hinzu, wie dein Inventar es beschreibt.
+Der Bildschirm zeigt die Bilder deines Inventars (`Config.ImagePath = 'auto'`), so wie di_core sie findet: die von di_inventory, ox_inventory oder qs-inventory, oder mit qb-inventory die Datei aus dem Feld `image` des Items. Leg dort für jedes neue Item ein Bild ab, benannt nach dem Item (`my_product.png`) oder so, wie sein `image` sagt.
+
+Das ESX-Standardinventar hat keine Bilder: Dann nutzt der Bildschirm den Ordner `images/` von di_crafting. Leg dort für jedes Item ein Bild ab, benannt nach ihm (`my_product.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, siehe [Konfiguration](./configuration.md#bilder). Ein Item ohne Bild zeigt ein Kisten-Symbol.

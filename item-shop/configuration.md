@@ -54,7 +54,7 @@ Config.CloseAfterBuy = true
 Config.ImagePath = 'auto'
 ```
 
-`'auto'` shows the inventory's own pictures: `nui://ox_inventory/web/images/<item>.png`, `nui://qs-inventory/html/images/<item>.png` or, with qb-inventory, the file named in the item's `image` field in qb-core's shared items (in `nui://qb-inventory/html/images/`). Without any of them, it looks in `images/` of di_shops. Set your own path with `%s` for the item name, for example `'nui://my_images/items/%s.webp'`. An item without a picture shows a basket icon.
+`'auto'` shows the inventory's own picture of every item, as di_core finds it: ox_inventory's (its `inventory:imagepath`, or an item's own `client.image`), qs-inventory's (`nui://qs-inventory/html/images/<item>.png`), with qb-inventory the file named in the item's `image` field in qb-core's shared items (in `nui://qb-inventory/html/images/`), or di_inventory's. An item the inventory has no picture for (the ESX inventory has none) comes from `images/` of di_shops. Set your own path with `%s` for the item name, for example `'nui://my_images/items/%s.webp'`. An item without a picture shows a basket icon.
 
 ## Buy-back
 

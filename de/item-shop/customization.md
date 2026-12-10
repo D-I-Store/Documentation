@@ -4,7 +4,7 @@ order: 3
 
 # Anpassung
 
-Ändere die Texte, füge eine Sprache hinzu, hänge eigenen Code in Item Shop ein und ändere das Shop-Fenster. Alles hier bleibt bearbeitbar, wenn die Ressource per Escrow geschützt ist.
+Ändere die Texte, füge eine Sprache hinzu, hänge eigenen Code in Item Shop ein, füge Shops aus deinen eigenen Scripts hinzu und ändere das Shop-Fenster. Alles hier bleibt bearbeitbar, wenn die Ressource per Escrow geschützt ist.
 
 ## Was bearbeitbar bleibt
 
@@ -79,7 +79,7 @@ exports.di_shops:OpenShop(source, 'General', 2)
 
 -- Ein Fenster, das schon offen ist, wechselt auf den neuen Shop.
 
--- Server: jeder Shop, so wie Item Shop ihn liest.
+-- Server: jeder Shop, so wie Item Shop ihn liest, mit den Shops anderer Scripts.
 local shops = exports.di_shops:GetShops()
 
 -- Ob ein Shop-Fenster offen ist.
@@ -89,6 +89,53 @@ exports.di_shops:IsShopOpen()         -- Client
 -- Client: das Fenster schließen.
 exports.di_shops:CloseShop()
 ```
+
+## Shops aus deinen eigenen Scripts
+
+Ein Script von dir kann einen eigenen Shop hinzufügen, zum Beispiel einen Werkzeugladen neben einer Farm. Er sieht aus und funktioniert wie jeder andere Shop: Blip, Verkäufer, Target oder Tastenhinweis, dasselbe Fenster, dieselben Prüfungen und Hooks. Die Definition ist ein Eintrag aus der `shops.lua` (siehe [Konfiguration](./configuration.md)).
+
+```lua
+-- Server, in deiner eigenen Ressource.
+local function addShop()
+    local ok, reason = exports.di_shops:RegisterShop('my_farm:tools', {
+        name = 'Tool Shed',
+        blip = { id = 566, colour = 25, scale = 0.7 },
+        inventory = {
+            { name = 'axe', price = 150 },
+            { name = 'pickaxe', price = 200, count = 20 },
+        },
+        locations = { vec3(2030.5, 4980.2, 41.1) },
+        targets = {
+            { loc = vec4(2030.5, 4980.2, 41.1, 225.0), ped = 's_m_m_gardener_01', scenario = 'WORLD_HUMAN_CLIPBOARD' },
+        },
+        groups = nil, -- alle
+    })
+    if not ok then print('tool shop not added: ' .. reason) end
+end
+
+CreateThread(function()
+    if GetResourceState('di_shops') == 'started' then addShop() end
+end)
+
+-- di_shops wurde neu gestartet: seine Shops aus anderen Scripts sind weg, also füge deinen wieder hinzu.
+AddEventHandler('onResourceStart', function(resource)
+    if resource == 'di_shops' then addShop() end
+end)
+
+-- Selbst wieder entfernen (er geht auch von allein, wenn deine Ressource stoppt).
+exports.di_shops:RemoveShop('my_farm:tools')
+```
+
+| Export | Was er macht |
+|--------|--------------|
+| `RegisterShop(id, def)` | Fügt den Shop unter `id` hinzu und antwortet `true`. Eine falsche Definition wird abgelehnt: die Antwort ist `false` und der Grund, zum Beispiel `inventory[2] needs a name and a price from 0 to 1000000000` oder `locations[1] is not a position on the map`. Die Server-Konsole zeigt ihn auch. Dieselbe `id` noch einmal ersetzt den Shop: sein Bestand beginnt neu und ein Fenster, das dort offen ist, schließt sich mit der Meldung, dass sich der Laden geändert hat. |
+| `RemoveShop(id)` | Entfernt den Shop. Antwortet `true`, wenn es einen gab. |
+
+- Nimm eine `id`, die deiner Ressource gehört, zum Beispiel `my_farm:tools`. Eine `id`, die schon ein Shop deiner Quelle ist (`General`, `TwentyFourSeven`, ...), wird abgelehnt. In der ersten halben Sekunde nach dem Start von di_shops ist die Quelle noch nicht gelesen: ein Shop, der dann registriert wird und dessen `id` die Quelle auch hat, antwortet `true`, aber der Shop der Quelle gewinnt und die Konsole sagt es. Eine `id` mit dem Namen deiner Ressource darin stößt nie mit einer anderen zusammen.
+- Jede Ressource darf jeden registrierten Shop ersetzen oder entfernen. Ein Shop gehört der Ressource, die ihn zuletzt registriert hat, und geht, wenn diese Ressource stoppt.
+- Positionen sind `vec3`, `vec4` oder einfache Tabellen `{ x = ..., y = ..., z = ... }`. Ein `vec4` oder ein `w` im `loc` eines Targets dreht den Verkäufer. `ped = false` in einem Target heißt: kein Verkäufer, nur die Target-Zone. Ein Shop ohne `locations`, `targets` und `model` öffnet nur mit `OpenShop`.
+- Wenn deine Ressource stoppt, gehen ihre Shops mit. Jeder Spieler sieht einen Shop sofort erscheinen und verschwinden, ohne neu zu verbinden. Ein Shop mit `groups` geht nur an die Mitglieder dieser Jobs oder Gangs und kommt oder geht, wenn sich Job oder Gang eines Spielers ändert. Wer dieses Fenster gerade offen hat, bekommt es geschlossen und die Meldung, dass der Laden geschlossen hat.
+- `GetShops()` listet diese Shops auch, jeden mit `resource`: der Ressource, die ihn hinzugefügt hat. `OpenShop`, `Config.BuyBack` (mit der `id` als Schlüssel), `Open.CanShop` und `Open.OnBuy` funktionieren mit ihnen wie mit jedem anderen Shop.
 
 ## Das Shop-Fenster
 

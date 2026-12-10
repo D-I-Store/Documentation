@@ -4,218 +4,102 @@ order: 2
 
 # Items
 
-Drug Plants works with items of your inventory: seeds, water, fertiliser, a harvest tool, the harvest itself and what it is packed into. Create them once, with the names below or with your own.
+Drug Plants works with items of your inventory: seeds, water, fertiliser, a harvest tool, the harvest itself and what it is packed into. You list them once in `Config.Items` in `config.lua`, and di_core registers them in your inventory when the script starts.
 
-## The items
+## Config.Items
 
-| Item | Label | Used for | Usable |
-|------|-------|----------|--------|
-| `seed_meadow_green` | Meadow Green Seed | Plants a Meadow Green plant | yes |
-| `seed_harbour_blue` | Harbour Blue Seed | Plants a Harbour Blue plant | yes |
-| `seed_amber_field` | Amber Field Seed | Plants an Amber Field plant | yes |
-| `seed_citrus_hill` | Citrus Hill Seed | Plants a Citrus Hill plant | yes |
-| `seed_dusk_violet` | Dusk Violet Seed | Plants a Dusk Violet plant | yes |
-| `plant_water` | Watering Can | One watering, used up | yes |
-| `plant_fertilizer` | Fertiliser | One dose, used up | yes |
-| `plant_pot` | Plant Pot | Only with `Config.Planting.pot.required = true` | no |
-| `garden_shears` | Garden Shears | The harvest tool, not used up | no |
-| `weed_bud` | Bud | What the five strains give | no |
-| `plastic_bag` | Plastic Bag | Packing: 5 buds and 1 bag make 1 packed bag | no |
-| `weed_bag` | Packed Bag | The packed harvest, sold to the buyers | no |
-| `packing_table` | Packing Table | Packs wherever the player stands, not used up | yes |
-
-"Usable" means the player uses it from the inventory. The script registers those with your framework on its own: you only create the items.
-
-Every name is set in `config.lua`. If your server already has a water bottle, a plastic bag or a pair of scissors, put that item's name into the config and leave the one above out. See [Configuration](./configuration.md).
-
-About 15 seconds after the start, the server console names every item the config uses that your inventory does not know.
-
-> [!NOTE]
-> The script ships no item pictures. Add your own images under the item names, the way your inventory documents it.
-
-## ox_inventory
-
-In `ox_inventory/data/items.lua`:
+Every entry is an item name with its data:
 
 ```lua
-['seed_meadow_green'] = {
-    label = 'Meadow Green Seed',
-    weight = 10,
-    stack = true,
-    close = true,
-    description = 'Plant it on soil and keep it watered.',
-},
-['seed_harbour_blue'] = {
-    label = 'Harbour Blue Seed',
-    weight = 10,
-    stack = true,
-    close = true,
-    description = 'Plant it on soil and keep it watered.',
-},
-['seed_amber_field'] = {
-    label = 'Amber Field Seed',
-    weight = 10,
-    stack = true,
-    close = true,
-    description = 'Plant it on soil and keep it watered.',
-},
-['seed_citrus_hill'] = {
-    label = 'Citrus Hill Seed',
-    weight = 10,
-    stack = true,
-    close = true,
-    description = 'Plant it on soil and keep it watered.',
-},
-['seed_dusk_violet'] = {
-    label = 'Dusk Violet Seed',
-    weight = 10,
-    stack = true,
-    close = true,
-    description = 'Plant it on soil and keep it watered.',
-},
-['plant_water'] = {
-    label = 'Watering Can',
-    weight = 500,
-    stack = true,
-    close = true,
-    description = 'Enough water for one plant.',
-},
-['plant_fertilizer'] = {
-    label = 'Fertiliser',
-    weight = 500,
-    stack = true,
-    close = true,
-    description = 'Makes a plant grow faster for a while.',
-},
-['plant_pot'] = {
-    label = 'Plant Pot',
-    weight = 800,
-    stack = true,
-    close = true,
-    description = 'A pot for one plant.',
-},
-['garden_shears'] = {
-    label = 'Garden Shears',
-    weight = 300,
-    stack = true,
-    close = true,
-    description = 'For harvesting plants.',
-},
-['weed_bud'] = {
-    label = 'Bud',
-    weight = 10,
-    stack = true,
-    close = true,
-    description = 'Freshly harvested.',
-},
-['plastic_bag'] = {
-    label = 'Plastic Bag',
-    weight = 5,
-    stack = true,
-    close = true,
-    description = 'An empty bag.',
-},
-['weed_bag'] = {
-    label = 'Packed Bag',
-    weight = 60,
-    stack = true,
-    close = true,
-    description = 'Five buds, packed and ready to sell.',
-},
-['packing_table'] = {
-    label = 'Packing Table',
-    weight = 5000,
-    stack = false,
-    close = true,
-    description = 'Set it up anywhere to pack your harvest.',
-},
+Config.Items = {
+    plant_water = { label = 'Watering Can', weight = 500, description = 'Enough water for one plant.' },
+    plant_fertilizer = { label = 'Fertiliser', weight = 500, description = 'Makes a plant grow faster for a while.' },
+    plant_pot = { label = 'Plant Pot', weight = 800, description = 'A pot for one plant.' },
+    garden_shears = { label = 'Garden Shears', weight = 300, description = 'For harvesting plants.' },
+    packing_table = { label = 'Packing Table', weight = 5000, stack = false, description = 'Set it up anywhere to pack your harvest.' },
+    -- seed_green_leaf = { label = 'Green Leaf Seed', weight = 10, usable = true, description = 'Plant it on soil and keep it watered.' },
+    -- green_leaf = { label = 'Green Leaf', weight = 10, description = 'Freshly harvested.' },
+    -- plastic_bag = { label = 'Plastic Bag', weight = 5, description = 'An empty bag.' },
+    -- green_leaf_pack = { label = 'Green Leaf Pack', weight = 60, description = 'Five pieces, packed and ready to sell.' },
+}
+```
+
+| Field | Meaning |
+|-------|---------|
+| `label` | The name in the inventory. |
+| `weight` | Grams. |
+| `description` | Optional: the text under the name. |
+| `stack` | Optional, `true` by default: many in one slot. |
+| `close` | Optional, `true` by default: using it closes the inventory. |
+| `image` | Optional: the file name of the picture, by default the item name and `.png`. |
+| `usable` | Optional. The script sets it on its own for the seeds, the water, the fertiliser and the packing table, so they get "Use" in the inventory. |
+| `separate` | Optional. The script sets `{ 'potency', 'strain' }` on its own for the harvest of every strain and the output of every recipe, so players cannot drag stacks of another potency or strain together. On qs-inventory this is not enforced: it has no hook to refuse it. |
+
+The five supplies are ready: the settings name them (`Config.Water.item`, `Config.Fertilizer.item`, `Config.Planting.pot.item`, `Config.Harvest.tool`, `Config.Packing.table.item`). The items of your content are yours to add: the seed and the harvest of every strain, the inputs and outputs of your packing recipes and what your buyers take. The commented lines are the items of the example strain in [Configuration](./configuration.md#strains).
+
+An item your server already has needs no entry: put its name into the config instead (for example a water bottle as `Config.Water.item`). A name your inventory already knows is never changed.
+
+## How the items get into your inventory
+
+| Inventory | What di_core does | Usable |
+|-----------|-------------------|--------|
+| di_inventory | Adds them. | at once |
+| qb-inventory (QBCore) | Adds them to `QBCore.Shared.Items`. | at once |
+| ESX default inventory, ox_inventory on ESX | Writes one row per item into the SQL table `items` (never changes a row). | after the next server restart |
+| ox_inventory on Qbox, QBCore or standalone, qs-inventory | Prints the entries to paste, with the file they belong in. | once you add them and restart |
+
+di_core names the case in the console. On ESX, for example:
+
+```bash
+[di_core] di_drugplants: items written to the ESX items table, usable after the next server restart: garden_shears, packing_table, plant_fertilizer, plant_pot, plant_water
+```
+
+With ox_inventory on Qbox, the console prints a block for `ox_inventory/data/items.lua`. Paste it there and restart the server. Each item is printed once per start.
+
+About 15 seconds after the start, the console also names every item the config uses that is neither in your inventory nor in `Config.Items`:
+
+```bash
+[di_drugplants] these items are used in config.lua, but are neither in your inventory nor in Config.Items: plastic_bag. Add them to Config.Items (Drug Plants, Items).
 ```
 
 > [!IMPORTANT]
-> Do not give these items a `client` or `server` block in ox_inventory. The use must reach the framework, where Drug Plants registers it.
+> With ox_inventory, do not give these items a `server` block, or a `client` block with an `event` or `export`. The use must reach the framework, where Drug Plants registers it. A `client = { image = ... }` that di_core prints for an entry with its own `image` is fine.
 
-### Quality on the item
+## Quality on the item
 
-With ox_inventory, the quality of a plant can be written on the harvested item:
+With `Config.Quality.metadata = true` (the default), a harvested item carries the plant's quality as its potency:
 
-```lua
-Config.Quality.metadata = true
-```
+| Data | Example |
+|------|---------|
+| `potency` | `80`, the quality rounded to `Config.Quality.step` |
+| `strain` | `green_leaf`, the strain's key |
+| `description` | `Green Leaf, quality 80 %`, the text with the strain's name |
 
-A harvested bud then carries `quality` (rounded to `Config.Quality.step`), `strain` and a `description` such as `Meadow Green, quality 80 %`, which ox_inventory shows on the item. Items of different quality or strain do not stack. The packing recipes and the buyers count items by name, so they take every quality.
+The potency has its own key because `quality` is the durability of qb-inventory and qs-inventory: a bud of 0 % would show as broken there. The strain is stored by its key, so renaming a strain or changing the language keeps its items in one stack.
 
-## qs-inventory
+Packing passes it on: the packed item takes the potency and the strain of what it is made of. Items of the same potency and strain are taken together, the best ones first, and the packed item gets their average potency. A harvest item without a potency (one made before 1.1, or by a hook that writes none) counts at `Config.Quality.unknown` (50 by default). If no input carries a potency, the packed item is plain. If the packed item does not fit, the inputs come back with all the data they had.
 
-In `qs-inventory/shared/items.lua`:
+Items made before 1.1 carry `quality` and the strain's name. On ox_inventory and di_inventory, packing reads them as potency and strain. On qb-inventory and qs-inventory, `quality` is the durability, so those items count as plain.
 
-```lua
-seed_meadow_green = { name = 'seed_meadow_green', label = 'Meadow Green Seed', weight = 10, type = 'item', image = 'seed_meadow_green.png', unique = false, useable = true, shouldClose = true, description = 'Plant it on soil and keep it watered.' },
-seed_harbour_blue = { name = 'seed_harbour_blue', label = 'Harbour Blue Seed', weight = 10, type = 'item', image = 'seed_harbour_blue.png', unique = false, useable = true, shouldClose = true, description = 'Plant it on soil and keep it watered.' },
-seed_amber_field = { name = 'seed_amber_field', label = 'Amber Field Seed', weight = 10, type = 'item', image = 'seed_amber_field.png', unique = false, useable = true, shouldClose = true, description = 'Plant it on soil and keep it watered.' },
-seed_citrus_hill = { name = 'seed_citrus_hill', label = 'Citrus Hill Seed', weight = 10, type = 'item', image = 'seed_citrus_hill.png', unique = false, useable = true, shouldClose = true, description = 'Plant it on soil and keep it watered.' },
-seed_dusk_violet = { name = 'seed_dusk_violet', label = 'Dusk Violet Seed', weight = 10, type = 'item', image = 'seed_dusk_violet.png', unique = false, useable = true, shouldClose = true, description = 'Plant it on soil and keep it watered.' },
-plant_water = { name = 'plant_water', label = 'Watering Can', weight = 500, type = 'item', image = 'plant_water.png', unique = false, useable = true, shouldClose = true, description = 'Enough water for one plant.' },
-plant_fertilizer = { name = 'plant_fertilizer', label = 'Fertiliser', weight = 500, type = 'item', image = 'plant_fertilizer.png', unique = false, useable = true, shouldClose = true, description = 'Makes a plant grow faster for a while.' },
-plant_pot = { name = 'plant_pot', label = 'Plant Pot', weight = 800, type = 'item', image = 'plant_pot.png', unique = false, useable = false, shouldClose = true, description = 'A pot for one plant.' },
-garden_shears = { name = 'garden_shears', label = 'Garden Shears', weight = 300, type = 'item', image = 'garden_shears.png', unique = false, useable = false, shouldClose = true, description = 'For harvesting plants.' },
-weed_bud = { name = 'weed_bud', label = 'Bud', weight = 10, type = 'item', image = 'weed_bud.png', unique = false, useable = false, shouldClose = true, description = 'Freshly harvested.' },
-plastic_bag = { name = 'plastic_bag', label = 'Plastic Bag', weight = 5, type = 'item', image = 'plastic_bag.png', unique = false, useable = false, shouldClose = true, description = 'An empty bag.' },
-weed_bag = { name = 'weed_bag', label = 'Packed Bag', weight = 60, type = 'item', image = 'weed_bag.png', unique = false, useable = false, shouldClose = true, description = 'Five buds, packed and ready to sell.' },
-packing_table = { name = 'packing_table', label = 'Packing Table', weight = 5000, type = 'item', image = 'packing_table.png', unique = true, useable = true, shouldClose = true, description = 'Set it up anywhere to pack your harvest.' },
-```
+This works through di_core on every inventory that keeps item data:
 
-## QBCore
+| Inventory | Potency on the item |
+|-----------|---------------------|
+| di_inventory, ox_inventory | Yes. Items of another potency or strain get a slot of their own. |
+| qs-inventory | Yes, in `info`. Items of another potency or strain get a slot of their own, and packing takes exactly the items it counted. Players can still drag stacks of another potency or strain together by hand: qs-inventory has no hook to refuse it. |
+| qb-inventory (QBCore) | Yes, in `info`. Items of another potency or strain get a slot of their own, packing takes exactly the items it counted, and di_core refuses dragging a stack onto one of another potency or strain. qb-inventory shows the description of the item in `QBCore.Shared.Items`, not the one with the potency. |
+| ESX default inventory | No: it keeps no item data. The items are plain, and everything else works the same. |
 
-QBCore ships none of these items. Add them to the table `QBCore.Shared.Items` in `qb-core/shared/items.lua`:
+A larger `Config.Quality.step` means fewer stacks: at `10` a strain makes up to 11, at `25` up to 5.
 
-```lua
-seed_meadow_green = { name = 'seed_meadow_green', label = 'Meadow Green Seed', weight = 10, type = 'item', image = 'seed_meadow_green.png', unique = false, useable = true, shouldClose = true, description = 'Plant it on soil and keep it watered.' },
-seed_harbour_blue = { name = 'seed_harbour_blue', label = 'Harbour Blue Seed', weight = 10, type = 'item', image = 'seed_harbour_blue.png', unique = false, useable = true, shouldClose = true, description = 'Plant it on soil and keep it watered.' },
-seed_amber_field = { name = 'seed_amber_field', label = 'Amber Field Seed', weight = 10, type = 'item', image = 'seed_amber_field.png', unique = false, useable = true, shouldClose = true, description = 'Plant it on soil and keep it watered.' },
-seed_citrus_hill = { name = 'seed_citrus_hill', label = 'Citrus Hill Seed', weight = 10, type = 'item', image = 'seed_citrus_hill.png', unique = false, useable = true, shouldClose = true, description = 'Plant it on soil and keep it watered.' },
-seed_dusk_violet = { name = 'seed_dusk_violet', label = 'Dusk Violet Seed', weight = 10, type = 'item', image = 'seed_dusk_violet.png', unique = false, useable = true, shouldClose = true, description = 'Plant it on soil and keep it watered.' },
-plant_water = { name = 'plant_water', label = 'Watering Can', weight = 500, type = 'item', image = 'plant_water.png', unique = false, useable = true, shouldClose = true, description = 'Enough water for one plant.' },
-plant_fertilizer = { name = 'plant_fertilizer', label = 'Fertiliser', weight = 500, type = 'item', image = 'plant_fertilizer.png', unique = false, useable = true, shouldClose = true, description = 'Makes a plant grow faster for a while.' },
-plant_pot = { name = 'plant_pot', label = 'Plant Pot', weight = 800, type = 'item', image = 'plant_pot.png', unique = false, useable = false, shouldClose = true, description = 'A pot for one plant.' },
-garden_shears = { name = 'garden_shears', label = 'Garden Shears', weight = 300, type = 'item', image = 'garden_shears.png', unique = false, useable = false, shouldClose = true, description = 'For harvesting plants.' },
-weed_bud = { name = 'weed_bud', label = 'Bud', weight = 10, type = 'item', image = 'weed_bud.png', unique = false, useable = false, shouldClose = true, description = 'Freshly harvested.' },
-plastic_bag = { name = 'plastic_bag', label = 'Plastic Bag', weight = 5, type = 'item', image = 'plastic_bag.png', unique = false, useable = false, shouldClose = true, description = 'An empty bag.' },
-weed_bag = { name = 'weed_bag', label = 'Packed Bag', weight = 60, type = 'item', image = 'weed_bag.png', unique = false, useable = false, shouldClose = true, description = 'Five buds, packed and ready to sell.' },
-packing_table = { name = 'packing_table', label = 'Packing Table', weight = 5000, type = 'item', image = 'packing_table.png', unique = true, useable = true, shouldClose = true, description = 'Set it up anywhere to pack your harvest.' },
-```
+The buyers count items by name, so they take every potency at the same price. To write other data on the harvest, use the hook `Open.GetHarvestMetadata`, see [Customization](./customization.md#server-hooks).
 
-Put the pictures into `qb-inventory/html/images/`, named as in `image` (`weed_bud.png`). Restart the server afterwards: QBCore reads its items at the start.
+## Pictures
 
-Leave `Config.Quality.metadata` off with qb-inventory. It stacks items of the same name and keeps the data of the first one, so a bud would show the quality of an older harvest. With it on, the console warns once at the start:
+The plant card shows the picture of the harvest tool next to the hint "Harvesting needs". It comes from your inventory through di_core: di_inventory's own path, ox_inventory's `web/images/`, the `image` of the qb-core item in `qb-inventory/html/images/` or qs-inventory's `html/images/`. The ESX default inventory has no pictures: the card then shows the text alone.
 
-```bash
-[di_drugplants] Config.Quality.metadata is on, but qb-inventory keeps one quality per stack: buds of another quality join the first stack and take its quality, so the quality is not kept per bag. See the documentation (Drug plants, Configuration).
-```
-
-QBCore with ox_inventory uses the ox_inventory entries above instead.
-
-## ESX default inventory
-
-In your database:
-
-```sql
-INSERT INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
-    ('seed_meadow_green', 'Meadow Green Seed', 1, 0, 1),
-    ('seed_harbour_blue', 'Harbour Blue Seed', 1, 0, 1),
-    ('seed_amber_field', 'Amber Field Seed', 1, 0, 1),
-    ('seed_citrus_hill', 'Citrus Hill Seed', 1, 0, 1),
-    ('seed_dusk_violet', 'Dusk Violet Seed', 1, 0, 1),
-    ('plant_water', 'Watering Can', 1, 0, 1),
-    ('plant_fertilizer', 'Fertiliser', 1, 0, 1),
-    ('plant_pot', 'Plant Pot', 1, 0, 1),
-    ('garden_shears', 'Garden Shears', 1, 0, 1),
-    ('weed_bud', 'Bud', 1, 0, 1),
-    ('plastic_bag', 'Plastic Bag', 1, 0, 1),
-    ('weed_bag', 'Packed Bag', 1, 0, 1),
-    ('packing_table', 'Packing Table', 5, 0, 1);
-```
-
-Restart the server afterwards: ESX reads its items at the start.
+> [!NOTE]
+> The script ships no item pictures. Add your own images under the item names (or the `image` of the entry), the way your inventory documents it.
 
 ## Other inventories and standalone
 
@@ -225,7 +109,7 @@ On standalone, di_core has no framework that registers usable items. Either fill
 
 ```lua
 -- Server: uses an item of the script for a player. True when the item is one of the script's.
-exports.di_drugplants:UseItem(source, 'seed_meadow_green')
+exports.di_drugplants:UseItem(source, 'seed_green_leaf')
 ```
 
 ## Giving out the items
@@ -233,7 +117,7 @@ exports.di_drugplants:UseItem(source, 'seed_meadow_green')
 Where players get seeds, water and bags is up to your server: a shop, a job, loot. The script only uses the items. For a first test, give them to yourself with your inventory's give command, for example on ox_inventory:
 
 ```bash
-/giveitem 1 seed_meadow_green 5
+/giveitem 1 seed_green_leaf 5
 /giveitem 1 plant_water 5
 /giveitem 1 garden_shears 1
 ```

@@ -4,168 +4,128 @@ order: 4
 
 # Items
 
-The ready routes use twelve items. Add them to your inventory before the first start, or change the names in `routes.lua` to items you already have. About 15 seconds after the start, the server console names every item of the routes your inventory does not know.
+No routes and no items are preset. Every item your routes name in `routes.lua` (the tools, what a spot gives, what a worker needs and makes, what a buyer buys, what a shop sells) must exist in your inventory. The easiest way: list them in `items` of their route, and di_farming hands them to your inventory at the start.
 
-| Item | Name | Used for |
-|------|------|----------|
-| `axe` | Axe | Tool of the lumber yard. Not used up. |
-| `pickaxe` | Pickaxe | Tool of the quarry and the ore mine. Not used up. |
-| `log` | Log | Gathered at the lumber yard. Becomes charcoal. Sold to the export trader. |
-| `stone` | Stone | Gathered at the quarry. Sold to the export trader. |
-| `iron_ore` | Iron ore | Gathered at the ore mine. Becomes iron. |
-| `sulfur_ore` | Sulfur ore | Found at the ore mine in one round out of four. Becomes sulfur. |
-| `charcoal` | Charcoal | Made at the charcoal kiln. Needed for steel. Sold to the export trader. |
-| `iron` | Iron | Made at the foundry. Needed for steel. Sold to the export trader. |
-| `steel` | Steel | Made at the foundry. Sold to the export trader. |
-| `sulfur` | Sulfur | Made at the sulfur refinery. Sold to the export trader. |
-| `orange` | Orange | Picked at the orange grove. Becomes orange juice. Sold to the fruit wholesaler. |
-| `orange_juice` | Orange juice | Made at the juice press. Sold to the fruit wholesaler. |
+```lua
+items = {
+    my_tool = { label = 'My tool', weight = 1500, description = 'Wears a little every round' },
+    my_item = { label = 'My item', weight = 1000 },
+},
+```
 
-The script does not hand out tools. Sell `axe` and `pickaxe` in a shop of your server, for example a hardware store.
+[Items of a route](./configuration.md#items-of-a-route) explains every field. Items your server already has need no entry: use their names.
 
 > [!IMPORTANT]
-> Do not give these items a use action. Farming only counts, takes and gives them.
+> Do not give these items a use action. Farming only counts, takes, gives and wears them.
 
-No item pictures ship with the script. Put your own into your inventory's picture folder, named after the item (`log.png`). Without a picture, the screens show a box icon.
+## What happens at the start
 
-## ox_inventory
+di_farming hands the `items` of every route to your inventory through di_core. An item your inventory already has is never changed. For the others:
+
+| Inventory | What happens | Usable |
+|-----------|--------------|--------|
+| di_inventory | Added. | At once. |
+| qb-inventory (QBCore) | Added to `QBCore.Shared.Items`. | At once. |
+| ESX default inventory, ox_inventory on ESX | Written into the `items` table of your database (`INSERT IGNORE`, never an update). | After the next server restart. |
+| ox_inventory on Qbox or standalone, qs-inventory | The console prints a block to paste, once per start. | Once you pasted it and restarted. |
+
+One console line names what happened, for example:
+
+```bash
+[di_core] di_farming: items written to the ESX items table, usable after the next server restart: my_item, my_tool
+```
+
+For ox_inventory and qs-inventory the block names its file (`ox_inventory/data/items.lua` or `qs-inventory/shared/items.lua`). Paste it there and restart your server. The script keeps working meanwhile: only the places that need an item the inventory does not know yet cannot hand it out or take it.
+
+## When an item is missing
+
+Items a route uses but does not list in `items` must exist in your inventory already. About 15 seconds after the start, the server console names those it does not know yet:
+
+```bash
+[di_farming] these items of routes.lua do not exist in your inventory yet: my_item. Add them to `items` of their route, or to your inventory (farming/items.md).
+```
+
+Add them to `items` of their route, or by hand as below, then restart your server. The line only appears when di_core can read your inventory's item list.
+
+Until an item exists (pasted and restarted, or after the restart on ESX), players read "This item does not exist on the server yet", never "You have no more room": at a spot that gives only such items, at a worker whose product is one, and at a buyer who pays with one. A spot that also gives known items hands those out. di_farming asks di_core again about such an item at most once a minute, and at once when di_core or your inventory starts again: an item that exists later works without restarting di_farming.
+
+## Tools and wear
+
+A tool is an item like any other. A route can sell it in a [shop](./configuration.md#shops) of its own, or players buy it in a shop of your server. A spot with `toolWear = 2` takes 2 durability points from the tool for every round that gave something: a new tool lasts 50 rounds. At 0 it is broken, the work stops and the player needs another one. A tool a spot wears gets `durability = true` in `items` by itself, and with it its own slot.
+
+| Inventory | Durability |
+|-----------|------------|
+| di_inventory, ox_inventory | `metadata.durability`, shown on the item. |
+| qb-inventory, qs-inventory | `info.quality`. |
+| ESX default inventory | None: tools never wear and never break. |
+
+## Adding items by hand
+
+Instead of `items` in `routes.lua`, you can add the items to your inventory yourself. `my_item` and `My item` are placeholders: copy the entry once for every item and change the name, the label, the weight and the description.
+
+### ox_inventory
 
 In `ox_inventory/data/items.lua`:
 
 ```lua
-['axe'] = {
-    label = 'Axe',
-    weight = 2500,
-    stack = false,
-    description = 'For chopping wood',
-},
-['pickaxe'] = {
-    label = 'Pickaxe',
-    weight = 3000,
-    stack = false,
-    description = 'For mining stone and ore',
-},
-['log'] = {
-    label = 'Log',
-    weight = 2000,
-    stack = true,
-},
-['stone'] = {
-    label = 'Stone',
-    weight = 1500,
-    stack = true,
-},
-['iron_ore'] = {
-    label = 'Iron ore',
-    weight = 1500,
-    stack = true,
-},
-['sulfur_ore'] = {
-    label = 'Sulfur ore',
+['my_item'] = {
+    label = 'My item',
     weight = 1000,
     stack = true,
-},
-['charcoal'] = {
-    label = 'Charcoal',
-    weight = 300,
-    stack = true,
-},
-['iron'] = {
-    label = 'Iron',
-    weight = 1000,
-    stack = true,
-},
-['steel'] = {
-    label = 'Steel',
-    weight = 1000,
-    stack = true,
-},
-['sulfur'] = {
-    label = 'Sulfur',
-    weight = 500,
-    stack = true,
-},
-['orange'] = {
-    label = 'Orange',
-    weight = 150,
-    stack = true,
-},
-['orange_juice'] = {
-    label = 'Orange juice',
-    weight = 400,
-    stack = true,
+    description = 'What it is',
 },
 ```
 
-Your `items.lua` may already hold some of these names (`iron` and `steel` are common). Keep your entry then and leave ours out.
+For a tool, set `stack = false`. If your `items.lua` already holds an item of that name, keep your entry and leave the new one out.
 
-## qs-inventory
+### qs-inventory
 
 In `qs-inventory/shared/items.lua`:
 
 ```lua
-axe          = { name = 'axe', label = 'Axe', weight = 2500, type = 'item', image = 'axe.png', unique = true, useable = false, shouldClose = false, description = 'For chopping wood' },
-pickaxe      = { name = 'pickaxe', label = 'Pickaxe', weight = 3000, type = 'item', image = 'pickaxe.png', unique = true, useable = false, shouldClose = false, description = 'For mining stone and ore' },
-log          = { name = 'log', label = 'Log', weight = 2000, type = 'item', image = 'log.png', unique = false, useable = false, shouldClose = false, description = 'A log of wood' },
-stone        = { name = 'stone', label = 'Stone', weight = 1500, type = 'item', image = 'stone.png', unique = false, useable = false, shouldClose = false, description = 'A block of stone' },
-iron_ore     = { name = 'iron_ore', label = 'Iron ore', weight = 1500, type = 'item', image = 'iron_ore.png', unique = false, useable = false, shouldClose = false, description = 'Ore to smelt into iron' },
-sulfur_ore   = { name = 'sulfur_ore', label = 'Sulfur ore', weight = 1000, type = 'item', image = 'sulfur_ore.png', unique = false, useable = false, shouldClose = false, description = 'Ore to refine into sulfur' },
-charcoal     = { name = 'charcoal', label = 'Charcoal', weight = 300, type = 'item', image = 'charcoal.png', unique = false, useable = false, shouldClose = false, description = 'Burnt from logs' },
-iron         = { name = 'iron', label = 'Iron', weight = 1000, type = 'item', image = 'iron.png', unique = false, useable = false, shouldClose = false, description = 'A bar of iron' },
-steel        = { name = 'steel', label = 'Steel', weight = 1000, type = 'item', image = 'steel.png', unique = false, useable = false, shouldClose = false, description = 'A bar of steel' },
-sulfur       = { name = 'sulfur', label = 'Sulfur', weight = 500, type = 'item', image = 'sulfur.png', unique = false, useable = false, shouldClose = false, description = 'Refined sulfur' },
-orange       = { name = 'orange', label = 'Orange', weight = 150, type = 'item', image = 'orange.png', unique = false, useable = false, shouldClose = false, description = 'Fresh from the tree' },
-orange_juice = { name = 'orange_juice', label = 'Orange juice', weight = 400, type = 'item', image = 'orange_juice.png', unique = false, useable = false, shouldClose = false, description = 'Pressed from oranges' },
+my_item = { name = 'my_item', label = 'My item', weight = 1000, type = 'item', image = 'my_item.png', unique = false, useable = false, shouldClose = false, description = 'What it is' },
 ```
 
-## QBCore
+For a tool, set `unique = true`.
 
-QBCore keeps its items in `qb-core/shared/items.lua`. It ships `iron` and `steel` already: keep those. Add the other ten to the table `QBCore.Shared.Items`:
+### QBCore
+
+QBCore keeps its items in `qb-core/shared/items.lua`. Add your entries to the table `QBCore.Shared.Items` and keep the entries it already has (it ships `iron` and `steel`, for example):
 
 ```lua
-axe          = { name = 'axe', label = 'Axe', weight = 2500, type = 'item', image = 'axe.png', unique = true, useable = false, shouldClose = false, description = 'For chopping wood' },
-pickaxe      = { name = 'pickaxe', label = 'Pickaxe', weight = 3000, type = 'item', image = 'pickaxe.png', unique = true, useable = false, shouldClose = false, description = 'For mining stone and ore' },
-log          = { name = 'log', label = 'Log', weight = 2000, type = 'item', image = 'log.png', unique = false, useable = false, shouldClose = false, description = 'A log of wood' },
-stone        = { name = 'stone', label = 'Stone', weight = 1500, type = 'item', image = 'stone.png', unique = false, useable = false, shouldClose = false, description = 'A block of stone' },
-iron_ore     = { name = 'iron_ore', label = 'Iron ore', weight = 1500, type = 'item', image = 'iron_ore.png', unique = false, useable = false, shouldClose = false, description = 'Ore to smelt into iron' },
-sulfur_ore   = { name = 'sulfur_ore', label = 'Sulfur ore', weight = 1000, type = 'item', image = 'sulfur_ore.png', unique = false, useable = false, shouldClose = false, description = 'Ore to refine into sulfur' },
-charcoal     = { name = 'charcoal', label = 'Charcoal', weight = 300, type = 'item', image = 'charcoal.png', unique = false, useable = false, shouldClose = false, description = 'Burnt from logs' },
-sulfur       = { name = 'sulfur', label = 'Sulfur', weight = 500, type = 'item', image = 'sulfur.png', unique = false, useable = false, shouldClose = false, description = 'Refined sulfur' },
-orange       = { name = 'orange', label = 'Orange', weight = 150, type = 'item', image = 'orange.png', unique = false, useable = false, shouldClose = false, description = 'Fresh from the tree' },
-orange_juice = { name = 'orange_juice', label = 'Orange juice', weight = 400, type = 'item', image = 'orange_juice.png', unique = false, useable = false, shouldClose = false, description = 'Pressed from oranges' },
+my_item = { name = 'my_item', label = 'My item', weight = 1000, type = 'item', image = 'my_item.png', unique = false, useable = false, shouldClose = false, description = 'What it is' },
 ```
 
-Put the pictures into `qb-inventory/html/images/`, named as in `image` (`log.png`). Farming's screens show them from there too. Restart the server afterwards: QBCore reads its items at the start.
+For a tool, set `unique = true`. Restart the server afterwards: QBCore reads its items at the start.
 
-QBCore with ox_inventory uses the ox_inventory entries above instead.
+QBCore with ox_inventory uses the ox_inventory entry above instead.
 
-## ESX
+### ESX
 
 The ESX default inventory keeps its items in the database. Its weights are small whole numbers (a player carries 24 by default):
 
 ```sql
 INSERT INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
-    ('axe', 'Axe', 2, 0, 1),
-    ('pickaxe', 'Pickaxe', 3, 0, 1),
-    ('log', 'Log', 2, 0, 1),
-    ('stone', 'Stone', 1, 0, 1),
-    ('iron_ore', 'Iron ore', 1, 0, 1),
-    ('sulfur_ore', 'Sulfur ore', 1, 0, 1),
-    ('charcoal', 'Charcoal', 1, 0, 1),
-    ('iron', 'Iron', 1, 0, 1),
-    ('steel', 'Steel', 1, 0, 1),
-    ('sulfur', 'Sulfur', 1, 0, 1),
-    ('orange', 'Orange', 1, 0, 1),
-    ('orange_juice', 'Orange juice', 1, 0, 1);
+    ('my_item', 'My item', 1, 0, 1);
 ```
 
-With these weights, 2 logs (weight 4) become 3 charcoal (weight 3), so a round always fits. If you change the weights, keep every product of a recipe no heavier than the goods it is made of. Otherwise a player with full pockets cannot process: the product does not fit, the goods come back and the work stops.
+Add one row per item, separated by commas.
 
-ESX with ox_inventory uses the ox_inventory entries above instead.
+ESX with ox_inventory uses the ox_inventory entry above instead.
 
-## Other inventories
+### Other inventories
 
-Add the twelve items the way your inventory documents it, without a use action.
+Add the items of your routes the way your inventory documents it, without a use action.
+
+## Weights and recipes
+
+Keep every product of a recipe no heavier than the goods it is made of. Otherwise a player with full pockets cannot process: the product does not fit, the goods come back and the work stops.
+
+## Pictures
+
+No item pictures ship with the script. `Config.ImagePath = 'auto'` (in `config.lua`) asks di_core for your inventory's own picture of every item: di_inventory's, ox_inventory's (`web/images/`), qs-inventory's (`html/images/`) or, with qb-inventory, the file named in the item's `image` field (in `qb-inventory/html/images/`). Put a picture there, named after the item (`my_item.png`) or as `image` in `items` says.
+
+Where the inventory has no pictures (the ESX default inventory), the screens look in the `images/` folder of di_farming (`images/my_item.png`). You can also set a path of your own with `%s` for the item name, for example `Config.ImagePath = 'nui://my_images/items/%s.webp'`. An item without a picture shows a box icon. See [Pictures](./configuration.md#pictures).
 
 ## Marked money
 

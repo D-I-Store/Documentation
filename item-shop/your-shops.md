@@ -48,7 +48,7 @@ Everything of a shop carries over:
 | `inventory`: `license`, `grade`, `metadata` | needs the license and the job grade, gets the metadata (serial numbers of weapons) |
 
 > [!NOTE]
-> ox_inventory's `buyItem` hook does not run for purchases in Item Shop. Use `Open.OnBuy` in `server/open.lua` instead (see [Customization](./customization.md)). Shops another script registers with `exports.ox_inventory:RegisterShop` still open ox_inventory's window.
+> ox_inventory's `buyItem` hook does not run for purchases in Item Shop. Use `Open.OnBuy` in `server/open.lua` instead (see [Customization](./customization.md)). Shops another script registers with `exports.ox_inventory:RegisterShop` still open ox_inventory's window. To put such a shop into Item Shop, register it with `exports.di_shops:RegisterShop` instead (see [Customization](./customization.md#shops-from-your-own-scripts)).
 
 ### Vending machines
 

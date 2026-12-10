@@ -10,7 +10,7 @@ Change the texts, add a language, hook your own code into Crafting, use it from 
 
 | File | What it holds |
 |------|---------------|
-| `config.lua` | Every setting: benches, recipes, orders, vehicles. |
+| `config.lua` | Every setting: items, benches, recipes, orders, vehicles. |
 | `locales/*.lua` | The texts, one file per language, in the game and on the screen. |
 | `server/open.lua` | Server hooks: your own rule at a bench, the death check, own vehicles and trunks, callbacks for start, claim and cancel, the log. |
 | `client/open.lua` | Client hooks: an extra rule before a bench opens, the death check, notifications, the prompt, vehicle names. |
@@ -59,10 +59,10 @@ The screen gets its texts from the same file. When a server's locale file lacks 
 |------|--------------|
 | `Open.CanUseStation(src, station)` | Your own rule, after the built-in checks (distance, jobs, gangs, the bench's item). It runs when the screen opens and on every request. Return `false` to refuse. A second value may name a locale key that starts with `msg_`; without one, the player sees `msg_no_access`. Default: `true`. |
 | `Open.IsDead(src)` | Whether the player counts as dead or downed. No crafting then, and the screen closes. Default: ped health, the death metadata of Qbox and QBCore (`isdead`, `inlaststand`) and the `isDead` / `dead` state bags. Change `OpenClient.IsDead` the same way. |
-| `Open.TrunkSupported()` | Whether products can go into a trunk at all. Default: `true` while ox_inventory runs. |
+| `Open.TrunkSupported()` | Whether products can go into a trunk at all. Default: `true` with di_inventory, ox_inventory and qb-inventory on QBCore (the inventories whose trunks di_core can fill), `false` with qs-inventory and the ESX default inventory. `Config.Vehicles.enabled = false` turns delivery off whatever this answers. |
 | `Open.OwnedVehicles(src)` | The vehicles the player owns: a list of `{ plate = 'ABC 123', id = 519 }`. `id` is the number on the tile, `nil` for none. An entry may also carry a `label`, the name shown on the tile (without one, the game names the model). The script finds which of them are parked at the bench itself. Default: `player_vehicles` of Qbox and QBCore, ESX's `owned_vehicles` (no `id` there), and on standalone `di_garage_vehicles` while di_garage runs. |
-| `Open.CanCarryTrunk(plate, netId, item, count)` | Whether `count` of `item` fit into the trunk. Return exactly `true` when they fit. Written for ox_inventory. |
-| `Open.AddToTrunk(plate, netId, item, count)` | Puts the product into the trunk. Check the room yourself right before adding: the trunk may have filled up since the check of the claim. Return exactly `true` when all of it went in. Written for ox_inventory: the default asks ox_inventory's `CanCarryItem` again first, because `AddItem` answers `true` for items that do not stack even when not every unit found a slot. |
+| `Open.CanCarryTrunk(plate, netId, item, count)` | Whether `count` of `item` fit into the trunk. Return exactly `true` when they fit. Default: di_core's `DI.Trunk(netId)` and `DI.TrunkCanCarry`, on every inventory. No trunk (`DI.Trunk` answers `nil`) counts as no room. |
+| `Open.AddToTrunk(plate, netId, item, count)` | Puts the product into the trunk. Check the room yourself right before adding: the trunk may have filled up since the check of the claim. Return exactly `true` when all of it went in. Default: `DI.Trunk(netId)`, then `DI.TrunkCanCarry` again and `DI.TrunkAdd`. The second check is there because some inventories answer `true` for items that do not stack even when not every unit found a slot. |
 | `Open.OnStart(src, order)` | An order started, the ingredients are taken. |
 | `Open.OnClaim(src, order)` | An order was claimed. `order.to` says where the product went. `src` is `nil` when a late trunk answer arrives after the player went offline. |
 | `Open.OnCancel(src, order)` | An order was cancelled, the ingredients are back. |
@@ -159,7 +159,7 @@ local ok, why = exports.di_crafting:AddStation({
     id = 'house_12',
     label = 'Workbench',
     coords = vec4(-14.3, -1441.2, 31.1, 180.0),
-    recipes = { 'lockpick', 'bandage' },
+    recipes = { 'my_product' },
     blip = false,
 })
 

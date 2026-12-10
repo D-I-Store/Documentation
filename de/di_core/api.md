@@ -219,14 +219,91 @@ Item-Funktionen brauchen ein Inventar. Ohne Inventar liefern sie `0`, `false` od
 | `GetItemLabel(item)` | Die Bezeichnung des Items, oder der Item-Name, wenn es keine hat. |
 | `RegisterUsableItem(item, cb)` | `true`, wenn registriert. `cb(src, { name, metadata, slot })` läuft, wenn ein Spieler das Item benutzt. |
 
+Items mit unterschiedlichen Metadaten bekommen immer eigene Stapel, bei jedem Inventar (das ESX-Standardinventar speichert keine Metadaten). `AddItem` legt nie etwas auf einen Stapel mit anderen Metadaten, auch ohne Metadaten nicht. Bei qb-inventory und qs-inventory wählt `di_core` den Slot: den Stapel mit denselben Metadaten, sonst einen freien Slot; gibt es keinen von beiden, antwortet `AddItem` mit `false`. `CanCarryItem` und `TrunkCanCarry` folgen derselben Slot-Regel: Mit Metadaten (oder für ein Item ohne Metadaten) antworten sie nur dann `true`, wenn es einen solchen Stapel oder einen freien Slot gibt und das Gewicht passt, also so wie `AddItem` und `TrunkAdd`. `RemoveItem` mit Metadaten nimmt nur von passenden Stapeln. Für das Hinzufügen in Kofferräume gilt dieselbe Slot-Regel; `TrunkRemove` nimmt keine Metadaten.
+
 Wie `metadata` verglichen wird, hängt vom Inventar ab:
 
 - **ox_inventory:** Items passen, wenn sie die angegebenen Metadaten enthalten (Teilmengen-Vergleich).
-- **qs-inventory:** Nur `AddItem` gibt Metadaten weiter. Zählen, Entfernen und `CanCarryItem` ignorieren sie.
-- **qb-inventory (QBCore):** Zählen und Entfernen treffen Items, die die angegebenen Metadaten enthalten (eine Teilmengen-Prüfung auf `info` des Items). `CanCarryItem` ignoriert sie.
+- **qs-inventory:** `AddItem`, `CanCarryItem` und `RemoveItem` nutzen Metadaten (Entfernen: eine Teilmengen-Prüfung auf `info` des Items). Zählen ignoriert sie. Kann qs-inventory das Inventar des Spielers nicht liefern, antworten `AddItem` und `CanCarryItem` mit `false`.
+- **qb-inventory (QBCore):** Zählen und Entfernen treffen Items, die die angegebenen Metadaten enthalten (eine Teilmengen-Prüfung auf `info` des Items). `CanCarryItem` nutzt sie für die Slot-Regel oben.
 - **ESX-Standardinventar:** Metadaten werden ignoriert. `AddItem` liefert `false` bei einem Item, das ESX nicht kennt oder das der Spieler nicht tragen kann.
 
 `RegisterUsableItem` registriert das Item beim Framework (Qbox `CreateUseableItem`, QBCore `QBCore.Functions.CreateUseableItem`, `ESX.RegisterUsableItem`). Bei Standalone ruft es deinen Hook `registerUsableItem` auf, siehe [Standalone](./standalone.md#benutzbare-items).
+
+### Item-Hub
+
+`di_core` ist die Drehscheibe zwischen Scripts und Inventaren. Über diese Funktionen legt ein Script die Items an, die es braucht, nutzt seine Werkzeuge ab, arbeitet mit Kofferräumen und zeigt Item-Bilder, mit jedem Inventar.
+
+```lua
+ItemSpec = {
+    label = 'Axe',
+    weight = 1500,          -- Gramm
+    description = 'Sharp',  -- optional
+    stack = true,           -- optional, Standard true (false bei einem Werkzeug)
+    close = true,           -- optional, Standard true: schließt das Inventar beim Benutzen
+    image = 'axe.png',      -- optional, Dateiname, Standard name .. '.png'
+    durability = true,      -- optional: ein Werkzeug mit Haltbarkeit 0 bis 100, neue starten bei 100
+    usable = true,          -- optional, Standard false: true, wenn das Script eine Benutzung für das Item anlegt
+    separate = { 'purity' },-- optional: Metadaten-Schlüssel, deren Werte nie zu einem Stapel verschmelzen
+}
+```
+
+Item-Namen sind kleingeschrieben und haben höchstens 50 Zeichen. `usable` ist `true` oder `false`: Auf QBCore wird es zu `useable` von qb-core, das im qb-inventory-Fenster "Benutzen" anzeigt. `separate` ist eine Liste von Metadaten-Schlüsseln (Strings). Eine Spec, die gegen diese Regeln verstößt, wird mit einer Konsolenzeile übersprungen.
+
+**Werte, die nie verschmelzen (`separate`).** `AddItem` hält Stapel mit anderen Metadaten schon getrennt. `separate` deckt auch das Verschieben durch den Spieler ab: Bei qb-inventory legt `di_core` einen `ItemMoved`-Hook an, der das Ziehen eines Stapels auf einen anderen Stapel desselben Items ablehnt, wenn einer der `separate`-Schlüssel abweicht (eine Charge mit 0 % auf einen Stapel mit 100 %). Er lehnt auch das Geben eines solchen Items an einen anderen Spieler ab, der irgendeinen Stapel dieses Items hat, der in einem dieser Schlüssel abweicht, weil qb-inventory das Geschenk auf einen davon legen würde; der Gebende bekommt einen kurzen Hinweis (Texte in `di_core/locales`), und ein Empfänger ohne dieses Item oder nur mit passenden Stapeln kann es immer nehmen, ebenso jeder bei einem Item, das nie stapelt (der Hook liest `unique` in der Item-Definition von qb, die `stack = false` bei Items setzt, die `di_core` anlegt; ein Item, das die `items.lua` des Servers schon definiert, behält sein eigenes `unique`). Teilen, Tauschen und Verschieben in einen freien Slot bleiben erlaubt, und andere Items behalten das Verhalten von qb-inventory. `di_core` behält die Schlüssel jedes Scripts, das sie angelegt hat, solange es läuft, und legt den Hook nach einem Neustart von qb-inventory wieder an. ox_inventory stapelt beim Verschieben nur auf gleiche Metadaten. **qs-inventory hat keinen solchen Hook:** Dort kann ein Spieler einen Wert, der in den Metadaten steht, von Hand verschmelzen. Ein Script, dessen Auszahlung von so einem Wert abhängt, nutzt bei qs-inventory eigene Item-Namen (Stufen).
+
+| Funktion | Rückgabe |
+|----------|----------|
+| `RegisterItems(specs, resource)` | `{ added, existing, pending, missing }`, jeweils eine sortierte Liste von Item-Namen. `specs` ist `{ [name] = ItemSpec }`. Behält die `separate`-Schlüssel jedes Items (siehe oben). |
+| `ItemEntries(specs, kind)` | Die Einträge aus `specs` als Text zum Einfügen, für `kind` `'ox'`, `'qb'`, `'qs'` oder `'esx'` (SQL-Zeilen). |
+| `FindItemSlot(src, name)` | `{ slot, count, metadata }` des Slots, der genutzt wird, oder `nil`. Von mehreren der mit der höchsten Haltbarkeit, also zuerst einer über 0. |
+| `ToolUsable(src, name)` | `true`, wenn der Spieler das Item hat und seine Haltbarkeit über 0 liegt oder nicht erfasst wird. |
+| `WearTool(src, name, amount)` | `ok, left`. Senkt die Haltbarkeit des Slots, den `FindItemSlot` wählt, um `amount`, nie unter 0. |
+| `Trunk(netId)` | Ein Handle für den Kofferraum des Fahrzeugs, oder `nil`. |
+| `TrunkCount(handle, name)` | Die Anzahl im Kofferraum. `0` ohne Handle. |
+| `TrunkCanCarry(handle, name, count?, metadata?)` | `true`, wenn der Kofferraum noch `count` (Standard `1`) mit diesen Metadaten aufnehmen kann. |
+| `TrunkAdd(handle, name, count, metadata?)` | `true`, wenn es geklappt hat. |
+| `TrunkRemove(handle, name, count)` | `true`, wenn es geklappt hat. `false`, wenn der Kofferraum weniger enthält: Dann wird nichts entfernt. |
+| `GetItemImage(name)` | Das Bild des Items als `nui://`-Pfad, oder `nil`, wenn das Inventar keine Bilder hat. Auch auf dem Client. |
+
+**RegisterItems.** Ein Name, den das Inventar schon kennt, landet in `existing` und wird nie geändert, bei jedem Inventar. Für die anderen Namen hängt es vom Inventar ab:
+
+| Inventar | Ergebnis | Nutzbar |
+|----------|----------|---------|
+| di_inventory | `added` | sofort |
+| qb-inventory (QBCore) | `added`: qb-core nimmt sie in `QBCore.Shared.Items` auf | sofort |
+| ESX-Standardinventar, ox_inventory auf ESX | `pending`: ein `INSERT IGNORE` pro Item in die SQL-Tabelle `items`. Das Gewicht steht in der Einheit des Inventars, das die Tabelle liest: ganze kg, aufgerundet, mindestens 1, beim ESX-Standardinventar; Gramm bei ox_inventory, das die Zahl unverändert übernimmt. | nach dem nächsten Serverneustart |
+| ox_inventory auf Qbox, QBCore und Standalone, qs-inventory | `missing` | sobald du sie einträgst |
+
+Für Items in `missing` zeigt die Konsole einen Block zum Einfügen und die Datei, in die er gehört (`ox_inventory/data/items.lua` oder `qs-inventory/shared/items.lua`), jedes Item einmal pro Start des Scripts, auch wenn das Script in einem späteren Aufruf weitere Items anlegt. Mit `Config.Items.writeEsx = false` zeigt ESX die SQL-Zeilen, statt sie zu schreiben, siehe [Items](./configuration.md#items). `RegisterItems` antwortet sofort, auf ESX kommen die Items also als `pending` zurück; lehnt die Datenbank ein Insert danach ab, zeigt die Konsole eine Zeile, die das Item nennt und seinen Block zum selbst Eintragen enthält. Eine Konsolenzeile pro Fall sagt, was passiert ist:
+
+```bash
+[di_core] di_farming: items written to the ESX items table, usable after the next server restart: axe, log
+```
+
+Rufe es auf dem Server beim Start des Scripts auf, bevor die Items genutzt werden:
+
+```lua
+local result = DI.RegisterItems({
+    log = { label = 'Log', weight = 2000 },
+    axe = { label = 'Axe', weight = 1500, durability = true },
+}, GetCurrentResourceName())
+```
+
+`di_core` merkt sich, was jedes Script angelegt hat, bis das Script stoppt. Startet di_inventory oder qb-core neu, sind die zur Laufzeit angelegten Items weg, und `di_core` legt sie erneut an. Startet di_inventory erst nach `di_core` (es sollte in der server.cfg vor `di_core` stehen), wechselt `di_core` zu ihm, legt die Items dort an und zeigt eine Zeile. Startet `di_core` selbst neu, vergisst es die angelegten Items, und der `ItemMoved`-Hook für `separate` ist weg; beides kommt zurück, sobald die Scripts `RegisterItems` wieder aufrufen. Starte nach einem Neustart von `di_core` also die Scripts neu, die es nutzen (oder den ganzen Server). di_farming, di_crafting, di_drugplants und di_methlab legen ihre Items außerdem von selbst wieder an und bauen ihre Targets im Spiel jedes Spielers neu auf, wenn sie noch laufen. Ein Script behält die `di_core`-Version, die es bei seinem eigenen Start gesehen hat; nach einem Update von einem älteren `di_core` auf 0.5.0 oder neuer startest du die Scripts also einmal neu.
+
+**Werkzeuge.** Die Haltbarkeit ist `metadata.durability` bei di_inventory und ox_inventory, `info.quality` bei qb-inventory und qs-inventory. Ein Werkzeug ohne Wert gilt als neu (100). `WearTool` antwortet `false, nil`, wenn der Spieler kein solches Item hat. Das ESX-Standardinventar speichert keine Metadaten: Dort antwortet `WearTool` mit `true, nil` und schlägt nie fehl, und `ToolUsable` prüft nur, ob der Spieler das Item hat.
+
+**Kofferräume.** `Trunk(netId)` nimmt die Netzwerk-ID des Fahrzeugs. Es wartet bis zu 5 Sekunden auf das Inventar (ox_inventory fragt eventuell erst das Spiel des Fahrzeugbesitzers; auf QBCore wartet `di_core` bis zu 2 Sekunden, bis das Spiel des Besitzers die Fahrzeugklasse eines Kofferraums nennt, den noch kein Spieler geöffnet hat), ruf es also in einem Thread auf. Es ist `nil`, wenn das Fahrzeug keinen Kofferraum hat oder das Inventar keinen Zugang bietet:
+
+| Inventar | Kofferraum |
+|----------|------------|
+| di_inventory | sein Fahrzeug-Kofferraum |
+| ox_inventory | das Inventar `trunk<plate>` |
+| qb-inventory (QBCore) | der Stash `trunk-<plate>`. Ein Kofferraum, den seit dem Start noch kein Spieler geöffnet hat, bekommt die Größe, die qb-inventory seiner Fahrzeugklasse gibt, aus `Config.Vehicles.qbTrunks` (siehe [Fahrzeuge](./configuration.md#fahrzeuge)). Die Klasse kommt vom Spiel des Spielers, dem das Fahrzeug gehört. Ohne Besitzer, ohne Antwort innerhalb von 2 Sekunden oder bei einer Klasse ohne Kofferraum (Fahrräder, Dienst-, Militär- und Nutzfahrzeuge, Züge, auch wenn ein Spieler ihn geöffnet hat): `nil`. |
+| qs-inventory, ESX-Standardinventar | keiner (`nil`) |
+
+**Bilder.** `GetItemImage(name)` liefert den eigenen Pfad von di_inventory, das Bild von ox_inventory (`inventory:imagepath`, standardmäßig `nui://ox_inventory/web/images/<name>.png`), die Datei aus dem Feld `image` des qb-core-Items (`nui://qb-inventory/html/images/...`) oder das Bild von qs-inventory (`nui://qs-inventory/html/images/<name>.png`).
 
 ### Berechtigungen
 
@@ -301,6 +378,8 @@ Diese Funktionen brauchen ein Inventar. Ohne Inventar schreiben sie einen Fehler
 | `HasItem(item, count?, metadata?)` | `true`, wenn der Spieler mindestens `count` hat (Standard `1`). |
 | `GetInventory()` | Liste von `Item`. |
 | `GetItemLabel(item)` | Die Bezeichnung des Items, oder der Item-Name, wenn es keine hat. |
+| `GetItemImage(name)` | Das Bild des Items als `nui://`-Pfad, oder `nil`, wenn das Inventar keine Bilder hat. Siehe [Item-Hub](#item-hub). |
+| `OpenInventory()` | Öffnet das eigene Inventar des Spielers. `true`, wenn es aufging, `false` beim ESX-Standardinventar, das sich nur mit seiner eigenen Taste öffnet. |
 
 ### UI
 
@@ -367,7 +446,7 @@ Eine Target-Option:
 }
 ```
 
-Optionen ohne `name` bekommen einen (`di_core_option_<n>`). Übergib die zurückgegebenen Namen an `RemoveLocalEntity` oder `RemoveModel`, um einzelne Optionen zu entfernen.
+Optionen ohne `name` bekommen einen (`di_core_option_<start>_<n>`, eindeutig für jeden Start von `di_core`). Übergib die zurückgegebenen Namen an `RemoveLocalEntity` oder `RemoveModel`, um einzelne Optionen zu entfernen.
 
 > [!NOTE]
 > qb-target nutzt eine Interaktionsdistanz pro Zone, Entity oder Modell. `di_core` nimmt die größte `distance` der Optionen, mindestens `2.0`. In `canInteract` ist `coords` bei qb-target `nil`, wenn es keine Entity gibt.
@@ -445,5 +524,7 @@ Jedes unterstützte Framework, Inventar, Target und UI-System ist ein Adapter-Or
 1. Kopiere den Ordner eines vorhandenen Adapters derselben Kategorie und benenne ihn um.
 2. Rufe in der Kopie `DI.RegisterAdapter(category, name, { priority, detect, ... })` mit denselben Funktionen auf wie der kopierte Adapter. `detect` gibt zurück, ob das System auf diesem Server läuft. Unter den erkannten Adaptern gewinnt der mit der höchsten `priority`. Ein UI-Adapter füllt stattdessen `DI.UI.<name>`, wie die kopierte Datei zeigt.
 3. Trage die neuen Dateien in der `fxmanifest.lua` von `di_core` neben den anderen Adaptern ein.
+
+Ein Inventar-Adapter kann auch den Item-Hub bedienen, mit `registerItems`, `durabilityKey`, `findSlot`, `setMetadata`, `trunk`, `trunkCount`, `trunkCanCarry`, `trunkAdd`, `trunkRemove`, `imagePath`, `itemsRestart` (der Neustart welcher Resource ihre Laufzeit-Items verwirft) und auf dem Client `openInventory`. `bridge/inventory/di_inventory/` zeigt alle. Lass weg, was dein Inventar nicht kann: Die passende Funktion antwortet dann mit `nil` oder `false` oder führt die Items als `missing`.
 
 Sonst ändert sich nichts. Soll dein Adapter statt des erkannten gelten, trage seinen Namen in der [config.lua](./configuration.md#systeme) ein.

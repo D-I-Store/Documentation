@@ -4,7 +4,9 @@ order: 2
 
 # Configuration
 
-Every setting is in `config.lua`: the benches, the recipes, the order limit, the vehicles and how a bench opens. Restart `di_crafting` after a change.
+Every setting is in `config.lua`: the items, the benches, the recipes, the order limit, the vehicles and how a bench opens. Restart `di_crafting` after a change.
+
+The script ships without items, benches and recipes: `Config.Items`, `Config.Stations` and `Config.Recipes` are empty, each with one complete example below it as comments. With both `Config.Stations` and `Config.Recipes` empty, the script starts anyway and the console says once that they are missing. [Your first bench](./README.md#your-first-bench) shows the three examples together.
 
 ## General options
 
@@ -48,7 +50,17 @@ Config.Distance = {
 
 ## Pictures
 
-`Config.ImagePath = 'auto'` shows the inventory's own pictures: `nui://ox_inventory/web/images/<item>.png`, `nui://qs-inventory/html/images/<item>.png` or, with qb-inventory, the file named in the item's `image` field in qb-core's shared items (in `nui://qb-inventory/html/images/`). When none of them runs, it uses the `images/` folder of di_crafting: put your pictures there as `<item>.png` (`lockpick.png`). The folder ships empty, with a short README. Set your own path with `%s` for the item name, for example `'nui://my_inventory/html/images/%s.png'`. An item without a picture shows a box icon.
+`Config.ImagePath = 'auto'` shows your inventory's own pictures, as di_core finds them: di_inventory's, ox_inventory's (`nui://ox_inventory/web/images/<item>.png`, or the folder of its `inventory:imagepath` setting), the file named in the item's `image` field with qb-inventory, or qs-inventory's (`nui://qs-inventory/html/images/<item>.png`). The ESX default inventory has no pictures: then the screen uses the `images/` folder of di_crafting. Put your pictures there as `<item>.png` (`my_product.png`). The folder ships empty, with a short README. Set your own path with `%s` for the item name, for example `'nui://my_inventory/html/images/%s.png'`: it is used for every item. An item without a picture shows a box icon.
+
+## Items
+
+```lua
+Config.Items = {
+    my_tool = { label = 'My Tool', weight = 500, durability = true },
+}
+```
+
+`Config.Items` holds the items di_crafting brings into your inventory: `{ [name] = { label, weight, ... } }`, with the weight in grams. At every start they go to di_core, which adds them where the inventory allows it. A name your inventory already knows is never changed. Leave the table empty when your inventory already has every item of your recipes. [Items](./items.md) explains every field and what each inventory does with them.
 
 ## Orders
 
@@ -94,9 +106,18 @@ Config.Vehicles = {
 | `radius` | How close to the bench the vehicle must stand (metres, at most `200`). |
 | `max` | At most this many vehicles are offered, the nearest first. From `0` to `20`; `0` turns delivery off. |
 
-Delivery into a trunk needs an inventory with trunks that other scripts can fill: ox_inventory. With every other inventory no vehicles are offered (see `Open.TrunkSupported` in [Customization](./customization.md#server-hooks)).
+Delivery into a trunk goes through di_core and works with every inventory that has trunks di_core can fill:
 
-When delivery is on, the screen shows a tile for every own vehicle that is spawned and stands within `radius` of the bench: the vehicle's name, its plate and, on Qbox, QBCore and with di_garage, its number (`# 519`). The player picks one before the start. When the order is claimed, the product goes into its trunk. If the vehicle has driven off or its trunk is full, the claim is refused and **Claim into inventory** is offered.
+| Inventory | Trunk |
+|-----------|-------|
+| di_inventory | its vehicle trunk |
+| ox_inventory | the trunk of the vehicle |
+| qb-inventory (QBCore) | the trunk stash of the vehicle. A vehicle without a trunk (a bicycle) is never filled. |
+| qs-inventory, ESX default inventory | none: no vehicles are offered, the products go into the pockets |
+
+`enabled = false` turns delivery off on every inventory. Which inventories count as having trunks is decided in `Open.TrunkSupported` (see [Customization](./customization.md#server-hooks)).
+
+When delivery is on, the screen shows a tile for every own vehicle that is spawned and stands within `radius` of the bench: the vehicle's name, its plate and, on Qbox, QBCore and with di_garage, its number (`# 519`). The player picks one before the start. When the order is claimed, the product goes into its trunk. If the vehicle has driven off, its trunk is full or it has no trunk the inventory lets in (di_core answers no trunk), the claim is refused and **Claim into inventory** is offered.
 
 A trunk has 3 seconds to answer. When it answers late, the player sees `No answer from the server.` The order then waits at its bench until the answer comes: it still counts toward `Config.Orders.max`, and claiming or cancelling it is refused with `Your last delivery is still on its way. Try again in a moment.` Once the trunk has answered, the product is in the trunk, or the order is back at the bench and can be claimed again.
 
@@ -133,12 +154,12 @@ The defaults suit every normal player. The page only says what the player wants 
 ```lua
 Config.Stations = {
     {
-        id = 'workbench',
+        id = 'my_bench',
         label = 'Workbench',
         coords = vec4(896.10, -2121.40, 30.46, 85.0),
         prop = { model = 'prop_tool_bench02' },
         blip = { sprite = 446, color = 5, scale = 0.7 },
-        recipes = { 'lockpick', 'screwdriverset', 'bandage', 'advancedlockpick' },
+        recipes = { 'my_product' },
     },
 }
 ```
@@ -159,7 +180,7 @@ A player outside the bench's jobs and gangs sees neither its blip nor its prop n
 
 ### Adding a bench
 
-1. Copy a block of `Config.Stations` and give it a new `id`.
+1. Copy the example below `Config.Stations` (or a bench you already have) between its braces and give it a new `id`.
 2. Set `label`, `coords` (stand at the place in the game and read your position) and the `recipes`.
 3. Add `jobs`, `gangs` or `item` if it is not a public bench.
 4. Restart `di_crafting`.
@@ -172,14 +193,14 @@ The key of an entry is the recipe's id: letters, digits, `_` and `-`. Orders are
 
 ```lua
 Config.Recipes = {
-    advancedlockpick = {
-        item = 'advancedlockpick',
-        description = 'For the harder locks. Needs the blueprint.',
-        time = 45,
+    my_product = {
+        item = 'my_product',
+        amount = 1,
+        description = 'Made from two materials.',
+        time = 30,
         max = 5,
-        ingredients = { { 'lockpick', 1 }, { 'steel', 2 }, { 'plastic', 1 } },
-        tools = { { 'screwdriverset', 1 } },
-        blueprint = 'lockpick_blueprint',
+        ingredients = { { 'my_material', 2 } },
+        tools = { { 'my_tool', 1, wear = 5 } },
     },
 }
 ```
@@ -193,23 +214,37 @@ Config.Recipes = {
 | `time` | (required) | Seconds one unit takes. A batch of n takes `time` times n. |
 | `max` | `1` | The largest batch, from `1` to `1000`. |
 | `ingredients` | (required) | `{ { 'item', amount }, ... }`: used up, per unit. At least one. |
-| `tools` | none | `{ { 'item', amount }, ... }`: needed but kept, for the whole batch. |
+| `tools` | none | `{ { 'item', amount }, ... }`: needed but kept, for the whole batch. A line may add `wear = n`, see [Tools that wear](#tools-that-wear). |
 | `blueprint` | none | An item the player must carry to start the recipe. It is not used up. |
 | `jobs`, `gangs` | none | Only for these jobs or gangs at the bench. Same forms as on a bench. |
 
 The amounts are whole numbers. A line can also be written as `{ item = 'steel', amount = 2 }`, and the same item twice in one list is added up. One order may take at most 30 days at its largest batch (`time` times `max`); a recipe that takes longer is left out.
 
-An example: `lockpick` has `amount = 2`, `time = 20` and the ingredients 1 `steel` and 1 `iron`. A batch of 5 takes 5 `steel` and 5 `iron`, runs 100 seconds and gives 10 lockpicks.
+An example: a recipe with `amount = 2`, `time = 20` and the ingredients 1 `steel` and 1 `iron`. A batch of 5 takes 5 `steel` and 5 `iron`, runs 100 seconds and gives 10 of the item.
 
-Tools count for the whole batch: a batch of 5 advanced lockpicks needs one `screwdriverset`, not five. When the same item is an ingredient and a tool (or the blueprint), the player needs both amounts together.
+Tools count for the whole batch: a batch of 5 with the tool `{ 'my_tool', 1 }` needs one `my_tool`, not five. When the same item is an ingredient and a tool (or the blueprint), the player needs both amounts together.
 
 A recipe with `jobs` or `gangs` is hidden from other players at the bench. A recipe with a `blueprint` shows to everyone, but the card says `You need the blueprint for that.` and the start is refused until the player carries it.
 
+### Tools that wear
+
+```lua
+tools = { { 'my_tool', 1, wear = 5 } },
+```
+
+`wear` is the durability the tool loses per crafted unit, from `0` to `100` (decimals allowed, default `0`). A batch of 3 lowers it by 15. The durability goes down once, when the order starts, on the tool the player uses (the one with the most durability left). It never goes below 0, so a tool at 10 can still start a batch that wears 15 and ends at 0.
+
+A tool at 0 is broken. The card shows `Your tool is worn out. Get a new one.` in yellow, and the start is refused without taking anything. A cancelled order does not give the durability back. The tool wears right before the order is saved. When the save fails (the database is down), the player sees `That did not work. Please try again.` and gets the ingredients back, but that one start still costs the wear.
+
+A tool line with an amount above 1 (`{ 'my_tool', 2, wear = 5 }`) needs that many tools, but only the one with the most durability is checked and worn: di_core always picks that one, and has no way to pick a second, different one.
+
+The durability is kept by your inventory: in `metadata.durability` on di_inventory and ox_inventory, in `info.quality` on qb-inventory and qs-inventory. A tool without a value counts as new (100). For a tool of `Config.Items`, set `durability = true`: it then gets a slot of its own, so every tool keeps its own durability. A tool your inventory already has keeps its own entry: if it stacks there, a whole stack shares one durability, so give it a slot of its own in the inventory (`stack = false`, `unique = true`). The ESX default inventory keeps no durability: there the tool only has to be there and never wears. A tool line without `wear` never checks the durability. The same tool twice in one list adds up its amount and its wear.
+
 ### Adding a recipe
 
-1. Add an entry to `Config.Recipes` with a new id: the `item`, the `time`, the `max` and the `ingredients`.
+1. Add an entry to `Config.Recipes` with a new id: the `item`, the `time`, the `max` and the `ingredients`. The example below `Config.Recipes` shows every field.
 2. Put the id into the `recipes` of one or more benches.
-3. Add the items to your inventory if they are new (see [Items](./items.md)).
+3. Add the items to `Config.Items` or to your inventory if they are new (see [Items](./items.md)).
 4. Restart `di_crafting`.
 
 ### Changing or removing a recipe
@@ -229,9 +264,9 @@ gangs = { ballas = 2, vagos = 0 }    -- the same for gangs (Qbox, QBCore)
 
 Without `jobs` and `gangs`, everyone may use it. With both, either one will do. Access follows a change of job or gang at once: the bench appears or disappears, and an open screen of a bench the player may no longer use closes.
 
-## The example gang bench
+## Example: a hidden gang bench
 
-`config.lua` holds a bench and a recipe as comments: a hidden bench in a barn in Grapeseed, with a pistol recipe.
+A bench and a recipe for a gang, with a key item and a blueprint. Put the bench into `Config.Stations` and the recipe into `Config.Recipes`:
 
 ```lua
 {
@@ -240,23 +275,23 @@ Without `jobs` and `gangs`, everyone may use it. With both, either one will do. 
     coords = vec4(2196.90, 5602.80, 53.70, 350.0),
     prop = { model = 'prop_tool_bench02' },
     blip = false,
-    recipes = { 'pistol' },
+    recipes = { 'gang_product' },
     gangs = { ballas = 2 },
     item = 'workshop_key',
 },
 ```
 
 ```lua
-pistol = {
-    item = 'weapon_pistol',
+gang_product = {
+    item = 'my_product',
     description = 'Made by hand.',
     time = 300,
     max = 2,
-    ingredients = { { 'steel', 6 }, { 'iron', 4 }, { 'plastic', 2 } },
-    tools = { { 'screwdriverset', 1 } },
-    blueprint = 'pistol_blueprint',
+    ingredients = { { 'my_material', 6 } },
+    tools = { { 'my_tool', 1, wear = 10 } },
+    blueprint = 'gang_blueprint',
     gangs = { ballas = 2 },
 },
 ```
 
-Only members of the Ballas from grade 2 see the bench, and they can open it only while they carry the item `workshop_key`. The pistol needs the blueprint `pistol_blueprint`. To use it, remove the `--` in front of both blocks and add `workshop_key` and `pistol_blueprint` to your inventory. Check that `weapon_pistol` is the name your inventory gives the pistol.
+Only members of the Ballas from grade 2 see the bench, and they can open it only while they carry the item `workshop_key`. The recipe needs the blueprint `gang_blueprint`. Add `workshop_key` and `gang_blueprint` to `Config.Items` or to your inventory.

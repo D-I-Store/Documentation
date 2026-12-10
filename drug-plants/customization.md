@@ -26,7 +26,7 @@ To add a language:
 2. In the copy, change `Locales.en` to `Locales.fr` and translate the texts. Keep every `%s`.
 3. Set `Config.Locale = 'fr'`.
 
-The plant card gets its texts from the same file. The name of a strain is the text `strain_<key>`, for example `strain_meadow_green`. A strain without such a text shows the `label` of its config entry.
+The plant card gets its texts from the same file. The name of a strain is the text `strain_<key>`, for example `strain_green_leaf` for a strain with the key `green_leaf`. A strain without such a text shows the `label` of its config entry. The locale files ship no strain names, only a commented example.
 
 ## Server hooks
 
@@ -37,7 +37,7 @@ The plant card gets its texts from the same file. The name of a strain is the te
 | `Open.CanPlant(src, strain, coords)` | Before a seed is planted, after every built-in check. `strain` is the key in `Config.Strains`, `coords` is `{ x, y, z }`. Return `false` and a message to refuse. |
 | `Open.CanUse(src, action, plant)` | Before each action at a plant, after every built-in check. `action` is `'open'` (the card), `'water'`, `'fertilize'`, `'harvest'`, `'dig'` or `'destroy'`. Return `false` and a message to refuse. |
 | `Open.GetHarvest(src, plant, amount)` | Returns how many items a harvest gives. `amount` is what the strain's range, the quality and the fertiliser made of it. |
-| `Open.GetHarvestMetadata(src, plant, metadata)` | Returns the data written on the harvested item (ox_inventory), or `nil` for a plain item. `metadata` is what `Config.Quality.metadata` wrote, or `nil`. |
+| `Open.GetHarvestMetadata(src, plant, metadata)` | Returns the data written on the harvested item, or `nil` for a plain item. `metadata` is what `Config.Quality.metadata` wrote (`potency`, `strain` = the strain's key, `description`), or `nil`. It reaches every inventory that keeps item data, through di_core. Packing reads `potency` and `strain`. Do not use an inventory's own keys: `quality` is the durability of qb-inventory and qs-inventory. |
 | `Open.OnDestroyed(src, plant)` | A police officer destroyed a plant: the place for your evidence script. |
 | `Open.Dispatch(src, action, coords, plant)` | With the chance of `Config.Police.alert`, after `action` = `'plant'` or `'harvest'`. Empty by default: call your dispatch script here. |
 | `Open.CanProcess(src, action, place)` | Before packing (`action` = `'pack'`) and selling (`'sell'`). `place` is the entry of the config, or `nil` for the packing table. Return `false` and a message to refuse. |
@@ -198,7 +198,7 @@ exports.di_drugplants:RemovePlant(12)
 
 -- Server: plants without a seed and without the planting rules, for your own scripts.
 -- Returns the plant's id, or false and 'invalid' or 'database'.
-local id = exports.di_drugplants:CreatePlant(source, 'meadow_green', vec3(2220.0, 5577.0, 53.8), {
+local id = exports.di_drugplants:CreatePlant(source, 'green_leaf', vec3(2220.0, 5577.0, 53.8), {
     heading = 90.0,
     bucket = 0,
     water = 100,      -- 0 to 100
@@ -213,7 +213,7 @@ local strains = exports.di_drugplants:GetStrains()
 local buyers = exports.di_drugplants:GetBuyers()   -- { { id, label, coords, prices = { item = price } }, ... }
 
 -- Server: uses an item of the script for a player, for an inventory with its own use action.
-exports.di_drugplants:UseItem(source, 'seed_meadow_green')
+exports.di_drugplants:UseItem(source, 'seed_green_leaf')
 
 -- Client: the card, the planting preview and the nearest plant.
 exports.di_drugplants:IsCardOpen()
@@ -237,7 +237,7 @@ end
 
 ## The card
 
-The plant card is a small Vue app: `html/` holds the built files the game loads, `web/` the source. The colours and the side come from `config.lua`, the texts from `locales/`, so most changes need no rebuild. The growth on the card is counted in Lua, with the same code the server decides with: the page only draws what it is sent.
+The plant card is a small Vue app: `html/` holds the built files the game loads, `web/` the source. The colours and the side come from `config.lua`, the texts from `locales/`, so most changes need no rebuild. The picture of the harvest tool comes from your inventory through di_core (see [Items](./items.md#pictures)). The growth on the card is counted in Lua, with the same code the server decides with: the page only draws what it is sent.
 
 To change the card itself:
 

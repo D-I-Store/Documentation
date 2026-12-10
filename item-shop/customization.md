@@ -4,7 +4,7 @@ order: 3
 
 # Customization
 
-Change the texts, add a language, hook your own code into Item Shop and change the shop window. Everything here stays editable when the resource is escrowed.
+Change the texts, add a language, hook your own code into Item Shop, add shops from your own scripts and change the shop window. Everything here stays editable when the resource is escrowed.
 
 ## What stays editable
 
@@ -79,7 +79,7 @@ exports.di_shops:OpenShop(source, 'General', 2)
 
 -- A window that is already open switches to the new shop.
 
--- Server: every shop as Item Shop reads it.
+-- Server: every shop as Item Shop reads it, with the shops of other scripts.
 local shops = exports.di_shops:GetShops()
 
 -- Whether a shop window is open.
@@ -89,6 +89,53 @@ exports.di_shops:IsShopOpen()         -- client
 -- Client: close the window.
 exports.di_shops:CloseShop()
 ```
+
+## Shops from your own scripts
+
+A script of yours can add a shop of its own, for example a tool shop next to a farm. It looks and works like every other shop: blip, shopkeeper, target or key prompt, the same window, the same checks and hooks. The definition is one entry of `shops.lua` (see [Configuration](./configuration.md)).
+
+```lua
+-- Server, in your own resource.
+local function addShop()
+    local ok, reason = exports.di_shops:RegisterShop('my_farm:tools', {
+        name = 'Tool Shed',
+        blip = { id = 566, colour = 25, scale = 0.7 },
+        inventory = {
+            { name = 'axe', price = 150 },
+            { name = 'pickaxe', price = 200, count = 20 },
+        },
+        locations = { vec3(2030.5, 4980.2, 41.1) },
+        targets = {
+            { loc = vec4(2030.5, 4980.2, 41.1, 225.0), ped = 's_m_m_gardener_01', scenario = 'WORLD_HUMAN_CLIPBOARD' },
+        },
+        groups = nil, -- everyone
+    })
+    if not ok then print('tool shop not added: ' .. reason) end
+end
+
+CreateThread(function()
+    if GetResourceState('di_shops') == 'started' then addShop() end
+end)
+
+-- di_shops restarted: its shops from other scripts are gone, so add yours again.
+AddEventHandler('onResourceStart', function(resource)
+    if resource == 'di_shops' then addShop() end
+end)
+
+-- Take it away yourself (it also goes on its own when your resource stops).
+exports.di_shops:RemoveShop('my_farm:tools')
+```
+
+| Export | What it does |
+|--------|--------------|
+| `RegisterShop(id, def)` | Adds the shop under `id` and answers `true`. A wrong definition is refused: the answer is `false` and the reason, for example `inventory[2] needs a name and a price from 0 to 1000000000` or `locations[1] is not a position on the map`. The server console prints it too. The same `id` again replaces the shop: its stock starts anew and a window open at it closes with the message that the shop has changed. |
+| `RemoveShop(id)` | Takes the shop away. Answers `true` when there was one. |
+
+- Pick an `id` your resource owns, for example `my_farm:tools`. An `id` that is already a shop of your source (`General`, `TwentyFourSeven`, ...) is refused. In the first half second after di_shops starts, its source is not read yet: a shop registered then whose `id` the source also has answers `true`, but the source's shop wins and the console says so. An `id` with your resource's name in it never collides.
+- Any resource may replace or remove any registered shop. A shop belongs to the resource that registered it last and goes when that resource stops.
+- Positions are `vec3`, `vec4` or plain tables `{ x = ..., y = ..., z = ... }`. A `vec4` or a `w` in a target's `loc` turns the shopkeeper. `ped = false` in a target means no shopkeeper, only the target zone. A shop without `locations`, `targets` and `model` opens only with `OpenShop`.
+- When your resource stops, its shops go with it. Every player sees a shop appear and disappear at once, without a reconnect. A shop with `groups` is only sent to the members of those jobs or gangs, and comes or goes when a player's job or gang changes. A player with that window open gets it closed and the message that the shop has closed.
+- `GetShops()` lists these shops too, each with `resource`: the resource that registered it. `OpenShop`, `Config.BuyBack` (with the `id` as key), `Open.CanShop` and `Open.OnBuy` work with them as with every other shop.
 
 ## The shop window
 

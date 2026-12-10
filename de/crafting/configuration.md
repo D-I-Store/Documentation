@@ -4,7 +4,9 @@ order: 2
 
 # Konfiguration
 
-Jede Einstellung steht in `config.lua`: die Werkbänke, die Rezepte, die Grenze der Aufträge, die Fahrzeuge und wie sich eine Werkbank öffnet. Starte `di_crafting` nach einer Änderung neu.
+Jede Einstellung steht in `config.lua`: die Items, die Werkbänke, die Rezepte, die Grenze der Aufträge, die Fahrzeuge und wie sich eine Werkbank öffnet. Starte `di_crafting` nach einer Änderung neu.
+
+Das Script kommt ohne Items, Werkbänke und Rezepte: `Config.Items`, `Config.Stations` und `Config.Recipes` sind leer, jede mit einem vollständigen Beispiel als Kommentar darunter. Sind `Config.Stations` und `Config.Recipes` beide leer, startet das Script trotzdem, und die Konsole sagt einmal, dass sie fehlen. [Deine erste Werkbank](./README.md#deine-erste-werkbank) zeigt die drei Beispiele zusammen.
 
 ## Allgemeine Optionen
 
@@ -48,7 +50,17 @@ Config.Distance = {
 
 ## Bilder
 
-`Config.ImagePath = 'auto'` zeigt die Bilder deines Inventars: `nui://ox_inventory/web/images/<item>.png`, `nui://qs-inventory/html/images/<item>.png` oder, mit qb-inventory, die Datei aus dem Feld `image` des Items in den Shared Items von qb-core (in `nui://qb-inventory/html/images/`). Läuft keines davon, nutzt es den Ordner `images/` von di_crafting: Lege deine Bilder dort als `<item>.png` ab (`lockpick.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_inventory/html/images/%s.png'`. Ein Item ohne Bild zeigt ein Kisten-Symbol.
+`Config.ImagePath = 'auto'` zeigt die Bilder deines Inventars, so wie di_core sie findet: die von di_inventory, die von ox_inventory (`nui://ox_inventory/web/images/<item>.png` oder der Ordner seiner Einstellung `inventory:imagepath`), mit qb-inventory die Datei aus dem Feld `image` des Items, oder die von qs-inventory (`nui://qs-inventory/html/images/<item>.png`). Das ESX-Standardinventar hat keine Bilder: Dann nutzt der Bildschirm den Ordner `images/` von di_crafting. Lege deine Bilder dort als `<item>.png` ab (`my_product.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_inventory/html/images/%s.png'`: Er gilt für jedes Item. Ein Item ohne Bild zeigt ein Kisten-Symbol.
+
+## Items
+
+```lua
+Config.Items = {
+    my_tool = { label = 'My Tool', weight = 500, durability = true },
+}
+```
+
+`Config.Items` enthält die Items, die di_crafting in dein Inventar bringt: `{ [name] = { label, weight, ... } }`, das Gewicht in Gramm. Bei jedem Start gehen sie an di_core, das sie hinzufügt, wo das Inventar es erlaubt. Einen Namen, den dein Inventar schon kennt, ändert es nie. Lass die Tabelle leer, wenn dein Inventar schon jedes Item deiner Rezepte hat. [Items](./items.md) erklärt jedes Feld und was jedes Inventar damit macht.
 
 ## Aufträge
 
@@ -94,9 +106,18 @@ Config.Vehicles = {
 | `radius` | Wie nah an der Werkbank das Fahrzeug stehen muss (Meter, höchstens `200`). |
 | `max` | Höchstens so viele Fahrzeuge werden angeboten, die nächsten zuerst. Von `0` bis `20`; `0` schaltet die Lieferung aus. |
 
-Die Lieferung in einen Kofferraum braucht ein Inventar mit Kofferräumen, die andere Scripts füllen können: ox_inventory. Mit jedem anderen Inventar werden keine Fahrzeuge angeboten (siehe `Open.TrunkSupported` in [Anpassung](./customization.md#server-hooks)).
+Die Lieferung in einen Kofferraum läuft über di_core und klappt mit jedem Inventar, dessen Kofferräume di_core füllen kann:
 
-Ist die Lieferung an, zeigt der Bildschirm eine Kachel für jedes eigene Fahrzeug, das gespawnt ist und im `radius` der Werkbank steht: den Namen des Fahrzeugs, sein Kennzeichen und, auf Qbox, QBCore und mit di_garage, seine Nummer (`# 519`). Der Spieler wählt eines vor dem Start. Beim Abholen kommt das Produkt in seinen Kofferraum. Ist das Fahrzeug weggefahren oder sein Kofferraum voll, wird das Abholen abgelehnt und **Ins Inventar holen** angeboten.
+| Inventar | Kofferraum |
+|----------|------------|
+| di_inventory | sein Fahrzeug-Kofferraum |
+| ox_inventory | der Kofferraum des Fahrzeugs |
+| qb-inventory (QBCore) | der Kofferraum-Stash des Fahrzeugs. Ein Fahrzeug ohne Kofferraum (ein Fahrrad) wird nie befüllt. |
+| qs-inventory, ESX-Standardinventar | keiner: Es werden keine Fahrzeuge angeboten, die Produkte kommen in die Taschen |
+
+`enabled = false` schaltet die Lieferung mit jedem Inventar aus. Welche Inventare als Inventare mit Kofferraum zählen, entscheidet `Open.TrunkSupported` (siehe [Anpassung](./customization.md#server-hooks)).
+
+Ist die Lieferung an, zeigt der Bildschirm eine Kachel für jedes eigene Fahrzeug, das gespawnt ist und im `radius` der Werkbank steht: den Namen des Fahrzeugs, sein Kennzeichen und, auf Qbox, QBCore und mit di_garage, seine Nummer (`# 519`). Der Spieler wählt eines vor dem Start. Beim Abholen kommt das Produkt in seinen Kofferraum. Ist das Fahrzeug weggefahren, sein Kofferraum voll oder hat es keinen Kofferraum, den das Inventar öffnet (di_core antwortet ohne Kofferraum), wird das Abholen abgelehnt und **Ins Inventar holen** angeboten.
 
 Ein Kofferraum hat 3 Sekunden für eine Antwort. Antwortet er zu spät, sieht der Spieler `Keine Antwort vom Server.` Der Auftrag wartet dann an seiner Werkbank, bis die Antwort kommt: Er zählt weiter zu `Config.Orders.max`, und Abholen oder Abbrechen wird mit `Deine letzte Lieferung ist noch unterwegs. Versuch es gleich noch einmal.` abgelehnt. Hat der Kofferraum geantwortet, ist das Produkt im Kofferraum, oder der Auftrag ist zurück an der Werkbank und lässt sich wieder abholen.
 
@@ -133,12 +154,12 @@ Die Standardwerte passen für jeden normalen Spieler. Die Seite sagt nur, was de
 ```lua
 Config.Stations = {
     {
-        id = 'workbench',
+        id = 'my_bench',
         label = 'Workbench',
         coords = vec4(896.10, -2121.40, 30.46, 85.0),
         prop = { model = 'prop_tool_bench02' },
         blip = { sprite = 446, color = 5, scale = 0.7 },
-        recipes = { 'lockpick', 'screwdriverset', 'bandage', 'advancedlockpick' },
+        recipes = { 'my_product' },
     },
 }
 ```
@@ -159,7 +180,7 @@ Ein Spieler außerhalb der Jobs und Gangs einer Werkbank sieht weder ihren Blip 
 
 ### Eine Werkbank hinzufügen
 
-1. Kopiere einen Block aus `Config.Stations` und gib ihm eine neue `id`.
+1. Kopiere das Beispiel unter `Config.Stations` (oder eine Werkbank, die du schon hast) zwischen ihre Klammern und gib ihm eine neue `id`.
 2. Setze `label`, `coords` (stell dich im Spiel an den Ort und lies deine Position ab) und die `recipes`.
 3. Füge `jobs`, `gangs` oder `item` hinzu, wenn es keine öffentliche Werkbank ist.
 4. Starte `di_crafting` neu.
@@ -172,14 +193,14 @@ Der Schlüssel eines Eintrags ist die ID des Rezepts: Buchstaben, Ziffern, `_` u
 
 ```lua
 Config.Recipes = {
-    advancedlockpick = {
-        item = 'advancedlockpick',
-        description = 'For the harder locks. Needs the blueprint.',
-        time = 45,
+    my_product = {
+        item = 'my_product',
+        amount = 1,
+        description = 'Made from two materials.',
+        time = 30,
         max = 5,
-        ingredients = { { 'lockpick', 1 }, { 'steel', 2 }, { 'plastic', 1 } },
-        tools = { { 'screwdriverset', 1 } },
-        blueprint = 'lockpick_blueprint',
+        ingredients = { { 'my_material', 2 } },
+        tools = { { 'my_tool', 1, wear = 5 } },
     },
 }
 ```
@@ -193,23 +214,37 @@ Config.Recipes = {
 | `time` | (Pflicht) | Sekunden, die ein Stück dauert. Eine Menge von n dauert `time` mal n. |
 | `max` | `1` | Die größte Menge, von `1` bis `1000`. |
 | `ingredients` | (Pflicht) | `{ { 'item', amount }, ... }`: die Materialien, verbraucht, pro Stück. Mindestens eines. |
-| `tools` | keine | `{ { 'item', amount }, ... }`: gebraucht, aber behalten, für die ganze Menge. |
+| `tools` | keine | `{ { 'item', amount }, ... }`: gebraucht, aber behalten, für die ganze Menge. Eine Zeile kann `wear = n` dazu bekommen, siehe [Werkzeuge, die sich abnutzen](#werkzeuge-die-sich-abnutzen). |
 | `blueprint` | keiner | Ein Item, das der Spieler tragen muss, um das Rezept zu starten. Es wird nicht verbraucht. |
 | `jobs`, `gangs` | keine | Nur für diese Jobs oder Gangs an der Werkbank. Dieselben Formen wie bei einer Werkbank. |
 
 Die Anzahlen sind ganze Zahlen. Eine Zeile lässt sich auch als `{ item = 'steel', amount = 2 }` schreiben, und dasselbe Item zweimal in einer Liste wird zusammengezählt. Ein Auftrag darf bei der größten Menge höchstens 30 Tage dauern (`time` mal `max`); ein Rezept, das länger dauert, wird weggelassen.
 
-Ein Beispiel: `lockpick` hat `amount = 2`, `time = 20` und als Materialien 1 `steel` und 1 `iron`. Eine Menge von 5 nimmt 5 `steel` und 5 `iron`, läuft 100 Sekunden und ergibt 10 Lockpicks.
+Ein Beispiel: ein Rezept mit `amount = 2`, `time = 20` und als Materialien 1 `steel` und 1 `iron`. Eine Menge von 5 nimmt 5 `steel` und 5 `iron`, läuft 100 Sekunden und ergibt 10 Stück des Items.
 
-Werkzeuge zählen für die ganze Menge: Eine Menge von 5 Advanced Lockpicks braucht ein `screwdriverset`, nicht fünf. Ist dasselbe Item Material und Werkzeug (oder der Bauplan), braucht der Spieler beide Anzahlen zusammen.
+Werkzeuge zählen für die ganze Menge: Eine Menge von 5 mit dem Werkzeug `{ 'my_tool', 1 }` braucht ein `my_tool`, nicht fünf. Ist dasselbe Item Material und Werkzeug (oder der Bauplan), braucht der Spieler beide Anzahlen zusammen.
 
 Ein Rezept mit `jobs` oder `gangs` ist für andere Spieler an der Werkbank unsichtbar. Ein Rezept mit `blueprint` sehen alle, aber die Karte sagt `Dafür brauchst du den Bauplan.`, und der Start wird abgelehnt, bis der Spieler ihn trägt.
 
+### Werkzeuge, die sich abnutzen
+
+```lua
+tools = { { 'my_tool', 1, wear = 5 } },
+```
+
+`wear` ist die Haltbarkeit, die das Werkzeug pro hergestelltem Stück verliert, von `0` bis `100` (Kommazahlen erlaubt, Standard `0`). Eine Menge von 3 senkt sie um 15. Die Haltbarkeit sinkt einmal, wenn der Auftrag startet, und zwar beim Werkzeug, das der Spieler benutzt (dem mit der meisten Haltbarkeit). Sie fällt nie unter 0: Ein Werkzeug bei 10 kann also noch eine Menge starten, die 15 kostet, und endet bei 0.
+
+Ein Werkzeug bei 0 ist kaputt. Die Karte zeigt `Dein Werkzeug ist abgenutzt. Besorg dir ein neues.` in Gelb, und der Start wird abgelehnt, ohne etwas zu nehmen. Ein abgebrochener Auftrag gibt die Haltbarkeit nicht zurück. Das Werkzeug nutzt sich direkt vor dem Speichern des Auftrags ab. Schlägt das Speichern fehl (die Datenbank ist weg), sieht der Spieler `Das hat nicht geklappt. Versuch es noch einmal.` und bekommt die Materialien zurück, aber dieser eine Start kostet trotzdem die Abnutzung.
+
+Eine Werkzeug-Zeile mit einer Anzahl über 1 (`{ 'my_tool', 2, wear = 5 }`) braucht so viele Werkzeuge, aber nur das mit der meisten Haltbarkeit wird geprüft und abgenutzt: di_core nimmt immer dieses und kann kein zweites, anderes auswählen.
+
+Die Haltbarkeit hält dein Inventar: in `metadata.durability` bei di_inventory und ox_inventory, in `info.quality` bei qb-inventory und qs-inventory. Ein Werkzeug ohne Wert zählt als neu (100). Für ein Werkzeug aus `Config.Items` setze `durability = true`: Es bekommt dann einen eigenen Slot, damit jedes Werkzeug seine eigene Haltbarkeit behält. Ein Werkzeug, das dein Inventar schon hat, behält seinen eigenen Eintrag: Stapelt es sich dort, teilt sich ein ganzer Stapel eine Haltbarkeit. Gib ihm dann im Inventar einen eigenen Slot (`stack = false`, `unique = true`). Das ESX-Standardinventar hält keine Haltbarkeit: Dort muss das Werkzeug nur da sein und nutzt sich nie ab. Eine Werkzeug-Zeile ohne `wear` prüft die Haltbarkeit nie. Dasselbe Werkzeug zweimal in einer Liste zählt seine Anzahl und seinen `wear` zusammen.
+
 ### Ein Rezept hinzufügen
 
-1. Füge `Config.Recipes` einen Eintrag mit einer neuen ID hinzu: das `item`, die `time`, das `max` und die `ingredients`.
+1. Füge `Config.Recipes` einen Eintrag mit einer neuen ID hinzu: das `item`, die `time`, das `max` und die `ingredients`. Das Beispiel unter `Config.Recipes` zeigt jedes Feld.
 2. Trage die ID in die `recipes` einer oder mehrerer Werkbänke ein.
-3. Füge die Items in dein Inventar ein, wenn sie neu sind (siehe [Items](./items.md)).
+3. Füge die Items in `Config.Items` oder in dein Inventar ein, wenn sie neu sind (siehe [Items](./items.md)).
 4. Starte `di_crafting` neu.
 
 ### Ein Rezept ändern oder entfernen
@@ -229,9 +264,9 @@ gangs = { ballas = 2, vagos = 0 }    -- dasselbe für Gangs (Qbox, QBCore)
 
 Ohne `jobs` und `gangs` darf jeder sie benutzen. Mit beiden reicht eines davon. Der Zugang folgt einem Wechsel von Job oder Gang sofort: Die Werkbank erscheint oder verschwindet, und ein offener Bildschirm einer Werkbank, die der Spieler nicht mehr benutzen darf, schließt sich.
 
-## Die Gang-Werkbank als Beispiel
+## Beispiel: eine versteckte Gang-Werkbank
 
-`config.lua` enthält eine Werkbank und ein Rezept als Kommentar: eine versteckte Werkbank in einer Scheune in Grapeseed, mit einem Pistolen-Rezept.
+Eine Werkbank und ein Rezept für eine Gang, mit einem Schlüssel-Item und einem Bauplan. Die Werkbank kommt in `Config.Stations`, das Rezept in `Config.Recipes`:
 
 ```lua
 {
@@ -240,23 +275,23 @@ Ohne `jobs` und `gangs` darf jeder sie benutzen. Mit beiden reicht eines davon. 
     coords = vec4(2196.90, 5602.80, 53.70, 350.0),
     prop = { model = 'prop_tool_bench02' },
     blip = false,
-    recipes = { 'pistol' },
+    recipes = { 'gang_product' },
     gangs = { ballas = 2 },
     item = 'workshop_key',
 },
 ```
 
 ```lua
-pistol = {
-    item = 'weapon_pistol',
+gang_product = {
+    item = 'my_product',
     description = 'Made by hand.',
     time = 300,
     max = 2,
-    ingredients = { { 'steel', 6 }, { 'iron', 4 }, { 'plastic', 2 } },
-    tools = { { 'screwdriverset', 1 } },
-    blueprint = 'pistol_blueprint',
+    ingredients = { { 'my_material', 6 } },
+    tools = { { 'my_tool', 1, wear = 10 } },
+    blueprint = 'gang_blueprint',
     gangs = { ballas = 2 },
 },
 ```
 
-Nur Mitglieder der Ballas ab Rang 2 sehen die Werkbank, und sie öffnen sie nur, solange sie das Item `workshop_key` tragen. Die Pistole braucht den Bauplan `pistol_blueprint`. Um das Beispiel zu nutzen, entferne die `--` vor beiden Blöcken und füge `workshop_key` und `pistol_blueprint` in dein Inventar ein. Prüfe, ob `weapon_pistol` der Name ist, den dein Inventar der Pistole gibt.
+Nur Mitglieder der Ballas ab Rang 2 sehen die Werkbank, und sie öffnen sie nur, solange sie das Item `workshop_key` tragen. Das Rezept braucht den Bauplan `gang_blueprint`. Füge `workshop_key` und `gang_blueprint` in `Config.Items` oder in dein Inventar ein.

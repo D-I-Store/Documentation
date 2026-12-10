@@ -54,7 +54,7 @@ Config.CloseAfterBuy = true
 Config.ImagePath = 'auto'
 ```
 
-`'auto'` zeigt die Bilder des Inventars: `nui://ox_inventory/web/images/<item>.png`, `nui://qs-inventory/html/images/<item>.png` oder, mit qb-inventory, die Datei aus dem Feld `image` des Items in den Shared Items von qb-core (in `nui://qb-inventory/html/images/`). Ohne eines davon sucht es in `images/` von di_shops. Setze einen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_images/items/%s.webp'`. Ein Item ohne Bild zeigt ein Warenkorb-Symbol.
+`'auto'` zeigt das Bild des Inventars zu jedem Item, so wie di_core es findet: das von ox_inventory (sein `inventory:imagepath` oder das eigene `client.image` eines Items), das von qs-inventory (`nui://qs-inventory/html/images/<item>.png`), mit qb-inventory die Datei aus dem Feld `image` des Items in den Shared Items von qb-core (in `nui://qb-inventory/html/images/`) oder das von di_inventory. Ein Item, zu dem das Inventar kein Bild hat (das ESX-Inventar hat keine), kommt aus `images/` von di_shops. Setze einen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_images/items/%s.webp'`. Ein Item ohne Bild zeigt ein Warenkorb-Symbol.
 
 ## Ankauf
 

@@ -4,7 +4,15 @@ order: 3
 
 # Konfiguration
 
-Alle Einstellungen von Meth Cooking stehen in der `config.lua`. Die Items, die die Config nennt, findest du unter [Items](./items.md).
+Alle Einstellungen von Meth Cooking stehen in der `config.lua`. Die Items, die die Config nennt, und `Config.Items` findest du unter [Items](./items.md).
+
+Das Script kommt ohne Inhalt: `Config.Recipes`, die Verpackungsrezepte, die Waren der Abnehmer und ihre Orte sind leer, jeweils mit einem vollständigen auskommentierten Beispiel in der `config.lua`. Die Einstellungen (das Labor-Kit, die Fahrzeugmodelle, die Anzeigen, die Gefahr, die Cooldowns und der Rest) haben ihre Standardwerte. Ohne Rezept lassen sich Labore aufbauen und öffnen, aber es wird nichts gekocht, und die Konsole gibt beim Start einen Hinweis aus:
+
+```bash
+[di_methlab] no recipe to cook yet: the labs can be set up and opened, but nothing is cooked until Config.Recipes in config.lua has a recipe. config.lua holds a complete example, the documentation explains it.
+```
+
+Für das Beispiel entfernst du das `-- ` vor seinen Zeilen in `Config.Recipes`, `Config.Packing.recipes`, `Config.Buyers.goods`, `Config.Buyers.places` und vor den auskommentierten Items in `Config.Items`.
 
 Ein Eintrag, mit dem das Script nichts anfangen kann (ein Rezept ohne Schritte, ein verdrehter Bereich, ein Abnehmer ohne Koordinaten), wird ausgelassen und in der Server-Konsole mit seiner Stelle in der Config genannt. Der Rest funktioniert weiter.
 
@@ -102,11 +110,13 @@ Ein festes Labor kann nicht ausgebaut werden und geht bei einem Brand nie verlor
 
 ## Rezepte
 
-Ein Rezept ist ein Produkt. Der Schlüssel (`meth`) wird nirgends angezeigt: Der Name auf dem Bildschirm ist der Text `recipe_<key>` der Sprachdateien, oder `label`.
+`Config.Recipes` ist ab Werk leer. Das hier ist das Beispiel aus der `config.lua` ohne das `-- ` davor: fünf Schritte, etwa viereinhalb Minuten.
+
+Ein Rezept ist ein Produkt. Der Schlüssel (`crystal`) wird nirgends angezeigt: Der Name auf dem Bildschirm ist der Text `recipe_<key>` der Sprachdateien, oder `label`.
 
 ```lua
 Config.Recipes = {
-    meth = {
+    crystal = {
         label = 'Crystal',
         ingredients = {
             { item = 'lab_base', amount = 2 },
@@ -147,7 +157,7 @@ Jeder Schritt:
 
 Alle Zutaten werden beim Start genommen, egal in welchem Schritt sie auftauchen. `add` legt nur fest, in welchem Schritt der Koch die Taste drücken muss, und gibt ihm Zeit, die Anzeigen vorher in den neuen Bereich zu bringen.
 
-Ein zweites Rezept ist ein zweiter Eintrag. Der Bildschirm zeigt dann eine Auswahl. Sein Blech braucht ein Verpackungsrezept und seine Tüten einen Eintrag in den Waren der Abnehmer, siehe [Verpacken](#verpacken) und [Abnehmer](#abnehmer).
+Ein zweites Rezept ist ein zweiter Eintrag. Der Bildschirm zeigt dann eine Auswahl. Sein Blech braucht ein Verpackungsrezept und seine Tüten einen Eintrag in den Waren der Abnehmer, siehe [Verpacken](#verpacken) und [Abnehmer](#abnehmer). Jedes Item, das ein Rezept nutzt, gehört auch in `Config.Items`, siehe [Items](./items.md).
 
 ## So funktionieren die Anzeigen
 
@@ -171,7 +181,7 @@ Config.Gauges = {
 
 **Rühren** zieht die Temperatur sofort um bis zu `pull` Punkte zur Mitte des grünen Bereichs des Schritts. Auch das ruht danach `cooldown` Sekunden.
 
-Was das für das Standardrezept heißt:
+Was das für das Beispielrezept heißt:
 
 | Schritt | Temperaturbereich | Was ihn hält |
 |---------|-------------------|--------------|
@@ -193,7 +203,7 @@ Config.Purity = {
     loss = 0.6,
     idleAfter = 10,
     idleLoss = 0.5,
-    metadata = false,
+    metadata = 'auto',
     step = 5,
     grades = {
         { key = 'high', from = 80 },
@@ -211,13 +221,13 @@ Die Reinheit läuft von 0 bis 100 %. Jede Sekunde, in der beide Anzeigen im grü
 | `loss` | Prozent Verlust pro Sekunde, für jede Anzeige außerhalb des grünen Bereichs. Beide außerhalb kosten doppelt. |
 | `idleAfter` | Sekunden, die der Koch mit **Dazugeben** warten darf, bevor das Warten Reinheit kostet. |
 | `idleLoss` | Prozent Verlust pro Sekunde danach. |
-| `metadata` | Nur ox_inventory: schreibt die Reinheit auf das Blech und die Tüten. Siehe [Items](./items.md#reinheit-auf-dem-item). |
-| `step` | Mit `metadata`: Die Reinheit wird darauf gerundet, damit Items stapeln. |
-| `grades` | Ohne `metadata`: Eine Charge wird zu einer dieser Güten. Von oben die erste Güte, deren `from` die Reinheit erreicht. Die Schlüssel sind Teil der Item-Namen (`meth_tray_high`). |
+| `metadata` | `'auto'`: schreibt die Reinheit über di_core als Item-Metadaten auf das Blech und die Tüten, überall wo das Inventar Metadaten speichert und zwei Reinheiten getrennt hält, auch wenn ein Spieler einen Stapel auf einen anderen zieht: di_inventory, ox_inventory und qb-inventory (QBCore). Das ESX-Standardinventar speichert keine Metadaten, und in qs-inventory könnten Spieler zwei Reinheiten von Hand zusammenlegen: Dort werden die Güten genutzt, und nichts schlägt fehl. `false` = immer die Güten. `true` = wie `'auto'`, und die Konsole sagt es, wenn die Güten genutzt werden. Siehe [Items](./items.md#reinheit-auf-dem-item). |
+| `step` | Mit Metadaten: Die Reinheit wird darauf gerundet, damit Items stapeln. |
+| `grades` | Ohne Metadaten: Eine Charge wird zu einer dieser Güten. Von oben die erste Güte, deren `from` die Reinheit erreicht. Die Schlüssel sind Teil der Item-Namen (`meth_tray_high`). |
 
-Beim Standardrezept zählen 230 seiner 270 Sekunden (5 Schritte mit je 8 Sekunden Einpendeln). Eine Sekunde im grünen Bereich ist 0,43 % wert, eine Sekunde mit einer Anzeige außerhalb kostet 0,6 %.
+Beim Beispielrezept zählen 230 seiner 270 Sekunden (5 Schritte mit je 8 Sekunden Einpendeln). Eine Sekunde im grünen Bereich ist 0,43 % wert, eine Sekunde mit einer Anzeige außerhalb kostet 0,6 %.
 
-In unseren simulierten Durchläufen des Standardrezepts endet ein Koch, der die Anzeigen die ganze Zeit im Blick hat, bei 99 bis 100 %. Einer, der alle anderthalb Sekunden auf den Bildschirm schaut und für ein Ereignis drei Sekunden braucht, endet bei ungefähr 80 bis 95 %, je nachdem, wie gut er die Anzeigen nachregelt. Einer, der den Brenner nie anfasst, verliert das Labor innerhalb einer Minute.
+In unseren simulierten Durchläufen des Beispielrezepts endet ein Koch, der die Anzeigen die ganze Zeit im Blick hat, bei 99 bis 100 %. Einer, der alle anderthalb Sekunden auf den Bildschirm schaut und für ein Ereignis drei Sekunden braucht, endet bei ungefähr 80 bis 95 %, je nachdem, wie gut er die Anzeigen nachregelt. Einer, der den Brenner nie anfasst, verliert das Labor innerhalb einer Minute.
 
 ## Gefahr
 
@@ -409,6 +419,8 @@ Diese Jobs können nicht an die Abnehmer verkaufen (`Config.Buyers.noPolice`).
 
 ## Verpacken
 
+Die Verpackungsrezepte sind ab Werk leer. Das hier ist das Beispiel aus der `config.lua`, das das Blech des Beispielrezepts verpackt:
+
 ```lua
 Config.Packing = {
     enabled = true,
@@ -432,9 +444,11 @@ Ein Blech aus dem Inventar zu benutzen verpackt es dort, wo der Spieler steht. D
 | `output` | Die Tüten. Mit Güten ist das Item `item` plus `_low`, `_mid` oder `_high`, oder die Namen, die du in `graded` einträgst. |
 | `time` | Sekunden. |
 
-`enabled = false` schaltet das Verpacken ab: Die Bleche sind dann einfache Items für dein eigenes Script.
+`enabled = false` schaltet das Verpacken ab: Die Bleche sind dann einfache Items für dein eigenes Script. Das Script macht jedes Blech eines Verpackungsrezepts von selbst benutzbar und setzt in `Config.Items` `usable`, wo du es weglässt.
 
 ## Abnehmer
+
+Die Waren und die Orte sind ab Werk leer: Kein Abnehmer steht irgendwo, bis du Orte einträgst. Das hier ist das Beispiel aus der `config.lua` mit seinem einen Abnehmer:
 
 ```lua
 Config.Buyers = {
@@ -458,7 +472,6 @@ Config.Buyers = {
     },
     places = {
         { id = 'sandy_motel', label = 'Hank', ped = 'a_m_m_hillbilly_01', coords = vec4(1142.4, 2664.0, 38.16, 90.0) },
-        -- vier weitere
     },
     range = 2.0,
 }

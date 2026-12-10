@@ -10,7 +10,7 @@ order: 3
 
 | Datei | Was sie enthält |
 |-------|-----------------|
-| `config.lua` | Jede Einstellung: Werkbänke, Rezepte, Aufträge, Fahrzeuge. |
+| `config.lua` | Jede Einstellung: Items, Werkbänke, Rezepte, Aufträge, Fahrzeuge. |
 | `locales/*.lua` | Die Texte, eine Datei pro Sprache, im Spiel und auf dem Bildschirm. |
 | `server/open.lua` | Server-Hooks: deine eigene Regel an einer Werkbank, die Prüfung auf Tod, eigene Fahrzeuge und Kofferräume, Callbacks für Start, Abholen und Abbruch, das Log. |
 | `client/open.lua` | Client-Hooks: eine zusätzliche Regel, bevor sich eine Werkbank öffnet, die Prüfung auf Tod, Benachrichtigungen, der Hinweis, Fahrzeugnamen. |
@@ -59,10 +59,10 @@ Der Bildschirm nimmt seine Texte aus derselben Datei. Fehlt einer Locale-Datei e
 |------|---------------|
 | `Open.CanUseStation(src, station)` | Deine eigene Regel, nach den eingebauten Prüfungen (Entfernung, Jobs, Gangs, das Item der Werkbank). Er läuft, wenn sich der Bildschirm öffnet, und bei jeder Anfrage. Gib `false` zurück, um abzulehnen. Ein zweiter Wert darf einen Locale-Schlüssel nennen, der mit `msg_` beginnt; ohne ihn sieht der Spieler `msg_no_access`. Standard: `true`. |
 | `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Dann gibt es kein Crafting, und der Bildschirm schließt sich. Standard: die Gesundheit des Peds, die Tod-Metadaten von Qbox und QBCore (`isdead`, `inlaststand`) und die State Bags `isDead` / `dead`. Ändere `OpenClient.IsDead` genauso. |
-| `Open.TrunkSupported()` | Ob Produkte überhaupt in einen Kofferraum können. Standard: `true`, solange ox_inventory läuft. |
+| `Open.TrunkSupported()` | Ob Produkte überhaupt in einen Kofferraum können. Standard: `true` mit di_inventory, ox_inventory und qb-inventory auf QBCore (den Inventaren, deren Kofferräume di_core füllen kann), `false` mit qs-inventory und dem ESX-Standardinventar. `Config.Vehicles.enabled = false` schaltet die Lieferung aus, egal was das hier antwortet. |
 | `Open.OwnedVehicles(src)` | Die Fahrzeuge, die dem Spieler gehören: eine Liste aus `{ plate = 'ABC 123', id = 519 }`. `id` ist die Nummer auf der Kachel, `nil` für keine. Ein Eintrag darf auch ein `label` haben, den Namen auf der Kachel (ohne ihn benennt das Spiel das Modell). Welche davon an der Werkbank parken, findet das Script selbst. Standard: `player_vehicles` von Qbox und QBCore, `owned_vehicles` von ESX (dort ohne `id`) und auf Standalone `di_garage_vehicles`, solange di_garage läuft. |
-| `Open.CanCarryTrunk(plate, netId, item, count)` | Ob `count` von `item` in den Kofferraum passen. Gib genau `true` zurück, wenn sie passen. Für ox_inventory geschrieben. |
-| `Open.AddToTrunk(plate, netId, item, count)` | Legt das Produkt in den Kofferraum. Prüfe den Platz selbst direkt vor dem Hinzufügen: Der Kofferraum kann sich seit der Prüfung beim Abholen gefüllt haben. Gib genau `true` zurück, wenn alles hineingegangen ist. Für ox_inventory geschrieben: Der Standard fragt vorher noch einmal `CanCarryItem` von ox_inventory, weil `AddItem` bei Items, die sich nicht stapeln, `true` antwortet, auch wenn nicht jedes Stück einen Platz gefunden hat. |
+| `Open.CanCarryTrunk(plate, netId, item, count)` | Ob `count` von `item` in den Kofferraum passen. Gib genau `true` zurück, wenn sie passen. Standard: `DI.Trunk(netId)` und `DI.TrunkCanCarry` von di_core, mit jedem Inventar. Kein Kofferraum (`DI.Trunk` antwortet `nil`) zählt als kein Platz. |
+| `Open.AddToTrunk(plate, netId, item, count)` | Legt das Produkt in den Kofferraum. Prüfe den Platz selbst direkt vor dem Hinzufügen: Der Kofferraum kann sich seit der Prüfung beim Abholen gefüllt haben. Gib genau `true` zurück, wenn alles hineingegangen ist. Standard: `DI.Trunk(netId)`, dann noch einmal `DI.TrunkCanCarry` und `DI.TrunkAdd`. Die zweite Prüfung gibt es, weil manche Inventare bei Items, die sich nicht stapeln, `true` antworten, auch wenn nicht jedes Stück einen Platz gefunden hat. |
 | `Open.OnStart(src, order)` | Ein Auftrag hat begonnen, die Materialien sind genommen. |
 | `Open.OnClaim(src, order)` | Ein Auftrag wurde abgeholt. `order.to` sagt, wohin das Produkt ging. `src` ist `nil`, wenn eine späte Antwort eines Kofferraums kommt, nachdem der Spieler offline gegangen ist. |
 | `Open.OnCancel(src, order)` | Ein Auftrag wurde abgebrochen, die Materialien sind zurück. |
@@ -159,7 +159,7 @@ local ok, why = exports.di_crafting:AddStation({
     id = 'house_12',
     label = 'Workbench',
     coords = vec4(-14.3, -1441.2, 31.1, 180.0),
-    recipes = { 'lockpick', 'bandage' },
+    recipes = { 'my_product' },
     blip = false,
 })
 

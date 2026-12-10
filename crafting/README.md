@@ -9,12 +9,13 @@ Crafting (`di_crafting`) puts workbenches on your server where players turn mate
 
 ## Features
 
-- Benches from a list in `config.lua`, each with its own recipes, a prop, a blip, and a key prompt or ox_target / qb-target. Two benches and six recipes are ready to use.
+- Benches from a list in `config.lua`, each with its own recipes, a prop, a blip, and a key prompt or ox_target / qb-target. The script ships without benches, recipes and items: you build your own, and every table in `config.lua` has one complete example to copy.
 - Batches: one unit takes the recipe's time, a batch of 4 takes four times as long. The ingredients of the whole batch are taken when the order starts.
 - Orders run on the server's clock: also with the screen closed, with the player offline and across a restart. A message tells the player when an order is done.
-- Finished items wait at the bench until the player claims them: into the inventory or, with ox_inventory, into the trunk of an own vehicle parked at the bench.
+- Finished items wait at the bench until the player claims them: into the inventory or into the trunk of an own vehicle parked at the bench (di_inventory, ox_inventory and qb-inventory).
 - A running order can be cancelled. The player gets every ingredient back.
-- Tools that are needed but kept, and blueprints that unlock a recipe.
+- Tools that are needed but kept, and blueprints that unlock a recipe. A tool can wear: each crafted unit lowers its durability, and a broken tool refuses the start.
+- Items of your own in `Config.Items`: di_core adds them to your inventory where the inventory allows it, and prints a ready entry to paste where it does not.
 - Public benches, or benches kept for jobs, gangs (with grades) or the holder of a key item. A single recipe can be limited to jobs or gangs too.
 - One order per recipe and bench, and a limit of open orders per player.
 - The server checks every request: the distance, the access, the ingredients, the order limit, and that an order is claimed or cancelled only once.
@@ -23,23 +24,23 @@ Crafting (`di_crafting`) puts workbenches on your server where players turn mate
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [di_core](../di_core/README.md) 0.5.0 or newer, the free D-I Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so once at the start, and until you update it tools never wear, no trunks are offered and `Config.Items` is not added to your inventory.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql). Crafting keeps the orders in a table of its own, created on the first start.
-- An inventory di_core supports: the ingredients and the products are items.
+- An inventory di_core supports: di_inventory, ox_inventory, qs-inventory, qb-inventory on QBCore or the ESX default inventory. The ingredients and the products are items.
 
 Optional:
 
 | Resource | What it adds |
 |----------|--------------|
 | `ox_target` or `qb-target` | Benches open with the target instead of the key prompt. |
-| [ox_inventory](https://github.com/overextended/ox_inventory) | Delivery into the trunk of an own vehicle. With every other inventory the products go into the pockets. |
+
+Delivery into the trunk of an own vehicle works with every inventory that has trunks di_core can fill: di_inventory, ox_inventory and qb-inventory. With qs-inventory and the ESX default inventory the products go into the pockets.
 
 ## Installation
 
-1. Add the items of the recipes to your inventory. [Items](./items.md) lists them, with ready entries for ox_inventory, qs-inventory, QBCore and ESX. You can also change the item names in `config.lua` to items you already have.
-2. Put the resource into your `resources` folder. Keep the folder name `di_crafting`.
-3. Start it after `ox_lib`, `oxmysql`, `di_core` and your inventory in your `server.cfg`:
+1. Put the resource into your `resources` folder. Keep the folder name `di_crafting`.
+2. Start it after `ox_lib`, `oxmysql`, `di_core` and your inventory in your `server.cfg`:
 
 ```bash
 ensure ox_lib
@@ -49,33 +50,60 @@ ensure ox_inventory   # or your inventory
 ensure di_crafting
 ```
 
-4. Restart your server. The table is created on the first start.
+3. Restart your server. The table is created on the first start. Without benches and recipes the console says so once:
 
-A mistake in a bench or a recipe of `config.lua` is named in the server console. That bench or recipe is left out and the rest still works. About 15 seconds after the start, the console also names every item of the recipes your inventory does not know yet.
+```bash
+[di_crafting] config.lua has no benches and no recipes yet (Config.Stations, Config.Recipes). The documentation explains how to add them (crafting/configuration.md).
+```
+
+4. Build your benches and recipes in `config.lua`, see [Your first bench](#your-first-bench). Put the items they need into `Config.Items`, or use items your inventory already has, see [Items](./items.md). Restart `di_crafting`.
+
+Updating from a test build with the old ready benches: orders of the benches `workbench` and `mechanic` stay in the table and wait until a bench with the same `id` is back.
+
+A mistake in a bench or a recipe of `config.lua` is named in the server console. That bench or recipe is left out and the rest still works. About 15 seconds after the start, the console also names every item of the recipes your inventory does not know yet. Items of `Config.Items` are left out of that line: di_core names those itself.
 
 > [!NOTE]
 > These files stay editable when the resource is escrowed: `config.lua`, `locales/*.lua`, `server/open.lua` and `client/open.lua`. The screen (`html/`, its source in `web/`) is never escrowed.
 
-## The ready benches
+## Your first bench
 
-| Bench | Where | Who | Recipes |
-|-------|-------|-----|---------|
-| Workbench | The workshops of Cypress Flats, with a blip | everyone | Lockpick, Screwdriver Set, Bandage, Advanced Lockpick |
-| Mechanic Bench | Los Santos Customs in Burton, no blip | job `mechanic` | Repair Kit, Advanced Repair Kit |
+`config.lua` holds one example per table, as comments: three items, a public workbench in the workshops of Cypress Flats and one recipe. Copy each block between the braces of its table, remove the `-- ` at the start of each line and change the values:
 
-| Recipe | Ingredients per unit | Tool | Gives per unit | Time per unit | Largest batch |
-|--------|----------------------|------|----------------|---------------|---------------|
-| `lockpick` | 1 `steel`, 1 `iron` | - | 2 `lockpick` | 20 s | 10 |
-| `screwdriverset` | 2 `steel`, 1 `plastic` | - | 1 `screwdriverset` | 30 s | 3 |
-| `bandage` | 2 `cloth` | - | 3 `bandage` | 10 s | 10 |
-| `advancedlockpick` | 1 `lockpick`, 2 `steel`, 1 `plastic` | 1 `screwdriverset` | 1 `advancedlockpick` | 45 s | 5 |
-| `repairkit` | 3 `steel`, 2 `iron`, 1 `rubber` | 1 `screwdriverset` | 1 `repairkit` | 60 s | 5 |
-| `advancedrepairkit` | 1 `repairkit`, 3 `steel`, 2 `rubber` | 1 `screwdriverset` | 1 `advancedrepairkit` | 120 s | 3 |
+```lua
+Config.Items = {
+    my_material = { label = 'My Material', weight = 100 },
+    my_tool = { label = 'My Tool', weight = 500, durability = true, description = 'Wears a little with every use.' },
+    my_product = { label = 'My Product', weight = 250, description = 'Made at a workbench.' },
+}
 
-The advanced lockpick also needs the blueprint `lockpick_blueprint`. `config.lua` holds one more bench as a comment: a hidden gang bench with a pistol recipe, see [Configuration](./configuration.md#the-example-gang-bench).
+Config.Stations = {
+    {
+        id = 'my_bench',
+        label = 'Workbench',
+        coords = vec4(896.10, -2121.40, 30.46, 85.0),
+        prop = { model = 'prop_tool_bench02' },
+        blip = { sprite = 446, color = 5, scale = 0.7 },
+        recipes = { 'my_product' },
+    },
+}
+
+Config.Recipes = {
+    my_product = {
+        item = 'my_product',
+        amount = 1,
+        description = 'Made from two materials.',
+        time = 30,
+        max = 5,
+        ingredients = { { 'my_material', 2 } },
+        tools = { { 'my_tool', 1, wear = 5 } },
+    },
+}
+```
+
+Two `my_material` and a `my_tool` make one `my_product` in 30 seconds, up to 5 at once. Each crafted unit lowers the tool's durability by 5. Give the items your own names and labels, or leave `Config.Items` empty and use items your inventory already has. Every field is explained in [Configuration](./configuration.md).
 
 > [!IMPORTANT]
-> The places of the ready benches are a starting point. Visit each bench once on your server and move it in `config.lua` where the prop does not stand well on your map.
+> Stand at the place of a bench in the game and take its coordinates for `coords`. The example's place is a starting point: check that the prop stands well on your map.
 
 ## Using a bench
 
@@ -83,7 +111,7 @@ The advanced lockpick also needs the blueprint `lockpick_blueprint`. `config.lua
 2. The left panel lists the recipes of the bench. Each row shows the product, a short description and the time of one unit. Type into the search to find a recipe by its name or by an ingredient or tool.
 3. Click a recipe. The card **Items needed for crafting** shows every ingredient and tool with what you have and what the batch needs (`3 / 4`). A tool has a small tool mark: it stays with you.
 4. Set the batch size with `-` and `+`. The time of the whole batch is shown next to it.
-5. Optional, with ox_inventory: when one of your own vehicles is parked at the bench, its tile shows under the card. Click it to have the product put into its trunk. Click it again for your inventory.
+5. Optional, with an inventory that has trunks: when one of your own vehicles is parked at the bench, its tile shows under the card. Click it to have the product put into its trunk. Click it again for your inventory.
 6. Press **Craft an Item**. The ingredients are taken at once and the order starts.
 
 While the order runs, the recipe shows **Crafting...**, the ring around the picture fills, and the time left counts down. You can close the screen and walk away. When the order is done, a message tells you, also when you were offline (then at your next login).
@@ -107,6 +135,7 @@ A refusal shows as a short notice on the screen, or as a notification when the b
 | Stand at the bench to craft. | The player is too far from the bench. |
 | You don't have the materials for that. | Not enough of an ingredient for the batch. |
 | You don't have the tools for that. | A tool is missing. |
+| Your tool is worn out. Get a new one. | A tool of the recipe wears and the player's one is at 0. The card shows it in yellow before the start. |
 | You need the blueprint for that. | The recipe needs a blueprint the player does not carry. The card shows it in yellow before the start. |
 | This recipe already has an order. Claim or cancel it first. | One order per recipe and bench. |
 | You have too many orders. Claim one first. | The player has `Config.Orders.max` orders, running and finished, over all benches that exist right now. |
@@ -123,4 +152,4 @@ Every text is in `locales/en.lua` and `locales/de.lua`, see [Customization](./cu
 
 - [Configuration](./configuration.md): benches, recipes, access, orders, vehicles and every setting.
 - [Customization](./customization.md): languages, hooks, exports, events, the table and the screen.
-- [Items](./items.md): every item of the ready recipes, with entries for your inventory.
+- [Items](./items.md): `Config.Items`, what each inventory does with it, and pictures.
