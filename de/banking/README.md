@@ -14,7 +14,7 @@ Banking (`di_banking`) ist die FLEECA-Bank für deinen Server: einzahlen, auszah
 - Überweisungen an eine 7-stellige Bank-ID. Jeder Charakter bekommt bei der ersten Nutzung eine.
 - Der Verlauf zeigt Einzahlungen, Auszahlungen und Überweisungen, die neuesten zuerst, in der Sprache aus `Config.Locale`.
 - Jeder Geldautomat der Karte und die Schalter der acht Banken mit Bankangestelltem und Blip, dort, wo deine Spieler sie kennen. Banking übernimmt die Orte von der Bank, die dein Framework mitbringt (esx_banking auf ESX, qb-banking auf QBCore, Renewed-Banking auf Qbox).
-- Eine kurze, abbrechbare Animation, bevor das Fenster öffnet: Der Charakter benutzt den Geldautomaten oder spricht am Schalter mit dem Bankangestellten.
+- Das Fenster öffnet sofort auf Tastendruck. Auf Wunsch kommt vorher eine kurze, abbrechbare Animation: Der Charakter benutzt den Geldautomaten oder spricht am Schalter mit dem Bankangestellten.
 - Interaktion per Taste oder Target (ox_target oder qb-target).
 - Der Server prüft jede Anfrage: Der Spieler muss am Geldautomaten oder Schalter stehen, leben und das Geld haben. Eine Überweisung, die nicht gutgeschrieben werden kann, wird zurückgebucht.
 - Den Namen der Bank, die Akzentfarbe, die Währung und die Schnellbeträge legst du in `config.lua` fest.

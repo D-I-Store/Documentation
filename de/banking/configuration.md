@@ -137,7 +137,7 @@ Config.BranchPresets.custom = {
 
 ```lua
 Config.OpenAnimation = {
-    enabled = true,
+    enabled = false,
     atmScenario = 'PROP_HUMAN_ATM',
     branchScenario = 'WORLD_HUMAN_HANG_OUT_STREET',
     duration = { 3000, 5000 },
@@ -145,7 +145,7 @@ Config.OpenAnimation = {
 }
 ```
 
-Bevor das Fenster öffnet, benutzt der Spieler den Geldautomaten oder spricht mit dem Bankangestellten, für eine zufällige Zeit zwischen den beiden Werten (Millisekunden), mit einem Fortschrittsbalken aus `Config.UI` von di_core. Bricht der Spieler ab, öffnet nichts. `enabled = false` öffnet das Fenster sofort.
+Standardmäßig öffnet das Fenster sofort, wenn der Spieler die Taste drückt. Mit `enabled = true` benutzt der Spieler zuerst den Geldautomaten oder spricht mit dem Bankangestellten, für eine zufällige Zeit zwischen den beiden Werten (Millisekunden), mit einem Fortschrittsbalken aus `Config.UI` von di_core. Bricht er ab, öffnet nichts. Ein Szenario auf `false` spielt dort keine Animation, nur den Balken.
 
 | Option | Bedeutung |
 |--------|-----------|

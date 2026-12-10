@@ -137,7 +137,7 @@ Config.BranchPresets.custom = {
 
 ```lua
 Config.OpenAnimation = {
-    enabled = true,
+    enabled = false,
     atmScenario = 'PROP_HUMAN_ATM',
     branchScenario = 'WORLD_HUMAN_HANG_OUT_STREET',
     duration = { 3000, 5000 },
@@ -145,7 +145,7 @@ Config.OpenAnimation = {
 }
 ```
 
-Before the screen opens, the player uses the cash machine or talks to the teller for a random time between the two durations (milliseconds), with a progress bar from di_core's `Config.UI`. Cancelling opens nothing. `enabled = false` opens the screen at once.
+By default the screen opens at once when the player presses the key. With `enabled = true` the player first uses the cash machine or talks to the teller for a random time between the two durations (milliseconds), with a progress bar from di_core's `Config.UI`. Cancelling it opens nothing. A scenario set to `false` plays no animation there, only the bar.
 
 | Option | Meaning |
 |--------|---------|

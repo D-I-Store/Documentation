@@ -44,6 +44,7 @@ The phone does not come out while the player is dead or downed, and an open phon
 Config.Look = {
     frame = true,
     scale = 1.0,
+    offset = { x = 1.5, y = 1.5 },
     lockScreen = true,
     clock = 'game',
     currency = '$',
@@ -54,7 +55,8 @@ Config.Look = {
 | Option | Meaning |
 |--------|---------|
 | `frame` | Draws the body of the phone around the screen. `false`: the screen alone with round corners. |
-| `scale` | Size of the phone, from `0.5` to `1.5`. `1.0` takes about four fifths of the height of the screen. |
+| `scale` | Size of the phone, from `0.5` to `1.5`. `1.0` takes a bit more than half of the height of the screen. |
+| `offset` | Where the phone sits: its distance from the bottom right corner of the screen, in percent of the screen's width (`x`) and height (`y`), from `0` to `40`. Raise it when your HUD sits in that corner. |
 | `lockScreen` | The phone opens on the lock screen. `false`: straight to the home screen. A call that rings or runs always skips the lock screen. |
 | `clock` | `'game'` shows the time of the game world, `'real'` the player's own clock. |
 | `currency` | Shown before every amount. |

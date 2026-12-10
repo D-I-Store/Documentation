@@ -44,6 +44,7 @@ Solange der Spieler tot oder am Boden ist, kommt das Handy nicht heraus, und ein
 Config.Look = {
     frame = true,
     scale = 1.0,
+    offset = { x = 1.5, y = 1.5 },
     lockScreen = true,
     clock = 'game',
     currency = '$',
@@ -54,7 +55,8 @@ Config.Look = {
 | Option | Bedeutung |
 |--------|-----------|
 | `frame` | Zeichnet das Gehäuse des Handys um den Bildschirm. `false`: nur der Bildschirm mit runden Ecken. |
-| `scale` | Größe des Handys, von `0.5` bis `1.5`. `1.0` nimmt etwa vier Fünftel der Bildschirmhöhe ein. |
+| `scale` | Größe des Handys, von `0.5` bis `1.5`. `1.0` nimmt etwas mehr als die Hälfte der Bildschirmhöhe ein. |
+| `offset` | Wo das Handy sitzt: sein Abstand zur Ecke unten rechts, in Prozent der Bildschirmbreite (`x`) und -höhe (`y`), von `0` bis `40`. Erhöhe ihn, wenn dein HUD in dieser Ecke sitzt. |
 | `lockScreen` | Das Handy öffnet auf dem Sperrbildschirm. `false`: direkt der Home-Bildschirm. Ein Anruf, der klingelt oder läuft, überspringt den Sperrbildschirm immer. |
 | `clock` | `'game'` zeigt die Uhrzeit der Spielwelt, `'real'` die eigene Uhr des Spielers. |
 | `currency` | Steht vor jedem Betrag. |

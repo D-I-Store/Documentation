@@ -35,7 +35,7 @@ Every app can be taken off the home screen, and you can add your own. See [The a
 ## Features
 
 - Every character gets a phone number of their own when they first join with the phone running. Its digits and its look are set in `config.lua`.
-- The phone takes about four fifths of the screen height, with a lock screen, a flashlight and a camera button. The player keeps walking and driving while it is out.
+- The phone sits in the bottom right corner and takes a bit more than half of the screen height (size and place are settings), with a lock screen, a flashlight and a camera button. The player keeps walking and driving while it is out.
 - The character holds a phone in the hand, and at the ear during a call.
 - Banners with the app's icon, red numbers on the icons and four built-in ringtones and notification sounds (no sound files needed).
 - Staff remove posts, comments and profile pictures in Picta and Squawk, and look at reported Amora profiles.

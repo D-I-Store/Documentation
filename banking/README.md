@@ -14,7 +14,7 @@ Banking (`di_banking`) is the FLEECA bank for your server: deposit, withdraw, se
 - Transfers to a 7-digit bank ID. Every character gets one on first use.
 - The history shows deposits, withdrawals and transfers, newest first, in the language set in `Config.Locale`.
 - Every ATM of the map, and the counters of the eight banks with a teller and a blip, where your players know them. Banking takes the places from the bank your framework ships with (esx_banking on ESX, qb-banking on QBCore, Renewed-Banking on Qbox).
-- A short, cancellable animation before the screen opens: the character uses the ATM, or talks to the teller at a counter.
+- The screen opens at once at the key. If you want, a short, cancellable animation can come first: the character uses the ATM, or talks to the teller at a counter.
 - Interaction by key or target (ox_target or qb-target).
 - The server checks every request: the player must stand at the ATM or counter, be alive and have the money. A transfer that cannot be credited is booked back.
 - You set the bank's name, the accent colour, the currency and the quick amounts in `config.lua`.

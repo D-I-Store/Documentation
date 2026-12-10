@@ -35,7 +35,7 @@ Jede App lässt sich vom Home-Bildschirm nehmen, und du kannst eigene hinzufüge
 ## Funktionen
 
 - Jeder Charakter bekommt eine eigene Telefonnummer, sobald er zum ersten Mal mit laufendem Handy auf den Server kommt. Ihre Ziffern und ihr Aussehen legst du in `config.lua` fest.
-- Das Handy nimmt etwa vier Fünftel der Bildschirmhöhe ein, mit Sperrbildschirm, Taschenlampe und Kamera-Button. Der Spieler kann weiter laufen und fahren, solange es draußen ist.
+- Das Handy sitzt in der Ecke unten rechts und nimmt etwas mehr als die Hälfte der Bildschirmhöhe ein (Größe und Platz sind einstellbar), mit Sperrbildschirm, Taschenlampe und Kamera-Button. Der Spieler kann weiter laufen und fahren, solange es draußen ist.
 - Der Charakter hält ein Handy in der Hand, während eines Anrufs am Ohr.
 - Banner mit dem Symbol der App, rote Zahlen auf den Symbolen und je vier eingebaute Klingeltöne und Benachrichtigungstöne (ohne Sounddateien).
 - Das Team entfernt Beiträge, Kommentare und Profilbilder in Picta und Squawk und sieht sich gemeldete Amora-Profile an.
