@@ -63,6 +63,7 @@ end
 | `OpenClient.FindVehicle(coords, range)` | Picks the vehicle to fill: the nearest one by default. Return `0` for none. |
 | `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The `[E] Refuel` prompt in key mode. |
 | `OpenClient.Notify(message, kind)` | Messages such as "Park your vehicle next to the pump." |
+| `OpenClient.ConsumptionFactor(vehicle)` | An extra factor on the own consumption of the vehicle the player drives, for example less for a job. `1.0` = as configured, `0` = uses nothing. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | The screen opened or closed, for example to hide your HUD meanwhile. `OnClose` also runs when di_fuel stops while the screen is open. |
 
 ## Exports
@@ -76,6 +77,11 @@ local price = exports.di_fuel:GetPrice('petrol', 40)
 
 -- Client: whether the pump screen is open.
 exports.di_fuel:IsPumpOpen()
+
+-- Client: the fuel level in percent of the tank (0 to 100), through the fuel system in use.
+-- Without a fuel script this converts the game's litres, for a HUD or a garage.
+local level = exports.di_fuel:GetFuel(vehicle)
+exports.di_fuel:SetFuel(vehicle, 50)
 ```
 
 ## The pump screen

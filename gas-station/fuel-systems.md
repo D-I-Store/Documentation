@@ -74,7 +74,19 @@ These open their pumps through their own zones or menus. Turn their pump interac
 
 ## Without a fuel script
 
-On a server without a fuel script (a plain ESX Legacy install has none), Gas Station uses the game's own fuel level (`native`) and shows its own blips at the gas stations in `Config.Stations`. The game keeps that level in litres, up to the tank volume of the vehicle's handling (65 for most cars). A new vehicle starts full. GTA burns no fuel by itself: install a fuel script if vehicles should run dry.
+On a server without a fuel script (a plain ESX Legacy install has none), Gas Station uses the game's own fuel level (`native`) and shows its own blips at the gas stations in `Config.Stations`. The game keeps that level in litres, up to the tank volume of the vehicle's handling (65 for most cars). A new vehicle starts full. GTA burns no fuel by itself, so Gas Station then runs its own consumption (see [Configuration](./configuration.md#consumption)).
+
+esx_hud shows this level as if it were a percentage, so a full car with a 65 litre tank shows 65 % and Gas Station says the tank is full. To show the real percentage, change `HUD:FuelExport` in `esx_hud/client/vehicle/fuel.lua` (the part without LegacyFuel) to:
+
+```lua
+function HUD:FuelExport()
+    local vehicle = HUD.Data.Vehicle
+    local level = GetVehicleFuelLevel(vehicle)
+    local volume = GetVehicleHandlingFloat(vehicle, "CHandlingData", "fPetrolTankVolume")
+    if volume and volume > 0 then level = level / volume * 100 end
+    return ESX.Math.Round(level, 2)
+end
+```
 
 ## What carries over
 

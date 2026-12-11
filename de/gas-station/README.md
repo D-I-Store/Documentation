@@ -5,12 +5,12 @@ icon: i-lucide-fuel
 
 # Gas Station
 
-Gas Station (`di_fuel`) gibt deinen Zapfsäulen einen Bildschirm: Kraftstoff wählen, Menge einstellen, bar oder mit Bankkarte bezahlen. Füllstand und Verbrauch bleiben bei deinem Tank-System.
+Gas Station (`di_fuel`) gibt deinen Zapfsäulen einen Bildschirm: Kraftstoff wählen, Menge einstellen, bar oder mit Bankkarte bezahlen. Füllstand und Verbrauch bleiben bei deinem Tank-System. Ein Server ohne eines bekommt den eigenen Verbrauch von Gas Station.
 
 ## Funktionen
 
 - Der Tankstellen-Bildschirm: vier Kraftstoffe mit ihren Preisen, Schnelltasten (25, 50, 100 %), ein Schieberegler, die laufende Zapfsäule mit Litern und Preis, Stoppen, Bezahlen.
-- Findet dein Tank-System von selbst: ox_fuel, qb-fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel oder qs-fuelstations. Ohne eines nutzt es den Füllstand des Spiels.
+- Findet dein Tank-System von selbst: ox_fuel, qb-fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel oder qs-fuelstations. Ohne eines nutzt es den Füllstand des Spiels und einen eigenen Verbrauch: pro Minute, nach Drehzahl, mit einem Faktor pro Fahrzeugklasse oder Modell.
 - Läuft an jeder Zapfsäule der 27 Tankstellen der Karte und an Tankstellen, die du selbst hinzufügst (ein MLO, ein Flugplatz, ein Hafen). Die Blips deines Tank-Systems bleiben.
 - Benzin, Diesel, Strom und Kerosin: Flugzeuge und Helikopter tanken Kerosin, Lkw Diesel, Elektroautos Strom. Nur der Kraftstoff, den das Fahrzeug tankt, ist wählbar, die anderen sind ausgegraut, und der Server lehnt einen falschen ab.
 - Der Server berechnet jeden Tankvorgang selbst und prüft Zapfsäule, Abstand des Fahrzeugs, Motor und Fahrersitz, bevor er das Geld nimmt. Kraftstoff, der nicht in den Tank ging, wird erstattet, und jede Erstattung wird protokolliert.

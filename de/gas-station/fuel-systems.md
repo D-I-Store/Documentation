@@ -74,7 +74,19 @@ Diese öffnen ihre Zapfsäulen über eigene Zonen oder Menüs. Schalte ihre Zapf
 
 ## Ohne Tank-Script
 
-Auf einem Server ohne Tank-Script (eine reine ESX-Legacy-Installation hat keines) nutzt Gas Station den Füllstand des Spiels (`native`) und zeigt eigene Blips an den Tankstellen aus `Config.Stations`. Das Spiel führt diesen Füllstand in Litern, bis zum Tankvolumen im Handling des Fahrzeugs (65 bei den meisten Autos). Ein neues Fahrzeug startet voll. GTA verbraucht von sich aus keinen Kraftstoff: Installiere ein Tank-Script, wenn Fahrzeuge leer laufen sollen.
+Auf einem Server ohne Tank-Script (eine reine ESX-Legacy-Installation hat keines) nutzt Gas Station den Füllstand des Spiels (`native`) und zeigt eigene Blips an den Tankstellen aus `Config.Stations`. Das Spiel führt diesen Füllstand in Litern, bis zum Tankvolumen im Handling des Fahrzeugs (65 bei den meisten Autos). Ein neues Fahrzeug startet voll. GTA verbraucht von sich aus keinen Kraftstoff, deshalb läuft dann der eigene Verbrauch von Gas Station (siehe [Konfiguration](./configuration.md#verbrauch)).
+
+esx_hud zeigt diesen Füllstand so an, als wäre er ein Prozentwert: Ein volles Auto mit 65-Liter-Tank zeigt 65 %, und Gas Station meldet einen vollen Tank. Damit die echte Prozentzahl erscheint, ändere `HUD:FuelExport` in `esx_hud/client/vehicle/fuel.lua` (der Teil ohne LegacyFuel) so:
+
+```lua
+function HUD:FuelExport()
+    local vehicle = HUD.Data.Vehicle
+    local level = GetVehicleFuelLevel(vehicle)
+    local volume = GetVehicleHandlingFloat(vehicle, "CHandlingData", "fPetrolTankVolume")
+    if volume and volume > 0 then level = level / volume * 100 end
+    return ESX.Math.Round(level, 2)
+end
+```
 
 ## Was übernommen wird
 

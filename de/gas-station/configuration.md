@@ -93,6 +93,36 @@ Liter (kWh) pro Fahrzeugtyp: `truck` gilt für die Diesel-Modelle, `electric` f�
 
 Gas Station rechnet mit dem Füllstand in Prozent des Tanks, wie die Tank-Scripts. Der Füllstand des Spiels (`native`) ist in Litern, bis zum `fPetrolTankVolume` im Handling des Fahrzeugs (65 bei den meisten Autos), und Gas Station rechnet ihn um. Die Tankgröße oben macht aus den Prozent Liter für den Bildschirm und den Preis.
 
+## Verbrauch
+
+Ohne Tank-Script verbraucht Gas Station selbst Kraftstoff, während ein Fahrzeug gefahren wird. Ein Tank-Script (ox_fuel, LegacyFuel und die anderen) behält seinen eigenen Verbrauch, deshalb läuft dies mit `enabled = 'auto'` nur auf dem Füllstand des Spiels (`native`).
+
+| Schlüssel | Standard | Was er tut |
+|-----------|----------|------------|
+| `enabled` | `'auto'` | `'auto'`: nur ohne Tank-Script. `true`: immer, auch über dein Tank-Script (siehe unten). `false`: nie. |
+| `perMinute` | `5.0` | Prozent des Tanks pro Minute bei Höchstdrehzahl. `5.0` leert einen vollen Tank in 20 Minuten Vollgas. |
+| `idle` | `0.1` | Der Anteil davon im Leerlauf, von `0` (Leerlauf verbraucht nichts) bis `1`. Dazwischen steigt er mit der Drehzahl. |
+| `interval` | `1000` | Millisekunden zwischen zwei Schritten. |
+| `engineOffWhenEmpty` | `true` | Ein leerer Tank stellt den Motor ab, bis das Fahrzeug getankt wird. |
+| `classes` | siehe `config.lua` | Ein Faktor pro Fahrzeugklasse (`GetVehicleClass`, 0 bis 22), zum Beispiel `1.5` für Supersportwagen und `0.6` für Motorräder. `0` = die Klasse verbraucht nichts. |
+| `models` | `{}` | Ein Faktor pro Modell, der den Klassenfaktor ersetzt, zum Beispiel `['adder'] = 2.0`. `0` = das Modell verbraucht nichts. |
+
+```lua
+Config.Consumption = {
+    enabled = 'auto',
+    perMinute = 5.0,
+    idle = 0.1,
+    models = {
+        ['adder'] = 2.0,   -- verbraucht doppelt so viel wie seine Klasse
+        ['police'] = 0.0,  -- Polizeiautos laufen nie leer
+    },
+}
+```
+
+Er funktioniert auf Qbox, QBCore, ESX und standalone gleich. Um ihn auch mit einem Tank-Script zu nutzen, damit die Klassen und Modelle oben auch auf deinem Server gelten, setze `enabled = true` und schalte den eigenen Verbrauch des Tank-Scripts ab, sonst verbrauchen Fahrzeuge doppelt. Bei ox_fuel ist das `globalFuelConsumptionRate = 0.0` in seiner `config.lua`. Der Füllstand geht dann über das Tank-Script, sein HUD und andere Scripts lesen ihn also weiter.
+
+Nur das Spiel des Fahrers zählt, und nur bei laufendem Motor. Der Füllstand reist mit dem Fahrzeug, der nächste Fahrer startet also beim selben Stand. Für eigene Regeln, etwa weniger Verbrauch für einen Job, nutze `OpenClient.ConsumptionFactor` (siehe [Anpassung](./customization.md#client-hooks)).
+
 ## Zapfsäulen
 
 ```lua

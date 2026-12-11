@@ -63,6 +63,7 @@ end
 | `OpenClient.FindVehicle(coords, range)` | Wählt das Fahrzeug, das betankt wird: im Standard das nächste. Gib `0` zurück für keines. |
 | `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der Hinweis `[E] Tanken` im Tastenmodus. |
 | `OpenClient.Notify(message, kind)` | Meldungen wie „Stell dein Fahrzeug neben die Zapfsäule.“ |
+| `OpenClient.ConsumptionFactor(vehicle)` | Ein zusätzlicher Faktor auf den eigenen Verbrauch des Fahrzeugs, das der Spieler fährt, zum Beispiel weniger für einen Job. `1.0` = wie eingestellt, `0` = verbraucht nichts. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | Der Bildschirm wurde geöffnet oder geschlossen, zum Beispiel um solange dein HUD auszublenden. `OnClose` läuft auch, wenn di_fuel stoppt, während der Bildschirm offen ist. |
 
 ## Exports
@@ -76,6 +77,11 @@ local price = exports.di_fuel:GetPrice('petrol', 40)
 
 -- Client: ob der Zapfsäulen-Bildschirm offen ist.
 exports.di_fuel:IsPumpOpen()
+
+-- Client: der Füllstand in Prozent des Tanks (0 bis 100), über das genutzte Tank-System.
+-- Ohne Tank-Script rechnet dies die Liter des Spiels um, für ein HUD oder eine Garage.
+local level = exports.di_fuel:GetFuel(vehicle)
+exports.di_fuel:SetFuel(vehicle, 50)
 ```
 
 ## Der Zapfsäulen-Bildschirm

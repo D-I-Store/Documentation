@@ -93,6 +93,36 @@ Litres (kWh) per vehicle type: `truck` applies to the diesel models, `electric` 
 
 Gas Station handles the fuel level as a percentage of the tank, as the fuel scripts do. The game's own level (`native`) is in litres, up to the `fPetrolTankVolume` of the vehicle's handling (65 for most cars), and Gas Station converts it. The tank size above turns the percentage into litres for the screen and the price.
 
+## Consumption
+
+Without a fuel script, Gas Station uses fuel itself while a vehicle is driven. A fuel script (ox_fuel, LegacyFuel and the others) keeps its own consumption, so with `enabled = 'auto'` this only runs on the game's own level (`native`).
+
+| Key | Default | What it does |
+|-----|---------|--------------|
+| `enabled` | `'auto'` | `'auto'`: only without a fuel script. `true`: always, also through your fuel script (see below). `false`: never. |
+| `perMinute` | `5.0` | Percent of the tank per minute at full revs. `5.0` empties a full tank in 20 minutes of full throttle. |
+| `idle` | `0.1` | The share of that while the engine idles, from `0` (idling uses nothing) to `1`. In between it rises with the revs. |
+| `interval` | `1000` | Milliseconds between two steps. |
+| `engineOffWhenEmpty` | `true` | An empty tank stops the engine until the vehicle is filled. |
+| `classes` | see `config.lua` | A factor per vehicle class (`GetVehicleClass`, 0 to 22), for example `1.5` for super cars and `0.6` for motorcycles. `0` = the class uses nothing. |
+| `models` | `{}` | A factor per model, which replaces the class factor, for example `['adder'] = 2.0`. `0` = the model uses nothing. |
+
+```lua
+Config.Consumption = {
+    enabled = 'auto',
+    perMinute = 5.0,
+    idle = 0.1,
+    models = {
+        ['adder'] = 2.0,   -- uses twice as much as its class
+        ['police'] = 0.0,  -- police cars never run dry
+    },
+}
+```
+
+It works the same on Qbox, QBCore, ESX and standalone. To use it with a fuel script as well, so the classes and models above apply on your server too, set `enabled = true` and turn the fuel script's own consumption off, or vehicles use fuel twice. With ox_fuel that is `globalFuelConsumptionRate = 0.0` in its `config.lua`. The level then goes through the fuel script, so its HUD and other scripts keep reading it.
+
+Only the driver's game counts, and only while the engine runs. The level travels with the vehicle, so the next driver starts from the same level. For rules of your own, such as less consumption for a job, use `OpenClient.ConsumptionFactor` (see [Customization](./customization.md#client-hooks)).
+
 ## Pumps
 
 ```lua

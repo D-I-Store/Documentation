@@ -122,7 +122,7 @@ end
 | `OpenClient.CanOpen(garage)` | Bevor der Spieler den Bildschirm anfordert. Gib `false` zurück, um es zu blockieren, zum Beispiel in Handschellen. |
 | `OpenClient.GetProperties(vehicle)` | Liest den Zustand eines Fahrzeugs beim Einparken. Standard: das eigene Format von ESX auf ESX, das eigene von QBCore (`QBCore.Functions.GetVehicleProperties`) auf QBCore, das von ox_lib überall sonst. |
 | `OpenClient.SetProperties(vehicle, props)` | Stellt den gespeicherten Zustand wieder her, wo Garage das Fahrzeug selbst erzeugt hat: auf Standalone, auf QBCore (immer, wie es qb-garages macht, mit `QBCore.Functions.SetVehicleProperties`) und auf Qbox oder ESX, wenn das Framework das Fahrzeug nicht herausbringen konnte. Sonst wenden Qbox und ESX ihn selbst an. |
-| `OpenClient.GetFuel(vehicle)` | Gibt den Füllstand (0 bis 100) eines Fahrzeugs beim Einparken zurück, aus deinem Tank-Script. |
+| `OpenClient.GetFuel(vehicle)` | Gibt den Füllstand (0 bis 100) eines Fahrzeugs beim Einparken zurück, aus deinem Tank-Script. Ohne eines die Liter des Spiels, in Prozent umgerechnet (über Gas Station, wenn es läuft). Die Einparken-Liste zeigt diesen aktuellen Stand ebenfalls. |
 | `OpenClient.SetFuel(vehicle, level)` | Schreibt den gespeicherten Füllstand in ein Fahrzeug, das herausgekommen ist. |
 | `OpenClient.DescribeVehicle(model, vehicle)` | Gibt den Namen und die Kategorie auf einer Karte zurück. Standard: der Name und die Fahrzeugklasse des Spiels. |
 | `OpenClient.OnSpawned(vehicle, data)` | Ein Fahrzeug ist herausgekommen und existiert im Spiel des Spielers. `data` ist `{ plate, fuel, engineOn, warp }`. |
