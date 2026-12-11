@@ -142,6 +142,24 @@ function Open.IsDispatchMember(src, service)
 end
 ```
 
+### Export
+
+`server/open/export.lua`:
+
+| Hook | When it runs |
+|------|--------------|
+| `Open.GetExportPrices(src)` | The Export app was opened by `src`. Return the goods as a list of `{ item, price, label?, description?, image? }`, as in `Config.Export.items`. Default: `Config.Export.items`. |
+
+Example: an export script with prices of its own.
+
+```lua
+function Open.GetExportPrices(src)
+    return exports['my-export']:GetPrices()
+end
+```
+
+The app cleans every field: a row without an item name or a whole price is left out, and at most 200 rows show.
+
 ### Faction
 
 `server/open/faction.lua`. Online members change through di_core. These hooks reach members who are offline.
@@ -248,7 +266,7 @@ end
 | `OpenClient.SetCallMuted(channel, muted)` | Mutes the player in a call. Default: leaves the call's channel while muted, because pma-voice has no call mute. |
 | `OpenClient.SetRadioChannel(frequency)` | Puts the player on a radio frequency (MHz), or off it (`0`). Default: pma-voice. |
 | `OpenClient.SetRadioMode(mode, frequency)` | `'ptt'` or `'voice'`. Default: nothing, see `Config.Radio.voiceActivation`. |
-| `OpenClient.OpenCustomApp(id)` | An app of your own was tapped, or the built-in `items` icon. See below. |
+| `OpenClient.OpenCustomApp(id)` | An app of your own was tapped. See below. |
 | `OpenClient.OpenCamera()` | The camera button of the lock screen. Default: opens the Camera app. |
 | `OpenClient.Notify(message, kind)` | A message of the phone outside the screen, for example "You have no phone." Default: di_core's notification. |
 | `OpenClient.SetMessageWaypoint(x, y)` | A shared location was tapped. Default: the map's waypoint. |
@@ -282,18 +300,10 @@ function OpenClient.OpenCustomApp(id)
         TriggerEvent('my-taxi:openMenu')
         return
     end
-    if id ~= 'items' then return end
-    -- From here on the default of the file, for the built-in 'items' icon.
-    exports[Phone.Name]:ClosePhone()
-    local ok, opened = pcall(DI.OpenInventory)
-    if not ok then print('^3[di_phone] the Items app needs di_core 0.5.0 or newer: update di_core^7') end
-    if not (ok and opened) then
-        DI.Notify(L('items_unavailable'), 'inform')
-    end
 end
 ```
 
-Keep the part for `'items'` when you change the hook, or the Items icon does nothing. Your app can also show banners with `SendNotification` and the id of its line.
+Your app can also show banners with `SendNotification` and the id of its line.
 
 ## Server exports
 

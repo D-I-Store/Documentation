@@ -88,7 +88,7 @@ Jeder Charakter behält seine Nummer. Ein Spieler kann eine Nummer in jeder Form
 Config.Apps = {
     'notes', 'messages', 'settings', 'phone',
     'contacts', 'bank', 'lifeinvader', 'dispatch',
-    'faction', 'radio', 'overview', 'items',
+    'faction', 'radio', 'overview', 'export',
     'camera', 'gallery', 'picta', 'squawk',
     'amora', 'shade',
 }
@@ -107,7 +107,7 @@ Config.Apps = {
 }
 ```
 
-Was sie beim Antippen tut, schreibst du in `OpenClient.OpenCustomApp`, siehe [Eigene Apps](./customization.md#eigene-apps). Das eingebaute Symbol `items` funktioniert genauso: Standardmäßig steckt es das Handy weg und öffnet das Inventar.
+Was sie beim Antippen tut, schreibst du in `OpenClient.OpenCustomApp`, siehe [Eigene Apps](./customization.md#eigene-apps).
 
 ## Hintergründe und Töne
 
@@ -237,6 +237,24 @@ Das Konto ist das Bankgeld des Charakters im Framework.
 | `Config.LifeInvader.shown` | `100` | Wie viele Anzeigen die App höchstens zeigt (1 bis 500), die neuesten zuerst. |
 
 Die App zeigt die Anzeigen von di_lifeinvader. Eine Anzeige aufgeben geht dort. Für ein anderes Anzeigen-Script änderst du `Open.GetLifeInvaderAds`, siehe [Anpassung](./customization.md#lifeinvader).
+
+## Export
+
+| Option | Standard | Bedeutung |
+|--------|----------|-----------|
+| `Config.Export.items` | `{}` | Die Waren, die die App zeigt, in dieser Reihenfolge. Jede Zeile: `item` (der Name des Items), `price` (eine ganze Zahl) und optional `label` (sonst das Label des Inventars), `description` (die zweite Zeile) und `image` (eine Adresse mit `https://` oder `nui://`, sonst das Bild des Inventars). |
+| `Config.Export.imagePath` | `'auto'` | Item-Bilder: `'%s'` ist der Item-Name, zum Beispiel `'nui://my_inventory/html/images/%s.png'`. `'auto'` nimmt die Bilder des Inventars über di_core. Das Standardinventar von ESX hat keine: Die App zeigt dann eine Kiste. |
+
+```lua
+Config.Export = {
+    items = {
+        { item = 'goldbar', price = 500, description = 'Port of Los Santos' },
+    },
+    imagePath = 'auto',
+}
+```
+
+Die Liste ist im Auslieferungszustand leer. Ein Export-Script mit wechselnden Preisen gibt sie über `Open.GetExportPrices` an die App, siehe [Anpassung](./customization.md#export).
 
 ## Notruf
 

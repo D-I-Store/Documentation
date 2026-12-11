@@ -22,7 +22,7 @@ Phone (`di_phone`) ist ein vollständiges Handy für deinen Server: Anrufe mit S
 | Fraktion | Der Job des Spielers (oder auf Qbox und QBCore seine Gang) mit allen Mitgliedern. Ein Chef ändert Ränge, Gehälter und Rechte oder entlässt ein Mitglied. |
 | Funk | Tritt über pma-voice einer Frequenz bei. Frequenzen lassen sich für Jobs reservieren, mit Favoriten und Push-to-Talk. |
 | Übersicht | Die Fahrzeuge, Häuser und Lagerhallen eines Spielers, ein Wegpunkt zu jedem und wer einen Schlüssel hat. |
-| Items | Steckt das Handy weg und öffnet das Inventar. |
+| Export | Was Export-Händler gerade für Waren zahlen, aus der Config oder deinem Export-Script. |
 | Kamera | Macht ein Foto der Spielansicht mit der hinteren oder der vorderen Kamera. Der Server lädt es hoch. |
 | Galerie | Die Fotos eines Charakters: ansehen, in einem Chat verschicken, löschen. |
 | Picta | Ein Foto-Feed: Profile, Beiträge mit Bildunterschrift, Likes, Kommentare, Follower und Aktivität. |

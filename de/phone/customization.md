@@ -142,6 +142,24 @@ function Open.IsDispatchMember(src, service)
 end
 ```
 
+### Export
+
+`server/open/export.lua`:
+
+| Hook | Wann er läuft |
+|------|---------------|
+| `Open.GetExportPrices(src)` | `src` hat die Export-App geöffnet. Gib die Waren als Liste von `{ item, price, label?, description?, image? }` zurück, wie in `Config.Export.items`. Standard: `Config.Export.items`. |
+
+Beispiel: ein Export-Script mit eigenen Preisen.
+
+```lua
+function Open.GetExportPrices(src)
+    return exports['my-export']:GetPrices()
+end
+```
+
+Die App säubert jedes Feld: Eine Zeile ohne Item-Namen oder ganzen Preis fällt weg, und es erscheinen höchstens 200 Zeilen.
+
 ### Fraktion
 
 `server/open/faction.lua`. Mitglieder, die online sind, ändern sich über di_core. Diese Hooks erreichen Mitglieder, die offline sind.
@@ -248,7 +266,7 @@ end
 | `OpenClient.SetCallMuted(channel, muted)` | Schaltet den Spieler in einem Anruf stumm. Standard: verlässt den Kanal des Anrufs, solange er stumm ist, weil pma-voice keine Stummschaltung für Anrufe hat. |
 | `OpenClient.SetRadioChannel(frequency)` | Setzt den Spieler auf eine Funkfrequenz (MHz) oder nimmt ihn herunter (`0`). Standard: pma-voice. |
 | `OpenClient.SetRadioMode(mode, frequency)` | `'ptt'` oder `'voice'`. Standard: nichts, siehe `Config.Radio.voiceActivation`. |
-| `OpenClient.OpenCustomApp(id)` | Eine eigene App wurde angetippt, oder das eingebaute Symbol `items`. Siehe unten. |
+| `OpenClient.OpenCustomApp(id)` | Eine eigene App wurde angetippt. Siehe unten. |
 | `OpenClient.OpenCamera()` | Der Kamera-Button des Sperrbildschirms. Standard: öffnet die Kamera-App. |
 | `OpenClient.Notify(message, kind)` | Eine Meldung des Handys außerhalb des Bildschirms, zum Beispiel „Du hast kein Handy.“ Standard: die Benachrichtigung von di_core. |
 | `OpenClient.SetMessageWaypoint(x, y)` | Eine geteilte Position wurde angetippt. Standard: der Wegpunkt der Karte. |
@@ -282,18 +300,10 @@ function OpenClient.OpenCustomApp(id)
         TriggerEvent('my-taxi:openMenu')
         return
     end
-    if id ~= 'items' then return end
-    -- Ab hier der Standard der Datei, für das eingebaute Symbol 'items'.
-    exports[Phone.Name]:ClosePhone()
-    local ok, opened = pcall(DI.OpenInventory)
-    if not ok then print('^3[di_phone] the Items app needs di_core 0.5.0 or newer: update di_core^7') end
-    if not (ok and opened) then
-        DI.Notify(L('items_unavailable'), 'inform')
-    end
 end
 ```
 
-Behalte den Teil für `'items'`, wenn du den Hook änderst, sonst macht das Items-Symbol nichts. Deine App kann außerdem mit `SendNotification` und der ID ihrer Zeile Banner zeigen.
+Deine App kann außerdem mit `SendNotification` und der ID ihrer Zeile Banner zeigen.
 
 ## Server-Exports
 

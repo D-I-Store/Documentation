@@ -22,7 +22,7 @@ Phone (`di_phone`) is a complete phone for your server: calls with voice, messag
 | Faction | The player's job (or gang on Qbox and QBCore) with every member. A boss changes ranks, paydays and rights, or dismisses a member. |
 | Radio | Joins a frequency through pma-voice. Frequencies can be kept for jobs, with favourites and push to talk. |
 | Overview | The vehicles, houses and warehouses a player owns, a waypoint to each, and who holds a key. |
-| Items | Puts the phone away and opens the inventory. |
+| Export | What export buyers pay for goods right now, from the config or your export script. |
 | Camera | Takes a photo of the game view with the back or the front camera. The server uploads it. |
 | Gallery | The photos of a character: look at them, send them in a chat, delete them. |
 | Picta | A photo feed: profiles, posts with a caption, likes, comments, followers and activity. |

@@ -88,7 +88,7 @@ Every character keeps their number. A player can type a number in any form: `555
 Config.Apps = {
     'notes', 'messages', 'settings', 'phone',
     'contacts', 'bank', 'lifeinvader', 'dispatch',
-    'faction', 'radio', 'overview', 'items',
+    'faction', 'radio', 'overview', 'export',
     'camera', 'gallery', 'picta', 'squawk',
     'amora', 'shade',
 }
@@ -107,7 +107,7 @@ Config.Apps = {
 }
 ```
 
-What it does when tapped is yours to write in `OpenClient.OpenCustomApp`, see [Your own apps](./customization.md#your-own-apps). The built-in `items` icon works the same way: by default it puts the phone away and opens the inventory.
+What it does when tapped is yours to write in `OpenClient.OpenCustomApp`, see [Your own apps](./customization.md#your-own-apps).
 
 ## Wallpapers and sounds
 
@@ -237,6 +237,24 @@ The account is the character's bank money of the framework.
 | `Config.LifeInvader.shown` | `100` | How many ads the app lists at most (1 to 500), newest first. |
 
 The app shows the ads of di_lifeinvader. Placing an ad happens there. For another ad script, change `Open.GetLifeInvaderAds`, see [Customization](./customization.md#lifeinvader).
+
+## Export
+
+| Option | Default | Meaning |
+|--------|---------|---------|
+| `Config.Export.items` | `{}` | The goods the app lists, in this order. Each line: `item` (the item's name), `price` (a whole number), and optionally `label` (the inventory's label otherwise), `description` (the second line) and `image` (an `https://` or `nui://` address, the inventory's picture otherwise). |
+| `Config.Export.imagePath` | `'auto'` | Item pictures: `'%s'` is the item name, for example `'nui://my_inventory/html/images/%s.png'`. `'auto'` uses the inventory's own pictures through di_core. The ESX default inventory has none: the app then shows a box. |
+
+```lua
+Config.Export = {
+    items = {
+        { item = 'goldbar', price = 500, description = 'Port of Los Santos' },
+    },
+    imagePath = 'auto',
+}
+```
+
+The list ships empty. An export script with prices that change hands them to the app through `Open.GetExportPrices`, see [Customization](./customization.md#export).
 
 ## Dispatch
 

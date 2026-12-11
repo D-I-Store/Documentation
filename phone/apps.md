@@ -115,9 +115,9 @@ Three lists: vehicles, houses and warehouses the player owns. Each entry has a w
 
 Every list can be read from your own scripts, see [Customization](./customization.md#overview).
 
-## Items
+## Export
 
-Not an app of its own: the icon puts the phone away and opens the inventory through `di_core` (di_core 0.5.0 or newer): di_inventory, ox_inventory, qs-inventory or qb-inventory. On QBCore it runs qb-inventory's `inventory` command, which opens the trunk or glovebox when the player stands next to a vehicle, and nothing next to a locked one. The ESX default inventory has no export to open it: the player gets a hint to use its key.
+What export buyers pay for goods right now: one row per good with its picture, name, an optional second line (for example where to sell it) and the price. The phone only shows the prices: buying and selling belong to an export script. By default the list comes from `Config.Export.items`, see [Configuration](./configuration.md#export). An export script hands its own prices through `Open.GetExportPrices`, see [Customization](./customization.md#export).
 
 ## Camera and Gallery
 

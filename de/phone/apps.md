@@ -115,9 +115,9 @@ Drei Listen: die Fahrzeuge, Häuser und Lagerhallen, die dem Spieler gehören. J
 
 Jede Liste lässt sich aus deinen eigenen Scripts lesen, siehe [Anpassung](./customization.md#übersicht).
 
-## Items
+## Export
 
-Keine eigene App: Das Symbol steckt das Handy weg und öffnet das Inventar über `di_core` (di_core 0.5.0 oder neuer): di_inventory, ox_inventory, qs-inventory oder qb-inventory. Auf QBCore führt es den Befehl `inventory` von qb-inventory aus, der neben einem Fahrzeug dessen Kofferraum oder Handschuhfach öffnet und neben einem abgeschlossenen gar nichts. Das Standardinventar von ESX hat keinen Export zum Öffnen: Der Spieler bekommt den Hinweis, dessen eigene Taste zu benutzen.
+Was Export-Händler gerade für Waren zahlen: eine Zeile pro Ware mit Bild, Namen, einer optionalen zweiten Zeile (zum Beispiel, wo man sie verkauft) und dem Preis. Das Handy zeigt nur die Preise: Kaufen und Verkaufen gehören zu einem Export-Script. Standardmäßig kommt die Liste aus `Config.Export.items`, siehe [Konfiguration](./configuration.md#export). Ein Export-Script gibt seine eigenen Preise über `Open.GetExportPrices` weiter, siehe [Anpassung](./customization.md#export).
 
 ## Kamera und Galerie
 
