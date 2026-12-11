@@ -30,6 +30,30 @@ Config.Appearance = 'auto'
 
 Wie ein Aussehen gelesen und geschrieben wird, steht in `Open.LoadLook` und `Open.SaveLook`, siehe [Anpassung](./customization.md#server-hooks). Die Umwandlung zwischen den Formaten steht in `shared/formats.lua`.
 
+## Ein Charakter pro Spieler
+
+Character Creator kann die Charakterauswahl deines Frameworks übernehmen. Jeder Spieler hat dann einen Charakter: Er lädt beim Beitritt von selbst, an der Stelle, an der der Spieler ausgeloggt hat. Ein neuer Spieler füllt die Datenseite aus, baut sein Aussehen und spielt los. Niemand sieht einen Auswahlbildschirm.
+
+```lua
+Config.Characters = {
+    enabled = 'auto',
+    newSpawn = false,
+    lastLocation = true,
+    starterItems = true,
+    esxPrefix = 'char',
+}
+```
+
+| Option | Bedeutung |
+|--------|-----------|
+| `enabled` | `'auto'`: an, wenn die eigene Auswahl deines Frameworks aus ist, siehe [Ein Charakter pro Spieler](./replacing-your-creator.md#ein-charakter-pro-spieler). `true`: immer (die Konsole warnt, solange die alte Auswahl noch läuft). `false`: nie. Standalone hat keine Auswahl, dort ändert sich nichts. |
+| `newSpawn` | Wo ein neuer Charakter erscheint. `false`: der Standard-Spawn deines Frameworks (`defaultSpawn` in `config/shared.lua` von qbx_core, `QBCore.Config.DefaultSpawn`, der ESX-Standard-Spawn). Oder ein eigener Ort, etwa `vec4(-1037.7, -2737.9, 20.2, 330.0)`. |
+| `lastLocation` | Ein zurückkehrender Charakter erscheint dort, wo er ausgeloggt hat. Auf QBCore kommt ein Charakter, der in einer Wohnung von qb-apartments oder einem Haus von qb-houses ausgeloggt hat, wieder dort hinein. |
+| `starterItems` | Ein neuer Charakter bekommt die Start-Items deines Frameworks, sobald der Creator fertig ist. So trägt der Ausweis schon den richtigen Namen: `starterItems` in `config/shared.lua` von qbx_core auf Qbox, `QBCore.Shared.StarterItems` auf QBCore. ESX hat keine. Ändern kannst du sie in `Open.StarterItems`, siehe [Anpassung](./customization.md#server-hooks). |
+| `esxPrefix` | ESX gibt jedem Charakter eine ID wie `char1:license`. Das ist der Teil vor der Zahl. Der Spieler spielt immer den Charakter mit der niedrigsten Zahl. |
+
+Ein neuer Charakter auf ESX bekommt wieder die ID `char1:`, nachdem der alte gelöscht wurde. Der Creator vergisst dann, was er für den alten Charakter gespeichert hatte, und der neue startet leer.
+
 ## Neue Charaktere
 
 ```lua
@@ -54,11 +78,12 @@ Config.NewCharacter = {
 
 ## Die Datenseite
 
-Die Datenseite fragt nach Vorname, Nachname, Geburtsdatum und Geschlecht, bevor sich der Creator eines neuen Charakters öffnet.
+Die Datenseite fragt nach Vorname, Nachname, Herkunft und Geburtsdatum, bevor sich der Creator eines neuen Charakters öffnet. Das Geschlecht wählt der Spieler im Creator selbst.
 
 ```lua
 Config.Identity = {
     enabled = 'auto',
+    background = true,
     name = {
         min = 2,
         max = 20,
@@ -68,22 +93,29 @@ Config.Identity = {
         capitalize = true,
     },
     age = { min = 18, max = 90 },
+    nationality = {
+        enabled = true,
+        countries = {},
+    },
     blockedWords = { 'admin', 'moderator', 'support', 'server' },
 }
 ```
 
 | Option | Bedeutung |
 |--------|-----------|
-| `enabled` | `'auto'`: erscheint dort, wo vorher niemand gefragt hat, also auf Standalone und auf ESX ohne esx_identity. Qbox, QBCore (qb-multicharacter) und esx_identity fragen selbst. `true`: immer. `false`: nie. |
+| `enabled` | `'auto'`: erscheint dort, wo vorher niemand gefragt hat, also auf Standalone, auf ESX ohne esx_identity und auf jedem Framework, auf dem [`Config.Characters`](#ein-charakter-pro-spieler) die Auswahl übernommen hat. Die eigene Auswahl von qbx_core und qb-multicharacter sowie esx_identity fragen selbst. `true`: immer. `false`: nie. |
+| `background` | Das Bild hinter der Datenseite. Mit `false` ist dahinter die Spielwelt zu sehen, abgedunkelt. |
 | `name.min`, `name.max` | Buchstaben pro Name, mindestens und höchstens. |
 | `name.esxMax` | ESX hält Vor- und Nachnamen in Spalten mit 16 Buchstaben, auf ESX ist ein Name also nie länger als dieser Wert. Erhöhe ihn erst, nachdem du `users.firstname` und `users.lastname` verbreitert hast. |
 | `name.accents` | Buchstaben wie ä, é, ñ und ø sind erlaubt. Mit `false` nur A bis Z. |
 | `name.extra` | Weitere Zeichen, die ein Name enthalten darf: standardmäßig Leerzeichen, Bindestrich und Apostroph. Nie als erstes Zeichen. |
 | `name.capitalize` | Aus "anna" wird "Anna". |
 | `age.min`, `age.max` | Das Alter in Jahren, gerechnet ab dem Geburtsdatum. |
+| `nationality.enabled` | Das Feld Herkunft: eine Liste der Länder mit ihren Flaggen und einer Suche. Die Namen erscheinen in der Sprache des Spielers. Mit `false` gibt es kein Feld, und Qbox und QBCore speichern `Unknown`. |
+| `nationality.countries` | Leer: alle Länder. Oder die ISO-Codes der Länder, die angeboten werden, etwa `{ 'US', 'MX', 'DE' }`. Alle Codes stehen in `shared/countries.lua`. |
 | `blockedWords` | Ein Name, der eines dieser Wörter enthält, wird abgelehnt. Groß- und Kleinschreibung spielt keine Rolle. |
 
-Der Server prüft jedes Feld und antwortet mit dem, was falsch ist. Ein veränderter Client kann die Regeln also nicht umgehen. Was mit den Antworten passiert, steht in `Open.SaveIdentity`: Qbox über qbx_core, QBCore im `charinfo` des Charakters, ESX so, wie esx_identity sie speichert, Standalone im eigenen Speicher des Scripts. Siehe [Anpassung](./customization.md#server-hooks).
+Der Server prüft jedes Feld und antwortet mit dem, was falsch ist. Ein veränderter Client kann die Regeln also nicht umgehen. Was mit den Antworten passiert, steht in `Open.SaveIdentity`: Qbox über qbx_core, QBCore im `charinfo` des Charakters, ESX so, wie esx_identity sie speichert, Standalone im eigenen Speicher des Scripts. Die Herkunft wird als englischer Name des Landes gespeichert, etwa `Germany`: in `charinfo.nationality` auf Qbox und QBCore, im eigenen Speicher des Scripts auf ESX und Standalone. Siehe [Anpassung](./customization.md#server-hooks).
 
 ## Bestehende Charaktere und der Team-Befehl
 
@@ -130,6 +162,8 @@ Config.Tattoos = {
 |--------|-----------|
 | `enabled` | Die Tattoo-Seite. Mit `false` behält ein Charakter die Tattoos, die er hat. |
 | `max` | So viele Tattoos kann ein Charakter tragen, höchstens 100. Ein Charakter, der schon mehr trägt, behält sie, bekommt aber keine weiteren. |
+
+Unter dem Tattoo-Browser listet die Seite jedes Tattoo, das der Charakter trägt, nach Körperteil. Ein Klick auf eine Zeile springt zu diesem Tattoo, das Kreuz nimmt es ab.
 
 Welche Fades und Tattoos es gibt, steht in `data/decorations.json`, siehe [Fades und Tattoos](./customization.md#fades-und-tattoos).
 

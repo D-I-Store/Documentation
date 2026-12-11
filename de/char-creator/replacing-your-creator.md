@@ -165,6 +165,18 @@ TriggerEvent('di_charcreator:client:newCharacter', onSubmit)
 
 Das Aussehen wird dann im Format von illenium-appearance in `users.skin` geschrieben.
 
+## Ein Charakter pro Spieler
+
+Statt eines Auswahlbildschirms kann jeder Spieler einen Charakter haben, der beim Beitritt von selbst lädt ([`Config.Characters`](./configuration.md#ein-charakter-pro-spieler)). Mit `enabled = 'auto'` schaltet sich das ein, sobald die eigene Auswahl deines Frameworks aus ist:
+
+| Framework | Ausschalten | Außerdem |
+|-----------|-------------|----------|
+| Qbox | In `config/client.lua` von qbx_core `characters.useExternalCharacters = true` setzen. | Den Handler von illenium-appearance herausnehmen, wie unter [Qbox](#qbox) beschrieben. Mit `characters.startingApartment = true` setzt qbx_properties einen neuen Charakter nach dem Creator ins Hotel und fordert dann noch einmal einen Creator an: Ohne diesen Handler antwortet nur Character Creator, und der lässt einen fertigen Charakter in Ruhe. |
+| QBCore | `ensure qb-multicharacter` aus deiner `server.cfg` entfernen, oder den Ordner aus `resources` nehmen. | Den Handler von qb-clothing herausnehmen, wie unter [QBCore](#qbcore) beschrieben. qb-spawn und qb-apartments öffnen sich nur über qb-multicharacter und bleiben still. |
+| ESX | esx_multicharacter und esx_identity stoppen: ihre `ensure`-Zeilen entfernen oder sie in einen Ordner verschieben, den deine `server.cfg` nicht startet, etwa `[disabled]`. | Den Ordner von esx_multicharacter in `resources` lassen. Dann behält es_extended die IDs `char1:license`, und bestehende Charaktere bleiben, wo sie sind. |
+
+Die Datenseite kommt dann auf jedem Framework vor dem Creator: Vorname, Nachname, Herkunft und Geburtsdatum. Das Geschlecht wählt der Spieler im Creator. Bestehende Charaktere laden wie sie sind und sehen die Datenseite nie.
+
 ## Standalone
 
 Nichts abzuschalten. `Config.Appearance = 'auto'` findet kein Appearance-Script, das Script speichert die Aussehen also selbst, und `Config.NewCharacter.openOnLoad = 'auto'` öffnet den Creator, wenn ein Charakter ohne Aussehen lädt. Zuerst kommt die Datenseite. Das Script legt dem Spieler das gespeicherte Aussehen bei jedem Beitritt und nach jedem Respawn an.

@@ -30,6 +30,30 @@ Config.Appearance = 'auto'
 
 How a look is read and written is in `Open.LoadLook` and `Open.SaveLook`, see [Customization](./customization.md#server-hooks). The conversion between the formats is in `shared/formats.lua`.
 
+## One character per player
+
+Character Creator can take over your framework's character selection. Every player then has one character: it loads by itself on join, at the place where they logged out. A new player fills in the data page, builds their look and starts playing. Nobody sees a selection screen.
+
+```lua
+Config.Characters = {
+    enabled = 'auto',
+    newSpawn = false,
+    lastLocation = true,
+    starterItems = true,
+    esxPrefix = 'char',
+}
+```
+
+| Option | Meaning |
+|--------|---------|
+| `enabled` | `'auto'`: on when your framework's own selection is off, see [One character per player](./replacing-your-creator.md#one-character-per-player). `true`: always (the console warns while the old selection still runs). `false`: never. Standalone has no selection, so nothing changes there. |
+| `newSpawn` | Where a new character appears. `false`: your framework's default spawn (`defaultSpawn` in qbx_core's `config/shared.lua`, `QBCore.Config.DefaultSpawn`, the ESX default spawn). Or a place of your own, such as `vec4(-1037.7, -2737.9, 20.2, 330.0)`. |
+| `lastLocation` | A returning character appears where they logged out. On QBCore a character who logged out in a qb-apartments apartment or a qb-houses house goes back in there. |
+| `starterItems` | A new character gets your framework's starter items once the creator is finished, so the ID card carries the real name: `starterItems` in qbx_core's `config/shared.lua` on Qbox, `QBCore.Shared.StarterItems` on QBCore. ESX has none. Change them in `Open.StarterItems`, see [Customization](./customization.md#server-hooks). |
+| `esxPrefix` | ESX gives each character an id like `char1:license`. This is the part before the number. The player always plays the character with the lowest number. |
+
+A new character on ESX gets the id `char1:` again after the old one was deleted. The creator then forgets what it stored for the old character, so the new one starts empty.
+
 ## New characters
 
 ```lua
@@ -54,11 +78,12 @@ Config.NewCharacter = {
 
 ## The data page
 
-The data page asks for the first name, the last name, the date of birth and the gender before the creator of a new character opens.
+The data page asks for the first name, the last name, the origin and the date of birth before the creator of a new character opens. The gender is picked in the creator itself.
 
 ```lua
 Config.Identity = {
     enabled = 'auto',
+    background = true,
     name = {
         min = 2,
         max = 20,
@@ -68,22 +93,29 @@ Config.Identity = {
         capitalize = true,
     },
     age = { min = 18, max = 90 },
+    nationality = {
+        enabled = true,
+        countries = {},
+    },
     blockedWords = { 'admin', 'moderator', 'support', 'server' },
 }
 ```
 
 | Option | Meaning |
 |--------|---------|
-| `enabled` | `'auto'`: shown where nothing asked before, which is standalone and ESX without esx_identity. Qbox, QBCore (qb-multicharacter) and esx_identity ask themselves. `true`: always. `false`: never. |
+| `enabled` | `'auto'`: shown where nothing asked before, which is standalone, ESX without esx_identity, and every framework where [`Config.Characters`](#one-character-per-player) took over the selection. qbx_core's and qb-multicharacter's own selection and esx_identity ask themselves. `true`: always. `false`: never. |
+| `background` | The picture behind the data page. With `false` the game world shows behind it, darkened. |
 | `name.min`, `name.max` | Letters per name, at least and at most. |
 | `name.esxMax` | ESX keeps the first and the last name in columns of 16 letters, so on ESX a name is never longer than this. Raise it only after you widened `users.firstname` and `users.lastname`. |
 | `name.accents` | Letters like ä, é, ñ and ø are allowed. With `false` only A to Z. |
 | `name.extra` | Other characters a name may contain: by default a space, a hyphen and an apostrophe. Never as the first character. |
 | `name.capitalize` | "anna" becomes "Anna". |
 | `age.min`, `age.max` | The age in years, counted from the date of birth. |
+| `nationality.enabled` | The origin field: a list of countries with their flags and a search. The names show in the player's language. With `false` there is no field, and Qbox and QBCore store `Unknown`. |
+| `nationality.countries` | Empty: every country. Or the ISO codes of the countries to offer, such as `{ 'US', 'MX', 'DE' }`. All codes are in `shared/countries.lua`. |
 | `blockedWords` | A name that contains one of these is refused. Upper and lower case do not matter. |
 
-The server checks every field and answers with what is wrong, so the rules cannot be skipped by a changed client. What happens with the answers is in `Open.SaveIdentity`: Qbox through qbx_core, QBCore in the character's `charinfo`, ESX the way esx_identity stores them, standalone in the script's own storage. See [Customization](./customization.md#server-hooks).
+The server checks every field and answers with what is wrong, so the rules cannot be skipped by a changed client. What happens with the answers is in `Open.SaveIdentity`: Qbox through qbx_core, QBCore in the character's `charinfo`, ESX the way esx_identity stores them, standalone in the script's own storage. The origin is stored as the English name of the country, such as `Germany`: in `charinfo.nationality` on Qbox and QBCore, in the script's own storage on ESX and standalone. See [Customization](./customization.md#server-hooks).
 
 ## Existing characters and the staff command
 
@@ -130,6 +162,8 @@ Config.Tattoos = {
 |--------|---------|
 | `enabled` | The tattoo page. With `false` a character keeps the tattoos they have. |
 | `max` | Tattoos one character can wear, at most 100. A character that already wears more keeps them, but gets no more. |
+
+Below the tattoo browser the page lists every tattoo the character wears, by body part. A click on a row jumps to that tattoo, the cross takes it off.
 
 Which fades and tattoos exist is in `data/decorations.json`, see [Fades and tattoos](./customization.md#fades-and-tattoos).
 

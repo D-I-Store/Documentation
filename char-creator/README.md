@@ -13,8 +13,9 @@ Character Creator (`di_charcreator`) is the screen a player builds their charact
 - Every change is on the character at once. The camera frames the part being edited, and a slider turns the character.
 - Saves in the format your server already uses: illenium-appearance on Qbox, qb-clothing on QBCore, esx_skin on ESX, its own storage on standalone. Clothing shops and barbers keep working.
 - No clothing page: a new character starts in the starting outfit of your config, and clothes stay the job of your clothing shops. The creator never changes what an existing character wears.
-- Tattoos per body part with a limit, and a starting outfit per gender.
-- A data page for first name, last name, date of birth and gender, with rules for length, characters, blocked words and age. It is shown where your framework does not ask already.
+- Tattoos per body part with a limit and a list of the worn ones, and a starting outfit per gender.
+- One character per player if you want it: it loads by itself on join, without a selection screen, on Qbox, QBCore and ESX. A new player gets the data page, the creator and your starter items.
+- A data page for first name, last name, origin and date of birth, with rules for length, characters, blocked words and age. The origin is a list of countries with flags and a search. It is shown where your framework does not ask already.
 - Opens for existing characters too (a plastic surgeon, a staff menu): Save stores the changes, Escape puts everything back.
 - A gender switch keeps the player's health, armour and weapons.
 - The server checks every value of a look before it is stored. A client can only save its own look, and only while the server has the creator open for it.
@@ -63,7 +64,7 @@ add_ace group.admin di_charcreator.staff allow
 |---|------|--------|-----|------------|
 | Where the look is stored | illenium-appearance (`playerskins`) | qb-clothing (`playerskins`), or illenium-appearance when it runs | esx_skin (`users.skin`), or illenium-appearance when it runs | The script's own storage |
 | Who puts the look on at join | illenium-appearance | qb-clothing | esx_skin and skinchanger | The script |
-| The data page | Off: qbx_core asks for name, date of birth and gender | Off: qb-multicharacter asks for name, date of birth and gender | Off with esx_identity, on without it | On |
+| The data page | Off: qbx_core asks for name, date of birth and gender. On with one character per player | Off: qb-multicharacter asks for name, date of birth and gender. On with one character per player | Off with esx_identity, on without it | On |
 | A new character opens the creator | When qbx_core says the character is new, and when a character joins without any look | When qb-multicharacter (or qb-apartments in the first apartment) says the character is new, and when a character joins without any look | When esx_skin (or esx_multicharacter) asks for its creator. Without esx_identity: when a character joins without a skin | When a character loads without a look |
 
 Every row can be changed: see [Configuration](./configuration.md).

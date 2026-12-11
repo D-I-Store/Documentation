@@ -13,8 +13,9 @@ Character Creator (`di_charcreator`) ist der Bildschirm, auf dem ein Spieler sei
 - Jede Änderung ist sofort am Charakter. Die Kamera zeigt den Teil, der gerade bearbeitet wird, und ein Regler dreht den Charakter.
 - Speichert in dem Format, das dein Server schon nutzt: illenium-appearance auf Qbox, qb-clothing auf QBCore, esx_skin auf ESX, ein eigener Speicher auf Standalone. Kleidungsläden und Friseure funktionieren weiter.
 - Keine Kleidungsseite: Ein neuer Charakter startet im Start-Outfit deiner Config, und Kleidung bleibt Sache deiner Kleidungsläden. Der Creator ändert nie, was ein bestehender Charakter trägt.
-- Tattoos pro Körperteil mit einer Obergrenze und ein Start-Outfit pro Geschlecht.
-- Eine Datenseite für Vorname, Nachname, Geburtsdatum und Geschlecht, mit Regeln für Länge, Zeichen, gesperrte Wörter und Alter. Sie erscheint dort, wo dein Framework nicht selbst fragt.
+- Tattoos pro Körperteil mit einer Obergrenze und einer Liste der getragenen, und ein Start-Outfit pro Geschlecht.
+- Auf Wunsch ein Charakter pro Spieler: Er lädt beim Beitritt von selbst, ohne Auswahlbildschirm, auf Qbox, QBCore und ESX. Ein neuer Spieler bekommt die Datenseite, den Creator und deine Start-Items.
+- Eine Datenseite für Vorname, Nachname, Herkunft und Geburtsdatum, mit Regeln für Länge, Zeichen, gesperrte Wörter und Alter. Die Herkunft ist eine Liste der Länder mit Flaggen und Suche. Sie erscheint dort, wo dein Framework nicht selbst fragt.
 - Öffnet sich auch für bestehende Charaktere (ein Schönheitschirurg, ein Team-Menü): Speichern übernimmt die Änderungen, Escape stellt alles wieder her.
 - Ein Wechsel des Geschlechts behält Leben, Rüstung und Waffen des Spielers.
 - Der Server prüft jeden Wert eines Aussehens, bevor es gespeichert wird. Ein Client kann nur sein eigenes Aussehen speichern, und nur solange der Server den Creator für ihn geöffnet hat.
@@ -63,7 +64,7 @@ add_ace group.admin di_charcreator.staff allow
 |---|------|--------|-----|------------|
 | Wo das Aussehen liegt | illenium-appearance (`playerskins`) | qb-clothing (`playerskins`), oder illenium-appearance, wenn es läuft | esx_skin (`users.skin`), oder illenium-appearance, wenn es läuft | Der eigene Speicher des Scripts |
 | Wer das Aussehen beim Beitritt anlegt | illenium-appearance | qb-clothing | esx_skin und skinchanger | Das Script |
-| Die Datenseite | Aus: qbx_core fragt nach Name, Geburtsdatum und Geschlecht | Aus: qb-multicharacter fragt nach Name, Geburtsdatum und Geschlecht | Aus mit esx_identity, an ohne | An |
+| Die Datenseite | Aus: qbx_core fragt nach Name, Geburtsdatum und Geschlecht. An mit einem Charakter pro Spieler | Aus: qb-multicharacter fragt nach Name, Geburtsdatum und Geschlecht. An mit einem Charakter pro Spieler | Aus mit esx_identity, an ohne | An |
 | Ein neuer Charakter öffnet den Creator | Wenn qbx_core meldet, dass der Charakter neu ist, und wenn ein Charakter ganz ohne Aussehen beitritt | Wenn qb-multicharacter (oder qb-apartments in der ersten Wohnung) meldet, dass der Charakter neu ist, und wenn ein Charakter ganz ohne Aussehen beitritt | Wenn esx_skin (oder esx_multicharacter) nach seinem Creator fragt. Ohne esx_identity: wenn ein Charakter ohne Skin beitritt | Wenn ein Charakter ohne Aussehen lädt |
 
 Jede Zeile lässt sich ändern: siehe [Konfiguration](./configuration.md).

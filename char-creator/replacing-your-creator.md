@@ -165,6 +165,18 @@ TriggerEvent('di_charcreator:client:newCharacter', onSubmit)
 
 The look is then written to `users.skin` in illenium-appearance's format.
 
+## One character per player
+
+Instead of a selection screen, every player can have one character that loads by itself on join ([`Config.Characters`](./configuration.md#one-character-per-player)). With `enabled = 'auto'` it turns on as soon as your framework's own selection is off:
+
+| Framework | Turn off | Also |
+|-----------|----------|------|
+| Qbox | In qbx_core's `config/client.lua` set `characters.useExternalCharacters = true`. | Take illenium-appearance's handler out as described under [Qbox](#qbox). With `characters.startingApartment = true` qbx_properties puts a new character into the hotel after the creator and then asks for a creator again: without that handler only Character Creator answers, and it leaves a finished character alone. |
+| QBCore | Remove `ensure qb-multicharacter` from your `server.cfg`, or move the folder out of `resources`. | Take qb-clothing's handler out as described under [QBCore](#qbcore). qb-spawn and qb-apartments open only through qb-multicharacter and stay quiet. |
+| ESX | Stop esx_multicharacter and esx_identity: remove their `ensure` lines, or move them into a folder your `server.cfg` does not start, such as `[disabled]`. | Keep the esx_multicharacter folder in `resources`. es_extended then keeps the `char1:license` ids, so existing characters stay where they are. |
+
+The data page then comes before the creator on every framework: first name, last name, origin and date of birth. The gender is picked in the creator. Existing characters load as they are and never see the data page.
+
 ## Standalone
 
 Nothing to turn off. `Config.Appearance = 'auto'` finds no appearance script, so the script stores the looks itself, and `Config.NewCharacter.openOnLoad = 'auto'` opens the creator when a character loads without a look. The data page comes first. The script puts the stored look on the player on every join and after every respawn.
