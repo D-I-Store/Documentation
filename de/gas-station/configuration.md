@@ -49,6 +49,7 @@ Die Preise gelten pro Liter, bei Strom pro kWh. Ein Tankvorgang wird auf ganze D
 |--------|----------|-----------|
 | `Config.CloseAfterPay` | `true` | Der Bildschirm schließt sich nach dem Bezahlen. Die Benachrichtigung zeigt weiterhin, was bezahlt wurde. |
 | `Config.PumpSpeed` | `5.0` | Liter pro Sekunde, mit denen die Zapfsäule auf dem Bildschirm läuft. |
+| `Config.OnlyRightFuel` | `true` | `true`: Nur der Kraftstoff, den das Fahrzeug tankt, ist wählbar, die anderen Kacheln sind ausgegraut. `false`: Jeder Kraftstoff ist wählbar, und der falsche wird beim Bezahlen abgelehnt. |
 | `Config.Shortcuts` | `{ 25, 50, 100 }` | Die Schnelltasten, in Prozent dessen, was noch in den Tank passt. |
 
 ## Fahrzeuge

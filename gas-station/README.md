@@ -12,7 +12,7 @@ Gas Station (`di_fuel`) gives your pumps a screen: choose the fuel, set the amou
 - The gas station screen: four fuels with their prices, quick buttons (25, 50, 100 %), a slider, the running pump with litres and price, stop, pay.
 - Finds your fuel system on its own: ox_fuel, qb-fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel or qs-fuelstations. Without one it uses the game's own fuel level.
 - Works at every pump of the map's 27 gas stations and at stations you add yourself (an MLO, an airfield, a marina). Your fuel system's blips stay.
-- Petrol, diesel, electricity and kerosene: planes and helicopters take kerosene, trucks diesel, electric cars electricity. A wrong fuel is refused.
+- Petrol, diesel, electricity and kerosene: planes and helicopters take kerosene, trucks diesel, electric cars electricity. Only the fuel the vehicle takes can be chosen, the others are greyed out, and the server refuses a wrong one.
 - The server prices every fill and checks the pump, the vehicle's distance, the engine and the driver's seat before it takes the money. Fuel that did not go in is refunded, and every refund is logged.
 - Prices, payment methods, pump speed, tank sizes and each vehicle's fuel are set in `config.lua`.
 - English and German texts included. You can add your own language.

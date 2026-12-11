@@ -12,7 +12,7 @@ Gas Station (`di_fuel`) gibt deinen Zapfsäulen einen Bildschirm: Kraftstoff wä
 - Der Tankstellen-Bildschirm: vier Kraftstoffe mit ihren Preisen, Schnelltasten (25, 50, 100 %), ein Schieberegler, die laufende Zapfsäule mit Litern und Preis, Stoppen, Bezahlen.
 - Findet dein Tank-System von selbst: ox_fuel, qb-fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel oder qs-fuelstations. Ohne eines nutzt es den Füllstand des Spiels.
 - Läuft an jeder Zapfsäule der 27 Tankstellen der Karte und an Tankstellen, die du selbst hinzufügst (ein MLO, ein Flugplatz, ein Hafen). Die Blips deines Tank-Systems bleiben.
-- Benzin, Diesel, Strom und Kerosin: Flugzeuge und Helikopter tanken Kerosin, Lkw Diesel, Elektroautos Strom. Ein falscher Kraftstoff wird abgelehnt.
+- Benzin, Diesel, Strom und Kerosin: Flugzeuge und Helikopter tanken Kerosin, Lkw Diesel, Elektroautos Strom. Nur der Kraftstoff, den das Fahrzeug tankt, ist wählbar, die anderen sind ausgegraut, und der Server lehnt einen falschen ab.
 - Der Server berechnet jeden Tankvorgang selbst und prüft Zapfsäule, Abstand des Fahrzeugs, Motor und Fahrersitz, bevor er das Geld nimmt. Kraftstoff, der nicht in den Tank ging, wird erstattet, und jede Erstattung wird protokolliert.
 - Preise, Zahlungsarten, Tempo der Zapfsäule, Tankgrößen und der Kraftstoff jedes Fahrzeugs stehen in der `config.lua`.
 - Englische und deutsche Texte sind dabei. Du kannst eine eigene Sprache hinzufügen.

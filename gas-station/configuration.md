@@ -49,6 +49,7 @@ Prices are per litre, for electricity per kWh. A fill is rounded up to whole dol
 |--------|---------|---------|
 | `Config.CloseAfterPay` | `true` | The screen closes after paying. The notification still shows what was paid. |
 | `Config.PumpSpeed` | `5.0` | Litres per second the pump runs on the screen. |
+| `Config.OnlyRightFuel` | `true` | `true`: only the fuel the vehicle takes can be chosen, the other tiles are greyed out. `false`: every fuel can be chosen, and the wrong one is refused when the player pays. |
 | `Config.Shortcuts` | `{ 25, 50, 100 }` | The quick buttons, in percent of what still fits. |
 
 ## Vehicles
