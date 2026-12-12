@@ -16,7 +16,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D-I Store. Alle
 - [Gas Station](./gas-station/README.md): der Zapfsäulen-Bildschirm, dein Tank-System und die Konfiguration.
 - [Item Shop](./item-shop/README.md): das Shop-Fenster, deine Shops und die Konfiguration.
 - [ID Card](./id-card/README.md): der Ausweis, wer ihn sieht, Lizenzen und die Konfiguration.
-- [Lifeinvader](./lifeinvader/README.md): bezahlte Anzeigen, Preise, Büros, Team und die Konfiguration.
+- [Lifeinvader](./lifeinvader/README.md): bezahlte Anzeigen, Preise, Büros und die Konfiguration.
 - [Garage](./garage/README.md): der Garagen-Bildschirm, deine Garagen und die Konfiguration.
 - [Character Creator](./char-creator/README.md): der Creator, wie er den deines Frameworks ersetzt, wo Aussehen gespeichert werden und die Konfiguration.
 - [Farming](./farming/README.md): Routen zum Sammeln, Verarbeiten und Verkaufen, die Konfiguration und die Items.

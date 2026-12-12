@@ -180,7 +180,7 @@ Die App säubert jedes Feld: Eine Zeile ohne Item-Namen oder ganzen Preis fällt
 
 | Hook | Wann er läuft |
 |------|---------------|
-| `Open.GetLifeInvaderAds()` | Die Anzeigen, die gerade laufen, als Liste von `{ id, kind, text, name, number, at, expires }`. `kind` ist `'offer'` oder `'request'`, `name` und `number` der Kontakt (`''` für keinen). Standard: der Export `GetAds` von di_lifeinvader. |
+| `Open.GetLifeInvaderAds()` | Die Anzeigen, die gerade laufen, als Liste von `{ id, kind, text, name, number, at, expires }`. `kind` ist `'offer'` oder `'request'`, `name` der Inserent, wie er gezeigt wird, und `number` die Telefonnummer (`''` für keine). Standard: der Export `GetAds` von di_lifeinvader. |
 
 Die App liest die Anzeigen alle `Config.LifeInvader.refresh` Sekunden. di_lifeinvader löst außerdem das lokale Server-Event `di_lifeinvader:server:changed` aus, sobald sich seine Anzeigen ändern, und das Handy liest sie dann sofort. Ein anderes Anzeigen-Script kann dasselbe Event auslösen:
 

@@ -66,7 +66,7 @@ For your own logo:
 | `Open.Charge(src, account, amount, reason)` | Takes the price of an ad. `account` is an entry of `Config.Payment`. Return `true` when paid, `false` to try the next account. |
 | `Open.Refund(src, account, amount, reason)` | Gives the price back when the ad could not be stored after it was paid. Return `true` when given. |
 | `Open.OnAd(src, ad)` | An ad went online, for your logs or a Discord webhook. |
-| `Open.OnRemove(ad, by)` | An ad was taken off the list before its time ran out. `by` is the server id of the player who removed it (staff or the author), `0` for the server console, `nil` for another script, `'cap'` when a newer ad pushed it out (`Config.Ads.maxActive`). |
+| `Open.OnRemove(ad, by)` | An ad was taken off the list before its time ran out. `by` is the server id of the author who removed it, `'left'` when the author left the server (`Config.Ads.removeOnLeave`), `'cap'` when a newer ad pushed it out (`Config.Ads.maxActive`), `nil` for another script. |
 | `Open.IsDead(src)` | Whether the player counts as dead or downed. No screen and no ad then. Add your death script's check here if it uses its own, and the same in `OpenClient.IsDead`. |
 
 What an error in a hook does:
@@ -84,8 +84,9 @@ What an error in a hook does:
 | Field | Content |
 |-------|---------|
 | `ad.id` | The number of the ad, counted up from 1 since the resource started. |
-| `ad.kind` | `'request'` or `'offer'`. |
+| `ad.kind` | `'request'` or `'offer'`: what the player chose with the switch at the top of the screen, or what `PostAd` was given. |
 | `ad.text` | The cleaned text. |
+| `ad.name` | The name the ad shows, or `nil` (`Config.Contact.showName`). |
 | `ad.contact` | What the ad shows as contact, or `nil`. |
 | `ad.contactKind` | `'phone'` or `'name'`. |
 | `ad.at`, `ad.expires` | `os.time()` of the start and of the end. |
@@ -94,7 +95,7 @@ What an error in a hook does:
 | `ad.price` | What was paid. `0` for a free ad. |
 | `ad.account` | The account that paid, or `nil` for a free ad. |
 
-Players only ever receive `id`, `kind`, `text`, `contact` and `contactKind`, in the list also the age, the time left and whether they may remove the ad. The author is sent to staff alone.
+Players only ever receive `id`, `kind`, `text`, `name`, `contact` and `contactKind`, in the list also the age, the time left and whether they may remove the ad. The identifier and the server id behind an ad never leave the server. With `showName = false` the name stays there too.
 
 Example: only players with a job may place offers.
 
@@ -128,16 +129,17 @@ end
 | Hook | When it runs |
 |------|--------------|
 | `OpenClient.CanOpen(office)` | Before the player asks for the screen. `office` is the office's place in `Config.Offices`, or `nil` away from one. Return `false` to block it. An error in a client hook is printed to the client console (F8): a failing `CanOpen` blocks, every other one is skipped. |
-| `OpenClient.Announce(ad)` | A new ad went online: how this player is told about it. `ad` holds `id`, `kind`, `text`, `contact` and `contactKind`. A notification by default. |
+| `OpenClient.Announce(ad)` | A new ad went online: how this player is told about it. `ad` holds `id`, `kind`, `text`, `name`, `contact` and `contactKind`. A notification by default. |
 | `OpenClient.IsDead()` | Whether the player counts as dead or downed. The screen does not open then, and an open one closes. |
 | `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The prompt at an office in key mode. di_core's text UI by default. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | The screen opened or closed, for example to hide your HUD meanwhile. |
+| `OpenClient.CanReachByPhone()`, `OpenClient.CallNumber(number)`, `OpenClient.MessageNumber(number)` | The call and message buttons next to a phone number in the list. They show when `CanReachByPhone` returns `true`, by default when di_phone runs. A button closes the screen and opens the keypad with the number, or the chat with it. For another phone script, return `true` and open its call and chat there. |
 
 Example: new ads as a chat message instead of a notification.
 
 ```lua
 function OpenClient.Announce(ad)
-    local title = ('%s: %s'):format(Lifeinvader.Brand(), L('kind_' .. ad.kind))
+    local title = Lifeinvader.Brand()
     local message = ad.contact and L('ad_with_contact', ad.text, ad.contact) or ad.text
     TriggerEvent('chat:addMessage', { color = { 244, 39, 40 }, args = { title, message } })
 end

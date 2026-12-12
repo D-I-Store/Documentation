@@ -122,19 +122,13 @@ Eine Nummer, die nicht zum Format passt, erscheint als ihre Ziffern.
 
 ### Andere Scripts, die eine Nummer zeigen
 
-Scripts, die die Nummer des Frameworks lesen (zum Beispiel der Kontakt einer [Lifeinvader](../lifeinvader/README.md)-Anzeige auf Qbox oder QBCore), zeigen nur mit `fromFramework = true` dieselbe Nummer wie das Handy. Sonst verweise sie mit dem Export auf die Nummer des Handys:
+Scripts, die die Nummer des Frameworks lesen, zeigen nur mit `fromFramework = true` dieselbe Nummer wie das Handy. Sonst verweise sie mit dem Export auf die Nummer des Handys:
 
 ```lua
 local number = exports.di_phone:GetPhoneNumber(source)  -- "555-0142", oder nil
 ```
 
-Für di_lifeinvader ist das sein Hook `Open.GetPhoneNumber`:
-
-```lua
-function Open.GetPhoneNumber(src, player)
-    return exports.di_phone:GetPhoneNumber(src)
-end
-```
+[Lifeinvader](../lifeinvader/README.md) macht das von selbst: Seine Anzeigen zeigen die Nummer des Handys, solange di_phone läuft.
 
 ## Was übernommen wird
 

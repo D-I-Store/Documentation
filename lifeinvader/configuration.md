@@ -33,7 +33,7 @@ Config.Look = {
 | `name` | The bold part of the name in the head of the screen. |
 | `nameSuffix` | The light part next to it. Both together name the ads in notifications and on the blip. |
 | `accent` | Colour of the logo and of the active switch. |
-| `highlight` | Colour of the currency sign and of the word "Offer" in the list. |
+| `highlight` | Colour of the currency sign. |
 | `logo` | The logo in the head, shown at 40 x 40 pixels: `'default'` (the megaphone), `false` (none) or your own picture, for example `'images/my_logo.png'`. See [Your own name and logo](./customization.md#your-own-name-and-logo). |
 | `currency` | Shown before every amount. |
 | `numberLocale` | Thousands separator, one of two values: `'en-US'` writes 1,000 and `'de-DE'` writes 1.000. |
@@ -54,6 +54,7 @@ Config.Ads = {
     lifetime = 60,
     maxActive = 30,
     ownerCanRemove = true,
+    removeOnLeave = true,
     closeAfterPost = false,
 }
 ```
@@ -69,7 +70,8 @@ Config.Ads = {
 | `lifetime` | Minutes an ad stays in the list, up to `10080` (one week). |
 | `maxActive` | Ads in the list at once, up to `500`. A new ad pushes the oldest one out, also when its time has not run out yet. Set it high enough for your `lifetime` and `globalCooldown`. |
 | `ownerCanRemove` | Players may take their own ads off the list. They get no money back. |
-| `closeAfterPost` | `true` closes the screen after an ad was placed. `false` shows the list. |
+| `removeOnLeave` | An ad ends when its author leaves the server: a disconnect, a kick or a ban. `false` lets it run until its time is over. |
+| `closeAfterPost` | `true` closes the screen after an ad was placed. `false` leaves it open, with an empty form for the next ad. |
 
 The price is the number of characters times `pricePerChar`, rounded down, and at least `minPrice`. An ad of 40 characters costs $200 with the defaults. With `pricePerChar = 0` and `minPrice = 0`, ads are free.
 
@@ -97,6 +99,7 @@ The account names are di_core's, see [Configuration of di_core](../di_core/confi
 ```lua
 Config.Contact = {
     mode = 'auto',
+    showName = true,
 }
 ```
 
@@ -107,7 +110,11 @@ Config.Contact = {
 | `'name'` | The character's name. |
 | `false` | No contact. |
 
-The server sets the contact. A player cannot type another number, and the screen shows the contact as a locked field.
+`showName = true` puts the name of the character who placed the ad above its text, in the list and in the Lifeinvader app of di_phone. With `false` the ads show "Anonymous" there, unless the name is the contact.
+
+The phone number is the one of di_phone while di_phone runs, so a call from the ad reaches the advertiser. Without di_phone it is the number in the framework's character data.
+
+The server sets the name and the contact. A player cannot type another number, and the screen shows the contact as a locked field.
 
 The phone number comes from the `Open.GetPhoneNumber` hook in `server/open.lua`. By default it reads the number from the framework's character data. Qbox and QBCore store one for every character (`charinfo.phone`). ESX stores none: the default finds a number only when a phone script in the style of esx_phone sets `phoneNumber` on the player. For every other phone script, change the hook, for example:
 
@@ -151,7 +158,7 @@ Config.Broadcast = {
 | `toAuthor` | `true` sends the announcement to the player who placed the ad too. They always get a notification that says what they paid. |
 | `muteCommand` | A command with which a player turns the announcements off and on again for themselves. The choice is kept on their computer. `false` adds no command. |
 
-The notification has the name from `Config.Look` and the kind as its title ("Lifeinvader: Offer") and the text with the contact as its message. For a chat message or a phone notification instead, change the `OpenClient.Announce` hook. See [Customization](./customization.md#client-hooks).
+The notification has the name from `Config.Look` as its title and the text with the contact as its message. For a chat message or a phone notification instead, change the `OpenClient.Announce` hook. See [Customization](./customization.md#client-hooks).
 
 ## The ad offices
 
@@ -207,7 +214,7 @@ Config.Interaction = {
 | `keyLabel` | The key as the prompt shows it. |
 | `icon` | Target mode: the icon of the option. |
 
-The screen does not open in a vehicle, at an office or with the command, and it closes when the player gets into one. It does not open while the player is dead or downed. Only the staff list opens in a vehicle.
+The screen does not open in a vehicle, at an office or with the command, and it closes when the player gets into one. It does not open while the player is dead or downed.
 
 ## The command of the players
 
@@ -227,32 +234,6 @@ Config.Command = {
 
 > [!NOTE]
 > FiveM remembers a key binding per player. A changed default only reaches players who have not used the command's key binding before.
-
-## Staff
-
-```lua
-Config.Staff = {
-    command = 'adsadmin',
-    ace = 'command.adsadmin',
-}
-```
-
-| Option | Meaning |
-|--------|---------|
-| `command` | The staff command. `false` registers none. |
-| `ace` | Players with this ace may use it. di_core's admins may use it as well (`Config.AdminAce` and `Config.AdminGroups` of di_core). |
-
-| Command | What it does |
-|---------|--------------|
-| `/adsadmin` | In the game: opens the list with the author and server id of every ad and a remove button on each. In the server console: prints the list with the identifiers. |
-| `/adsadmin remove <id>` | Takes one ad off the list. The console list shows the ids. |
-| `/adsadmin clear` | Takes every ad off the list. |
-
-To give a group the right in your `server.cfg`:
-
-```bash
-add_ace group.moderator command.adsadmin allow
-```
 
 ## Security
 

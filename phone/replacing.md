@@ -122,19 +122,13 @@ A number that does not fit the format is shown as its digits.
 
 ### Other scripts that show a number
 
-Scripts that read the framework's number (for example the contact of a [Lifeinvader](../lifeinvader/README.md) ad on Qbox or QBCore) show the same number as the phone only with `fromFramework = true`. Otherwise point them at the phone's number with the export:
+Scripts that read the framework's number show the same number as the phone only with `fromFramework = true`. Otherwise point them at the phone's number with the export:
 
 ```lua
 local number = exports.di_phone:GetPhoneNumber(source)  -- "555-0142", or nil
 ```
 
-For di_lifeinvader, that is its `Open.GetPhoneNumber` hook:
-
-```lua
-function Open.GetPhoneNumber(src, player)
-    return exports.di_phone:GetPhoneNumber(src)
-end
-```
+[Lifeinvader](../lifeinvader/README.md) does that by itself: its ads show the phone's number while di_phone runs.
 
 ## What carries over
 

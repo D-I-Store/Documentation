@@ -33,7 +33,7 @@ Config.Look = {
 | `name` | Der fette Teil des Namens im Kopf des Bildschirms. |
 | `nameSuffix` | Der leichte Teil daneben. Beide zusammen benennen die Anzeigen in Benachrichtigungen und auf dem Blip. |
 | `accent` | Farbe des Logos und des aktiven Schalters. |
-| `highlight` | Farbe des Währungszeichens und des Wortes "Angebot" in der Liste. |
+| `highlight` | Farbe des Währungszeichens. |
 | `logo` | Das Logo im Kopf, gezeigt mit 40 x 40 Pixeln: `'default'` (das Megafon), `false` (keins) oder dein eigenes Bild, zum Beispiel `'images/my_logo.png'`. Siehe [Dein eigener Name und dein eigenes Logo](./customization.md#dein-eigener-name-und-dein-eigenes-logo). |
 | `currency` | Steht vor jedem Betrag. |
 | `numberLocale` | Tausendertrennzeichen, einer von zwei Werten: `'en-US'` schreibt 1,000 und `'de-DE'` schreibt 1.000. |
@@ -54,6 +54,7 @@ Config.Ads = {
     lifetime = 60,
     maxActive = 30,
     ownerCanRemove = true,
+    removeOnLeave = true,
     closeAfterPost = false,
 }
 ```
@@ -69,7 +70,8 @@ Config.Ads = {
 | `lifetime` | Minuten, die eine Anzeige in der Liste bleibt, bis zu `10080` (eine Woche). |
 | `maxActive` | Anzeigen, die gleichzeitig in der Liste stehen, bis zu `500`. Eine neue Anzeige schiebt die älteste hinaus, auch wenn deren Zeit noch nicht abgelaufen ist. Setze den Wert hoch genug für dein `lifetime` und `globalCooldown`. |
 | `ownerCanRemove` | Spieler dürfen ihre eigenen Anzeigen aus der Liste nehmen. Geld gibt es dafür nicht zurück. |
-| `closeAfterPost` | `true` schließt den Bildschirm, nachdem eine Anzeige aufgegeben wurde. `false` zeigt die Liste. |
+| `removeOnLeave` | Eine Anzeige endet, wenn ihr Autor den Server verlässt: durch Trennen, einen Kick oder einen Bann. Mit `false` läuft sie weiter, bis ihre Zeit um ist. |
+| `closeAfterPost` | `true` schließt den Bildschirm, nachdem eine Anzeige aufgegeben wurde. `false` lässt ihn offen, mit leerem Formular für die nächste Anzeige. |
 
 Der Preis ist die Zahl der Zeichen mal `pricePerChar`, abgerundet, und mindestens `minPrice`. Eine Anzeige mit 40 Zeichen kostet mit den Standardwerten $200. Mit `pricePerChar = 0` und `minPrice = 0` sind Anzeigen kostenlos.
 
@@ -97,6 +99,7 @@ Die Kontonamen sind die von di_core, siehe [Konfiguration von di_core](../di_cor
 ```lua
 Config.Contact = {
     mode = 'auto',
+    showName = true,
 }
 ```
 
@@ -107,7 +110,11 @@ Config.Contact = {
 | `'name'` | Den Namen des Charakters. |
 | `false` | Keinen Kontakt. |
 
-Der Server legt den Kontakt fest. Ein Spieler kann keine andere Nummer eintippen, und der Bildschirm zeigt den Kontakt als gesperrtes Feld.
+`showName = true` setzt den Namen des Charakters, der die Anzeige aufgegeben hat, über ihren Text, in der Liste und in der Lifeinvader-App von di_phone. Mit `false` steht dort „Anonym“, außer der Name ist der Kontakt.
+
+Die Telefonnummer ist die von di_phone, solange di_phone läuft, damit ein Anruf aus der Anzeige den Inserenten erreicht. Ohne di_phone ist es die Nummer aus den Charakterdaten des Frameworks.
+
+Der Server legt den Namen und den Kontakt fest. Ein Spieler kann keine andere Nummer eintippen, und der Bildschirm zeigt den Kontakt als gesperrtes Feld.
 
 Die Telefonnummer kommt aus dem Hook `Open.GetPhoneNumber` in der `server/open.lua`. Standardmäßig liest er die Nummer aus den Charakterdaten des Frameworks. Qbox und QBCore speichern eine für jeden Charakter (`charinfo.phone`). ESX speichert keine: Der Standard findet nur dann eine Nummer, wenn ein Handy-Script nach Art von esx_phone `phoneNumber` am Spieler setzt. Für jedes andere Handy-Script änderst du den Hook, zum Beispiel:
 
@@ -151,7 +158,7 @@ Config.Broadcast = {
 | `toAuthor` | `true` schickt die Ankündigung auch an den Spieler, der die Anzeige aufgegeben hat. Er bekommt immer eine Benachrichtigung, die sagt, was er bezahlt hat. |
 | `muteCommand` | Ein Befehl, mit dem ein Spieler die Ankündigungen für sich selbst aus- und wieder einschaltet. Die Wahl bleibt auf seinem Computer gespeichert. `false` legt keinen Befehl an. |
 
-Die Benachrichtigung hat den Namen aus `Config.Look` und die Art als Titel ("Lifeinvader: Angebot") und den Text mit dem Kontakt als Nachricht. Für eine Chat-Nachricht oder eine Handy-Benachrichtigung änderst du den Hook `OpenClient.Announce`. Siehe [Anpassung](./customization.md#client-hooks).
+Die Benachrichtigung hat den Namen aus `Config.Look` als Titel und den Text mit dem Kontakt als Nachricht. Für eine Chat-Nachricht oder eine Handy-Benachrichtigung änderst du den Hook `OpenClient.Announce`. Siehe [Anpassung](./customization.md#client-hooks).
 
 ## Die Anzeigenbüros
 
@@ -207,7 +214,7 @@ Config.Interaction = {
 | `keyLabel` | Die Taste, wie der Prompt sie zeigt. |
 | `icon` | Target-Modus: das Icon der Option. |
 
-Der Bildschirm öffnet sich nicht in einem Fahrzeug, weder am Büro noch mit dem Befehl, und er schließt sich, wenn der Spieler in eines einsteigt. Er öffnet sich nicht, solange der Spieler tot oder am Boden ist. Nur die Team-Liste öffnet sich in einem Fahrzeug.
+Der Bildschirm öffnet sich nicht in einem Fahrzeug, weder am Büro noch mit dem Befehl, und er schließt sich, wenn der Spieler in eines einsteigt. Er öffnet sich nicht, solange der Spieler tot oder am Boden ist.
 
 ## Der Befehl der Spieler
 
@@ -227,32 +234,6 @@ Config.Command = {
 
 > [!NOTE]
 > FiveM merkt sich eine Tastenbelegung pro Spieler. Ein geänderter Standard erreicht nur Spieler, die die Tastenbelegung des Befehls noch nicht benutzt haben.
-
-## Team
-
-```lua
-Config.Staff = {
-    command = 'adsadmin',
-    ace = 'command.adsadmin',
-}
-```
-
-| Option | Bedeutung |
-|--------|-----------|
-| `command` | Der Team-Befehl. `false` registriert keinen. |
-| `ace` | Spieler mit diesem Ace dürfen ihn nutzen. Die Admins von di_core dürfen es ebenfalls (`Config.AdminAce` und `Config.AdminGroups` von di_core). |
-
-| Befehl | Was er tut |
-|--------|------------|
-| `/adsadmin` | Im Spiel: öffnet die Liste mit Autor und Server-ID jeder Anzeige und einem Entfernen-Knopf an jeder. In der Serverkonsole: schreibt die Liste mit den Identifiern. |
-| `/adsadmin remove <id>` | Nimmt eine Anzeige aus der Liste. Die Liste der Konsole zeigt die IDs. |
-| `/adsadmin clear` | Nimmt jede Anzeige aus der Liste. |
-
-So gibst du einer Gruppe das Recht in deiner `server.cfg`:
-
-```bash
-add_ace group.moderator command.adsadmin allow
-```
 
 ## Sicherheit
 

@@ -66,7 +66,7 @@ Für dein eigenes Logo:
 | `Open.Charge(src, account, amount, reason)` | Bucht den Preis einer Anzeige ab. `account` ist ein Eintrag aus `Config.Payment`. Gib `true` zurück, wenn bezahlt wurde, `false`, um das nächste Konto zu versuchen. |
 | `Open.Refund(src, account, amount, reason)` | Gibt den Preis zurück, wenn die Anzeige nach dem Bezahlen nicht gespeichert werden konnte. Gib `true` zurück, wenn erstattet wurde. |
 | `Open.OnAd(src, ad)` | Eine Anzeige ist online gegangen, für deine Logs oder einen Discord-Webhook. |
-| `Open.OnRemove(ad, by)` | Eine Anzeige wurde aus der Liste genommen, bevor ihre Zeit abgelaufen ist. `by` ist die Server-ID des Spielers, der sie entfernt hat (Team oder Autor), `0` für die Serverkonsole, `nil` für ein anderes Script, `'cap'`, wenn eine neuere Anzeige sie hinausgeschoben hat (`Config.Ads.maxActive`). |
+| `Open.OnRemove(ad, by)` | Eine Anzeige wurde aus der Liste genommen, bevor ihre Zeit abgelaufen ist. `by` ist die Server-ID des Autors, der sie entfernt hat, `'left'`, wenn der Autor den Server verlassen hat (`Config.Ads.removeOnLeave`), `'cap'`, wenn eine neuere Anzeige sie hinausgeschoben hat (`Config.Ads.maxActive`), `nil` für ein anderes Script. |
 | `Open.IsDead(src)` | Ob der Spieler als tot oder am Boden gilt. Dann gibt es keinen Bildschirm und keine Anzeige. Ergänze hier die Prüfung deines Death-Scripts, wenn es eine eigene nutzt, und dieselbe in `OpenClient.IsDead`. |
 
 Was ein Fehler in einem Hook bewirkt:
@@ -84,8 +84,9 @@ Was ein Fehler in einem Hook bewirkt:
 | Feld | Inhalt |
 |------|--------|
 | `ad.id` | Die Nummer der Anzeige, seit dem Start der Ressource von 1 hochgezählt. |
-| `ad.kind` | `'request'` oder `'offer'`. |
+| `ad.kind` | `'request'` oder `'offer'`: was der Spieler mit dem Schalter oben im Bildschirm gewählt hat, oder was `PostAd` bekommen hat. |
 | `ad.text` | Der bereinigte Text. |
+| `ad.name` | Der Name, den die Anzeige zeigt, oder `nil` (`Config.Contact.showName`). |
 | `ad.contact` | Was die Anzeige als Kontakt zeigt, oder `nil`. |
 | `ad.contactKind` | `'phone'` oder `'name'`. |
 | `ad.at`, `ad.expires` | `os.time()` des Starts und des Endes. |
@@ -94,7 +95,7 @@ Was ein Fehler in einem Hook bewirkt:
 | `ad.price` | Was bezahlt wurde. `0` für eine kostenlose Anzeige. |
 | `ad.account` | Das Konto, das bezahlt hat, oder `nil` für eine kostenlose Anzeige. |
 
-Spieler bekommen immer nur `id`, `kind`, `text`, `contact` und `contactKind`, in der Liste außerdem das Alter, die Restzeit und ob sie die Anzeige entfernen dürfen. Der Autor geht allein an das Team.
+Spieler bekommen immer nur `id`, `kind`, `text`, `name`, `contact` und `contactKind`, in der Liste außerdem das Alter, die Restzeit und ob sie die Anzeige entfernen dürfen. Der Identifier und die Server-ID hinter einer Anzeige verlassen den Server nie. Mit `showName = false` bleibt auch der Name dort.
 
 Beispiel: Nur Spieler mit Job dürfen Angebote aufgeben.
 
@@ -128,16 +129,17 @@ end
 | Hook | Wann er läuft |
 |------|---------------|
 | `OpenClient.CanOpen(office)` | Bevor der Spieler den Bildschirm anfordert. `office` ist der Platz des Büros in `Config.Offices`, oder `nil` abseits eines Büros. Gib `false` zurück, um es zu blockieren. Ein Fehler in einem Client-Hook wird in die Client-Konsole (F8) geschrieben: Ein fehlerhaftes `CanOpen` blockiert, jeder andere wird übersprungen. |
-| `OpenClient.Announce(ad)` | Eine neue Anzeige ist online gegangen: wie dieser Spieler davon erfährt. `ad` enthält `id`, `kind`, `text`, `contact` und `contactKind`. Standard ist eine Benachrichtigung. |
+| `OpenClient.Announce(ad)` | Eine neue Anzeige ist online gegangen: wie dieser Spieler davon erfährt. `ad` enthält `id`, `kind`, `text`, `name`, `contact` und `contactKind`. Standard ist eine Benachrichtigung. |
 | `OpenClient.IsDead()` | Ob der Spieler als tot oder am Boden gilt. Dann öffnet sich der Bildschirm nicht, und ein offener schließt sich. |
 | `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der Prompt am Büro im Tasten-Modus. Standard ist die Text-UI von di_core. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | Der Bildschirm wurde geöffnet oder geschlossen, zum Beispiel um dein HUD solange auszublenden. |
+| `OpenClient.CanReachByPhone()`, `OpenClient.CallNumber(number)`, `OpenClient.MessageNumber(number)` | Die Anruf- und Nachrichten-Buttons neben einer Telefonnummer in der Liste. Sie erscheinen, wenn `CanReachByPhone` `true` zurückgibt, standardmäßig wenn di_phone läuft. Ein Button schließt den Bildschirm und öffnet den Ziffernblock mit der Nummer oder den Chat mit ihr. Für ein anderes Handy-Script gib `true` zurück und öffne dort dessen Anruf und Chat. |
 
 Beispiel: neue Anzeigen als Chat-Nachricht statt als Benachrichtigung.
 
 ```lua
 function OpenClient.Announce(ad)
-    local title = ('%s: %s'):format(Lifeinvader.Brand(), L('kind_' .. ad.kind))
+    local title = Lifeinvader.Brand()
     local message = ad.contact and L('ad_with_contact', ad.text, ad.contact) or ad.text
     TriggerEvent('chat:addMessage', { color = { 244, 39, 40 }, args = { title, message } })
 end

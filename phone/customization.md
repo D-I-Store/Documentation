@@ -180,7 +180,7 @@ The app cleans every field: a row without an item name or a whole price is left 
 
 | Hook | When it runs |
 |------|--------------|
-| `Open.GetLifeInvaderAds()` | The ads that run right now, as a list of `{ id, kind, text, name, number, at, expires }`. `kind` is `'offer'` or `'request'`, `name` and `number` the contact (`''` for none). Default: di_lifeinvader's `GetAds` export. |
+| `Open.GetLifeInvaderAds()` | The ads that run right now, as a list of `{ id, kind, text, name, number, at, expires }`. `kind` is `'offer'` or `'request'`, `name` the advertiser as shown and `number` the phone number (`''` for none). Default: di_lifeinvader's `GetAds` export. |
 
 The app reads the ads every `Config.LifeInvader.refresh` seconds. di_lifeinvader also fires the local server event `di_lifeinvader:server:changed` whenever its ads change, and the phone then reads them at once. Another ad script can fire the same event:
 
