@@ -49,8 +49,10 @@ ensure di_fuel
 
 1. Parke neben einer Zapfsäule, stell den Motor ab und steig aus.
 2. Geh zur Zapfsäule und drücke `E`.
-3. Wähle den Kraftstoff, den dein Fahrzeug tankt (die Zeile über den Kacheln nennt ihn), und drücke **100%** und **Betanken**.
-4. Wenn die Zapfsäule stoppt, wähle **Bankkarte** oder **Bargeld** und drücke **Bezahlen**. Der Tank ist voll, der Bildschirm schließt sich.
+3. Der Kraftstoff, den dein Fahrzeug tankt, ist schon gewählt (die anderen Kacheln sind abgedunkelt). Drücke **100%** und **Betanken**.
+4. Wenn die Zapfsäule stoppt, wähle **Bankkarte** oder **Bargeld** in der Liste neben der Schaltfläche und drücke **Bezahlen**. Der Tank ist voll, der Bildschirm schließt sich.
+
+`Esc` schließt den Bildschirm jederzeit. Eine abgelehnte Füllung (zu weit weg, nicht genug Geld) erscheint als Benachrichtigung.
 
 ## Seiten
 

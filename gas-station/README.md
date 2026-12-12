@@ -49,8 +49,10 @@ ensure di_fuel
 
 1. Park next to a pump, turn the engine off and get out.
 2. Walk up to the pump and press `E`.
-3. Pick the fuel your vehicle takes (the line above the tiles names it), then press **100%** and **Refuel**.
-4. When the pump stops, pick **Bank card** or **Cash** and press **Pay**. The tank is full and the screen closes.
+3. The fuel your vehicle takes is already picked (the other tiles are dimmed). Press **100%** and **Refuel**.
+4. When the pump stops, choose **Bank card** or **Cash** in the list next to the button and press **Pay**. The tank is full and the screen closes.
+
+`Esc` closes the screen at any time. A refused fill (too far away, not enough money) is shown as a notification.
 
 ## Pages
 

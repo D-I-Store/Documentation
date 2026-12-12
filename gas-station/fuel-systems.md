@@ -76,6 +76,22 @@ These open their pumps through their own zones or menus. Turn their pump interac
 
 On a server without a fuel script (a plain ESX Legacy install has none), Gas Station uses the game's own fuel level (`native`) and shows its own blips at the gas stations in `Config.Stations`. The game keeps that level in litres, up to the tank volume of the vehicle's handling (65 for most cars). A new vehicle starts full. GTA burns no fuel by itself, so Gas Station then runs its own consumption (see [Configuration](./configuration.md#consumption)).
 
+### Taking your fuel script out
+
+Gas Station can replace your fuel script completely. Remove its `ensure` line (or move its folder out of `resources`) and restart the server. Gas Station then keeps the level, runs its own consumption and shows the blips.
+
+Other scripts often ask a fuel script by its name, for example `exports['LegacyFuel']:GetFuel(vehicle)` in a HUD or `SetFuel` in a job that hands out a vehicle. Gas Station answers the `GetFuel` and `SetFuel` exports of the scripts in `Config.StandIn` (LegacyFuel, qb-fuel, cdn-fuel, ps-fuel, lj-fuel) when they do not run, so these scripts work without a change. A fuel script that runs always answers for itself.
+
+ox_fuel has no such exports: its level is a state on the vehicle. A script that reads the game's level directly needs one line instead, as the two HUDs below.
+
+### HUDs that read the game's level
+
+qbx_hud reads the game's level directly, so a full car with a 65 litre tank shows 65. In `getFuelLevel` in `qbx_hud/client/main.lua`, replace the line with `GetVehicleFuelLevel` by:
+
+```lua
+lastFuelCheck = math.floor(exports.di_fuel:GetFuel(vehicle))
+```
+
 esx_hud shows this level as if it were a percentage, so a full car with a 65 litre tank shows 65 % and Gas Station says the tank is full. To show the real percentage, change `HUD:FuelExport` in `esx_hud/client/vehicle/fuel.lua` (the part without LegacyFuel) to:
 
 ```lua

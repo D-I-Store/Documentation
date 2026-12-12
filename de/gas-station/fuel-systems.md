@@ -76,6 +76,22 @@ Diese öffnen ihre Zapfsäulen über eigene Zonen oder Menüs. Schalte ihre Zapf
 
 Auf einem Server ohne Tank-Script (eine reine ESX-Legacy-Installation hat keines) nutzt Gas Station den Füllstand des Spiels (`native`) und zeigt eigene Blips an den Tankstellen aus `Config.Stations`. Das Spiel führt diesen Füllstand in Litern, bis zum Tankvolumen im Handling des Fahrzeugs (65 bei den meisten Autos). Ein neues Fahrzeug startet voll. GTA verbraucht von sich aus keinen Kraftstoff, deshalb läuft dann der eigene Verbrauch von Gas Station (siehe [Konfiguration](./configuration.md#verbrauch)).
 
+### Dein Tank-Script ausbauen
+
+Gas Station kann dein Tank-Script ganz ersetzen. Entferne dessen `ensure`-Zeile (oder verschiebe den Ordner aus `resources`) und starte den Server neu. Gas Station führt dann den Füllstand, lässt den eigenen Verbrauch laufen und zeigt die Blips.
+
+Andere Scripts fragen ein Tank-Script oft über dessen Namen, zum Beispiel `exports['LegacyFuel']:GetFuel(vehicle)` in einem HUD oder `SetFuel` in einem Job, der ein Fahrzeug ausgibt. Gas Station beantwortet die Exports `GetFuel` und `SetFuel` der Scripts aus `Config.StandIn` (LegacyFuel, qb-fuel, cdn-fuel, ps-fuel, lj-fuel), wenn sie nicht laufen. Diese Scripts funktionieren also ohne Änderung. Ein Tank-Script, das läuft, antwortet immer selbst.
+
+ox_fuel hat keine solchen Exports: Sein Füllstand ist ein State am Fahrzeug. Ein Script, das den Füllstand des Spiels direkt liest, braucht stattdessen eine Zeile, wie die beiden HUDs unten.
+
+### HUDs, die den Füllstand des Spiels lesen
+
+qbx_hud liest den Füllstand des Spiels direkt, ein volles Auto mit 65-Liter-Tank zeigt also 65. Ersetze in `getFuelLevel` in `qbx_hud/client/main.lua` die Zeile mit `GetVehicleFuelLevel` durch:
+
+```lua
+lastFuelCheck = math.floor(exports.di_fuel:GetFuel(vehicle))
+```
+
 esx_hud zeigt diesen Füllstand so an, als wäre er ein Prozentwert: Ein volles Auto mit 65-Liter-Tank zeigt 65 %, und Gas Station meldet einen vollen Tank. Damit die echte Prozentzahl erscheint, ändere `HUD:FuelExport` in `esx_hud/client/vehicle/fuel.lua` (der Teil ohne LegacyFuel) so:
 
 ```lua

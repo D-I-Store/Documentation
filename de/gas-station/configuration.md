@@ -13,6 +13,7 @@ Alle Einstellungen von Gas Station stehen in der `config.lua`. In welches Tank-S
 | `Config.Locale` | `'auto'` | Sprache der Texte, im Spiel und im Zapfsäulen-Bildschirm. `'auto'` nutzt `Config.Locale` von di_core. |
 | `Config.Debug` | `false` | Schreibt jeden Tankvorgang und jede fehlerhafte Anfrage in die Serverkonsole. Erstattungen und offene Beträge werden immer ausgegeben. |
 | `Config.FuelSystem` | `'auto'` | Das Tank-System, in das getankt wird. |
+| `Config.StandIn` | `{ 'LegacyFuel', 'qb-fuel', 'cdn-fuel', 'ps-fuel', 'lj-fuel' }` | Tank-Scripts, deren Exports `GetFuel` und `SetFuel` Gas Station beantwortet, wenn sie nicht laufen, siehe [Dein Tank-Script ausbauen](./fuel-systems.md#dein-tank-script-ausbauen). `{}` schaltet es ab. |
 
 ## Der Zapfsäulen-Bildschirm
 
@@ -21,6 +22,8 @@ Config.Look = {
     accent = '#09A4FC',
     currency = '$',
     numberLocale = 'en-US',
+    scale = 1.0,
+    animate = true,
 }
 ```
 
@@ -29,6 +32,8 @@ Config.Look = {
 | `accent` | Farbe der Schaltflächen **Betanken**, **Stoppen** und **Bezahlen**. |
 | `currency` | Steht bei jedem Preis. |
 | `numberLocale` | Zahlenformat: `'en-US'` zeigt `1.63`, `'de-DE'` zeigt `1,63`. |
+| `scale` | Größe des Bildschirms. `1.0` ist das Design bei 1080p; mit der Auflösung wächst der Bildschirm von selbst. |
+| `animate` | `false` zeigt und ändert den Bildschirm sofort, ohne Bewegung. |
 
 ## Preise und Bezahlung
 

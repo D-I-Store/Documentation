@@ -13,6 +13,7 @@ All Gas Station settings are in `config.lua`. For the fuel system the fills go i
 | `Config.Locale` | `'auto'` | Language of the texts, in the game and in the pump screen. `'auto'` uses di_core's `Config.Locale`. |
 | `Config.Debug` | `false` | Prints every fill and every malformed request to the server console. Refunds and money owed are always printed. |
 | `Config.FuelSystem` | `'auto'` | The fuel system the fills go into. |
+| `Config.StandIn` | `{ 'LegacyFuel', 'qb-fuel', 'cdn-fuel', 'ps-fuel', 'lj-fuel' }` | Fuel scripts whose `GetFuel` and `SetFuel` exports Gas Station answers when they do not run, see [Taking your fuel script out](./fuel-systems.md#taking-your-fuel-script-out). `{}` turns it off. |
 
 ## The pump screen
 
@@ -21,6 +22,8 @@ Config.Look = {
     accent = '#09A4FC',
     currency = '$',
     numberLocale = 'en-US',
+    scale = 1.0,
+    animate = true,
 }
 ```
 
@@ -29,6 +32,8 @@ Config.Look = {
 | `accent` | Colour of the **Refuel**, **Stop** and **Pay** buttons. |
 | `currency` | Shown with every price. |
 | `numberLocale` | Number format: `'en-US'` shows `1.63`, `'de-DE'` shows `1,63`. |
+| `scale` | Size of the screen. `1.0` is the design at 1080p; the screen grows with the resolution by itself. |
+| `animate` | `false` shows and changes the screen at once, without motion. |
 
 ## Prices and payment
 

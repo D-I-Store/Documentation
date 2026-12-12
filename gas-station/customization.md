@@ -84,9 +84,16 @@ local level = exports.di_fuel:GetFuel(vehicle)
 exports.di_fuel:SetFuel(vehicle, 50)
 ```
 
+With ox_fuel only the server can raise a level. Set the state there, then `SetFuel` in the player's game makes the gauge follow at once:
+
+```lua
+-- Server
+Entity(vehicle).state:set('fuel', 100, true)
+```
+
 ## The pump screen
 
-The screen is a small Vue app: `html/` holds the built files the game loads, `web/` the source. Prices, payment methods, the accent colour, the pump speed and the quick buttons come from `config.lua`, so most changes need no rebuild.
+The screen is a small Vue app: `html/` holds the built files the game loads, `web/` the source. Prices, payment methods, the accent colour, the size, the motion, the pump speed and the quick buttons come from `config.lua`, so most changes need no rebuild.
 
 To change the screen itself:
 
@@ -96,4 +103,4 @@ pnpm install
 pnpm build
 ```
 
-`pnpm dev` opens the screen in a normal browser with sample data. The font is Barlow (SIL Open Font License), bundled with the screen.
+`pnpm dev` opens the screen in a normal browser with sample data; the top of `web/src/dev.ts` lists the addresses for every state (pump running, paying, full tank). The font is Barlow (SIL Open Font License), bundled with the screen.

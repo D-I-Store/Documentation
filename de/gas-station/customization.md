@@ -84,9 +84,16 @@ local level = exports.di_fuel:GetFuel(vehicle)
 exports.di_fuel:SetFuel(vehicle, 50)
 ```
 
+Mit ox_fuel kann nur der Server einen Füllstand erhöhen. Setze den State dort, danach zieht `SetFuel` im Spiel des Spielers die Anzeige sofort nach:
+
+```lua
+-- Server
+Entity(vehicle).state:set('fuel', 100, true)
+```
+
 ## Der Zapfsäulen-Bildschirm
 
-Der Bildschirm ist eine kleine Vue-App: `html/` enthält die gebauten Dateien, die das Spiel lädt, `web/` den Quellcode. Preise, Zahlungsarten, Akzentfarbe, Tempo der Zapfsäule und Schnelltasten kommen aus der `config.lua`, die meisten Änderungen brauchen also keinen neuen Build.
+Der Bildschirm ist eine kleine Vue-App: `html/` enthält die gebauten Dateien, die das Spiel lädt, `web/` den Quellcode. Preise, Zahlungsarten, Akzentfarbe, Größe, Bewegung, Tempo der Zapfsäule und Schnelltasten kommen aus der `config.lua`, die meisten Änderungen brauchen also keinen neuen Build.
 
 Um den Bildschirm selbst zu ändern:
 
@@ -96,4 +103,4 @@ pnpm install
 pnpm build
 ```
 
-`pnpm dev` öffnet den Bildschirm mit Beispieldaten in einem normalen Browser. Die Schrift ist Barlow (SIL Open Font License) und liegt dem Bildschirm bei.
+`pnpm dev` öffnet den Bildschirm mit Beispieldaten in einem normalen Browser; oben in `web/src/dev.ts` stehen die Adressen für jeden Zustand (laufende Zapfsäule, Bezahlen, voller Tank). Die Schrift ist Barlow (SIL Open Font License) und liegt dem Bildschirm bei.
