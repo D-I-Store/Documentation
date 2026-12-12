@@ -22,6 +22,9 @@ Config.Look = {
     highlight = '#8ED336',
     currency = '$',
     numberLocale = 'en-US',
+    scale = 1.0,
+    animate = true,
+    categories = false,
 }
 ```
 
@@ -31,6 +34,11 @@ Config.Look = {
 | `highlight` | Farbe der Preise und der Summe. |
 | `currency` | Steht bei jedem Preis in Geld. |
 | `numberLocale` | Zahlenformat: `'en-US'` zeigt `1,250`, `'de-DE'` zeigt `1.250`. |
+| `scale` | Größe des Fensters. `1.0` ist die Größe, in der es für 1080p gestaltet wurde. Mit der Auflösung wächst es von selbst. |
+| `animate` | `false`: das Fenster erscheint und ändert sich sofort, ohne Bewegung. |
+| `categories` | `true` zeigt neben **Produkte** einen Knopf pro Kategorie, bei Shops, deren Quelle Kategorien hat. `false` zeigt alle Produkte in einer Liste. |
+
+Das Fenster steht in der Mitte des Bildschirms: die Produkte allein, oder die Produkte zusammen mit dem Warenkorb, sobald das erste Item darin liegt.
 
 ## Bezahlung und Warenkorb
 
@@ -43,7 +51,7 @@ Config.CloseAfterBuy = true
 
 | Option | Bedeutung |
 |--------|-----------|
-| `Config.Payment` | Wie Items mit einem Preis in Geld bezahlt werden. `false` blendet eine Zahlungsart aus. Bleibt nur eine übrig, ist sie schon ausgewählt. Items mit einem Preis in Schwarzgeld oder einem Item werden damit bezahlt. |
+| `Config.Payment` | Wie Items mit einem Preis in Geld bezahlt werden. `false` blendet eine Zahlungsart aus. Mit beiden wählt der Spieler links neben **Bezahlen**, Bargeld ist vorausgewählt. Mit einer steht die Schaltfläche allein. Items mit einem Preis in Schwarzgeld oder einem Item werden damit bezahlt. |
 | `Config.MaxQuantity` | Die Höchstmenge eines Items pro Kauf. |
 | `Config.MaxLines` | Die Höchstzahl verschiedener Items pro Kauf. |
 | `Config.CloseAfterBuy` | Das Fenster schließt sich nach dem Bezahlen. Die Benachrichtigung zeigt weiterhin, was bezahlt wurde. |

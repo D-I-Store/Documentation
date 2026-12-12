@@ -9,7 +9,7 @@ Item Shop (`di_shops`) gives your shops a shop window: product tiles, a basket, 
 
 ## Features
 
-- The shop window: every product as a tile with its picture and price, categories, a basket with plus and minus, the total, pay by cash or bank card.
+- The shop window: every product as a tile with its picture and price, optional categories, a basket with plus and minus, the total, pay by cash or bank card.
 - Keeps your shops: finds and reads ox_inventory's `data/shops.lua`, the config of esx_shops or the config of qb-shops on its own. Without either, it uses its own `shops.lua`.
 - Everything of ox_inventory's shops carries over: job groups, minimum grades, licenses, stock, black money and items as a currency, weapon metadata, vending machines.
 - Shopkeepers, blips, vending machines, a key prompt or ox_target / qb-target, as the shop had them.
@@ -51,8 +51,8 @@ The count covers every shop of the source: those at counters, shopkeepers and ve
 
 1. Walk into a 24/7 and up to the counter.
 2. Press `E` (or use your target on the counter).
-3. Click a product to put it into the basket. Change the amount with plus and minus.
-4. Pick **Cash** or **Bank card** and press **Pay**. The items are in your pockets and the window closes.
+3. Click a product to put it into the basket. The basket appears next to the products. Change the amount with plus and minus.
+4. Pick **Cash** or **Bank card** next to the **Pay** button and press **Pay**. The items are in your pockets and the window closes.
 
 ## Pages
 

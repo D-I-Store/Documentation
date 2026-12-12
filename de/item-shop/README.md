@@ -9,7 +9,7 @@ Item Shop (`di_shops`) gibt deinen Shops ein Shop-Fenster: Produkte als Kacheln,
 
 ## Funktionen
 
-- Das Shop-Fenster: jedes Produkt als Kachel mit Bild und Preis, Kategorien, ein Warenkorb mit Plus und Minus, die Summe, Bezahlung bar oder mit Bankkarte.
+- Das Shop-Fenster: jedes Produkt als Kachel mit Bild und Preis, auf Wunsch Kategorien, ein Warenkorb mit Plus und Minus, die Summe, Bezahlung bar oder mit Bankkarte.
 - Behält deine Shops: findet und liest von selbst die `data/shops.lua` von ox_inventory, die Konfiguration von esx_shops oder die Konfiguration von qb-shops. Ohne beides nutzt es seine eigene `shops.lua`.
 - Von den Shops aus ox_inventory wird alles übernommen: Job-Gruppen, Mindestränge, Lizenzen, Bestand, Schwarzgeld und Items als Währung, Waffen-Metadaten, Verkaufsautomaten.
 - Verkäufer, Blips, Verkaufsautomaten, ein Tasten-Hinweis oder ox_target / qb-target, so wie der Shop sie hatte.
@@ -51,8 +51,8 @@ Die Zahl umfasst jeden Shop der Quelle: die an Theken, Verkäufern und Verkaufsa
 
 1. Geh in einen 24/7 und zur Theke.
 2. Drücke `E` (oder nutze dein Target an der Theke).
-3. Klick auf ein Produkt, um es in den Warenkorb zu legen. Ändere die Menge mit Plus und Minus.
-4. Wähle **Bargeld** oder **Bankkarte** und drücke **Bezahlen**. Die Items sind in deinen Taschen, das Fenster schließt sich.
+3. Klick auf ein Produkt, um es in den Warenkorb zu legen. Der Warenkorb erscheint neben den Produkten. Ändere die Menge mit Plus und Minus.
+4. Wähle **Bargeld** oder **Bankkarte** neben **Bezahlen** und drücke **Bezahlen**. Die Items sind in deinen Taschen, das Fenster schließt sich.
 
 ## Seiten
 

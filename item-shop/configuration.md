@@ -22,6 +22,9 @@ Config.Look = {
     highlight = '#8ED336',
     currency = '$',
     numberLocale = 'en-US',
+    scale = 1.0,
+    animate = true,
+    categories = false,
 }
 ```
 
@@ -31,6 +34,11 @@ Config.Look = {
 | `highlight` | Colour of the prices and the total. |
 | `currency` | Shown with every price in money. |
 | `numberLocale` | Number format: `'en-US'` shows `1,250`, `'de-DE'` shows `1.250`. |
+| `scale` | Size of the window. `1.0` is the size it was designed in for 1080p. It grows with the resolution by itself. |
+| `animate` | `false`: the window appears and changes at once, without motion. |
+| `categories` | `true` shows a button per category next to **Products**, for shops whose source has categories. `false` shows all products in one list. |
+
+The window stays in the middle of the screen: the products alone, or the products together with the basket once the first item lies in it.
 
 ## Payment and basket
 
@@ -43,7 +51,7 @@ Config.CloseAfterBuy = true
 
 | Option | Meaning |
 |--------|---------|
-| `Config.Payment` | How items priced in money are paid. `false` hides a method. If only one is left, it is preselected. Items priced in black money or an item are paid with that. |
+| `Config.Payment` | How items priced in money are paid. `false` hides a method. With both, the player picks one to the left of the **Pay** button and cash is preselected. With one, the button stands alone. Items priced in black money or an item are paid with that. |
 | `Config.MaxQuantity` | The most of one item in one purchase. |
 | `Config.MaxLines` | The most different items in one purchase. |
 | `Config.CloseAfterBuy` | The window closes after paying. The notification still shows what was paid. |
