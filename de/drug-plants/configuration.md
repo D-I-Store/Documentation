@@ -76,6 +76,9 @@ Eine unvollständige Sorte (kein Samen, kein Modell, ein Samen, den schon eine a
 
 ### Eigene Pflanzenmodelle
 
+> [!TIP]
+> [Drug Plants Props](../drug-plants-props/README.md) ist ein fertiges Paket dafür: sechs Farben in je drei Stufen.
+
 Das Script liefert keine Modelle mit: Das Beispiel steht auf drei Pflanzenmodellen des Spiels. Besitzt dein Server ein Pflanzenpaket, startest du das Paket als eigene Ressource und trägst seine Modellnamen in `stages` ein. Ein Paket mit fünf Wachstumsstufen pro Pflanze als Beispiel (nimm die Modellnamen aus deinem Paket):
 
 ```lua

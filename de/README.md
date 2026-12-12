@@ -29,6 +29,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Prop Placer](./prop-placer/README.md): Mapping für das Team, Einrichten für Spieler, Türen und der ymap-Export.
 - [Inventory](./inventory/README.md): das Fenster, der Wechsel von deinem alten Inventar und zurück, Items, Kompatibilität und die Konfiguration.
 - [Vehicle Shop](./vehicle-shop/README.md): der Händler-Bildschirm, deine Fahrzeugliste, die Händler und die Konfiguration.
+- [Drug Plants Props](./drug-plants-props/README.md): 18 Weed-Pflanzen als Props, sechs Farben in drei Stufen, und wie eine Sorte sie nutzt.
 
 ## Aufbau der Seiten
 

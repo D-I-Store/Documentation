@@ -76,6 +76,9 @@ A strain that is not complete (no seed, no model, a seed another strain uses alr
 
 ### Your own plant models
 
+> [!TIP]
+> [Drug Plants Props](../drug-plants-props/README.md) is a ready pack for this: six colours, each in three stages.
+
 The script ships no models: the example stands on three plant models of the game. If your server owns a plant pack, start the pack as its own resource and put its model names into `stages`. A pack with five growth stages per plant, as an example (use the model names from your pack):
 
 ```lua
