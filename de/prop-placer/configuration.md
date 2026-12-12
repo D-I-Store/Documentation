@@ -264,7 +264,7 @@ Config.Ymap = {
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
-| `resource` | `'di_propplacer_maps'` | Die Ressource, die die exportierten Dateien streamt. Wenn du sie umbenennst, ändere die `ensure`-Zeile und behalte die `add_ace`-Zeile für `di_propplacer`. |
+| `resource` | `'di_propplacer_maps'` | Die Ressource, die die exportierten Dateien streamt. Wenn du sie umbenennst, ändere die `ensure`-Zeile und den Namen am Ende der Zeile `add_filesystem_permission`, und behalte die `add_ace`-Zeile für `di_propplacer`. |
 | `maxImport` | `5000` | Höchstens so viele Objekte einer importierten Datei. |
 
 Fehlt die Ressource, sagt die Konsole das, und Export und Import sind aus.

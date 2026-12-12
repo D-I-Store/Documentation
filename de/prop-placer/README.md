@@ -55,10 +55,13 @@ ensure di_core
 ensure di_propplacer
 ensure di_propplacer_maps
 
+add_filesystem_permission di_propplacer write di_propplacer_maps
 add_ace resource.di_propplacer command.ensure allow
 ```
 
 3. Starte deinen Server neu. Die Tabellen werden beim ersten Start angelegt. Die Konsole zeigt dann `[di_propplacer] ready: 1 projects, 0 props`.
+
+Die Zeile `add_filesystem_permission` erlaubt Prop Placer, die exportierten `.ymap`-Dateien in die Maps-Ressource zu schreiben. Ohne sie lässt FXServer keine Ressource in eine andere schreiben. Fehlt die Zeile, wird ein Export abgelehnt mit `Die ymap konnte nicht geschrieben werden. Die Serverkonsole nennt den Grund.` Prop Placer prüft das bei jedem Start: Darf es nicht schreiben, zeigt die Konsole `ymap exports will fail` und nennt die fehlende Zeile. Die Prüfung legt die Datei `xml/write-check.txt` in der Maps-Ressource ab. Die Zeile zählt nur beim Serverstart, starte den Server also neu, nachdem du sie eingetragen hast.
 
 Die `add_ace`-Zeile erlaubt **Maps neu laden** im Team-Menü, `ensure di_propplacer_maps` auszuführen. Ohne sie lehnt das Menü ab mit `Der Server erlaubt diesem Script nicht, die Maps neu zu starten. Sieh in der Installationsanleitung nach.` Alles andere geht auch ohne. Neue Exporte laden dann beim nächsten Serverstart.
 

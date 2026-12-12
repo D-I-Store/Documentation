@@ -264,7 +264,7 @@ Config.Ymap = {
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `resource` | `'di_propplacer_maps'` | The resource that streams the exported files. If you rename it, change the `ensure` line and keep the `add_ace` line for `di_propplacer`. |
+| `resource` | `'di_propplacer_maps'` | The resource that streams the exported files. If you rename it, change the `ensure` line and the name at the end of the `add_filesystem_permission` line, and keep the `add_ace` line for `di_propplacer`. |
 | `maxImport` | `5000` | Entities of one imported file at most. |
 
 When the resource is missing, the console says so and export and import are off.
