@@ -19,7 +19,7 @@ Change the texts, add a language, use your own name and logo, hook your own code
 
 ## Languages
 
-English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D-I Store script.
+English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D.I-Store script.
 
 To add a language:
 

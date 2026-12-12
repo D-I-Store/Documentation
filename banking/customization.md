@@ -18,7 +18,7 @@ Change the texts, add a language, hook your own code into Banking and change the
 
 ## Languages
 
-English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D-I Store script. A fixed code sets the language for the bank only.
+English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D.I-Store script. A fixed code sets the language for the bank only.
 
 ### Add a language
 

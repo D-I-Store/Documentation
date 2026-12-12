@@ -1,6 +1,6 @@
-# Writing the D-I Store documentation
+# Writing the D.I-Store documentation
 
-Every Markdown file in this repository is published on the D-I Store website: the English pages under `/docs`, the German pages under `/de/docs`. The same files read well on GitHub.
+Every Markdown file in this repository is published on the D.I-Store website: the English pages under `/docs`, the German pages under `/de/docs`. The same files read well on GitHub.
 
 ## Structure
 

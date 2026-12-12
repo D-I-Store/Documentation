@@ -20,7 +20,7 @@ order: 3
 
 ## Sprachen
 
-Englisch und Deutsch sind dabei. `Config.Locale = 'auto'` folgt di_core, eine Einstellung dort gilt also für jedes D-I Store Script.
+Englisch und Deutsch sind dabei. `Config.Locale = 'auto'` folgt di_core, eine Einstellung dort gilt also für jedes D.I-Store Script.
 
 Eine Sprache hinzufügen:
 

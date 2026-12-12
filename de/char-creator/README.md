@@ -23,7 +23,7 @@ Character Creator (`di_charcreator`) ist der Bildschirm, auf dem ein Spieler sei
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - oxmysql auf Qbox, QBCore und ESX, wo es ohnehin läuft. Standalone braucht keine Datenbank.
 

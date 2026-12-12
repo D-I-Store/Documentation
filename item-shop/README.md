@@ -19,7 +19,7 @@ Item Shop (`di_shops`) gives your shops a shop window: product tiles, a basket, 
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - An inventory di_core supports: ox_inventory, qs-inventory, the ESX inventory or qb-inventory on QBCore.
 

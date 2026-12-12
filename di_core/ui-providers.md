@@ -4,7 +4,7 @@ order: 2
 
 # UI providers
 
-Every D-I Store script shows its notifications, progress bars and prompts through `di_core`. You choose the system once in `Config.UI`, and all scripts follow.
+Every D.I-Store script shows its notifications, progress bars and prompts through `di_core`. You choose the system once in `Config.UI`, and all scripts follow.
 
 ## Config.UI
 

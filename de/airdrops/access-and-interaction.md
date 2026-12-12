@@ -115,7 +115,7 @@ Config.Interaction = {
 Jede gelandete Box bekommt eine Target-Option `Airdrop plündern` mit dem Icon `targetIcon`, nutzbar innerhalb von `radius` Metern. di_core wählt die Target-Ressource (dort `Config.Target`: ox_target oder qb-target).
 
 > [!NOTE]
-> Das Aussehen von Hinweis, Fortschrittsbalken und Benachrichtigungen kommt aus `Config.UI` in di_core, für jedes D-I Store Script gleich. Um es nur für den Airdrop zu ändern, bearbeite `client/open.lua` (siehe [Anpassung](./customization.md#client-hooks)).
+> Das Aussehen von Hinweis, Fortschrittsbalken und Benachrichtigungen kommt aus `Config.UI` in di_core, für jedes D.I-Store Script gleich. Um es nur für den Airdrop zu ändern, bearbeite `client/open.lua` (siehe [Anpassung](./customization.md#client-hooks)).
 
 ## Plündern
 

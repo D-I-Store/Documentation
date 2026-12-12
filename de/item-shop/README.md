@@ -19,7 +19,7 @@ Item Shop (`di_shops`) gibt deinen Shops ein Shop-Fenster: Produkte als Kacheln,
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - Ein Inventar, das di_core unterstützt: ox_inventory, qs-inventory, das ESX-Inventar oder qb-inventory auf QBCore.
 

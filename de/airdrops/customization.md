@@ -28,7 +28,7 @@ Config.Locale = 'auto'  -- die in di_core eingestellte Sprache (dort Config.Loca
 Config.Locale = 'de'    -- Deutsch nur für den Airdrop
 ```
 
-`'auto'` folgt di_core, eine Einstellung dort gilt also für jedes D-I Store Script. Ein fester Code gilt nur für den Airdrop. Gibt es für den Code keine Datei, nutzt das Script Englisch und gibt eine Warnung in der Konsole aus.
+`'auto'` folgt di_core, eine Einstellung dort gilt also für jedes D.I-Store Script. Ein fester Code gilt nur für den Airdrop. Gibt es für den Code keine Datei, nutzt das Script Englisch und gibt eine Warnung in der Konsole aus.
 
 ### Sprache hinzufügen
 
@@ -184,7 +184,7 @@ end
 
 ## Client-Hooks
 
-`client/open.lua` enthält die Funktionen, die dem Spieler etwas anzeigen. Standardmäßig nutzen sie di_core, deshalb sehen Benachrichtigungen, Fortschrittsbalken und Hinweis aus wie in jedem anderen D-I Store Script (`Config.UI` in di_core). Ändere sie nur, wenn der Airdrop anders aussehen soll.
+`client/open.lua` enthält die Funktionen, die dem Spieler etwas anzeigen. Standardmäßig nutzen sie di_core, deshalb sehen Benachrichtigungen, Fortschrittsbalken und Hinweis aus wie in jedem anderen D.I-Store Script (`Config.UI` in di_core). Ändere sie nur, wenn der Airdrop anders aussehen soll.
 
 | Hook | Wann er läuft |
 |------|---------------|

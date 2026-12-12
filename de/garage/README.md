@@ -21,7 +21,7 @@ Garage (`di_garage`) gibt deinen Garagen einen Garagen-Bildschirm: ein Schalter 
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - [oxmysql](https://github.com/overextended/oxmysql).
 

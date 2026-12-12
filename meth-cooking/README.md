@@ -27,7 +27,7 @@ The script ships without content: no recipe, no packing, no buyers. You write th
 
 ## Requirements
 
-- [di_core](../di_core/README.md) 0.5.0 or newer, the free D-I Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so at the start: the items of `Config.Items` are then not registered, and the purity goes on the items only with ox_inventory and di_inventory.
+- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so at the start: the items of `Config.Items` are then not registered, and the purity goes on the items only with ox_inventory and di_inventory.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql).
 - An inventory di_core supports: di_inventory, ox_inventory, qs-inventory, qb-inventory (QBCore) or the ESX default inventory. A standalone server needs one of them too.

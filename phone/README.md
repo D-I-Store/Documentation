@@ -45,7 +45,7 @@ Every app can be taken off the home screen, and you can add your own. See [The a
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql). The phone keeps its data in tables of its own, created on the first start.
 

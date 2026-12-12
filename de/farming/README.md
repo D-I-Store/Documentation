@@ -25,7 +25,7 @@ Nicht Teil dieser Version: gepflanzte Felder, die wachsen, Tiere und eigene Leve
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das beim Start; Werkzeuge nutzen sich dann nie ab und Kofferräume sind aus.
+- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das beim Start; Werkzeuge nutzen sich dann nie ab und Kofferräume sind aus.
 - [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - Ein Inventar, das di_core unterstützt, auch auf einem Standalone-Server: Ohne gibt es keine Items zum Sammeln. Verarbeiten aus dem Kofferraum braucht di_inventory, ox_inventory oder qb-inventory; mit qs-inventory und dem ESX-Standardinventar kommen die Waren aus den Taschen. Werkzeuge nutzen sich mit jedem Inventar ab, das Item-Metadaten speichert (nicht mit dem ESX-Standardinventar).
 - [di_shops](../item-shop/README.md) für die Shops deiner Routen (optional: ohne es laufen die Routen, nur ihre Shops werden nicht aufgestellt).

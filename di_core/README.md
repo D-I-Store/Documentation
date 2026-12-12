@@ -5,7 +5,7 @@ icon: i-lucide-cpu
 
 # di_core
 
-`di_core` is the free bridge every D-I Store script needs. It detects your framework, inventory and target and gives scripts one API for all of them, so the same script runs on your server without edits. It is also the hub between scripts and inventories: it registers the items a script needs, wears tools, reaches vehicle trunks and finds item pictures.
+`di_core` is the free bridge every D.I-Store script needs. It detects your framework, inventory and target and gives scripts one API for all of them, so the same script runs on your server without edits. It is also the hub between scripts and inventories: it registers the items a script needs, wears tools, reaches vehicle trunks and finds item pictures.
 
 ## What di_core detects
 
@@ -32,12 +32,12 @@ When several inventories run, `di_inventory` wins (also while it is still starti
 
 ## What you get
 
-- **One setup for all scripts.** Configure framework, accounts, admin check and UI once in `di_core`. Every D-I Store script follows.
+- **One setup for all scripts.** Configure framework, accounts, admin check and UI once in `di_core`. Every D.I-Store script follows.
 - **Your own UI.** Notifications, progress bars and prompts go through one place: ox_lib, ESX, Qbox, QBCore, a client event or your own functions. See [UI providers](./ui-providers.md).
 - **An item hub.** Scripts register the items they need, wear tools, use vehicle trunks and show item pictures through `di_core`, on every inventory. See [API: Item hub](./api.md#item-hub).
 - **Account mapping.** Scripts use the names `cash`, `bank` and `black`. `di_core` translates them for your framework, including money that is an inventory item.
 - **Standalone support.** Without a framework, `di_core` works with FiveM natives and lets you connect your own money and job systems. See [Standalone](./standalone.md).
-- **A language setting.** `Config.Locale` sets the language of every D-I Store script whose own locale is `'auto'`.
+- **A language setting.** `Config.Locale` sets the language of every D.I-Store script whose own locale is `'auto'`.
 - **A selftest.** `/dicore_selftest` checks every function against your server. See [Selftest](./selftest.md).
 
 ## Changes in 0.5.0
@@ -46,7 +46,7 @@ When several inventories run, `di_inventory` wins (also while it is still starti
 
 ## Editable files
 
-D-I Store resources can be protected with Cfx asset escrow. These `di_core` files always stay editable:
+D.I-Store resources can be protected with Cfx asset escrow. These `di_core` files always stay editable:
 
 - `config.lua`
 - `import.lua`
@@ -61,4 +61,4 @@ D-I Store resources can be protected with Cfx asset escrow. These `di_core` file
 - [API](./api.md): the functions and events scripts use.
 - [Selftest](./selftest.md): checking your installation in-game.
 
-New to D-I Store? Start with [Getting started](../getting-started/README.md).
+New to D.I-Store? Start with [Getting started](../getting-started/README.md).

@@ -20,7 +20,7 @@ Compass & Ping (`di_compass`) zeigt einen Kompass am oberen Bildschirmrand und g
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 
 ## Installation
@@ -36,7 +36,7 @@ ensure di_compass
 
 3. Starte deinen Server neu.
 
-Benachrichtigungen folgen `Config.UI` in di_core, wie bei jedem Script von D-I Store. Die Sprache folgt `Config.Locale` in di_core, außer du legst eine für den Kompass fest (siehe [Anpassung](./customization.md#sprachen)).
+Benachrichtigungen folgen `Config.UI` in di_core, wie bei jedem Script von D.I-Store. Die Sprache folgt `Config.Locale` in di_core, außer du legst eine für den Kompass fest (siehe [Anpassung](./customization.md#sprachen)).
 
 > [!NOTE]
 > Diese Dateien bleiben bearbeitbar, auch wenn die Ressource per Escrow geschützt ist: `config.lua`, `locales/*.lua`, `server/open.lua`, `client/open.lua`, `client/textures.lua` und `client/atlas.lua`.

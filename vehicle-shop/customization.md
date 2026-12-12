@@ -20,7 +20,7 @@ Change the texts, add a language, connect your key and fuel scripts, set prices 
 
 ## Languages
 
-English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D-I Store script.
+English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D.I-Store script.
 
 To add a language:
 

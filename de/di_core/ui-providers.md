@@ -4,7 +4,7 @@ order: 2
 
 # UI-Provider
 
-Jedes D-I Store Script zeigt seine Benachrichtigungen, Fortschrittsbalken und Hinweise über `di_core` an. Du wählst das System einmal in `Config.UI`, und alle Scripts folgen.
+Jedes D.I-Store Script zeigt seine Benachrichtigungen, Fortschrittsbalken und Hinweise über `di_core` an. Du wählst das System einmal in `Config.UI`, und alle Scripts folgen.
 
 ## Config.UI
 

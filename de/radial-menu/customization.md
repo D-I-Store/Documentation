@@ -21,7 +21,7 @@ Das Script hat keinen Server-Teil: Das Menü bietet Aktionen an, und jede Aktion
 
 ## Sprachen
 
-Englisch und Deutsch liegen dem Script bei. `Config.Locale = 'auto'` folgt di_core, eine Einstellung dort gilt also für jedes Script von D-I Store.
+Englisch und Deutsch liegen dem Script bei. `Config.Locale = 'auto'` folgt di_core, eine Einstellung dort gilt also für jedes Script von D.I-Store.
 
 So fügst du eine Sprache hinzu:
 

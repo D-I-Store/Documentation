@@ -11,7 +11,7 @@ Every option in `di_core`'s `config.lua`, with its default and what it does. Res
 | Option | Default | Meaning |
 |--------|---------|---------|
 | `Config.Debug` | `false` | Prints extra debug lines to the console. |
-| `Config.Locale` | `'en'` | Language of every D-I Store script whose own locale is `'auto'`. |
+| `Config.Locale` | `'en'` | Language of every D.I-Store script whose own locale is `'auto'`. |
 | `Config.Framework` | `'auto'` | Which framework `di_core` talks to. |
 | `Config.Inventory` | `'auto'` | Which inventory `di_core` talks to. |
 | `Config.Target` | `'auto'` | Which target `di_core` talks to. |
@@ -38,7 +38,7 @@ Config.Debug = false
 Config.Locale = 'en'
 ```
 
-The language of every D-I Store script whose own `Config.Locale` is `'auto'`. Every script ships German (`'de'`) and English (`'en'`). Any other language code works once a script has a file for it in its `locales/` folder. Texts missing from that file fall back to English.
+The language of every D.I-Store script whose own `Config.Locale` is `'auto'`. Every script ships German (`'de'`) and English (`'en'`). Any other language code works once a script has a file for it in its `locales/` folder. Texts missing from that file fall back to English.
 
 Scripts read this value with `GetLocale()`, see [API](./api.md#info).
 

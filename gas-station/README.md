@@ -19,7 +19,7 @@ Gas Station (`di_fuel`) gives your pumps a screen: choose the fuel, set the amou
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - Optional: your fuel system (see [Your fuel system](./fuel-systems.md)).
 

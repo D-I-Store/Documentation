@@ -25,7 +25,7 @@ Es sind keine Sorten, Rezepte oder Abnehmer vorgegeben: Jeder Server baut seine 
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das einmal beim Start: Das Script läuft dann mit schlichten Items, legt nichts in deinem Inventar an und zeigt keine Bilder.
+- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das einmal beim Start: Das Script läuft dann mit schlichten Items, legt nichts in deinem Inventar an und zeigt keine Bilder.
 - [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - [oxmysql](https://github.com/overextended/oxmysql).
 - Ein Inventar, das di_core unterstützt: di_inventory, ox_inventory, qs-inventory, qb-inventory (QBCore) oder das ESX-Standardinventar.

@@ -24,7 +24,7 @@ Crafting (`di_crafting`) puts workbenches on your server where players turn mate
 
 ## Requirements
 
-- [di_core](../di_core/README.md) 0.5.0 or newer, the free D-I Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so once at the start, and until you update it tools never wear, no trunks are offered and `Config.Items` is not added to your inventory.
+- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so once at the start, and until you update it tools never wear, no trunks are offered and `Config.Items` is not added to your inventory.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql). Crafting keeps the orders in a table of its own, created on the first start.
 - An inventory di_core supports: di_inventory, ox_inventory, qs-inventory, qb-inventory on QBCore or the ESX default inventory. The ingredients and the products are items.

@@ -25,7 +25,7 @@ Not part of this version: planted crops that grow, animals, and levels or skills
 
 ## Requirements
 
-- [di_core](../di_core/README.md) 0.5.0 or newer, the free D-I Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so at the start; tools then never wear and trunks are off.
+- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so at the start; tools then never wear and trunks are off.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - An inventory di_core supports, on a standalone server too: without one there are no items to gather. Processing from a trunk needs di_inventory, ox_inventory or qb-inventory; with qs-inventory and the ESX default inventory the goods come from the pockets. Tools wear on every inventory that keeps item metadata (not the ESX default inventory).
 - [di_shops](../item-shop/README.md) for the shops of your routes (optional: without it the routes work, only their shops are not put up).

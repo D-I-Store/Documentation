@@ -21,7 +21,7 @@ ID Card (`di_idcard`) gives every character an identity card. A player shows it 
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - OneSync, as on every current server: the server measures who stands next to the player.
 

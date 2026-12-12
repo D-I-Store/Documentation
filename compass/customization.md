@@ -29,7 +29,7 @@ Config.Locale = 'auto'  -- the language set in di_core (Config.Locale there)
 Config.Locale = 'de'    -- German for the compass only
 ```
 
-`'auto'` follows di_core, so one setting there covers every D-I Store script. If no file exists for the code, the script uses English and prints a warning in the console.
+`'auto'` follows di_core, so one setting there covers every D.I-Store script. If no file exists for the code, the script uses English and prints a warning in the console.
 
 ### Add a language
 

@@ -115,7 +115,7 @@ Config.Interaction = {
 Every landed box gets a target option `Loot airdrop` with the icon `targetIcon`, usable within `radius` metres. di_core picks the target resource (`Config.Target` there: ox_target or qb-target).
 
 > [!NOTE]
-> The look of the prompt, the progress bar and the notifications comes from di_core's `Config.UI`, the same for every D-I Store script. To change them for the airdrop only, edit `client/open.lua` (see [Customization](./customization.md#client-hooks)).
+> The look of the prompt, the progress bar and the notifications comes from di_core's `Config.UI`, the same for every D.I-Store script. To change them for the airdrop only, edit `client/open.lua` (see [Customization](./customization.md#client-hooks)).
 
 ## Looting
 

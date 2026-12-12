@@ -21,7 +21,7 @@ The script has no server part: the menu offers actions, and each action is check
 
 ## Languages
 
-English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D-I Store script.
+English and German ship with the script. `Config.Locale = 'auto'` follows di_core, so one setting there covers every D.I-Store script.
 
 To add a language:
 

@@ -5,7 +5,7 @@ icon: i-lucide-rocket
 
 # Getting started
 
-From an empty resources folder to a running D-I Store script. Every script needs `di_core`, the free bridge to your framework, inventory and target.
+From an empty resources folder to a running D.I-Store script. Every script needs `di_core`, the free bridge to your framework, inventory and target.
 
 ## Requirements
 
@@ -31,7 +31,7 @@ From an empty resources folder to a running D-I Store script. Every script needs
 2. Keep the folder name exactly `di_core`. Scripts find the bridge by that name and stop with an error when no resource named `di_core` exists.
 3. Optional: adjust `di_core/config.lua`. The defaults work on most servers. See [Configuration](../di_core/configuration.md).
 
-## Install a D-I Store script
+## Install a D.I-Store script
 
 1. Put the script folder (for example `di_airdrop`) into your `resources` folder.
 2. Configure it as described on the script's documentation page.
@@ -39,13 +39,13 @@ From an empty resources folder to a running D-I Store script. Every script needs
 
 ## Start order in server.cfg
 
-`di_core` detects the running resources when it starts. Start it after everything it talks to and before every D-I Store script:
+`di_core` detects the running resources when it starts. Start it after everything it talks to and before every D.I-Store script:
 
 1. The framework and its dependencies (for example `oxmysql`)
 2. `ox_lib`
 3. The inventory and the target
 4. `di_core`
-5. Your D-I Store scripts
+5. Your D.I-Store scripts
 
 Qbox example:
 
@@ -73,7 +73,7 @@ ensure di_core
 ensure di_airdrop
 ```
 
-The QBCore server recipe starts its resources with `ensure [qb]` and `ensure [standalone]`. Add `ensure ox_lib` before them and start `di_core` and your D-I Store scripts after them.
+The QBCore server recipe starts its resources with `ensure [qb]` and `ensure [standalone]`. Add `ensure ox_lib` before them and start `di_core` and your D.I-Store scripts after them.
 
 ESX example:
 
@@ -100,7 +100,7 @@ ensure di_airdrop
 ```
 
 > [!IMPORTANT]
-> Keep the start order your framework requires for its own dependencies. `di_core` adds one rule: framework, `ox_lib`, inventory and target first, then `di_core`, then the D-I Store scripts. `di_inventory` is the one exception: it needs `di_core`, so it starts right after it (see [Inventory](../inventory/README.md)).
+> Keep the start order your framework requires for its own dependencies. `di_core` adds one rule: framework, `ox_lib`, inventory and target first, then `di_core`, then the D.I-Store scripts. `di_inventory` is the one exception: it needs `di_core`, so it starts right after it (see [Inventory](../inventory/README.md)).
 
 ## First start
 
@@ -138,7 +138,7 @@ The test checks every `di_core` function against your framework, inventory and t
 ## Next steps
 
 - [di_core](../di_core/README.md): what the bridge does, its configuration, UI providers and API.
-- [Airdrops](../airdrops/README.md): set up your first D-I Store script.
+- [Airdrops](../airdrops/README.md): set up your first D.I-Store script.
 - [Compass & Ping](../compass/README.md): a compass HUD and pings for your players.
 - [Banking](../banking/README.md): the FLEECA bank in place of your framework's bank.
 - [Gas Station](../gas-station/README.md): a pump screen on top of your fuel system.

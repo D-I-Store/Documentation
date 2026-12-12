@@ -79,7 +79,7 @@ Füge sie in `Config.Items` oder in dein Inventar ein, oder korrigiere den Namen
 > [!IMPORTANT]
 > Lass `usable` aus. Crafting zählt, nimmt und gibt Items nur. Items, die auf deinem Server schon eine Benutzen-Aktion haben, behalten sie.
 
-Das Script gibt keine Materialien, Werkzeuge oder Baupläne aus. Verkaufe sie in einem Shop deines Servers, oder lass die Spieler sie finden. Mit [D-I Farming](../farming/README.md) kannst du eine eigene Route bauen, die deine Materialien herstellt, dann greifen die beiden Scripts ineinander.
+Das Script gibt keine Materialien, Werkzeuge oder Baupläne aus. Verkaufe sie in einem Shop deines Servers, oder lass die Spieler sie finden. Mit [D.I-Store Farming](../farming/README.md) kannst du eine eigene Route bauen, die deine Materialien herstellt, dann greifen die beiden Scripts ineinander.
 
 > [!NOTE]
 > Um einen Auftrag abzuholen, braucht der Spieler Platz für das ganze Produkt der Menge. Ein Auftrag, der nicht passt, bleibt an der Werkbank und wartet, bis der Spieler Platz gemacht hat.

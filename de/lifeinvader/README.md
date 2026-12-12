@@ -23,7 +23,7 @@ Lifeinvader (`di_lifeinvader`) bringt bezahlte Anzeigen auf deinen Server. Im An
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - OneSync, wie auf jedem aktuellen Server: Der Server misst, wie weit der Spieler vom Büro entfernt steht.
 

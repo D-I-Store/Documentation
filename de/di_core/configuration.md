@@ -11,7 +11,7 @@ Jede Option in der `config.lua` von `di_core`, mit Standardwert und Wirkung. Sta
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
 | `Config.Debug` | `false` | Gibt zusätzliche Debug-Zeilen in der Konsole aus. |
-| `Config.Locale` | `'en'` | Sprache jedes D-I Store Scripts, dessen eigene Sprache auf `'auto'` steht. |
+| `Config.Locale` | `'en'` | Sprache jedes D.I-Store Scripts, dessen eigene Sprache auf `'auto'` steht. |
 | `Config.Framework` | `'auto'` | Mit welchem Framework `di_core` arbeitet. |
 | `Config.Inventory` | `'auto'` | Mit welchem Inventar `di_core` arbeitet. |
 | `Config.Target` | `'auto'` | Mit welchem Target `di_core` arbeitet. |
@@ -38,7 +38,7 @@ Config.Debug = false
 Config.Locale = 'en'
 ```
 
-Die Sprache jedes D-I Store Scripts, dessen eigenes `Config.Locale` auf `'auto'` steht. Jedes Script bringt Deutsch (`'de'`) und Englisch (`'en'`) mit. Jeder andere Sprachcode funktioniert, sobald ein Script dafür eine Datei in seinem Ordner `locales/` hat. Texte, die in dieser Datei fehlen, erscheinen auf Englisch.
+Die Sprache jedes D.I-Store Scripts, dessen eigenes `Config.Locale` auf `'auto'` steht. Jedes Script bringt Deutsch (`'de'`) und Englisch (`'en'`) mit. Jeder andere Sprachcode funktioniert, sobald ein Script dafür eine Datei in seinem Ordner `locales/` hat. Texte, die in dieser Datei fehlen, erscheinen auf Englisch.
 
 Scripts lesen diesen Wert mit `GetLocale()`, siehe [API](./api.md#info).
 

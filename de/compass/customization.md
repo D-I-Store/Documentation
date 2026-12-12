@@ -29,7 +29,7 @@ Config.Locale = 'auto'  -- die in di_core gesetzte Sprache (dort Config.Locale)
 Config.Locale = 'de'    -- Deutsch nur für den Kompass
 ```
 
-`'auto'` folgt di_core. So gilt eine Einstellung dort für jedes Script von D-I Store. Gibt es für den Code keine Datei, nutzt das Script Englisch und gibt eine Warnung in der Konsole aus.
+`'auto'` folgt di_core. So gilt eine Einstellung dort für jedes Script von D.I-Store. Gibt es für den Code keine Datei, nutzt das Script Englisch und gibt eine Warnung in der Konsole aus.
 
 ### Sprache hinzufügen
 

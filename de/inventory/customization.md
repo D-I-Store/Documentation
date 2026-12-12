@@ -42,7 +42,7 @@ Diese Funktionen stehen in `client/open.lua`.
 
 ## Exports
 
-Neue Scripts können `di_inventory` direkt aufrufen. Jeder Export antwortet wie der Export von ox_inventory mit demselben Zweck. Alte Scripts rufen weiter `ox_inventory` oder `qb-inventory` auf, siehe [Kompatibilität](./compatibility.md). Scripts von D-I Store nutzen das Inventar über den Item-Hub von di_core und brauchen nichts davon.
+Neue Scripts können `di_inventory` direkt aufrufen. Jeder Export antwortet wie der Export von ox_inventory mit demselben Zweck. Alte Scripts rufen weiter `ox_inventory` oder `qb-inventory` auf, siehe [Kompatibilität](./compatibility.md). Scripts von D.I-Store nutzen das Inventar über den Item-Hub von di_core und brauchen nichts davon.
 
 Ein Inventar ist die Server-ID eines Spielers oder eine volle Inventar-ID:
 

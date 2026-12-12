@@ -25,7 +25,7 @@ Airdrops (`di_airdrop`) wirft Versorgungskisten am Fallschirm ab, und wer eine K
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - Nur für die Target-Interaktion: ox_target oder qb-target.
 
@@ -42,7 +42,7 @@ ensure di_airdrop
 
 3. Starte deinen Server neu.
 
-Benachrichtigungen, Fortschrittsbalken und Hinweis folgen `Config.UI` in di_core, wie bei jedem D-I Store Script. Die Sprache folgt `Config.Locale` in di_core, außer du legst für den Airdrop eine eigene fest (siehe [Anpassung](./customization.md#sprachen)).
+Benachrichtigungen, Fortschrittsbalken und Hinweis folgen `Config.UI` in di_core, wie bei jedem D.I-Store Script. Die Sprache folgt `Config.Locale` in di_core, außer du legst für den Airdrop eine eigene fest (siehe [Anpassung](./customization.md#sprachen)).
 
 > [!NOTE]
 > Diese Dateien bleiben bearbeitbar, wenn die Ressource per Escrow geschützt ist: `config.lua`, `locales/*.lua`, `server/open.lua` und `client/open.lua`.

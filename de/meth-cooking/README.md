@@ -27,7 +27,7 @@ Das Script kommt ohne Inhalt: kein Rezept, kein Verpacken, keine Abnehmer. Du sc
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das beim Start: Die Items aus `Config.Items` werden dann nicht angemeldet, und die Reinheit steht nur mit ox_inventory und di_inventory auf den Items.
+- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das beim Start: Die Items aus `Config.Items` werden dann nicht angemeldet, und die Reinheit steht nur mit ox_inventory und di_inventory auf den Items.
 - [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - [oxmysql](https://github.com/overextended/oxmysql).
 - Ein Inventar, das di_core unterstützt: di_inventory, ox_inventory, qs-inventory, qb-inventory (QBCore) oder das ESX-Standardinventar. Auch ein Standalone-Server braucht eines davon.

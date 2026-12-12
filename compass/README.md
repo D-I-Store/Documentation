@@ -20,7 +20,7 @@ Compass & Ping (`di_compass`) puts a compass at the top of the screen and gives 
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 
 ## Installation
@@ -36,7 +36,7 @@ ensure di_compass
 
 3. Restart your server.
 
-Notifications follow di_core's `Config.UI`, like every D-I Store script. The language follows di_core's `Config.Locale` unless you set one for the compass (see [Customization](./customization.md#languages)).
+Notifications follow di_core's `Config.UI`, like every D.I-Store script. The language follows di_core's `Config.Locale` unless you set one for the compass (see [Customization](./customization.md#languages)).
 
 > [!NOTE]
 > These files stay editable when the resource is escrowed: `config.lua`, `locales/*.lua`, `server/open.lua`, `client/open.lua`, `client/textures.lua` and `client/atlas.lua`.

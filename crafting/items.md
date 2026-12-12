@@ -79,7 +79,7 @@ Add them to `Config.Items` or to your inventory, or fix the name in the recipe.
 > [!IMPORTANT]
 > Leave `usable` off. Crafting only counts, takes and gives items. Items that already have a use action on your server keep it.
 
-The script does not hand out ingredients, tools or blueprints. Sell them in a shop of your server, or let players find them. With [D-I Farming](../farming/README.md) you can build a route of your own that makes your materials, so the two scripts work as one chain.
+The script does not hand out ingredients, tools or blueprints. Sell them in a shop of your server, or let players find them. With [D.I-Store Farming](../farming/README.md) you can build a route of your own that makes your materials, so the two scripts work as one chain.
 
 > [!NOTE]
 > To claim an order, the player needs room for the whole product of the batch. An order that does not fit stays at the bench and waits until the player has made room.

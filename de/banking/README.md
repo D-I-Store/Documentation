@@ -22,7 +22,7 @@ Banking (`di_banking`) ist die FLEECA-Bank für deinen Server: einzahlen, auszah
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D-I Store, auf Qbox, QBCore, ESX oder Standalone.
+- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
 - [oxmysql](https://github.com/overextended/oxmysql). Banking speichert Bank-IDs und den Verlauf in zwei eigenen Tabellen, die beim ersten Start angelegt werden.
 

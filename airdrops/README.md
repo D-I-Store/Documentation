@@ -25,7 +25,7 @@ Airdrops (`di_airdrop`) drops supply crates by parachute, and the first player t
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D-I Store bridge, on Qbox, QBCore, ESX or standalone.
+- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - For target interaction only: ox_target or qb-target.
 
@@ -42,7 +42,7 @@ ensure di_airdrop
 
 3. Restart your server.
 
-Notifications, the progress bar and the prompt follow di_core's `Config.UI`, like every D-I Store script. The language follows di_core's `Config.Locale`, unless you set one for the airdrop (see [Customization](./customization.md#languages)).
+Notifications, the progress bar and the prompt follow di_core's `Config.UI`, like every D.I-Store script. The language follows di_core's `Config.Locale`, unless you set one for the airdrop (see [Customization](./customization.md#languages)).
 
 > [!NOTE]
 > These files stay editable when the resource is escrowed: `config.lua`, `locales/*.lua`, `server/open.lua` and `client/open.lua`.

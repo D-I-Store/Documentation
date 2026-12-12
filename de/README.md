@@ -2,14 +2,14 @@
 icon: i-lucide-book-open
 ---
 
-# D-I Store Dokumentation
+# D.I-Store Dokumentation
 
-Installation, Konfiguration und Referenz für jede Ressource von D-I Store. Alle brauchen die kostenlose Kern-Ressource di_core, die sie mit deinem Framework verbindet. Auf der Startseite jeder Ressource steht, welche Frameworks sie unterstützt.
+Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle brauchen die kostenlose Kern-Ressource di_core, die sie mit deinem Framework verbindet. Auf der Startseite jeder Ressource steht, welche Frameworks sie unterstützt.
 
 ## Wo du anfängst
 
 - [Erste Schritte](./getting-started/README.md): vom Download bis zur laufenden Ressource.
-- [di_core](./di_core/README.md): die Bridge, die jede D-I Ressource braucht. Lies die Seite einmal, jedes Script folgt ihren Einstellungen.
+- [di_core](./di_core/README.md): die Bridge, die jede D.I-Store Ressource braucht. Lies die Seite einmal, jedes Script folgt ihren Einstellungen.
 - [Airdrops](./airdrops/README.md): Kisten, Belohnungen, Ruf-Items, Befehle und Anpassung.
 - [Compass & Ping](./compass/README.md): der Kompass, Pings und wer sie sieht.
 - [Banking](./banking/README.md): das Bank-Fenster, der Ersatz für deine bisherige Bank und die Konfiguration.
@@ -39,4 +39,4 @@ Jede Ressource hat ihren eigenen Bereich. Die erste Seite erklärt, was die Ress
 
 ## Support
 
-Updates und Release Notes kündigen wir auf unserem Discord an. Für Enterprise-Anfragen wende dich an [D.I-Solutions](https://di-solutions.de/#kontakt).
+Updates und Release Notes kündigen wir auf unserem [Discord](https://discord.gg/RGwdTdQQRd) an. Für Enterprise-Anfragen wende dich an [D.I-Solutions](https://di-solutions.de/#kontakt).

@@ -18,7 +18,7 @@ order: 3
 
 ## Sprachen
 
-Englisch und Deutsch liegen dem Script bei. `Config.Locale = 'auto'` folgt di_core. So gilt eine Einstellung dort für jedes Script von D-I Store. Ein fester Code setzt die Sprache nur für die Bank.
+Englisch und Deutsch liegen dem Script bei. `Config.Locale = 'auto'` folgt di_core. So gilt eine Einstellung dort für jedes Script von D.I-Store. Ein fester Code setzt die Sprache nur für die Bank.
 
 ### Sprache hinzufügen
 

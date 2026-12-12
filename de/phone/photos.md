@@ -18,7 +18,7 @@ Die Kamera braucht zwei Dinge: die Ressource [screenshot-basic](https://github.c
 
 ## Fivemanage (der Standard)
 
-[Fivemanage](https://fivemanage.com) ist ein Dateihosting-Dienst eines Drittanbieters, den viele FiveM-Server nutzen. Er gehört nicht zu D-I Store: Du meldest dich dort selbst an, zu deren Bedingungen und Preisen, und legst in deren Dashboard einen API-Schlüssel an.
+[Fivemanage](https://fivemanage.com) ist ein Dateihosting-Dienst eines Drittanbieters, den viele FiveM-Server nutzen. Er gehört nicht zu D.I-Store: Du meldest dich dort selbst an, zu deren Bedingungen und Preisen, und legst in deren Dashboard einen API-Schlüssel an.
 
 Trag den Schlüssel in deine `server.cfg` ein:
 

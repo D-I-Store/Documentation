@@ -25,7 +25,7 @@ No strains, recipes or buyers are preset: every server builds its own. `config.l
 
 ## Requirements
 
-- [di_core](../di_core/README.md) 0.5.0 or newer, the free D-I Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so once at the start: the script then runs with plain items, adds nothing to your inventory and shows no pictures.
+- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so once at the start: the script then runs with plain items, adds nothing to your inventory and shows no pictures.
 - [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
 - [oxmysql](https://github.com/overextended/oxmysql).
 - An inventory di_core supports: di_inventory, ox_inventory, qs-inventory, qb-inventory (QBCore) or the ESX default inventory.
