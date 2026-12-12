@@ -162,6 +162,10 @@ local vehicles = exports.di_garage:GetVehicles(source)
 -- Server: every garage, { [id] = { id, label, kind, vehicles, shared, groups, fee, points } }.
 local garages = exports.di_garage:GetGarages()
 
+-- Server: where Garage keeps the vehicles: 'qbox' or 'qbcore' (player_vehicles), 'esx' (owned_vehicles)
+-- or 'own' (its own table). For scripts that register a vehicle, like a vehicle shop.
+local storage = exports.di_garage:GetStorage()
+
 -- Server: whether a player has the garage screen open.
 exports.di_garage:IsGarageOpen(source)
 

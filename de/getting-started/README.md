@@ -155,3 +155,4 @@ Der Test prüft jede Funktion von `di_core` gegen dein Framework, Inventar und T
 - [Polizei-Tablet](../police-tablet/README.md): ein Tablet für Polizei, FIB, Army, Rettungsdienst, Mechaniker und DMV.
 - [Crafting](../crafting/README.md): Werkbänke mit Rezepten, Mengen und Timern.
 - [Prop Placer](../prop-placer/README.md): Props live platzieren und als ymap exportieren.
+- [Vehicle Shop](../vehicle-shop/README.md): Fahrzeughändler mit Live-Vorschau für die Fahrzeuge, die du schon hast.
