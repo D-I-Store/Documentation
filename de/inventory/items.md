@@ -15,7 +15,7 @@ order: 2
 | QBCore | `shared/items.lua` von qb-core. `unique = true` wird zu `stack = false`, `shouldClose` zu `close`. Die Ausrüstungsfelder `backpack`, `vest` und `long` werden übernommen, wenn du sie dort an einem Item ergänzt (siehe unten). |
 | Ohne Framework | `di_inventory/data/items.lua` und `di_inventory/data/weapons.lua`. |
 
-Andere Scripts legen ihre Items über den Item-Hub von di_core an (`DI.RegisterItems`, siehe [di_core](../di_core/api.md)) oder über den Export `RegisterItems` von `di_inventory`. Ein Name, den es schon gibt, wird nie geändert.
+Andere Scripts legen ihre Items über den Item-Hub von di_core an (`DI.RegisterItems`, siehe [di_core](../di_core/api.md)) oder über den Export `RegisterItems` von `di_inventory`. Ein Name, den es schon gibt, wird nie geändert. Ein so angelegtes Item zeigt **Benutzen** auf dem Bildschirm, wenn seine Angaben `usable = true` enthalten.
 
 Groß- und Kleinschreibung spielen bei Namen keine Rolle: `Water`, `water` und ` water ` sind dasselbe Item. Scripts bekommen den Namen immer so, wie er in der Definition steht.
 

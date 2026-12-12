@@ -15,7 +15,7 @@ order: 2
 | QBCore | qb-core's `shared/items.lua`. `unique = true` becomes `stack = false`, `shouldClose` becomes `close`. The equipment fields `backpack`, `vest` and `long` are taken over when you add them to an item there (see below). |
 | Standalone | `di_inventory/data/items.lua` and `di_inventory/data/weapons.lua`. |
 
-Other scripts add their items through di_core's item hub (`DI.RegisterItems`, see [di_core](../di_core/api.md)), or through the export `RegisterItems` of `di_inventory`. A name that already exists is never changed.
+Other scripts add their items through di_core's item hub (`DI.RegisterItems`, see [di_core](../di_core/api.md)), or through the export `RegisterItems` of `di_inventory`. A name that already exists is never changed. An item added this way shows **Use** on the screen when its spec has `usable = true`.
 
 Names are found without regard to case: `Water`, `water` and ` water ` are the same item. Scripts always get the name as it is spelled in the definition.
 
