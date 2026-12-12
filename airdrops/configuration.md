@@ -101,7 +101,7 @@ Set each option in `Config.CrateDefaults` (for all crates) or in a single crate.
 | `models.parachute` | `'p_cargo_chute_s'` | Parachute attached to the falling crate. `false` = no parachute. |
 | `models.parachuteOffset` | `vec3(0.0, 0.0, 0.1)` | Position of the parachute relative to the crate. Raise the last value if the parachute sits inside the crate. |
 
-The defaults are GTA props. Any streamed model works.
+The defaults are GTA props. Any streamed model works. [Airdrop Props](../airdrop-props/README.md) is a ready pair of crates for the fall and the ground.
 
 > [!IMPORTANT]
 > The wooden crate is a DLC prop and needs a recent game build (`sv_enforceGameBuild` in your `server.cfg`). On an older build, set `models.falling` and `models.landed` to `'prop_drop_armscrate_01b'`. If a model cannot be loaded, the client prints a warning: without a falling model the crate skips the fall, without a landed model the box can still be looted at its spot.

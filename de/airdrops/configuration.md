@@ -101,7 +101,7 @@ Setze jede Option in `Config.CrateDefaults` (für alle Kisten) oder in einer ein
 | `models.parachute` | `'p_cargo_chute_s'` | Fallschirm an der fallenden Kiste. `false` = kein Fallschirm. |
 | `models.parachuteOffset` | `vec3(0.0, 0.0, 0.1)` | Position des Fallschirms relativ zur Kiste. Erhöhe den letzten Wert, wenn der Fallschirm in der Kiste steckt. |
 
-Die Standardwerte sind GTA-Props. Jedes gestreamte Modell funktioniert.
+Die Standardwerte sind GTA-Props. Jedes gestreamte Modell funktioniert. [Airdrop Props](../airdrop-props/README.md) ist ein fertiges Kistenpaar für den Fall und den Boden.
 
 > [!IMPORTANT]
 > Die Holzkiste ist ein DLC-Prop und braucht einen aktuellen Game Build (`sv_enforceGameBuild` in deiner `server.cfg`). Auf einem älteren Build setzt du `models.falling` und `models.landed` auf `'prop_drop_armscrate_01b'`. Lässt sich ein Modell nicht laden, gibt der Client eine Warnung aus: Ohne fallendes Modell überspringt die Kiste den Fall, ohne gelandetes Modell lässt sich die Box an ihrer Stelle trotzdem plündern.
