@@ -48,7 +48,7 @@ Config.Characters = {
 |--------|-----------|
 | `enabled` | `'auto'`: an, wenn die eigene Auswahl deines Frameworks aus ist, siehe [Ein Charakter pro Spieler](./replacing-your-creator.md#ein-charakter-pro-spieler). `true`: immer (die Konsole warnt, solange die alte Auswahl noch läuft). `false`: nie. Standalone hat keine Auswahl, dort ändert sich nichts. |
 | `newSpawn` | Wo ein neuer Charakter erscheint. `false`: der Standard-Spawn deines Frameworks (`defaultSpawn` in `config/shared.lua` von qbx_core, `QBCore.Config.DefaultSpawn`, der ESX-Standard-Spawn). Oder ein eigener Ort, etwa `vec4(-1037.7, -2737.9, 20.2, 330.0)`. |
-| `lastLocation` | Ein zurückkehrender Charakter erscheint dort, wo er ausgeloggt hat. Auf QBCore kommt ein Charakter, der in einer Wohnung von qb-apartments oder einem Haus von qb-houses ausgeloggt hat, wieder dort hinein. |
+| `lastLocation` | Ein zurückkehrender Charakter erscheint dort, wo er ausgeloggt hat. Ein Charakter, der in einer Immobilie von qbx_properties (Qbox), einer Wohnung von qb-apartments oder einem Haus von qb-houses (QBCore) ausgeloggt hat, kommt wieder dort hinein, mit dem Weg nach draußen. |
 | `starterItems` | Ein neuer Charakter bekommt die Start-Items deines Frameworks, sobald der Creator fertig ist. So trägt der Ausweis schon den richtigen Namen: `starterItems` in `config/shared.lua` von qbx_core auf Qbox, `QBCore.Shared.StarterItems` auf QBCore. ESX hat keine. Ändern kannst du sie in `Open.StarterItems`, siehe [Anpassung](./customization.md#server-hooks). |
 | `esxPrefix` | ESX gibt jedem Charakter eine ID wie `char1:license`. Das ist der Teil vor der Zahl. Der Spieler spielt immer den Charakter mit der niedrigsten Zahl. |
 

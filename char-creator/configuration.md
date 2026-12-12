@@ -48,7 +48,7 @@ Config.Characters = {
 |--------|---------|
 | `enabled` | `'auto'`: on when your framework's own selection is off, see [One character per player](./replacing-your-creator.md#one-character-per-player). `true`: always (the console warns while the old selection still runs). `false`: never. Standalone has no selection, so nothing changes there. |
 | `newSpawn` | Where a new character appears. `false`: your framework's default spawn (`defaultSpawn` in qbx_core's `config/shared.lua`, `QBCore.Config.DefaultSpawn`, the ESX default spawn). Or a place of your own, such as `vec4(-1037.7, -2737.9, 20.2, 330.0)`. |
-| `lastLocation` | A returning character appears where they logged out. On QBCore a character who logged out in a qb-apartments apartment or a qb-houses house goes back in there. |
+| `lastLocation` | A returning character appears where they logged out. A character who logged out in a qbx_properties property (Qbox), a qb-apartments apartment or a qb-houses house (QBCore) goes back in there, with the way out. |
 | `starterItems` | A new character gets your framework's starter items once the creator is finished, so the ID card carries the real name: `starterItems` in qbx_core's `config/shared.lua` on Qbox, `QBCore.Shared.StarterItems` on QBCore. ESX has none. Change them in `Open.StarterItems`, see [Customization](./customization.md#server-hooks). |
 | `esxPrefix` | ESX gives each character an id like `char1:license`. This is the part before the number. The player always plays the character with the lowest number. |
 
