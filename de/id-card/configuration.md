@@ -105,6 +105,7 @@ Entferne eine Zeile, um ihr Feld wegzulassen. `Config.Card.fields.licenses = fal
 ```lua
 Config.Photo = {
     mode = 'headshot',
+    hires = true,
     timeout = 2000,
 }
 ```
@@ -112,6 +113,7 @@ Config.Photo = {
 | Option | Bedeutung |
 |--------|-----------|
 | `mode` | `'headshot'` zeigt das Porträt, das das Spiel vom Charakter macht. `'none'` zeigt eine graue Silhouette. |
+| `hires` | `true` fragt das Spiel zuerst nach seinem scharfen Porträt (128 x 128 px, mehr gibt das Spiel nicht her) und nimmt das kleine, wenn das nicht rechtzeitig fertig ist. `false` nimmt immer das kleine. |
 | `timeout` | Millisekunden, die auf das Porträt gewartet wird. Dauert es länger, bleibt die Silhouette. |
 
 Das Porträt entsteht auf dem Bildschirm des Spielers, der den Ausweis ansieht, von dem Charakter, der neben ihm steht. Für Fotos aus einem Mugshot-Script siehe den Hook `OpenClient.GetPhoto` unter [Anpassung](./customization.md#client-hooks).

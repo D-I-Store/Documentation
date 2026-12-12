@@ -105,6 +105,7 @@ Remove a line to drop its square. `Config.Card.fields.licenses = false` hides al
 ```lua
 Config.Photo = {
     mode = 'headshot',
+    hires = true,
     timeout = 2000,
 }
 ```
@@ -112,6 +113,7 @@ Config.Photo = {
 | Option | Meaning |
 |--------|---------|
 | `mode` | `'headshot'` shows the game's portrait of the character. `'none'` shows a grey silhouette. |
+| `hires` | `true` asks the game for its sharp portrait first (128 x 128 px, the most the game gives) and takes the small one when that is not ready in time. `false` always takes the small one. |
 | `timeout` | Milliseconds to wait for the portrait. The silhouette stays when it takes longer. |
 
 The portrait is made on the screen of the player who looks at the card, from the character standing next to them. For photos from a mugshot script, see the `OpenClient.GetPhoto` hook in [Customization](./customization.md#client-hooks).
