@@ -44,9 +44,8 @@ Ein Item, das dein Server schon hat, braucht keinen Eintrag: Trag seinen Namen s
 | Inventar | Was di_core macht | Benutzbar |
 |----------|-------------------|-----------|
 | di_inventory | Legt sie an. | sofort |
-| qb-inventory (QBCore) | Legt sie in `QBCore.Shared.Items` an. | sofort |
 | ESX-Standardinventar, ox_inventory auf ESX | Schreibt pro Item eine Zeile in die SQL-Tabelle `items` (ändert nie eine Zeile). | nach dem nächsten Server-Neustart |
-| ox_inventory auf Qbox, QBCore oder Standalone, qs-inventory | Gibt die Einträge zum Einfügen aus, mit der Datei, in die sie gehören. | sobald du sie einfügst und neu startest |
+| ox_inventory auf Qbox oder Standalone, qs-inventory | Gibt die Einträge zum Einfügen aus, mit der Datei, in die sie gehören. | sobald du sie einfügst und neu startest |
 
 di_core nennt den Fall in der Konsole. Auf ESX zum Beispiel:
 
@@ -75,11 +74,11 @@ Mit `Config.Quality.metadata = true` (der Standard) trägt ein geerntetes Item d
 | `strain` | `green_leaf`, der Schlüssel der Sorte |
 | `description` | `Green Leaf, Qualität 80 %`, der Text mit dem Namen der Sorte |
 
-Die Stärke hat einen eigenen Schlüssel, weil `quality` bei qb-inventory und qs-inventory die Haltbarkeit ist: Eine Blüte mit 0 % würde dort als kaputt gelten. Die Sorte wird mit ihrem Schlüssel gespeichert, so bleiben ihre Items in einem Stapel, wenn du die Sorte umbenennst oder die Sprache wechselst.
+Die Stärke hat einen eigenen Schlüssel, weil `quality` bei qs-inventory die Haltbarkeit ist: Eine Blüte mit 0 % würde dort als kaputt gelten. Die Sorte wird mit ihrem Schlüssel gespeichert, so bleiben ihre Items in einem Stapel, wenn du die Sorte umbenennst oder die Sprache wechselst.
 
 Das Verpacken gibt sie weiter: Das verpackte Item übernimmt die Stärke und die Sorte dessen, woraus es gemacht ist. Items gleicher Stärke und Sorte werden zusammen genommen, die besten zuerst, und das verpackte Item bekommt ihre durchschnittliche Stärke. Ein Ernte-Item ohne Stärke (eines von vor 1.1 oder von einem Hook, der keine schreibt) zählt mit `Config.Quality.unknown` (standardmäßig 50). Trägt keine Zutat eine Stärke, ist das verpackte Item schlicht. Passt das verpackte Item nicht ins Inventar, kommen die Zutaten mit allen Daten zurück, die sie hatten.
 
-Items von vor 1.1 tragen `quality` und den Namen der Sorte. Mit ox_inventory und di_inventory liest das Verpacken sie als Stärke und Sorte. Mit qb-inventory und qs-inventory ist `quality` die Haltbarkeit, diese Items zählen dort also als schlicht.
+Items von vor 1.1 tragen `quality` und den Namen der Sorte. Mit ox_inventory und di_inventory liest das Verpacken sie als Stärke und Sorte. Mit qs-inventory ist `quality` die Haltbarkeit, diese Items zählen dort also als schlicht.
 
 Das läuft über di_core mit jedem Inventar, das Item-Daten speichert:
 
@@ -87,7 +86,6 @@ Das läuft über di_core mit jedem Inventar, das Item-Daten speichert:
 |----------|---------------------|
 | di_inventory, ox_inventory | Ja. Items anderer Stärke oder Sorte bekommen einen eigenen Platz. |
 | qs-inventory | Ja, in `info`. Items anderer Stärke oder Sorte bekommen einen eigenen Platz, und das Verpacken nimmt genau die Items, die es gezählt hat. Von Hand können Spieler Stapel anderer Stärke oder Sorte trotzdem zusammenziehen: qs-inventory hat keinen Hook, der das verweigert. |
-| qb-inventory (QBCore) | Ja, in `info`. Items anderer Stärke oder Sorte bekommen einen eigenen Platz, das Verpacken nimmt genau die Items, die es gezählt hat, und di_core verweigert, einen Stapel auf einen Stapel anderer Stärke oder Sorte zu ziehen. qb-inventory zeigt die Beschreibung des Items aus `QBCore.Shared.Items`, nicht die mit der Stärke. |
 | ESX-Standardinventar | Nein: Es speichert keine Item-Daten. Die Items sind schlicht, und alles andere läuft genauso. |
 
 Ein größerer `Config.Quality.step` heißt weniger Stapel: Bei `10` macht eine Sorte bis zu 11, bei `25` bis zu 5.
@@ -96,7 +94,7 @@ Die Abnehmer zählen Items nach ihrem Namen, sie nehmen also jede Stärke zum se
 
 ## Bilder
 
-Die Pflanzenkarte zeigt das Bild des Erntewerkzeugs neben dem Hinweis "Zum Ernten brauchst du". Es kommt über di_core aus deinem Inventar: der eigene Pfad von di_inventory, `web/images/` von ox_inventory, das `image` des qb-core-Items in `qb-inventory/html/images/` oder `html/images/` von qs-inventory. Das ESX-Standardinventar hat keine Bilder: Die Karte zeigt dann nur den Text.
+Die Pflanzenkarte zeigt das Bild des Erntewerkzeugs neben dem Hinweis "Zum Ernten brauchst du". Es kommt über di_core aus deinem Inventar: der eigene Pfad von di_inventory, `web/images/` von ox_inventory oder `html/images/` von qs-inventory. Das ESX-Standardinventar hat keine Bilder: Die Karte zeigt dann nur den Text.
 
 > [!NOTE]
 > Das Script liefert keine Item-Bilder mit. Lege eigene Bilder unter den Item-Namen ab (oder unter dem `image` des Eintrags), so wie dein Inventar es dokumentiert.

@@ -26,7 +26,7 @@ Config.TargetIcon = 'fa-solid fa-screwdriver-wrench'
 
 | Option | Meaning |
 |--------|---------|
-| `Config.Interaction` | `'auto'`: di_core's target (ox_target or qb-target) when one runs, else the key prompt. `'target'`: the target only (the key prompt when no target runs). `'key'`: always the key prompt. |
+| `Config.Interaction` | `'auto'`: di_core's target (ox_target) when one runs, else the key prompt. `'target'`: the target only (the key prompt when no target runs). `'key'`: always the key prompt. |
 | `Config.Key` | The key prompt: the control id (`38` is `E`) and the letter shown in the prompt. |
 | `Config.TargetIcon` | The icon of the target option (Font Awesome). |
 
@@ -50,7 +50,7 @@ Config.Distance = {
 
 ## Pictures
 
-`Config.ImagePath = 'auto'` shows your inventory's own pictures, as di_core finds them: di_inventory's, ox_inventory's (`nui://ox_inventory/web/images/<item>.png`, or the folder of its `inventory:imagepath` setting), the file named in the item's `image` field with qb-inventory, or qs-inventory's (`nui://qs-inventory/html/images/<item>.png`). The ESX default inventory has no pictures: then the screen uses the `images/` folder of di_crafting. Put your pictures there as `<item>.png` (`my_product.png`). The folder ships empty, with a short README. Set your own path with `%s` for the item name, for example `'nui://my_inventory/html/images/%s.png'`: it is used for every item. An item without a picture shows a box icon.
+`Config.ImagePath = 'auto'` shows your inventory's own pictures, as di_core finds them: di_inventory's, ox_inventory's (`nui://ox_inventory/web/images/<item>.png`, or the folder of its `inventory:imagepath` setting) or qs-inventory's (`nui://qs-inventory/html/images/<item>.png`). The ESX default inventory has no pictures: then the screen uses the `images/` folder of di_crafting. Put your pictures there as `<item>.png` (`my_product.png`). The folder ships empty, with a short README. Set your own path with `%s` for the item name, for example `'nui://my_inventory/html/images/%s.png'`: it is used for every item. An item without a picture shows a box icon.
 
 ## Items
 
@@ -112,16 +112,15 @@ Delivery into a trunk goes through di_core and works with every inventory that h
 |-----------|-------|
 | di_inventory | its vehicle trunk |
 | ox_inventory | the trunk of the vehicle |
-| qb-inventory (QBCore) | the trunk stash of the vehicle. A vehicle without a trunk (a bicycle) is never filled. |
 | qs-inventory, ESX default inventory | none: no vehicles are offered, the products go into the pockets |
 
 `enabled = false` turns delivery off on every inventory. Which inventories count as having trunks is decided in `Open.TrunkSupported` (see [Customization](./customization.md#server-hooks)).
 
-When delivery is on, the screen shows a tile for every own vehicle that is spawned and stands within `radius` of the bench: the vehicle's name, its plate and, on Qbox, QBCore and with di_garage, its number (`# 519`). The player picks one before the start. When the order is claimed, the product goes into its trunk. If the vehicle has driven off, its trunk is full or it has no trunk the inventory lets in (di_core answers no trunk), the claim is refused and **Claim into inventory** is offered.
+When delivery is on, the screen shows a tile for every own vehicle that is spawned and stands within `radius` of the bench: the vehicle's name, its plate and, on Qbox and with di_garage, its number (`# 519`). The player picks one before the start. When the order is claimed, the product goes into its trunk. If the vehicle has driven off, its trunk is full or it has no trunk the inventory lets in (di_core answers no trunk), the claim is refused and **Claim into inventory** is offered.
 
 A trunk has 3 seconds to answer. When it answers late, the player sees `No answer from the server.` The order then waits at its bench until the answer comes: it still counts toward `Config.Orders.max`, and claiming or cancelling it is refused with `Your last delivery is still on its way. Try again in a moment.` Once the trunk has answered, the product is in the trunk, or the order is back at the bench and can be claimed again.
 
-Which vehicles count as own is decided in `Open.OwnedVehicles` (`server/open.lua`): `player_vehicles` of Qbox and QBCore, ESX's `owned_vehicles`, and on standalone di_garage's table while di_garage runs.
+Which vehicles count as own is decided in `Open.OwnedVehicles` (`server/open.lua`): `player_vehicles` of Qbox, ESX's `owned_vehicles`, and on standalone di_garage's table while di_garage runs.
 
 ## Security
 
@@ -173,7 +172,7 @@ Config.Stations = {
 | `blip` | none | `{ sprite = 446, color = 5, scale = 0.7, label = nil }`, a map marker. Without `label`, the blip shows the locale text `msg_blip` ("Workbench"). `false` or no `blip`: none. |
 | `recipes` | (required) | The ids of `Config.Recipes` offered here, in this order. |
 | `jobs` | none | Only for these jobs, see [Jobs and gangs](#jobs-and-gangs). |
-| `gangs` | none | Only for these gangs (Qbox, QBCore). |
+| `gangs` | none | Only for these gangs (Qbox). |
 | `item` | none | An item the player must carry to use the bench: a key, a card. It is not used up. |
 
 A player outside the bench's jobs and gangs sees neither its blip nor its prop nor its prompt. A bench with an `item` stays visible: the player without the item gets `You cannot use this.` when trying to open it.
@@ -238,7 +237,7 @@ A tool at 0 is broken. The card shows `Your tool is worn out. Get a new one.` in
 
 A tool line with an amount above 1 (`{ 'my_tool', 2, wear = 5 }`) needs that many tools, but only the one with the most durability is checked and worn: di_core always picks that one, and has no way to pick a second, different one.
 
-The durability is kept by your inventory: in `metadata.durability` on di_inventory and ox_inventory, in `info.quality` on qb-inventory and qs-inventory. A tool without a value counts as new (100). For a tool of `Config.Items`, set `durability = true`: it then gets a slot of its own, so every tool keeps its own durability. A tool your inventory already has keeps its own entry: if it stacks there, a whole stack shares one durability, so give it a slot of its own in the inventory (`stack = false`, `unique = true`). The ESX default inventory keeps no durability: there the tool only has to be there and never wears. A tool line without `wear` never checks the durability. The same tool twice in one list adds up its amount and its wear.
+The durability is kept by your inventory: in `metadata.durability` on di_inventory and ox_inventory, in `info.quality` on qs-inventory. A tool without a value counts as new (100). For a tool of `Config.Items`, set `durability = true`: it then gets a slot of its own, so every tool keeps its own durability. A tool your inventory already has keeps its own entry: if it stacks there, a whole stack shares one durability, so give it a slot of its own in the inventory (`stack = false`, `unique = true`). The ESX default inventory keeps no durability: there the tool only has to be there and never wears. A tool line without `wear` never checks the durability. The same tool twice in one list adds up its amount and its wear.
 
 ### Adding a recipe
 
@@ -259,7 +258,7 @@ A running order keeps what it was started with. When you remove a recipe from a 
 jobs = 'mechanic'                    -- one job, any grade
 jobs = { 'mechanic', 'police' }      -- any of them, any grade
 jobs = { mechanic = 2 }              -- name = lowest grade
-gangs = { ballas = 2, vagos = 0 }    -- the same for gangs (Qbox, QBCore)
+gangs = { ballas = 2, vagos = 0 }    -- the same for gangs (Qbox)
 ```
 
 Without `jobs` and `gangs`, everyone may use it. With both, either one will do. Access follows a change of job or gang at once: the bench appears or disappears, and an open screen of a bench the player may no longer use closes.

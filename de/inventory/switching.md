@@ -4,7 +4,7 @@ order: 1
 
 # Inventar wechseln
 
-`di_inventory` liest und schreibt deine Inventare in denselben Tabellen und im selben Format wie das Inventar, das es ersetzt. Auf Qbox und QBCore muss nichts umgewandelt werden. Auf ESX mit dem eigenen Inventar wird die Zeile jedes Spielers einmal umgewandelt. Willst du zurück, bereiten zwei Konsolenbefehle die Datenbank für dein altes Inventar vor.
+`di_inventory` liest und schreibt deine Inventare in denselben Tabellen und im selben Format wie das Inventar, das es ersetzt. Auf Qbox muss nichts umgewandelt werden. Auf ESX mit dem eigenen Inventar wird die Zeile jedes Spielers einmal umgewandelt. Willst du zurück, bereiten zwei Konsolenbefehle die Datenbank für dein altes Inventar vor.
 
 > [!IMPORTANT]
 > Mach ein Backup deiner Datenbank, bevor du wechselst, und ebenso, bevor du zurückwechselst.
@@ -15,10 +15,9 @@ order: 1
 |-----------|---------|---------|---------------------------------|
 | Qbox | `players.inventory` (Format von ox_inventory) | Tabelle `ox_inventory` (`owner`, `name`, `data`) | `player_vehicles.trunk` und `.glovebox` |
 | ESX | `users.inventory` (Format von ox_inventory) | Tabelle `ox_inventory` | `owned_vehicles.trunk` und `.glovebox`, nach Kennzeichen |
-| QBCore | `players.inventory` (Format von qb-inventory) | Tabelle `inventories` | `inventories`-Zeilen `trunk-<Kennzeichen>` und `glovebox-<Kennzeichen>` |
 | Ohne Framework | Tabelle `di_inventory_players` | Tabelle `di_inventory_stashes` | Tabelle `di_inventory_stashes` |
 
-Die drei Ausrüstungs-Slots werden als die drei Slots nach den Taschen gespeichert. Der Inhalt eines angelegten Rucksacks wird wie ein Stash gespeichert, unter der ID in `metadata.container` des Rucksacks. Ein leeres Inventar wird so geschrieben, wie es das alte Inventar schreibt: `NULL` auf Qbox und ohne Framework, `'[]'` auf ESX und QBCore.
+Die drei Ausrüstungs-Slots werden als die drei Slots nach den Taschen gespeichert. Der Inhalt eines angelegten Rucksacks wird wie ein Stash gespeichert, unter der ID in `metadata.container` des Rucksacks. Ein leeres Inventar wird so geschrieben, wie es das alte Inventar schreibt: `NULL` auf Qbox und ohne Framework, `'[]'` auf ESX.
 
 Lädt ein Spieler, rutscht ein Item außerhalb der Taschen-Slots oder in einem Ausrüstungs-Slot, in den es nicht passt, in einen freien Taschen-Slot. Was keinen Platz findet, kommt in den Stash `returned_<Identifier>`. Das passiert zum Beispiel, wenn du die Zahl der Taschen-Slots verringerst.
 
@@ -34,15 +33,6 @@ Items, deren Namen dein Server (noch) nicht kennt, bleiben wie sie sind: Sie wer
 Fehlt `ox_inventory/data/items.lua`, nutzt `di_inventory` seine eigene Startliste aus `di_inventory/data` und schreibt eine Warnung in die Konsole.
 
 Deine Convars (`inventory:slots`, `inventory:weight`, `inventory:keys`, `inventory:imagepath` und die anderen) gelten weiter. Ein Wert, den du in `config.lua` setzt, hat Vorrang vor der Convar. Sie gelten auch für `di_inventory export` und `convertinventory esx`: Mit `Config.Pockets.slots = 'auto'` nutzen beide die Taschenzahl aus `inventory:slots`.
-
-## Von qb-inventory (QBCore)
-
-1. Stoppe den Server und nimm den alten `qb-inventory`-Ordner aus `resources`. Behalte seine Bilder aus `html/images`.
-2. Lege `di_inventory` und die Compat-Ressource `qb-inventory` in `resources`.
-3. Kopiere die alten Bilder nach `qb-inventory/html/images`. Deine Items bleiben in `shared/items.lua` von qb-core.
-4. Starte `qb-core`, dann `di_core`, dann `di_inventory`, dann `qb-inventory`.
-
-Hat deine Datenbank noch die Tabellen von qb-inventory 1.x (`stashitems`, `trunkitems`, `gloveboxitems`), werden ihre Zeilen beim ersten Start einmal nach `inventories` kopiert.
 
 ## Vom eigenen Inventar von ESX
 
@@ -78,11 +68,11 @@ Gib diese Befehle in die Server-Konsole ein, während kein Spieler online ist. S
 
 ### `di_inventory export`
 
-Bereitet die Datenbank für ox_inventory oder qb-inventory vor:
+Bereitet die Datenbank für ox_inventory vor:
 
 - Items in den drei Ausrüstungs-Slots und der Inhalt jedes Rucksacks, den ein Spieler trägt, wandern in freie Taschen-Slots. Die Rucksack-Stashes werden geleert.
 - Ein Rucksack, der in einem Stash, einem Kofferraum, einem Handschuhfach oder einem `returned_`-Stash liegt, wird ebenfalls ausgepackt: Sein Inhalt kommt in die niedrigsten freien Slots desselben Stashs oder Fahrzeugs, und der Rucksack bleibt leer dort liegen.
-- Was nicht passt, kommt in den Stash `returned_<Identifier>`, gespeichert in der alten Stash-Tabelle: auf Qbox und ESX in `ox_inventory` mit leerem Besitzer und dem Namen `returned_<Identifier>`, auf QBCore als `inventories`-Zeile `returned_<citizenid>`.
+- Was nicht passt, kommt in den Stash `returned_<Identifier>`, gespeichert in der alten Stash-Tabelle: auf Qbox und ESX in `ox_inventory` mit leerem Besitzer und dem Namen `returned_<Identifier>`.
 - Die `container`-Items von ox_inventory (paperbag, pizzabox und deine eigenen) bleiben, wie sie sind.
 
 Grenzen des Exports:
@@ -94,13 +84,7 @@ Grenzen des Exports:
 
 Die Konsole zeigt, wie viele Items in die Taschen gewandert und wie viele in `returned_`-Stashes gelandet sind. Danach stoppst du den Server, entfernst `di_inventory` und die Compat-Ressource und setzt dein altes Inventar wieder ein.
 
-Um einem Spieler seinen `returned_`-Stash im alten Inventar zu geben, öffnest du ihn mit den Exports dieses Inventars. Bei qb-inventory zum Beispiel:
-
-```lua
-exports['qb-inventory']:OpenInventory(source, 'returned_' .. citizenid, { label = 'Zurückgelegte Items', maxweight = 1000000, slots = 50 })
-```
-
-Bei ox_inventory registrierst du mit `RegisterStash` einen Stash mit dem Namen `returned_<Identifier>` ohne Besitzer und öffnest ihn dann für den Spieler.
+Um einem Spieler seinen `returned_`-Stash im alten Inventar zu geben, registrierst du mit `RegisterStash` von ox_inventory einen Stash mit dem Namen `returned_<Identifier>` ohne Besitzer und öffnest ihn dann für den Spieler.
 
 ### `di_inventory esxexport`
 

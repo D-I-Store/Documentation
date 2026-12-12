@@ -221,7 +221,7 @@ Die Reinheit läuft von 0 bis 100 %. Jede Sekunde, in der beide Anzeigen im grü
 | `loss` | Prozent Verlust pro Sekunde, für jede Anzeige außerhalb des grünen Bereichs. Beide außerhalb kosten doppelt. |
 | `idleAfter` | Sekunden, die der Koch mit **Dazugeben** warten darf, bevor das Warten Reinheit kostet. |
 | `idleLoss` | Prozent Verlust pro Sekunde danach. |
-| `metadata` | `'auto'`: schreibt die Reinheit über di_core als Item-Metadaten auf das Blech und die Tüten, überall wo das Inventar Metadaten speichert und zwei Reinheiten getrennt hält, auch wenn ein Spieler einen Stapel auf einen anderen zieht: di_inventory, ox_inventory und qb-inventory (QBCore). Das ESX-Standardinventar speichert keine Metadaten, und in qs-inventory könnten Spieler zwei Reinheiten von Hand zusammenlegen: Dort werden die Güten genutzt, und nichts schlägt fehl. `false` = immer die Güten. `true` = wie `'auto'`, und die Konsole sagt es, wenn die Güten genutzt werden. Siehe [Items](./items.md#reinheit-auf-dem-item). |
+| `metadata` | `'auto'`: schreibt die Reinheit über di_core als Item-Metadaten auf das Blech und die Tüten, überall wo das Inventar Metadaten speichert und zwei Reinheiten getrennt hält, auch wenn ein Spieler einen Stapel auf einen anderen zieht: di_inventory und ox_inventory. Das ESX-Standardinventar speichert keine Metadaten, und in qs-inventory könnten Spieler zwei Reinheiten von Hand zusammenlegen: Dort werden die Güten genutzt, und nichts schlägt fehl. `false` = immer die Güten. `true` = wie `'auto'`, und die Konsole sagt es, wenn die Güten genutzt werden. Siehe [Items](./items.md#reinheit-auf-dem-item). |
 | `step` | Mit Metadaten: Die Reinheit wird darauf gerundet, damit Items stapeln. |
 | `grades` | Ohne Metadaten: Eine Charge wird zu einer dieser Güten. Von oben die erste Güte, deren `from` die Reinheit erreicht. Die Schlüssel sind Teil der Item-Namen (`meth_tray_high`). |
 
@@ -484,7 +484,7 @@ Ein Abnehmer nimmt jede Tüte aus `goods`, die der Spieler dabeihat, die besten 
 | `enabled` | `false` = keine Abnehmer, für einen Server, dessen eigenes Script die Tüten verkauft. |
 | `active` | Wie viele der Orte bei jedem Start gezogen werden. `0` = alle. |
 | `account` | Womit der Abnehmer zahlt: `'cash'`, `'bank'` oder `'black'`. |
-| `item` | Ein Item, mit dem stattdessen gezahlt wird, ein Stück pro Dollar: `'marked_bills'`. `false` = das Konto. Nicht `markedbills` von QBCore: Dort bleibt es bei `false`, und du zahlst mit `account = 'black'` (siehe [Items](./items.md#qbcore)). |
+| `item` | Ein Item, mit dem stattdessen gezahlt wird, ein Stück pro Dollar: `'marked_bills'`. `false` = das Konto. |
 | `reroll` | Minuten, nach denen ein Abnehmer neue Preise würfelt. `0` = nur beim Start. |
 | `maxPerSale` | Die meisten Tüten, die ein Abnehmer auf einmal nimmt. `0` = alles. |
 | `noPolice` | Die Jobs aus `Config.Police` können nicht verkaufen. |
@@ -520,7 +520,7 @@ Config.Interaction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'auto'`: ein Target an den Laborfahrzeugen und den Abnehmern, wo ox_target oder qb-target läuft, sonst überall die Taste. `'key'` oder `'target'` erzwingt eins von beiden. |
+| `method` | `'auto'`: ein Target an den Laborfahrzeugen und den Abnehmern, wo ox_target läuft, sonst überall die Taste. `'key'` oder `'target'` erzwingt eins von beiden. |
 | `key`, `keyLabel` | Die Control-ID der Taste (38 = E) und was der Hinweis zeigt. |
 | `labIcon`, `sellIcon` | Die Symbole der Target-Optionen. |
 | `pedDistance` | Meter, ab denen der Ped eines Abnehmers existiert. |

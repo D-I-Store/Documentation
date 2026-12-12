@@ -12,7 +12,7 @@ All Item Shop settings are in `config.lua`. For where the shops come from, see [
 |--------|---------|---------|
 | `Config.Locale` | `'auto'` | Language of the texts, in the game and in the shop window. `'auto'` uses di_core's `Config.Locale`. |
 | `Config.Debug` | `false` | Prints every purchase to the server console. |
-| `Config.Source` | `'auto'` | Where the shops come from: `'auto'`, `'ox_inventory'`, `'esx_shops'`, `'qb-shops'` or `'config'`. |
+| `Config.Source` | `'auto'` | Where the shops come from: `'auto'`, `'ox_inventory'`, `'esx_shops'` or `'config'`. |
 
 ## The shop window
 
@@ -62,7 +62,7 @@ Config.CloseAfterBuy = true
 Config.ImagePath = 'auto'
 ```
 
-`'auto'` shows the inventory's own picture of every item, as di_core finds it: ox_inventory's (its `inventory:imagepath`, or an item's own `client.image`), qs-inventory's (`nui://qs-inventory/html/images/<item>.png`), with qb-inventory the file named in the item's `image` field in qb-core's shared items (in `nui://qb-inventory/html/images/`), or di_inventory's. An item the inventory has no picture for (the ESX inventory has none) comes from `images/` of di_shops. Set your own path with `%s` for the item name, for example `'nui://my_images/items/%s.webp'`. An item without a picture shows a basket icon.
+`'auto'` shows the inventory's own picture of every item, as di_core finds it: ox_inventory's (its `inventory:imagepath`, or an item's own `client.image`), qs-inventory's (`nui://qs-inventory/html/images/<item>.png`), or di_inventory's. An item the inventory has no picture for (the ESX inventory has none) comes from `images/` of di_shops. Set your own path with `%s` for the item name, for example `'nui://my_images/items/%s.webp'`. An item without a picture shows a basket icon.
 
 ## Buy-back
 
@@ -72,7 +72,7 @@ Config.BuyBack = {
 }
 ```
 
-A shop in this list buys its own goods back, here for half of its price, paid in cash. The list is empty by default; the entry above is an example. The key is the shop's name in its source: the key in `shops.lua` for ox_inventory and `config`, the zone for esx_shops (`TwentyFourSeven`), the first key of the locations that make one shop for qb-shops (`247supermarket`, see [Your shops](./your-shops.md#qb-shops)). The window then shows a **Buy-back** list with what the player carries. **Sell** sells all of one item. Selling leaves the basket as it is.
+A shop in this list buys its own goods back, here for half of its price, paid in cash. The list is empty by default; the entry above is an example. The key is the shop's name in its source: the key in `shops.lua` for ox_inventory and `config`, the zone for esx_shops (`TwentyFourSeven`). The window then shows a **Buy-back** list with what the player carries. **Sell** sells all of one item. Selling leaves the basket as it is.
 
 ## Interaction
 
@@ -88,7 +88,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'auto'` uses ox_target or qb-target where the shop has target zones, a shopkeeper or vending machines, and the key everywhere else. `'key'` or `'target'` forces one. |
+| `method` | `'auto'` uses ox_target where the shop has target zones, a shopkeeper or vending machines, and the key everywhere else. `'key'` or `'target'` forces one. |
 | `key`, `keyLabel` | Control id of the key (`38` is `E`) and its name in the prompt. |
 | `range` | How close the player must stand to a key point or a vending machine. Also the reach of the target on a vending machine. |
 | `targetIcon` | Icon of the target option. |
@@ -127,11 +127,11 @@ Shops = {
 |-------|---------|
 | `name` | The title of the window and the blip. |
 | `blip` | `id` (sprite), `colour`, `scale`; leave it out for no blip. |
-| `inventory` | The items: `name`, `price`, and optional `currency` (`'black_money'`, which is di_core's black money and on QBCore the marked bills, or an item), `license`, `grade` (minimum job grade), `metadata`, `count` (stock), `category`. Where the frameworks name an item differently, `name` takes one name per framework and a `default` for the rest: `{ qbcore = 'water_bottle', default = 'water' }` (keys `qbox`, `qbcore`, `esx`, `standalone`). |
+| `inventory` | The items: `name`, `price`, and optional `currency` (`'black_money'`, which is di_core's black money, or an item), `license`, `grade` (minimum job grade), `metadata`, `count` (stock), `category`. Where the frameworks name an item differently, `name` takes one name per framework and a `default` for the rest: `{ default = 'water' }` (keys `qbox`, `esx`, `standalone`). |
 | `locations` | Where the shop opens with the key. |
 | `targets` | Optional target zones, as in ox_inventory: `loc`, `length`, `width`, `heading`, `minZ`, `maxZ`, `distance`, and `ped` and `scenario` for a shopkeeper. |
 | `model` | Optional vending machines: every prop of these models is the shop, for example ``{ `prop_vend_soda_01`, `prop_vend_water_01` }``. See [Vending machines](./your-shops.md#vending-machines). |
-| `groups` | Only these jobs or gangs: a name (`'police'`), a list of names (`{ 'police', 'sheriff' }`, any grade) or names with a minimum grade (`{ police = 0, ambulance = 2 }`). Gangs exist on Qbox and QBCore only. |
+| `groups` | Only these jobs or gangs: a name (`'police'`), a list of names (`{ 'police', 'sheriff' }`, any grade) or names with a minimum grade (`{ police = 0, ambulance = 2 }`). Gangs exist on Qbox only. |
 
 ## Security
 

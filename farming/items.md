@@ -25,7 +25,6 @@ di_farming hands the `items` of every route to your inventory through di_core. A
 | Inventory | What happens | Usable |
 |-----------|--------------|--------|
 | di_inventory | Added. | At once. |
-| qb-inventory (QBCore) | Added to `QBCore.Shared.Items`. | At once. |
 | ESX default inventory, ox_inventory on ESX | Written into the `items` table of your database (`INSERT IGNORE`, never an update). | After the next server restart. |
 | ox_inventory on Qbox or standalone, qs-inventory | The console prints a block to paste, once per start. | Once you pasted it and restarted. |
 
@@ -56,7 +55,7 @@ A tool is an item like any other. A route can sell it in a [shop](./configuratio
 | Inventory | Durability |
 |-----------|------------|
 | di_inventory, ox_inventory | `metadata.durability`, shown on the item. |
-| qb-inventory, qs-inventory | `info.quality`. |
+| qs-inventory | `info.quality`. |
 | ESX default inventory | None: tools never wear and never break. |
 
 ## Adding items by hand
@@ -88,18 +87,6 @@ my_item = { name = 'my_item', label = 'My item', weight = 1000, type = 'item', i
 
 For a tool, set `unique = true`.
 
-### QBCore
-
-QBCore keeps its items in `qb-core/shared/items.lua`. Add your entries to the table `QBCore.Shared.Items` and keep the entries it already has (it ships `iron` and `steel`, for example):
-
-```lua
-my_item = { name = 'my_item', label = 'My item', weight = 1000, type = 'item', image = 'my_item.png', unique = false, useable = false, shouldClose = false, description = 'What it is' },
-```
-
-For a tool, set `unique = true`. Restart the server afterwards: QBCore reads its items at the start.
-
-QBCore with ox_inventory uses the ox_inventory entry above instead.
-
 ### ESX
 
 The ESX default inventory keeps its items in the database. Its weights are small whole numbers (a player carries 24 by default):
@@ -123,12 +110,12 @@ Keep every product of a recipe no heavier than the goods it is made of. Otherwis
 
 ## Pictures
 
-No item pictures ship with the script. `Config.ImagePath = 'auto'` (in `config.lua`) asks di_core for your inventory's own picture of every item: di_inventory's, ox_inventory's (`web/images/`), qs-inventory's (`html/images/`) or, with qb-inventory, the file named in the item's `image` field (in `qb-inventory/html/images/`). Put a picture there, named after the item (`my_item.png`) or as `image` in `items` says.
+No item pictures ship with the script. `Config.ImagePath = 'auto'` (in `config.lua`) asks di_core for your inventory's own picture of every item: di_inventory's, ox_inventory's (`web/images/`) or qs-inventory's (`html/images/`). Put a picture there, named after the item (`my_item.png`) or as `image` in `items` says.
 
 Where the inventory has no pictures (the ESX default inventory), the screens look in the `images/` folder of di_farming (`images/my_item.png`). You can also set a path of your own with `%s` for the item name, for example `Config.ImagePath = 'nui://my_images/items/%s.webp'`. An item without a picture shows a box icon. See [Pictures](./configuration.md#pictures).
 
 ## Marked money
 
-A buyer who should pay in black money uses `pay = 'black'` in `routes.lua`. That is di_core's black money account: the `black_money` item on Qbox, marked bills on QBCore (the `markedbills` item, every bag carries its worth), the black money account on ESX. No extra item is needed for it.
+A buyer who should pay in black money uses `pay = 'black'` in `routes.lua`. That is di_core's black money account: the `black_money` item on Qbox, the black money account on ESX. No extra item is needed for it.
 
-A buyer can also pay with any other item (`pay = { item = 'marked_bills' }`), one item per unit of money. That item must exist in your inventory. Do not use QBCore's `markedbills` that way: the buyer would hand out one bag per dollar, and none of them would carry a worth. On QBCore, pay black money with `pay = 'black'`.
+A buyer can also pay with any other item (`pay = { item = 'marked_bills' }`), one item per unit of money. That item must exist in your inventory.

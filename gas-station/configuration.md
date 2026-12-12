@@ -13,7 +13,7 @@ All Gas Station settings are in `config.lua`. For the fuel system the fills go i
 | `Config.Locale` | `'auto'` | Language of the texts, in the game and in the pump screen. `'auto'` uses di_core's `Config.Locale`. |
 | `Config.Debug` | `false` | Prints every fill and every malformed request to the server console. Refunds and money owed are always printed. |
 | `Config.FuelSystem` | `'auto'` | The fuel system the fills go into. |
-| `Config.StandIn` | `{ 'LegacyFuel', 'qb-fuel', 'cdn-fuel', 'ps-fuel', 'lj-fuel' }` | Fuel scripts whose `GetFuel` and `SetFuel` exports Gas Station answers when they do not run, see [Taking your fuel script out](./fuel-systems.md#taking-your-fuel-script-out). `{}` turns it off. |
+| `Config.StandIn` | `{ 'LegacyFuel', 'cdn-fuel', 'ps-fuel', 'lj-fuel' }` | Fuel scripts whose `GetFuel` and `SetFuel` exports Gas Station answers when they do not run, see [Taking your fuel script out](./fuel-systems.md#taking-your-fuel-script-out). `{}` turns it off. |
 
 ## The pump screen
 
@@ -124,7 +124,7 @@ Config.Consumption = {
 }
 ```
 
-It works the same on Qbox, QBCore, ESX and standalone. To use it with a fuel script as well, so the classes and models above apply on your server too, set `enabled = true` and turn the fuel script's own consumption off, or vehicles use fuel twice. With ox_fuel that is `globalFuelConsumptionRate = 0.0` in its `config.lua`. The level then goes through the fuel script, so its HUD and other scripts keep reading it.
+It works the same on Qbox, ESX and standalone. To use it with a fuel script as well, so the classes and models above apply on your server too, set `enabled = true` and turn the fuel script's own consumption off, or vehicles use fuel twice. With ox_fuel that is `globalFuelConsumptionRate = 0.0` in its `config.lua`. The level then goes through the fuel script, so its HUD and other scripts keep reading it.
 
 Only the driver's game counts, and only while the engine runs. The level travels with the vehicle, so the next driver starts from the same level. For rules of your own, such as less consumption for a job, use `OpenClient.ConsumptionFactor` (see [Customization](./customization.md#client-hooks)).
 
@@ -198,7 +198,7 @@ The options of `Config.Interaction`:
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `method` | `'key'` | `'key'` (press a key at the pump) or `'target'` (ox_target or qb-target through di_core). |
+| `method` | `'key'` | `'key'` (press a key at the pump) or `'target'` (ox_target through di_core). |
 | `key` | `38` | Control id of the key, `38` is `E`. |
 | `keyLabel` | `'E'` | Key name shown in the prompt. |
 | `targetIcon` | `'fa-solid fa-gas-pump'` | Icon of the target option. |

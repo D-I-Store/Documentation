@@ -4,7 +4,7 @@ order: 1
 
 # Switching inventories
 
-`di_inventory` reads and writes your inventories in the same tables and the same format as the inventory it replaces. On Qbox and QBCore nothing has to be converted. On ESX with its own inventory, each player's row is converted once. When you want to go back, two console commands prepare the database for your old inventory.
+`di_inventory` reads and writes your inventories in the same tables and the same format as the inventory it replaces. On Qbox nothing has to be converted. On ESX with its own inventory, each player's row is converted once. When you want to go back, two console commands prepare the database for your old inventory.
 
 > [!IMPORTANT]
 > Make a backup of your database before you switch, and before you switch back.
@@ -15,10 +15,9 @@ order: 1
 |-----------|---------|---------|-----------------------|
 | Qbox | `players.inventory` (ox_inventory's format) | table `ox_inventory` (`owner`, `name`, `data`) | `player_vehicles.trunk` and `.glovebox` |
 | ESX | `users.inventory` (ox_inventory's format) | table `ox_inventory` | `owned_vehicles.trunk` and `.glovebox`, by plate |
-| QBCore | `players.inventory` (qb-inventory's format) | table `inventories` | `inventories` rows `trunk-<plate>` and `glovebox-<plate>` |
 | Standalone | table `di_inventory_players` | table `di_inventory_stashes` | table `di_inventory_stashes` |
 
-The three equipment slots are saved as the three slots after the pockets. An equipped backpack's contents are saved like a stash, under the id in the backpack's `metadata.container`. An empty inventory is written as the old inventory writes it: `NULL` on Qbox and standalone, `'[]'` on ESX and QBCore.
+The three equipment slots are saved as the three slots after the pockets. An equipped backpack's contents are saved like a stash, under the id in the backpack's `metadata.container`. An empty inventory is written as the old inventory writes it: `NULL` on Qbox and standalone, `'[]'` on ESX.
 
 When a player loads, an item outside the pocket slots, or in an equipment slot it does not fit, moves into a free pocket slot. What finds no room goes into the stash `returned_<identifier>`. This happens, for example, when you lower the number of pocket slots.
 
@@ -34,15 +33,6 @@ Items whose name your server does not know (yet) are kept as they are: they are 
 Without `ox_inventory/data/items.lua`, `di_inventory` uses its own starter list from `di_inventory/data` and prints a warning.
 
 Your convars (`inventory:slots`, `inventory:weight`, `inventory:keys`, `inventory:imagepath` and the others) keep working. A value you set in `config.lua` wins over the convar. They also count for `di_inventory export` and `convertinventory esx`: with `Config.Pockets.slots = 'auto'`, both use the pocket count of `inventory:slots`.
-
-## From qb-inventory (QBCore)
-
-1. Stop the server and move the old `qb-inventory` folder out of `resources`. Keep its `html/images` pictures.
-2. Put `di_inventory` and the compat resource `qb-inventory` into `resources`.
-3. Copy the old pictures into `qb-inventory/html/images`. Your items stay in qb-core's `shared/items.lua`.
-4. Start `qb-core`, then `di_core`, then `di_inventory`, then `qb-inventory`.
-
-If your database still has the tables of qb-inventory 1.x (`stashitems`, `trunkitems`, `gloveboxitems`), their rows are copied into `inventories` once, on the first start.
 
 ## From ESX's own inventory
 
@@ -78,11 +68,11 @@ Run these commands in the server console with no player online. They are refused
 
 ### `di_inventory export`
 
-Prepares the database for ox_inventory or qb-inventory:
+Prepares the database for ox_inventory:
 
 - Items in the three equipment slots, and the contents of every backpack a player carries, are moved into free pocket slots. The backpack stashes are emptied.
 - A backpack lying in a stash, a trunk, a glovebox or a `returned_` stash is unpacked as well: its contents go into the lowest free slots of that same stash or vehicle, and the backpack stays there empty.
-- What does not fit goes into the stash `returned_<identifier>`, stored in the old stash table: on Qbox and ESX in `ox_inventory` with an empty owner and the name `returned_<identifier>`, on QBCore as the `inventories` row `returned_<citizenid>`.
+- What does not fit goes into the stash `returned_<identifier>`, stored in the old stash table: on Qbox and ESX in `ox_inventory` with an empty owner and the name `returned_<identifier>`.
 - ox_inventory's `container` items (paperbag, pizzabox and your own) stay as they are.
 
 Limits of the export:
@@ -94,13 +84,7 @@ Limits of the export:
 
 The console prints how many items were moved into pockets and how many went into `returned_` stashes. Then stop the server, remove `di_inventory` and the compat resource, and put your old inventory back.
 
-To give a player their `returned_` stash in the old inventory, open it with that inventory's own exports. On qb-inventory, for example:
-
-```lua
-exports['qb-inventory']:OpenInventory(source, 'returned_' .. citizenid, { label = 'Returned items', maxweight = 1000000, slots = 50 })
-```
-
-On ox_inventory, register a stash with the name `returned_<identifier>` and no owner with `RegisterStash`, then open it for the player.
+To give a player their `returned_` stash in the old inventory, register a stash with the name `returned_<identifier>` and no owner with ox_inventory's `RegisterStash`, then open it for the player.
 
 ### `di_inventory esxexport`
 

@@ -31,7 +31,7 @@ Config.Crates = {
         label = 'Airdrop',
         rewards = {
             { type = 'money', account = 'cash', min = 500, max = 1500, chance = 1.0 },
-            { type = 'item', name = { qbcore = 'water_bottle', default = 'water' }, min = 2, max = 4, chance = 1.0 },
+            { type = 'item', name = { default = 'water' }, min = 2, max = 4, chance = 1.0 },
         },
     },
 
@@ -150,7 +150,7 @@ See [Access and interaction](./access-and-interaction.md#looting) for the full l
 | `access.jobs` | `nil` | Allowed jobs. `nil` = no job rule. |
 | `access.onDutyOnly` | `false` | With `jobs`: only players on duty. |
 | `access.blacklistJobs` | `{ 'police', 'ambulance' }` | Jobs that can never loot. |
-| `access.gangs` | `nil` | Allowed gangs (Qbox and QBCore only). |
+| `access.gangs` | `nil` | Allowed gangs (Qbox only). |
 | `access.requiredItem` | `nil` | An item the player must carry, for example `{ name = 'lockpick', remove = false }`. |
 
 Formats and examples: [Access and interaction](./access-and-interaction.md#who-may-loot).
@@ -167,7 +167,7 @@ Formats and examples: [Access and interaction](./access-and-interaction.md#who-m
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `method` | `'key'` | `'key'` (press a key near the crate) or `'target'` (ox_target or qb-target through di_core). |
+| `method` | `'key'` | `'key'` (press a key near the crate) or `'target'` (ox_target through di_core). |
 | `key` | `38` | Control id of the key, `38` is `E`. See the [FiveM controls list](https://docs.fivem.net/docs/game-references/controls/). |
 | `keyLabel` | `'E'` | Key name shown in the prompt and the progress bar. |
 | `cancelWithKey` | `true` | Pressing the key again cancels the loot (where the crate's `collect.canCancel` allows it). |

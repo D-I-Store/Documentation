@@ -25,7 +25,6 @@ di_farming gibt die `items` jeder Route über di_core an dein Inventar. Ein Item
 | Inventar | Was passiert | Nutzbar |
 |----------|--------------|---------|
 | di_inventory | Hinzugefügt. | Sofort. |
-| qb-inventory (QBCore) | Zu `QBCore.Shared.Items` hinzugefügt. | Sofort. |
 | ESX-Standardinventar, ox_inventory auf ESX | In die Tabelle `items` deiner Datenbank geschrieben (`INSERT IGNORE`, nie ein Update). | Nach dem nächsten Serverneustart. |
 | ox_inventory auf Qbox oder Standalone, qs-inventory | Die Konsole druckt einen Block zum Einfügen, einmal pro Start. | Sobald du ihn eingefügt und neu gestartet hast. |
 
@@ -56,7 +55,7 @@ Ein Werkzeug ist ein Item wie jedes andere. Eine Route kann es in einem eigenen 
 | Inventar | Haltbarkeit |
 |----------|-------------|
 | di_inventory, ox_inventory | `metadata.durability`, am Item angezeigt. |
-| qb-inventory, qs-inventory | `info.quality`. |
+| qs-inventory | `info.quality`. |
 | ESX-Standardinventar | Keine: Werkzeuge nutzen sich nie ab und gehen nie kaputt. |
 
 ## Items von Hand einfügen
@@ -88,18 +87,6 @@ my_item = { name = 'my_item', label = 'My item', weight = 1000, type = 'item', i
 
 Für ein Werkzeug setzt du `unique = true`.
 
-### QBCore
-
-QBCore hält seine Items in `qb-core/shared/items.lua`. Füge deine Einträge in die Tabelle `QBCore.Shared.Items` ein und behalte die Einträge, die es schon hat (es bringt zum Beispiel `iron` und `steel` mit):
-
-```lua
-my_item = { name = 'my_item', label = 'My item', weight = 1000, type = 'item', image = 'my_item.png', unique = false, useable = false, shouldClose = false, description = 'What it is' },
-```
-
-Für ein Werkzeug setzt du `unique = true`. Starte den Server danach neu: QBCore liest seine Items beim Start.
-
-QBCore mit ox_inventory nutzt stattdessen den Eintrag für ox_inventory oben.
-
 ### ESX
 
 Das Standard-Inventar von ESX hält seine Items in der Datenbank. Seine Gewichte sind kleine ganze Zahlen (ein Spieler trägt im Standard 24):
@@ -123,12 +110,12 @@ Lass jedes Produkt eines Rezepts nicht schwerer sein als die Waren, aus denen es
 
 ## Bilder
 
-Dem Script liegen keine Item-Bilder bei. `Config.ImagePath = 'auto'` (in `config.lua`) fragt di_core nach dem Bild deines Inventars für jedes Item: das von di_inventory, ox_inventory (`web/images/`), qs-inventory (`html/images/`) oder, mit qb-inventory, die Datei aus dem Feld `image` des Items (in `qb-inventory/html/images/`). Lege ein Bild dort ab, benannt nach dem Item (`my_item.png`) oder so, wie `image` in `items` es sagt.
+Dem Script liegen keine Item-Bilder bei. `Config.ImagePath = 'auto'` (in `config.lua`) fragt di_core nach dem Bild deines Inventars für jedes Item: das von di_inventory, ox_inventory (`web/images/`) oder qs-inventory (`html/images/`). Lege ein Bild dort ab, benannt nach dem Item (`my_item.png`) oder so, wie `image` in `items` es sagt.
 
 Wo das Inventar keine Bilder hat (das ESX-Standardinventar), suchen die Bildschirme im Ordner `images/` von di_farming (`images/my_item.png`). Du kannst auch einen eigenen Pfad mit `%s` für den Item-Namen setzen, zum Beispiel `Config.ImagePath = 'nui://my_images/items/%s.webp'`. Ein Item ohne Bild zeigt ein Kisten-Symbol. Siehe [Bilder](./configuration.md#bilder).
 
 ## Markiertes Geld
 
-Ein Ankäufer, der in Schwarzgeld zahlen soll, nutzt `pay = 'black'` in `routes.lua`. Das ist das Schwarzgeld-Konto von di_core: das Item `black_money` auf Qbox, markiertes Geld auf QBCore (das Item `markedbills`, jede Tasche trägt ihren Wert), das Schwarzgeld-Konto auf ESX. Dafür brauchst du kein zusätzliches Item.
+Ein Ankäufer, der in Schwarzgeld zahlen soll, nutzt `pay = 'black'` in `routes.lua`. Das ist das Schwarzgeld-Konto von di_core: das Item `black_money` auf Qbox, das Schwarzgeld-Konto auf ESX. Dafür brauchst du kein zusätzliches Item.
 
-Ein Ankäufer kann auch mit jedem anderen Item bezahlen (`pay = { item = 'marked_bills' }`), ein Item pro Geldeinheit. Dieses Item muss es in deinem Inventar geben. Nutze `markedbills` von QBCore nicht so: Der Ankäufer gäbe eine Tasche pro Dollar aus, und keine davon trüge einen Wert. Auf QBCore zahlst du Schwarzgeld mit `pay = 'black'`.
+Ein Ankäufer kann auch mit jedem anderen Item bezahlen (`pay = { item = 'marked_bills' }`), ein Item pro Geldeinheit. Dieses Item muss es in deinem Inventar geben.

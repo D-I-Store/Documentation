@@ -4,7 +4,7 @@ order: 5
 
 # Compatibility
 
-Scripts written for ox_inventory or qb-inventory keep working with `di_inventory`. The two compat resources carry the old names (`ox_inventory` 2.48.0 and `qb-inventory` 2.2.3), register the exports of the original (the exceptions are listed below) and pass each call on to `di_inventory`. The ox_inventory layer runs on Qbox and ESX, the qb-inventory layer on QBCore. On every other framework a layer registers no events, callbacks or commands.
+Scripts written for ox_inventory keep working with `di_inventory`. The compat resource carries the old name (`ox_inventory` 2.48.0), registers the exports of the original (the exceptions are listed below) and passes each call on to `di_inventory`. It runs on Qbox and ESX. On every other framework it registers no events, callbacks or commands.
 
 The answers copy the old inventory wherever a script could depend on them: return shapes, error strings, which slots are taken, ids, events, hook payloads and the quirks of `Search`. `di_inventory` is more lenient in three places only, where the old inventory fails a request a script obviously meant:
 
@@ -15,7 +15,7 @@ The answers copy the old inventory wherever a script could depend on them: retur
 Everything else that differs is listed on this page.
 
 > [!NOTE]
-> Calls that arrive through a compat resource show `ox_inventory` or `qb-inventory` as the calling resource. You see this in the logs and in the `resource` of ox_inventory's `createItem` hook.
+> Calls that arrive through the compat resource show `ox_inventory` as the calling resource. You see this in the logs and in the `resource` of ox_inventory's `createItem` hook.
 
 ## ox_inventory
 
@@ -81,52 +81,6 @@ The files in `ox_inventory/data` are read as in ox_inventory: `items.lua`, `weap
 
 On Qbox and ESX, an ox item without an explicit `consume` gets `consume = 0` as soon as a usable item callback of the framework exists for its name: the callback removes the item then. Status itself is applied by the server, see [Items](./items.md#status).
 
-## qb-inventory
-
-### Exports and player methods
-
-Every server export of qb-inventory 2.2.3 is there: `LoadInventory`, `SaveInventory`, `SetInventory`, `SetItemData`, `UseItem`, `GetSlotsByItem`, `GetFirstSlotByItem`, `GetItemBySlot`, `GetTotalWeight`, `GetItemByName`, `GetItemsByName`, `GetSlots`, `GetItemCount`, `CanAddItem`, `GetFreeWeight`, `ClearInventory`, `HasItem`, `CloseInventory`, `OpenInventoryById`, `ClearStash`, `CreateShop`, `OpenShop`, `OpenInventory`, `CreateInventory`, `GetInventory`, `RemoveInventory`, `AddItem`, `RemoveItem`, `AddHook`, `RemoveHook`, `AddListener` and `RemoveListener`. The client export `HasItem` and the player methods `AddItem`, `RemoveItem`, `GetItemBySlot`, `GetItemByName`, `GetItemsByName`, `ClearInventory` and `SetInventory` work too. `HasItem` counts per slot, as in qb-inventory.
-
-### Ids
-
-- Players are server ids. A number as a string works too.
-- Trunks and gloveboxes are `trunk-<plate>` and `glovebox-<plate>` with the raw plate, trailing spaces included, in the database and in every id handed to qb scripts.
-- Stashes keep their own id. Owned stashes are `<name>:<citizenid>`.
-- Drops are `drop-NNNNNN`.
-
-### Differences
-
-| Topic | qb-inventory | di_inventory |
-|-------|--------------|--------------|
-| Items that never stack | `AddItem` with amount 3 gives one slot of 3. | 3 slots of 1, each with its own serial. |
-| A given slot with another item | Overwritten or grown. | Left alone: the item goes where it would go without a slot. |
-| Negative amounts | `RemoveItem` adds them. | Refused. |
-| `RemoveItem` without an amount | A Lua error. | Answers `false`. |
-| Saving a stash on close | In the same tick. | By the next save, started at once in a thread. |
-| `SetInventory` | Prints a line on every call. | Prints only when the inventory is missing. It never deletes or copies an item whose definition is gone; an entry for such a slot, or for an equipment slot it does not fit, goes to the first free slot. With no free slot it changes nothing and answers `false`. |
-| `inv_busy` | Set when a player opens their own inventory. | Set only on the target of `OpenInventoryById`; cleared on close, on `CloseInventory`, at start and on login. |
-| Drops | Can be moved (`updateDrop`). | Do not move: `updateDrop` is ignored. Drops use `di_inventory`'s ids and props. |
-| `SetItemData` | Any key. | `info` and `amount` only. |
-| `SaveInventory(PlayerData, true)` for an offline player | Can wipe the saved inventory. | Writes only a character in memory or waiting to be saved. Both forms of `SaveInventory` only mark the character for the next save. |
-| Vehicle size from export data | Applied. | Trunks and gloveboxes opened by export use qb-inventory's size for the vehicle class. |
-| `qb-inventory:server:useItem` | Uses any item. | Does not use an item with a client block (progress, animation), so the progress cannot be skipped. |
-| Legacy stash open (`inventory:server:OpenInventory('stash', ...)`) | Opens any stash by name. | Off, unless `Config.Compat.qbLegacyStashOpen = true`. Then it is a forced open without reach or groups check; the client's label, slots and maxweight are used only for a stash that does not exist yet. |
-| Legacy shop open (`inventory:server:OpenInventory('shop', ...)`) | Opens a shop. | Opens nothing. A shop opens only through the `OpenShop` export. |
-
-### Other notes
-
-- `ItemAdded` and `ItemRemoved` hooks and listeners run only for the qb exports and the player methods, not for buying, giving, dropping, crafting or using on the screen. Moves fire `ItemMoved`, drops `ItemDropped`, purchases `ItemBought`.
-- Every stash and shop the qb layer creates (`CreateInventory`, `OpenInventory`, `CreateShop`) can only be opened by the server. A client acts on it only after the server opened it.
-- A stash another resource registered keeps its own rules: a qb call on it changes only its label, slots and maxweight.
-- The callback `createDrop` answers a number `n`; the drop's id is `drop-n`. It is not a network id: never pass it to `NetworkGetEntityFromNetworkId`. `GetCurrentDrops` answers `{ [dropId] = { name, label, items, coords, slots, maxweight, isOpen, createdTime } }`.
-- Vending machines are opened from the client and follow every client rule. They sell `kurkakola` and `water_bottle` at 4 each, with a stock of 50.
-- The `giveitem` command fills `info` as qb-inventory does: `id_card` and `driver_license` from the character, `harness` 20 uses, `markedbills` a worth of 5000 to 10000, and `printerdocument` an empty `url`.
-- The chat cards of `id_card` and `driver_license` show to players within 3 m.
-- qb-weapons handles weapons only while it is started. Starting or stopping it hands the weapons over at once. While it runs, each weapon gets a button that removes its last attachment through qb-weapons.
-- The legacy event names of qb-inventory 1.x that old scripts call work: `inventory:server:OpenInventory`, `inventory:client:ItemBox`, `inventory:client:requiredItems`, `inventory:client:SetCurrentStash`, and `inventory:server:SaveInventory`, which does nothing.
-- On Qbox, the client qb layer is off (qbx_core also answers to `qb-core`). On every framework other than QBCore, the server qb layer registers nothing.
-- While `di_inventory` refuses to run, the qb-inventory exports answer nothing.
-
 ## ESX
 
 On ESX, es_extended runs in its ox_inventory mode and calls the compat resource `ox_inventory`, so everything under [ox_inventory](#ox_inventory) applies. `di_inventory` keeps `users.inventory` in the format es_extended reads and syncs the player's items, weight and money to es_extended. Cash and black money are the items `money` and `black_money`.
@@ -143,7 +97,5 @@ On ESX, es_extended runs in its ox_inventory mode and calls the compat resource 
 | `clearevidence <locker number>` | ox_inventory | admin, and a police boss for a player | Empties an evidence locker. |
 | `convertinventory esx` | ox_inventory | console | Converts every ESX-format row at once, see [Switching inventories](./switching.md#from-esxs-own-inventory). |
 | `steal` | ox_inventory | player | Searches the nearest player who is dead, cuffed or has their hands up. Off with the convar `inventory:enablestealcommand false`. |
-| `giveitem <id> <item> <amount>` | qb-inventory | admin | Adds items to a player, through qb-core's commands. |
-| `randomitems` | qb-inventory | god | Gives random items, through qb-core's commands. |
 
 "admin" means the ace in `Config.Admin.ace` or di_core admin rights. The console may always. The own commands of `di_inventory` are listed in the [README](./README.md#admin-commands).

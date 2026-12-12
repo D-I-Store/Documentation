@@ -40,7 +40,7 @@ The dealer screen gets its texts from the same file: `title`, `subtitle`, `color
 | `Open.GetPrice(src, shop, offer, price)` | Returns what a vehicle costs this player. `price` is the price of the list. The screen shows the returned price, and that price is charged. |
 | `Open.Charge(src, method, amount, reason)` | Takes the price. `method` is an entry of `Config.Payment`. Return `true` when paid. |
 | `Open.Refund(src, method, amount, reason)` | Gives the price back when the vehicle could not be registered. |
-| `Open.GiveKeys(src, entity, netId, vehicle)` | A vehicle was handed over: hand out its keys. Default: qbx_vehiclekeys, qb-vehiclekeys (its `GiveKeys` export), and on ESX the server event `esx_garage:giveKeys`. |
+| `Open.GiveKeys(src, entity, netId, vehicle)` | A vehicle was handed over: hand out its keys. Default: qbx_vehiclekeys, and on ESX the server event `esx_garage:giveKeys`. |
 | `Open.SetFuel(entity, level, vehicle)` | Fills the tank of a vehicle that was handed over. Default: ox_fuel on the server. Every other fuel script is written by the buyer's game (`OpenClient.SetFuel`). |
 | `Open.StoreVehicle(src, vehicle)`, `Open.MoveToGarage(vehicle, garage)`, `Open.PlateTaken(plate)` | Only with `Config.Storage = 'custom'`, see [Your own vehicle table](#your-own-vehicle-table). |
 | `Open.Log(src, action, data)` | After `'buy'`, and for `'owed'`: a price that could not be given back on its own. For your logs or a Discord webhook. |
@@ -58,7 +58,7 @@ The hooks get the dealer, the offer and the bought vehicle as tables:
 | `offer.model`, `offer.label` | The spawn name and the name in the list. |
 | `offer.name`, `offer.brand`, `offer.category` | What the vehicle list says about it. |
 | `offer.price` | The price of the list, before `Open.GetPrice`. |
-| `vehicle.owner` | The buyer's identifier: the citizenid on Qbox and QBCore, the ESX identifier. |
+| `vehicle.owner` | The buyer's identifier: the citizenid on Qbox, the ESX identifier. |
 | `vehicle.plate`, `vehicle.model` | The new plate and the spawn name. |
 | `vehicle.type`, `vehicle.class` | The game's vehicle type, and `'car'`, `'boat'` or `'air'`. |
 | `vehicle.state`, `vehicle.garage` | `'out'` when it is handed over at the dealer, `'in'` when it waits in `vehicle.garage`. |
@@ -141,7 +141,7 @@ end
 | `OpenClient.DescribeModel(model, hash)` | Returns the name of a vehicle your list gives no name. Default: the game's own name of the model. |
 | `OpenClient.OnPreview(vehicle, model, colorIndex)` | The shown vehicle was created or repainted, for example to set a livery. |
 | `OpenClient.SetProperties(vehicle, props)` | Writes the plate and the colour on a bought vehicle, in your framework's format. |
-| `OpenClient.SetFuel(vehicle, level)` | Fills the tank of a bought vehicle. Looks for di_fuel, qb-fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel and qs-fuelstations. Without a fuel script the game's own level is set. |
+| `OpenClient.SetFuel(vehicle, level)` | Fills the tank of a bought vehicle. Looks for di_fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel and qs-fuelstations. Without a fuel script the game's own level is set. |
 | `OpenClient.OnDelivered(vehicle, data)` | A bought vehicle stands in the world. `data` is `{ plate, fuel, engineOn, warp }`. For example to set a waypoint to it. |
 | `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The "[E] Vehicle dealer" prompt in key mode. Default: di_core's text UI. |
 | `OpenClient.Notify(message, kind)` | The messages of the dealer. Default: di_core's notification. |
@@ -177,7 +177,7 @@ exports.di_vehicleshop:OpenShop('showroom')   -- without an id: the dealer the p
 `GiveVehicle` makes a vehicle the property of a player without a dealer and without a price, for a reward, a starter vehicle or an admin tool. The vehicle waits in a garage:
 
 ```lua
--- target = a server id or an identifier (citizenid on Qbox and QBCore, the ESX identifier).
+-- target = a server id or an identifier (citizenid on Qbox, the ESX identifier).
 -- Returns the plate, or false and a reason ('invalid', 'exists', 'no_plate' or what the table said).
 local plate = exports.di_vehicleshop:GiveVehicle(source, 'sultan', {
     color = 27,              -- the game's colour number

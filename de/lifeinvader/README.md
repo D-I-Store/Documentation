@@ -14,7 +14,7 @@ Lifeinvader (`di_lifeinvader`) bringt bezahlte Anzeigen auf deinen Server. Im An
 - Jeder Spieler erfährt von einer neuen Anzeige. Standard ist eine Benachrichtigung, ein Hook macht daraus eine Chat- oder Handy-Nachricht.
 - Preis pro Zeichen mit Mindestpreis, bezahlt mit Bargeld oder vom Bankkonto.
 - Eine Wartezeit pro Spieler, eine Laufzeit pro Anzeige, eine Obergrenze der Liste und ein optionaler Wortfilter.
-- Anzeigenbüros mit Blip und Mitarbeiter. Spieler öffnen den Bildschirm mit einem Tasten-Prompt oder ox_target / qb-target.
+- Anzeigenbüros mit Blip und Mitarbeiter. Spieler öffnen den Bildschirm mit einem Tasten-Prompt oder ox_target.
 - Ein Befehl zeigt die Liste von überall. Wenn du willst, gibt er auch von überall Anzeigen auf.
 - Eine Anzeige endet von selbst, wenn ihr Autor den Server verlässt (Trennen, Kick oder Bann). Spieler nehmen ihre eigenen Anzeigen aus der Liste.
 - Eigener Name, eigenes Logo und eigene Farben. Exports für deine Handy-App oder andere Scripts.
@@ -23,8 +23,8 @@ Lifeinvader (`di_lifeinvader`) bringt bezahlte Anzeigen auf deinen Server. Im An
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
+- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - OneSync, wie auf jedem aktuellen Server: Der Server misst, wie weit der Spieler vom Büro entfernt steht.
 
 > [!NOTE]
@@ -55,14 +55,14 @@ ensure di_lifeinvader
 5. Tippe `/adsmute`, um die Ankündigungen neuer Anzeigen für dich auszuschalten, und noch einmal, um sie wieder einzuschalten.
 
 > [!NOTE]
-> Die Lobby des Gebäudes ist ein Kartenteil, der geladen sein muss. [bob74_ipl](https://github.com/Bob74/bob74_ipl) lädt ihn, und die offiziellen Server-Vorlagen von Qbox, QBCore und ESX bringen es mit. Ohne es legst du das Büro vor das Gebäude, siehe [Die Anzeigenbüros](./configuration.md#die-anzeigenbüros).
+> Die Lobby des Gebäudes ist ein Kartenteil, der geladen sein muss. [bob74_ipl](https://github.com/Bob74/bob74_ipl) lädt ihn, und die offiziellen Server-Vorlagen von Qbox und ESX bringen es mit. Ohne es legst du das Büro vor das Gebäude, siehe [Die Anzeigenbüros](./configuration.md#die-anzeigenbüros).
 
 ## Was jedes Framework einträgt
 
-| | Qbox | QBCore | ESX | Standalone |
-|---|------|--------|-----|------------|
-| Kontakt einer Anzeige | Die Telefonnummer des Charakters | Die Telefonnummer des Charakters | Der Name des Charakters, bis der Hook die Nummer deines Handy-Scripts liest | Der FiveM-Name |
-| Geld | Bargeld und Bank | Bargeld und Bank | Bargeld und Bank | Dein eigenes System über di_core |
+| | Qbox | ESX | Standalone |
+|---|------|-----|------------|
+| Kontakt einer Anzeige | Die Telefonnummer des Charakters | Der Name des Charakters, bis der Hook die Nummer deines Handy-Scripts liest | Der FiveM-Name |
+| Geld | Bargeld und Bank | Bargeld und Bank | Dein eigenes System über di_core |
 
 Für die Telefonnummer deines Handy-Scripts änderst du einen Hook. Siehe [Der Kontakt einer Anzeige](./configuration.md#der-kontakt-einer-anzeige).
 

@@ -40,7 +40,7 @@ Der Händler-Bildschirm nimmt seine Texte aus derselben Datei: `title`, `subtitl
 | `Open.GetPrice(src, shop, offer, price)` | Gibt zurück, was ein Fahrzeug diesen Spieler kostet. `price` ist der Preis der Liste. Der Bildschirm zeigt den zurückgegebenen Preis, und dieser Preis wird abgebucht. |
 | `Open.Charge(src, method, amount, reason)` | Nimmt den Preis. `method` ist ein Eintrag aus `Config.Payment`. Gib `true` zurück, wenn bezahlt ist. |
 | `Open.Refund(src, method, amount, reason)` | Gibt den Preis zurück, wenn das Fahrzeug nicht angemeldet werden konnte. |
-| `Open.GiveKeys(src, entity, netId, vehicle)` | Ein Fahrzeug wurde übergeben: Gib seine Schlüssel aus. Standard: qbx_vehiclekeys, qb-vehiclekeys (sein Export `GiveKeys`) und auf ESX das Server-Event `esx_garage:giveKeys`. |
+| `Open.GiveKeys(src, entity, netId, vehicle)` | Ein Fahrzeug wurde übergeben: Gib seine Schlüssel aus. Standard: qbx_vehiclekeys und auf ESX das Server-Event `esx_garage:giveKeys`. |
 | `Open.SetFuel(entity, level, vehicle)` | Füllt den Tank eines übergebenen Fahrzeugs. Standard: ox_fuel auf dem Server. Jedes andere Tank-Script schreibt das Spiel des Käufers (`OpenClient.SetFuel`). |
 | `Open.StoreVehicle(src, vehicle)`, `Open.MoveToGarage(vehicle, garage)`, `Open.PlateTaken(plate)` | Nur mit `Config.Storage = 'custom'`, siehe [Deine eigene Fahrzeugtabelle](#deine-eigene-fahrzeugtabelle). |
 | `Open.Log(src, action, data)` | Nach `'buy'` und für `'owed'`: ein Preis, der nicht von selbst zurückgegeben werden konnte. Für deine Logs oder einen Discord-Webhook. |
@@ -58,7 +58,7 @@ Die Hooks bekommen den Händler, das Angebot und das gekaufte Fahrzeug als Tabel
 | `offer.model`, `offer.label` | Der Spawn-Name und der Name in der Liste. |
 | `offer.name`, `offer.brand`, `offer.category` | Was die Fahrzeugliste darüber sagt. |
 | `offer.price` | Der Preis der Liste, vor `Open.GetPrice`. |
-| `vehicle.owner` | Der Identifier des Käufers: die citizenid auf Qbox und QBCore, der ESX-Identifier. |
+| `vehicle.owner` | Der Identifier des Käufers: die citizenid auf Qbox, der ESX-Identifier. |
 | `vehicle.plate`, `vehicle.model` | Das neue Kennzeichen und der Spawn-Name. |
 | `vehicle.type`, `vehicle.class` | Der Fahrzeugtyp des Spiels und `'car'`, `'boat'` oder `'air'`. |
 | `vehicle.state`, `vehicle.garage` | `'out'`, wenn es am Händler übergeben wird, `'in'`, wenn es in `vehicle.garage` wartet. |
@@ -141,7 +141,7 @@ end
 | `OpenClient.DescribeModel(model, hash)` | Gibt den Namen eines Fahrzeugs zurück, dem deine Liste keinen gibt. Standard: der Name, den das Spiel dem Modell gibt. |
 | `OpenClient.OnPreview(vehicle, model, colorIndex)` | Das gezeigte Fahrzeug wurde erstellt oder umlackiert, zum Beispiel um ein Livery zu setzen. |
 | `OpenClient.SetProperties(vehicle, props)` | Schreibt das Kennzeichen und die Farbe auf ein gekauftes Fahrzeug, im Format deines Frameworks. |
-| `OpenClient.SetFuel(vehicle, level)` | Füllt den Tank eines gekauften Fahrzeugs. Sucht nach di_fuel, qb-fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel und qs-fuelstations. Ohne Tank-Script wird der Füllstand des Spiels gesetzt. |
+| `OpenClient.SetFuel(vehicle, level)` | Füllt den Tank eines gekauften Fahrzeugs. Sucht nach di_fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel und qs-fuelstations. Ohne Tank-Script wird der Füllstand des Spiels gesetzt. |
 | `OpenClient.OnDelivered(vehicle, data)` | Ein gekauftes Fahrzeug steht in der Welt. `data` ist `{ plate, fuel, engineOn, warp }`. Zum Beispiel, um einen Wegpunkt dorthin zu setzen. |
 | `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Die Tastenanzeige "[E] Fahrzeughändler" im Tasten-Modus. Standard: die Text-UI von di_core. |
 | `OpenClient.Notify(message, kind)` | Die Meldungen des Händlers. Standard: die Benachrichtigung von di_core. |
@@ -177,7 +177,7 @@ exports.di_vehicleshop:OpenShop('showroom')   -- ohne ID: der Händler, an dem d
 `GiveVehicle` macht ein Fahrzeug zum Eigentum eines Spielers, ohne Händler und ohne Preis, für eine Belohnung, ein Startfahrzeug oder ein Admin-Tool. Das Fahrzeug wartet in einer Garage:
 
 ```lua
--- target = eine Server-ID oder ein Identifier (citizenid auf Qbox und QBCore, der ESX-Identifier).
+-- target = eine Server-ID oder ein Identifier (citizenid auf Qbox, der ESX-Identifier).
 -- Gibt das Kennzeichen zurück, oder false und einen Grund ('invalid', 'exists', 'no_plate' oder was die Tabelle gemeldet hat).
 local plate = exports.di_vehicleshop:GiveVehicle(source, 'sultan', {
     color = 27,              -- die Farbnummer des Spiels

@@ -15,8 +15,8 @@ No strains, recipes or buyers are preset: every server builds its own. `config.l
 - Planting with a preview that follows the view: green where the plant may stand, red where not, with the reason. Rules for the ground (only soil, or anywhere), allowed and forbidden areas, the distance between plants, plants per player and an optional pot.
 - Growth counted from the clock: nothing ticks on the server. A restart costs nothing, and hundreds of plants cost nothing. A plant without water pauses, and can die of it if you turn that on.
 - Quality from 0 to 100 %: how well the plant was watered. It changes the harvest and is written on the item as its potency, with the strain, on every inventory that keeps item data. Packing passes it on to the packed item.
-- Items in one list, `Config.Items`: di_core registers them in your inventory on Qbox, QBCore, ESX and standalone, or prints the entries to paste.
-- The plant card: strain, stage, growth, water, quality, fertiliser, time left and the buttons to water, fertilise, harvest and dig out. Opens with a key prompt or ox_target / qb-target.
+- Items in one list, `Config.Items`: di_core registers them in your inventory on Qbox, ESX and standalone, or prints the entries to paste.
+- The plant card: strain, stage, growth, water, quality, fertiliser, time left and the buttons to water, fertilise, harvest and dig out. Opens with a key prompt or ox_target.
 - Who may harvest: the owner, the owner's job or gang, or anyone. Police jobs destroy plants, with a hook for evidence and one for a dispatch alert.
 - Plants exist only in the games near them, as local objects. The server holds the list and tells each game about the plants around it, nothing more.
 - After the harvest: packing recipes at places you set or with a table item, and a small list of buyers with a price range per item. Both can be turned off, with hooks for your own selling script.
@@ -25,10 +25,10 @@ No strains, recipes or buyers are preset: every server builds its own. `config.l
 
 ## Requirements
 
-- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so once at the start: the script then runs with plain items, adds nothing to your inventory and shows no pictures.
-- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
+- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, ESX or standalone. With an older di_core the console says so once at the start: the script then runs with plain items, adds nothing to your inventory and shows no pictures.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql).
-- An inventory di_core supports: di_inventory, ox_inventory, qs-inventory, qb-inventory (QBCore) or the ESX default inventory.
+- An inventory di_core supports: di_inventory, ox_inventory, qs-inventory or the ESX default inventory.
 
 ## Installation
 

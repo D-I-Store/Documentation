@@ -13,7 +13,7 @@ Alle Einstellungen von Gas Station stehen in der `config.lua`. In welches Tank-S
 | `Config.Locale` | `'auto'` | Sprache der Texte, im Spiel und im Zapfsäulen-Bildschirm. `'auto'` nutzt `Config.Locale` von di_core. |
 | `Config.Debug` | `false` | Schreibt jeden Tankvorgang und jede fehlerhafte Anfrage in die Serverkonsole. Erstattungen und offene Beträge werden immer ausgegeben. |
 | `Config.FuelSystem` | `'auto'` | Das Tank-System, in das getankt wird. |
-| `Config.StandIn` | `{ 'LegacyFuel', 'qb-fuel', 'cdn-fuel', 'ps-fuel', 'lj-fuel' }` | Tank-Scripts, deren Exports `GetFuel` und `SetFuel` Gas Station beantwortet, wenn sie nicht laufen, siehe [Dein Tank-Script ausbauen](./fuel-systems.md#dein-tank-script-ausbauen). `{}` schaltet es ab. |
+| `Config.StandIn` | `{ 'LegacyFuel', 'cdn-fuel', 'ps-fuel', 'lj-fuel' }` | Tank-Scripts, deren Exports `GetFuel` und `SetFuel` Gas Station beantwortet, wenn sie nicht laufen, siehe [Dein Tank-Script ausbauen](./fuel-systems.md#dein-tank-script-ausbauen). `{}` schaltet es ab. |
 
 ## Der Zapfsäulen-Bildschirm
 
@@ -124,7 +124,7 @@ Config.Consumption = {
 }
 ```
 
-Er funktioniert auf Qbox, QBCore, ESX und standalone gleich. Um ihn auch mit einem Tank-Script zu nutzen, damit die Klassen und Modelle oben auch auf deinem Server gelten, setze `enabled = true` und schalte den eigenen Verbrauch des Tank-Scripts ab, sonst verbrauchen Fahrzeuge doppelt. Bei ox_fuel ist das `globalFuelConsumptionRate = 0.0` in seiner `config.lua`. Der Füllstand geht dann über das Tank-Script, sein HUD und andere Scripts lesen ihn also weiter.
+Er funktioniert auf Qbox, ESX und standalone gleich. Um ihn auch mit einem Tank-Script zu nutzen, damit die Klassen und Modelle oben auch auf deinem Server gelten, setze `enabled = true` und schalte den eigenen Verbrauch des Tank-Scripts ab, sonst verbrauchen Fahrzeuge doppelt. Bei ox_fuel ist das `globalFuelConsumptionRate = 0.0` in seiner `config.lua`. Der Füllstand geht dann über das Tank-Script, sein HUD und andere Scripts lesen ihn also weiter.
 
 Nur das Spiel des Fahrers zählt, und nur bei laufendem Motor. Der Füllstand reist mit dem Fahrzeug, der nächste Fahrer startet also beim selben Stand. Für eigene Regeln, etwa weniger Verbrauch für einen Job, nutze `OpenClient.ConsumptionFactor` (siehe [Anpassung](./customization.md#client-hooks)).
 
@@ -198,7 +198,7 @@ Die Optionen von `Config.Interaction`:
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
-| `method` | `'key'` | `'key'` (Taste an der Zapfsäule drücken) oder `'target'` (ox_target oder qb-target über di_core). |
+| `method` | `'key'` | `'key'` (Taste an der Zapfsäule drücken) oder `'target'` (ox_target über di_core). |
 | `key` | `38` | Control-ID der Taste, `38` ist `E`. |
 | `keyLabel` | `'E'` | Name der Taste im Hinweis. |
 | `targetIcon` | `'fa-solid fa-gas-pump'` | Icon der Target-Option. |

@@ -32,7 +32,7 @@ Config.Items = {
 | `description` | Optional. |
 | `stack` | Optional, default `true`. |
 | `image` | Optional: the picture's file name. Default: the item name plus `.png`. |
-| `usable` | `true` for an item the player uses from the inventory: the kit, and every tray of a packing recipe. The script sets it on its own where you leave it out. On QBCore it shows the "Use" button. |
+| `usable` | `true` for an item the player uses from the inventory: the kit, and every tray of a packing recipe. The script sets it on its own where you leave it out. |
 
 Every item a recipe, a packing recipe or a buyer uses belongs into this list. If your server already has a plastic bag, a gas bottle or a gas mask, put that item's name into the config instead and leave the entry out: an item your inventory has already is never changed.
 
@@ -43,9 +43,8 @@ At the start the script hands `Config.Items` to di_core (`DI.RegisterItems`). Wh
 | Inventory | What happens | Usable |
 |-----------|--------------|--------|
 | di_inventory | The items are added. | at once |
-| qb-inventory (QBCore) | qb-core adds them to `QBCore.Shared.Items`. | at once |
 | ESX default inventory, ox_inventory on ESX | di_core writes them into the SQL table `items`. | after the next server restart |
-| ox_inventory on Qbox, QBCore or standalone | The console prints a block for `ox_inventory/data/items.lua`. Paste it there. | after the next server restart |
+| ox_inventory on Qbox or standalone | The console prints a block for `ox_inventory/data/items.lua`. Paste it there. | after the next server restart |
 | qs-inventory | The console prints a block for `qs-inventory/shared/items.lua`. Paste it there. | after the next server restart |
 
 di_core prints one line per case, for example:
@@ -79,11 +78,11 @@ The script works with the items that exist meanwhile: the kit can be set up as s
 | `meth_tray` | Crystal Tray | A finished batch | yes |
 | `plastic_bag` | Plastic Bag | Packing: 1 tray and 10 bags make 10 packed bags | no |
 | `meth_bag` | Crystal Bag | Packed, sold to the buyers | no |
-| `marked_bills` | Marked Bills | Only when the buyers pay with an item (`Config.Buyers.item`). Not on QBCore, see [QBCore](#qbcore). | no |
+| `marked_bills` | Marked Bills | Only when the buyers pay with an item (`Config.Buyers.item`). | no |
 
 ### Purity on the item
 
-With `Config.Purity.metadata = 'auto'` (the default), the purity of a batch is written on the tray and on the bags as item metadata, through di_core, on every inventory that keeps metadata and keeps two purities apart: di_inventory, ox_inventory and qb-inventory. A batch gives the plain item `meth_tray` with `purity` (rounded to `Config.Purity.step`) and a `description` such as `Purity: 85 %`. Packing hands the purity on to `meth_bag`, and the buyers pay by it. Items of different purity do not stack. The script registers the plain `meth_tray` and `meth_bag` with `separate = { 'purity' }`, so that di_core also refuses a player who drags a stack onto one of another purity (where the inventory lets di_core check that; an older di_core ignores the field).
+With `Config.Purity.metadata = 'auto'` (the default), the purity of a batch is written on the tray and on the bags as item metadata, through di_core, on every inventory that keeps metadata and keeps two purities apart: di_inventory and ox_inventory. A batch gives the plain item `meth_tray` with `purity` (rounded to `Config.Purity.step`) and a `description` such as `Purity: 85 %`. Packing hands the purity on to `meth_bag`, and the buyers pay by it. Items of different purity do not stack. The script registers the plain `meth_tray` and `meth_bag` with `separate = { 'purity' }`, so that di_core also refuses a player who drags a stack onto one of another purity (where the inventory lets di_core check that; an older di_core ignores the field).
 
 The ESX default inventory keeps no metadata, and qs-inventory would let players merge two purities by hand. There a batch becomes one item per grade instead (`Config.Purity.grades`): `meth_tray_low`, `meth_tray_mid`, `meth_tray_high`, and the same for the bags. You do not list them: the script makes them from the entry of the plain item, with its weight and picture and a label such as `Crystal Tray (high)`, and, on the ESX default inventory, leaves the plain item itself out, because it is never handed out there. The grade word comes from the locale files (`grade_low`, `grade_mid`, `grade_high`) of the language at that start. ESX keeps the label it wrote first: a later change of the language does not rename the items in the table. To give a graded item an entry of its own, list it in `Config.Items` yourself. Nothing fails there: the script never sends metadata to these inventories.
 
@@ -91,11 +90,11 @@ The ESX default inventory keeps no metadata, and qs-inventory would let players 
 
 ### Updating from an earlier version
 
-Earlier versions wrote the purity on the item only with ox_inventory and used the graded items (`meth_tray_high`, `meth_bag_mid` and so on) everywhere else. Now the default is `'auto'`, so on di_inventory, ox_inventory and qb-inventory a new batch gives the plain `meth_tray` and `meth_bag` with the purity on them.
+Earlier versions wrote the purity on the item only with ox_inventory and used the graded items (`meth_tray_high`, `meth_bag_mid` and so on) everywhere else. Now the default is `'auto'`, so on di_inventory and ox_inventory a new batch gives the plain `meth_tray` and `meth_bag` with the purity on them.
 
 - The graded items your players already hold keep working, as long as their entries stay in your inventory's item list: a graded tray can still be used and packed (its bags carry the purity of its grade), and graded bags still sell at the price of their grade. Nothing is lost.
 - To keep making graded items, set `Config.Purity.metadata = false`.
-- Otherwise add `meth_tray` and `meth_bag` to `Config.Items`. On ox_inventory under Qbox, QBCore or standalone, paste the block the console prints and restart the server: until then a finished tray cannot be collected.
+- Otherwise add `meth_tray` and `meth_bag` to `Config.Items`. On ox_inventory under Qbox or standalone, paste the block the console prints and restart the server: until then a finished tray cannot be collected.
 - An own selling script that reads the graded names (`meth_bag_high`) has to read `purity` from the item's data for the new bags, see [Customization](./customization.md).
 - qs-inventory keeps the grades as before.
 - The database holds only the labs, so nothing there changes.
@@ -103,10 +102,6 @@ Earlier versions wrote the purity on the item only with ox_inventory and used th
 ### Pictures
 
 The script ships no item pictures. Add your own images under the item names, the way your inventory documents it (or set `image` in `Config.Items`). The cook screen shows the ingredients with the picture your inventory has for them, which di_core finds (`DI.GetItemImage`). An ingredient without a picture is shown by its name alone.
-
-## QBCore
-
-Buyers who pay in black money on QBCore: keep `Config.Buyers.item = false` and set `account = 'black'`. di_core pays that account in QBCore's marked bills (`markedbills`). Do not set `item = 'markedbills'`: the buyer would hand out one bag per dollar, and none of them would carry a worth.
 
 ## Standalone
 

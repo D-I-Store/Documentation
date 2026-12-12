@@ -13,7 +13,6 @@ Gas Station ersetzt nur das, was an der Zapfsäule passiert. Dein Tank-System be
 | Tank-System | Wie getankt wird |
 |-------------|------------------|
 | `ox_fuel` | Der Server setzt den `fuel`-State des Fahrzeugs, wie ox_fuel selbst. Ein Fahrzeug, das noch niemand gefahren hat, hat keinen State: Der Server legt ihn an, mit dem Füllstand des Spiels plus der bezahlten Menge. |
-| `qb-fuel` | über dessen `SetFuel`-Export (das Tank-System des QBCore-Rezepts) |
 | `LegacyFuel` | über dessen `SetFuel`-Export |
 | `cdn-fuel` | über dessen `SetFuel`-Export |
 | `ps-fuel` | über dessen `SetFuel`-Export |
@@ -47,19 +46,6 @@ ox_fuel bietet dann an den Zapfsäulen nichts mehr an, weder im Tastenmodus noch
 > [!NOTE]
 > ox_fuel verkauft und befüllt seinen Benzinkanister an den Zapfsäulen. Ohne die Zapfsäulen-Interaktion fällt auch das weg.
 
-### qb-fuel
-
-qb-fuel bietet an jeder Zapfsäule über qb-target seine Zapfpistole, sein Tankmenü und seinen Benzinkanister an. Solange du das nicht abschaltest, erscheinen seine Optionen neben denen von Gas Station. Leere in `qb-fuel/Config.lua` die Liste der Zapfsäulen:
-
-```lua
-Config.PumpModels = {}
-```
-
-qb-fuel bietet dann an den Zapfsäulen nichts mehr an. Seine Blips (`Config.GasStations`), der Verbrauch und das Betanken eines Fahrzeugs mit einem Benzinkanister in der Hand bleiben.
-
-> [!NOTE]
-> qb-fuel verkauft und befüllt seinen Benzinkanister an den Zapfsäulen. Mit leerer Liste der Zapfsäulen fällt auch das weg.
-
 ### LegacyFuel
 
 Leere in `LegacyFuel/config.lua` die Liste der Zapfsäulen:
@@ -80,7 +66,7 @@ Auf einem Server ohne Tank-Script (eine reine ESX-Legacy-Installation hat keines
 
 Gas Station kann dein Tank-Script ganz ersetzen. Entferne dessen `ensure`-Zeile (oder verschiebe den Ordner aus `resources`) und starte den Server neu. Gas Station führt dann den Füllstand, lässt den eigenen Verbrauch laufen und zeigt die Blips.
 
-Andere Scripts fragen ein Tank-Script oft über dessen Namen, zum Beispiel `exports['LegacyFuel']:GetFuel(vehicle)` in einem HUD oder `SetFuel` in einem Job, der ein Fahrzeug ausgibt. Gas Station beantwortet die Exports `GetFuel` und `SetFuel` der Scripts aus `Config.StandIn` (LegacyFuel, qb-fuel, cdn-fuel, ps-fuel, lj-fuel), wenn sie nicht laufen. Diese Scripts funktionieren also ohne Änderung. Ein Tank-Script, das läuft, antwortet immer selbst.
+Andere Scripts fragen ein Tank-Script oft über dessen Namen, zum Beispiel `exports['LegacyFuel']:GetFuel(vehicle)` in einem HUD oder `SetFuel` in einem Job, der ein Fahrzeug ausgibt. Gas Station beantwortet die Exports `GetFuel` und `SetFuel` der Scripts aus `Config.StandIn` (LegacyFuel, cdn-fuel, ps-fuel, lj-fuel), wenn sie nicht laufen. Diese Scripts funktionieren also ohne Änderung. Ein Tank-Script, das läuft, antwortet immer selbst.
 
 ox_fuel hat keine solchen Exports: Sein Füllstand ist ein State am Fahrzeug. Ein Script, das den Füllstand des Spiels direkt liest, braucht stattdessen eine Zeile, wie die beiden HUDs unten.
 

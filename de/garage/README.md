@@ -10,19 +10,19 @@ Garage (`di_garage`) gibt deinen Garagen einen Garagen-Bildschirm: ein Schalter 
 ## Funktionen
 
 - Der Garagen-Bildschirm: eine Spalte aus Feldern links, daneben bleibt das Spiel sichtbar. Ein Schalter mit gleitender Markierung, eine scrollende Liste mit einer Karte pro Fahrzeug, und auf der offenen Karte der Tankinhalt in Litern, die Fahrzeug-ID, das Kennzeichen, eine Notiz und die Schaltfläche.
-- Behält deine Garagen: liest von selbst die Garagen von qbx_garages (Qbox), qb-garages (QBCore) oder esx_garage (ESX), mit ihren Orten, Blips, Parkplätzen und Zugangsregeln. Ohne beides nutzt es seine eigene `garages.lua`.
-- Arbeitet auf deiner Fahrzeugtabelle: `player_vehicles` auf Qbox und QBCore, `owned_vehicles` auf ESX. Ohne Framework führt es eine eigene Tabelle.
+- Behält deine Garagen: liest von selbst die Garagen von qbx_garages (Qbox) oder esx_garage (ESX), mit ihren Orten, Blips, Parkplätzen und Zugangsregeln. Ohne beides nutzt es seine eigene `garages.lua`.
+- Arbeitet auf deiner Fahrzeugtabelle: `player_vehicles` auf Qbox, `owned_vehicles` auf ESX. Ohne Framework führt es eine eigene Tabelle.
 - Öffentliche Garagen, Job- und Gang-Garagen, gemeinsame Fuhrparks, Verwahrstellen mit Gebühr und Garagen für Boote und Luftfahrzeuge.
 - Einparken speichert Tankinhalt, Motor- und Karosseriezustand, Schäden und Tuning im Format deines Frameworks. Ausparken stellt das Fahrzeug so auf einen freien Parkplatz, wie dein Framework es macht, stellt alles wieder her und gibt die Schlüssel aus.
-- Blips, ein Parkwächter oder eine Markierung, ein Tasten-Hinweis oder ox_target / qb-target. Im Fahrzeug öffnet sich die Garage vom Fahrersitz aus.
+- Blips, ein Parkwächter oder eine Markierung, ein Tasten-Hinweis oder ox_target. Im Fahrzeug öffnet sich die Garage vom Fahrersitz aus.
 - Hooks für dein Schlüssel-Script, dein Tank-Script, die Gebühr der Verwahrstelle, ein Kilometer-Script und eigene Regeln. Ein Export gibt anderen Scripts die Fahrzeuge eines Spielers mit ihrem Standort, zum Beispiel für eine Handy-App.
 - Der Server prüft jede Aktion: den Zugang zur Garage, die Entfernung, den Besitzer, dass das Fahrzeug wirklich drin ist (oder wirklich an der Garage steht), dass es ein Fahrzeug nur einmal in der Welt gibt, und die Gebühr der Verwahrstelle, bevor das Fahrzeug herauskommt.
 - Englische und deutsche Texte sind dabei. Du kannst eine eigene Sprache hinzufügen.
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
+- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql).
 
 ## Installation
@@ -38,8 +38,6 @@ ensure di_core
 ensure qbx_garages   # nur Qbox: es läuft weiter
 ensure di_garage
 ```
-
-Auf QBCore darf qb-garages nicht starten, sein Ordner bleibt aber: siehe [qb-garages (QBCore)](./your-garages.md#qb-garages-qbcore).
 
 4. Starte deinen Server neu. Die Konsole zeigt, woher die Garagen kommen:
 

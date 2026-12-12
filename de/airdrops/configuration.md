@@ -31,7 +31,7 @@ Config.Crates = {
         label = 'Airdrop',
         rewards = {
             { type = 'money', account = 'cash', min = 500, max = 1500, chance = 1.0 },
-            { type = 'item', name = { qbcore = 'water_bottle', default = 'water' }, min = 2, max = 4, chance = 1.0 },
+            { type = 'item', name = { default = 'water' }, min = 2, max = 4, chance = 1.0 },
         },
     },
 
@@ -150,7 +150,7 @@ Den ganzen Ablauf beim Plündern findest du unter [Zugang und Interaktion](./acc
 | `access.jobs` | `nil` | Erlaubte Jobs. `nil` = keine Job-Regel. |
 | `access.onDutyOnly` | `false` | Mit `jobs`: nur Spieler im Dienst. |
 | `access.blacklistJobs` | `{ 'police', 'ambulance' }` | Jobs, die nie plündern können. |
-| `access.gangs` | `nil` | Erlaubte Gangs (nur Qbox und QBCore). |
+| `access.gangs` | `nil` | Erlaubte Gangs (nur Qbox). |
 | `access.requiredItem` | `nil` | Ein Item, das der Spieler dabeihaben muss, zum Beispiel `{ name = 'lockpick', remove = false }`. |
 
 Formate und Beispiele: [Zugang und Interaktion](./access-and-interaction.md#wer-plündern-darf).
@@ -167,7 +167,7 @@ Formate und Beispiele: [Zugang und Interaktion](./access-and-interaction.md#wer-
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
-| `method` | `'key'` | `'key'` (Taste nahe der Kiste drücken) oder `'target'` (ox_target oder qb-target über di_core). |
+| `method` | `'key'` | `'key'` (Taste nahe der Kiste drücken) oder `'target'` (ox_target über di_core). |
 | `key` | `38` | Control-ID der Taste, `38` ist `E`. Siehe die [FiveM-Liste der Controls](https://docs.fivem.net/docs/game-references/controls/). |
 | `keyLabel` | `'E'` | Tastenname im Hinweis und im Fortschrittsbalken. |
 | `cancelWithKey` | `true` | Erneutes Drücken der Taste bricht das Plündern ab (wo `collect.canCancel` der Kiste es erlaubt). |

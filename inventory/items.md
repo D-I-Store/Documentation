@@ -12,7 +12,6 @@ order: 2
 |-----------|-----------|
 | Qbox and ESX | `ox_inventory/data/items.lua` and `ox_inventory/data/weapons.lua` in the compat resource. Without `items.lua`, the own list in `di_inventory/data` is used, with a console warning. |
 | ESX, in addition | The rows of ESX's SQL table `items` that the item file does not define. The weight is taken as it is (ox_inventory does the same), so an ESX weight of `1` means 1 g. Put real weights into `items.lua`. |
-| QBCore | qb-core's `shared/items.lua`. `unique = true` becomes `stack = false`, `shouldClose` becomes `close`. The equipment fields `backpack`, `vest` and `long` are taken over when you add them to an item there (see below). |
 | Standalone | `di_inventory/data/items.lua` and `di_inventory/data/weapons.lua`. |
 
 Other scripts add their items through di_core's item hub (`DI.RegisterItems`, see [di_core](../di_core/api.md)), or through the export `RegisterItems` of `di_inventory`. A name that already exists is never changed. An item added this way shows **Use** on the screen when its spec has `usable = true`.
@@ -59,11 +58,11 @@ water = {
 | `vest` | none | `true` makes the item a vest, see below. |
 | `long` | none | `true` on a weapon lets it sit in the long weapon slot, see below. |
 
-Without `consume`, an item gets `consume = 1` when it has a client block with `status`, `usetime` or `export`, or a `server.export`. An item that a usable item callback of your framework handles, and that sets no `consume` of its own, gets `0`: the callback removes it, not the inventory. A QBCore item never gets a consume or a status from a copied client block, its usable callback does the work.
+Without `consume`, an item gets `consume = 1` when it has a client block with `status`, `usetime` or `export`, or a `server.export`. An item that a usable item callback of your framework handles, and that sets no `consume` of its own, gets `0`: the callback removes it, not the inventory.
 
 ### Weapons
 
-The weapons file has the tables `Weapons`, `Components`, `Ammo` and `Tints`, as in ox_inventory. On a weapon, `durability` is the wear per shot, `ammoname` the ammunition item, and `throwable = true` makes it stack without a serial number. A new weapon gets `durability` 100, `ammo` 0, `components` and, unless it is throwable, a serial number and the name of the player who got it (`registered`). On QBCore, weapons get qb's `serie` and `quality` instead.
+The weapons file has the tables `Weapons`, `Components`, `Ammo` and `Tints`, as in ox_inventory. On a weapon, `durability` is the wear per shot, `ammoname` the ammunition item, and `throwable = true` makes it stack without a serial number. A new weapon gets `durability` 100, `ammo` 0, `components` and, unless it is throwable, a serial number and the name of the player who got it (`registered`).
 
 Reloading takes ammunition items from the player: as many rounds as the weapon still takes, at most the stack and never more than 250 at once.
 
@@ -77,8 +76,7 @@ With `Config.ImagePath = 'auto'` the pictures come from the first of:
 
 1. the `inventory:imagepath` convar;
 2. the `web/images` folder of the compat resource `ox_inventory`;
-3. the `html/images` folder of the compat resource `qb-inventory`;
-4. the `web/images` folder of `di_inventory`, which is empty on delivery.
+3. the `web/images` folder of `di_inventory`, which is empty on delivery.
 
 So after a switch, the pictures you copied into the compat resource are used. An item without a picture shows a placeholder. A slot whose `metadata.image` names a file or an address shows that picture instead.
 
@@ -114,34 +112,13 @@ vest = { label = 'Body Armour', weight = 3000, stack = false, close = false, ves
 
 A weapon with `long = true` may sit in the long weapon slot. It shows on the player's back while it is not drawn (`Config.Equipment.weaponOnBack`), and the main weapon key (`6`) draws and holsters it. The own `di_inventory/data/weapons.lua` sets `long = true` for rifles, shotguns, machine guns, sniper rifles and launchers. ox_inventory's original weapons file has no `long`: add `long = true` to the weapons in your `ox_inventory/data/weapons.lua` that should fit that slot.
 
-## Equipment items on QBCore
-
-The items of qb-core have no `backpack`, `vest` or `long` field, so on QBCore the equipment slots stay empty until you mark items. Add the fields to the items in qb-core's `shared/items.lua`:
-
-```lua
-backpack = {
-    name = 'backpack', label = 'Backpack', weight = 900, type = 'item', image = 'backpack.png', unique = true,
-    backpack = { slots = 20, maxWeight = 25000 },
-},
-vest = {
-    name = 'vest', label = 'Body Armour', weight = 3000, type = 'item', image = 'vest.png', unique = true,
-    vest = true,
-},
-weapon_carbinerifle = {
-    -- the fields qb-core already has, plus:
-    long = true,
-},
-```
-
-`backpack` must be a table, `vest` must be `true`, and `long` counts only on items of `type = 'weapon'`.
-
 ## Status
 
 ox_inventory's `client.status` (for example `{ hunger = 200000 }`) is applied by the server, once for every successful use, before the item is consumed:
 
 - **Qbox:** `hunger`, `thirst` and `stress` only, other keys are ignored. A value beyond plus or minus 100 is multiplied by 0.0001 (so 200000 becomes 20), a value from -100 to 100 is used as it is. The new value is the current one plus this, kept between 0 and 100, written with qbx_core's `SetMetadata`.
 - **ESX:** only while esx_status runs. Every key is passed to esx_status with its value unchanged, so all of esx_status's statuses work.
-- **QBCore and standalone:** nothing. On QBCore the item's usable callback does it, as before.
+- **Standalone:** nothing.
 
 ## Durability
 

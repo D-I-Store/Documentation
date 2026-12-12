@@ -4,7 +4,7 @@ order: 4
 
 # API
 
-Jede Funktion und jedes Event, das `di_core` Scripts anbietet. Du brauchst diese Seite, wenn du ein Script auf `di_core` aufbaust oder eine andere Ressource damit verbindest. Funktionen verhalten sich bei Qbox, QBCore, ESX und Standalone gleich, außer ein Hinweis sagt etwas anderes.
+Jede Funktion und jedes Event, das `di_core` Scripts anbietet. Du brauchst diese Seite, wenn du ein Script auf `di_core` aufbaust oder eine andere Ressource damit verbindest. Funktionen verhalten sich bei Qbox, ESX und Standalone gleich, außer ein Hinweis sagt etwas anderes.
 
 ## di_core in einem Script nutzen
 
@@ -56,13 +56,13 @@ Für alles, was `di_core` nicht abdeckt, liefern `GetRawPlayer` (Server) und `Ge
 ```lua
 Player = {
     source,                    -- Server-ID, nil bei Offline-Spielern
-    identifier,                -- Qbox und QBCore citizenid, ESX identifier, Standalone license
+    identifier,                -- Qbox citizenid, ESX identifier, Standalone license
     license,
     name, firstname, lastname,
     charinfo = { firstname, lastname, birthdate, gender, nationality, phone, height },
     job = Job,                 -- oder nil
-    gang = Gang,               -- oder nil (Qbox und QBCore)
-    group,                     -- ESX-Gruppe, nil bei Qbox, QBCore und Standalone
+    gang = Gang,               -- oder nil (Qbox)
+    group,                     -- ESX-Gruppe, nil bei Qbox und Standalone
     metadata = {},             -- die Metadaten-Tabelle des Frameworks
     money = { cash = 0, bank = 0, black = 0 },   -- ein Eintrag je Konto in Config.Accounts
 }
@@ -70,7 +70,7 @@ Player = {
 
 - `gender` ist `'male'`, `'female'` oder `nil`.
 - `name` ist der Charaktername, meist `firstname lastname`. Bei Standalone ist es der FiveM-Name.
-- Nicht jedes Framework füllt jedes Feld in `charinfo`. Qbox und QBCore haben kein `height`, ESX hat kein `nationality`, Standalone hat ein leeres `charinfo`.
+- Nicht jedes Framework füllt jedes Feld in `charinfo`. Qbox hat kein `height`, ESX hat kein `nationality`, Standalone hat ein leeres `charinfo`.
 
 ### Job und Gang
 
@@ -81,8 +81,7 @@ Gang = { name, label, grade, gradeName, gradeLabel, isBoss }
 
 - `grade` ist eine Zahl.
 - Bei ESX ist `isBoss` `true`, wenn der Rangname `boss` ist.
-- Bei Qbox und QBCore ist `gradeLabel` der Rangname.
-- Bei QBCore hat ein Job ohne Typ (`type = 'none'`) `type = nil`, wie bei Qbox.
+- Bei Qbox ist `gradeLabel` der Rangname.
 
 ### Job-Info
 
@@ -95,7 +94,7 @@ JobInfo = {
 }
 ```
 
-`defaultDuty` kommt von Qbox und QBCore und ist bei ESX `nil`.
+`defaultDuty` kommt von Qbox und ist bei ESX `nil`.
 
 ### Item
 
@@ -126,8 +125,8 @@ Alle Server-Funktionen erwarten die Server-ID des Spielers als `src`. Eine ID al
 | Funktion | Rückgabe |
 |----------|----------|
 | `GetActive()` | `{ framework, inventory, gangs, version }`: die Namen der aktiven Adapter, ob Gangs unterstützt werden und die Version von `di_core`. |
-| `GetFramework()` | `'qbox'`, `'qbcore'`, `'esx'`, `'standalone'` oder `nil`. |
-| `SupportsGangs()` | `true` bei Qbox und QBCore, sonst `false`. |
+| `GetFramework()` | `'qbox'`, `'esx'`, `'standalone'` oder `nil`. |
+| `SupportsGangs()` | `true` bei Qbox, sonst `false`. |
 | `GetLocale()` | Der Sprachcode aus `Config.Locale`, `'en'`, wenn er nicht gesetzt ist. |
 
 ### Spieler
@@ -135,7 +134,7 @@ Alle Server-Funktionen erwarten die Server-ID des Spielers als `src`. Eine ID al
 | Funktion | Rückgabe |
 |----------|----------|
 | `GetPlayer(src)` | `Player` oder `nil`. |
-| `GetRawPlayer(src)` | Das Spieler-Objekt von Qbox oder QBCore, das `xPlayer` von ESX oder bei Standalone `{ source, identifier, name }`. |
+| `GetRawPlayer(src)` | Das Spieler-Objekt von Qbox, das `xPlayer` von ESX oder bei Standalone `{ source, identifier, name }`. |
 | `GetPlayerByIdentifier(identifier)` | Der `Player`, der mit diesem Identifier online ist, oder `nil`. |
 | `GetOfflinePlayer(identifier)` | `Player` für einen Online- oder Offline-Spieler, oder `nil`. `source` ist `nil`, wenn der Spieler offline ist. |
 | `GetPlayers(filter?)` | Liste von `Player`. `filter` ist optional: `{ job = jobs, gang = gangs, onDuty = true }`. |
@@ -148,7 +147,7 @@ Alle Server-Funktionen erwarten die Server-ID des Spielers als `src`. Eine ID al
 Hinweise zu `GetOfflinePlayer`:
 
 - Bei ESX liest es die Tabelle `users` über oxmysql und wartet auf das Ergebnis.
-- `money` eines Offline-Spielers enthält nur Framework-Konten. Item-Konten (zum Beispiel `black` bei Qbox und QBCore) fehlen.
+- `money` eines Offline-Spielers enthält nur Framework-Konten. Item-Konten (zum Beispiel `black` bei Qbox) fehlen.
 - Zu Standalone siehe [Standalone](./standalone.md#was-ohne-framework-funktioniert).
 
 ### Jobs
@@ -157,7 +156,7 @@ Hinweise zu `GetOfflinePlayer`:
 |----------|----------|
 | `GetJob(src)` | `Job` oder `nil`. |
 | `HasJob(src, jobs, minGrade?)` | `true`, wenn der Spieler einen der Jobs mit dem nötigen Rang hat. |
-| `SetJob(src, name, grade, onDuty?)` | `true`, wenn der Job gesetzt wurde. Ohne `onDuty` gilt der Standardwert des Frameworks für den Dienst. Bei QBCore und ESX liefert ein Job oder Rang, den es nicht gibt, `false`. |
+| `SetJob(src, name, grade, onDuty?)` | `true`, wenn der Job gesetzt wurde. Ohne `onDuty` gilt der Standardwert des Frameworks für den Dienst. Bei ESX liefert ein Job oder Rang, den es nicht gibt, `false`. |
 | `IsOnDuty(src)` | `true`, wenn der Job des Spielers im Dienst ist. |
 | `SetDuty(src, onDuty)` | `true`, wenn der Dienst gesetzt wurde. |
 | `GetJobs()` | Alle Jobs: `{ [name] = JobInfo }`. |
@@ -168,7 +167,7 @@ Hinweise zu `GetOfflinePlayer`:
 
 ### Gangs
 
-Gangs gibt es bei Qbox und QBCore. Bei ESX und Standalone liefert `GetGang` `nil`, `SetGang` liefert `false` (mit einer Warnung in der Konsole) und `GetGangs` liefert eine leere Tabelle.
+Gangs gibt es bei Qbox. Bei ESX und Standalone liefert `GetGang` `nil`, `SetGang` liefert `false` (mit einer Warnung in der Konsole) und `GetGangs` liefert eine leere Tabelle.
 
 | Funktion | Rückgabe |
 |----------|----------|
@@ -190,7 +189,7 @@ Gangs gibt es bei Qbox und QBCore. Bei ESX und Standalone liefert `GetGang` `nil
 | `RemoveMoney(src, account, amount, reason?)` | `true`, wenn es geklappt hat. `false`, wenn der Spieler zu wenig hat: Dann wird nichts entfernt. |
 | `SetMoney(src, account, amount, reason?)` | `true`, wenn es geklappt hat. `amount` muss `0` oder mehr sein. |
 
-Bei einem Item-Konto lesen diese Funktionen das Item im Inventar, fügen es hinzu und entfernen es. `SetMoney` fügt die Differenz hinzu oder entfernt sie. Bei einem Item mit Wert (Schwarzgeld auf QBCore, siehe [Schwarzgeld auf QBCore](./configuration.md#schwarzgeld-auf-qbcore)) ist der Kontostand die Summe von `worth` über alle Beutel, `AddMoney` fügt einen Beutel hinzu, `RemoveMoney` nimmt Beutel und gibt das Wechselgeld als einen Beutel zurück, und `SetMoney` ersetzt alle Beutel durch einen Beutel mit dem neuen Betrag.
+Bei einem Item-Konto lesen diese Funktionen das Item im Inventar, fügen es hinzu und entfernen es. `SetMoney` fügt die Differenz hinzu oder entfernt sie. Bei einem Item mit Wert (siehe [Items mit Wert](./configuration.md#items-mit-wert)) ist der Kontostand die Summe von `worth` über alle Beutel, `AddMoney` fügt einen Beutel hinzu, `RemoveMoney` nimmt Beutel und gibt das Wechselgeld als einen Beutel zurück, und `SetMoney` ersetzt alle Beutel durch einen Beutel mit dem neuen Betrag.
 
 ### Metadaten
 
@@ -219,16 +218,15 @@ Item-Funktionen brauchen ein Inventar. Ohne Inventar liefern sie `0`, `false` od
 | `GetItemLabel(item)` | Die Bezeichnung des Items, oder der Item-Name, wenn es keine hat. |
 | `RegisterUsableItem(item, cb)` | `true`, wenn registriert. `cb(src, { name, metadata, slot })` läuft, wenn ein Spieler das Item benutzt. |
 
-Items mit unterschiedlichen Metadaten bekommen immer eigene Stapel, bei jedem Inventar (das ESX-Standardinventar speichert keine Metadaten). `AddItem` legt nie etwas auf einen Stapel mit anderen Metadaten, auch ohne Metadaten nicht. Bei qb-inventory und qs-inventory wählt `di_core` den Slot: den Stapel mit denselben Metadaten, sonst einen freien Slot; gibt es keinen von beiden, antwortet `AddItem` mit `false`. `CanCarryItem` und `TrunkCanCarry` folgen derselben Slot-Regel: Mit Metadaten (oder für ein Item ohne Metadaten) antworten sie nur dann `true`, wenn es einen solchen Stapel oder einen freien Slot gibt und das Gewicht passt, also so wie `AddItem` und `TrunkAdd`. `RemoveItem` mit Metadaten nimmt nur von passenden Stapeln. Für das Hinzufügen in Kofferräume gilt dieselbe Slot-Regel; `TrunkRemove` nimmt keine Metadaten.
+Items mit unterschiedlichen Metadaten bekommen immer eigene Stapel, bei jedem Inventar (das ESX-Standardinventar speichert keine Metadaten). `AddItem` legt nie etwas auf einen Stapel mit anderen Metadaten, auch ohne Metadaten nicht. Bei qs-inventory wählt `di_core` den Slot: den Stapel mit denselben Metadaten, sonst einen freien Slot; gibt es keinen von beiden, antwortet `AddItem` mit `false`. `CanCarryItem` und `TrunkCanCarry` folgen derselben Slot-Regel: Mit Metadaten (oder für ein Item ohne Metadaten) antworten sie nur dann `true`, wenn es einen solchen Stapel oder einen freien Slot gibt und das Gewicht passt, also so wie `AddItem` und `TrunkAdd`. `RemoveItem` mit Metadaten nimmt nur von passenden Stapeln. Für das Hinzufügen in Kofferräume gilt dieselbe Slot-Regel; `TrunkRemove` nimmt keine Metadaten.
 
 Wie `metadata` verglichen wird, hängt vom Inventar ab:
 
 - **ox_inventory:** Items passen, wenn sie die angegebenen Metadaten enthalten (Teilmengen-Vergleich).
 - **qs-inventory:** `AddItem`, `CanCarryItem` und `RemoveItem` nutzen Metadaten (Entfernen: eine Teilmengen-Prüfung auf `info` des Items). Zählen ignoriert sie. Kann qs-inventory das Inventar des Spielers nicht liefern, antworten `AddItem` und `CanCarryItem` mit `false`.
-- **qb-inventory (QBCore):** Zählen und Entfernen treffen Items, die die angegebenen Metadaten enthalten (eine Teilmengen-Prüfung auf `info` des Items). `CanCarryItem` nutzt sie für die Slot-Regel oben.
 - **ESX-Standardinventar:** Metadaten werden ignoriert. `AddItem` liefert `false` bei einem Item, das ESX nicht kennt oder das der Spieler nicht tragen kann.
 
-`RegisterUsableItem` registriert das Item beim Framework (Qbox `CreateUseableItem`, QBCore `QBCore.Functions.CreateUseableItem`, `ESX.RegisterUsableItem`). Bei Standalone ruft es deinen Hook `registerUsableItem` auf, siehe [Standalone](./standalone.md#benutzbare-items).
+`RegisterUsableItem` registriert das Item beim Framework (Qbox `CreateUseableItem`, `ESX.RegisterUsableItem`). Bei Standalone ruft es deinen Hook `registerUsableItem` auf, siehe [Standalone](./standalone.md#benutzbare-items).
 
 ### Item-Hub
 
@@ -248,14 +246,14 @@ ItemSpec = {
 }
 ```
 
-Item-Namen sind kleingeschrieben und haben höchstens 50 Zeichen. `usable` ist `true` oder `false`: Auf QBCore wird es zu `useable` von qb-core, das im qb-inventory-Fenster "Benutzen" anzeigt. `separate` ist eine Liste von Metadaten-Schlüsseln (Strings). Eine Spec, die gegen diese Regeln verstößt, wird mit einer Konsolenzeile übersprungen.
+Item-Namen sind kleingeschrieben und haben höchstens 50 Zeichen. `usable` ist `true` oder `false`. `separate` ist eine Liste von Metadaten-Schlüsseln (Strings). Eine Spec, die gegen diese Regeln verstößt, wird mit einer Konsolenzeile übersprungen.
 
-**Werte, die nie verschmelzen (`separate`).** `AddItem` hält Stapel mit anderen Metadaten schon getrennt. `separate` deckt auch das Verschieben durch den Spieler ab: Bei qb-inventory legt `di_core` einen `ItemMoved`-Hook an, der das Ziehen eines Stapels auf einen anderen Stapel desselben Items ablehnt, wenn einer der `separate`-Schlüssel abweicht (eine Charge mit 0 % auf einen Stapel mit 100 %). Er lehnt auch das Geben eines solchen Items an einen anderen Spieler ab, der irgendeinen Stapel dieses Items hat, der in einem dieser Schlüssel abweicht, weil qb-inventory das Geschenk auf einen davon legen würde; der Gebende bekommt einen kurzen Hinweis (Texte in `di_core/locales`), und ein Empfänger ohne dieses Item oder nur mit passenden Stapeln kann es immer nehmen, ebenso jeder bei einem Item, das nie stapelt (der Hook liest `unique` in der Item-Definition von qb, die `stack = false` bei Items setzt, die `di_core` anlegt, ebenso `durability = true` ohne Wert für `stack`; ein Item, das die `items.lua` des Servers schon definiert, behält sein eigenes `unique`). Teilen, Tauschen und Verschieben in einen freien Slot bleiben erlaubt, und andere Items behalten das Verhalten von qb-inventory. `di_core` behält die Schlüssel jedes Scripts, das sie angelegt hat, solange es läuft, und legt den Hook nach einem Neustart von qb-inventory wieder an. ox_inventory stapelt beim Verschieben nur auf gleiche Metadaten. **qs-inventory hat keinen solchen Hook:** Dort kann ein Spieler einen Wert, der in den Metadaten steht, von Hand verschmelzen. Ein Script, dessen Auszahlung von so einem Wert abhängt, nutzt bei qs-inventory eigene Item-Namen (Stufen).
+**Werte, die nie verschmelzen (`separate`).** `AddItem` hält Stapel mit anderen Metadaten schon getrennt. `separate` nennt die Metadaten-Schlüssel, deren Werte ein Spieler nicht von Hand zusammenlegen darf (eine Charge mit 0 % auf einen Stapel mit 100 %). di_inventory und ox_inventory stapeln beim Verschieben nur auf gleiche Metadaten, dort ist also nichts weiter nötig. **qs-inventory hat keine solche Regel:** Dort kann ein Spieler einen Wert, der in den Metadaten steht, von Hand verschmelzen. Ein Script, dessen Auszahlung von so einem Wert abhängt, nutzt bei qs-inventory eigene Item-Namen (Stufen).
 
 | Funktion | Rückgabe |
 |----------|----------|
 | `RegisterItems(specs, resource)` | `{ added, existing, pending, missing }`, jeweils eine sortierte Liste von Item-Namen. `specs` ist `{ [name] = ItemSpec }`. Behält die `separate`-Schlüssel jedes Items (siehe oben). |
-| `ItemEntries(specs, kind)` | Die Einträge aus `specs` als Text zum Einfügen, für `kind` `'ox'`, `'qb'`, `'qs'` oder `'esx'` (SQL-Zeilen). |
+| `ItemEntries(specs, kind)` | Die Einträge aus `specs` als Text zum Einfügen, für `kind` `'ox'`, `'qs'` oder `'esx'` (SQL-Zeilen). |
 | `FindItemSlot(src, name)` | `{ slot, count, metadata }` des Slots, der genutzt wird, oder `nil`. Von mehreren der mit der höchsten Haltbarkeit, also zuerst einer über 0. |
 | `ToolUsable(src, name)` | `true`, wenn der Spieler das Item hat und seine Haltbarkeit über 0 liegt oder nicht erfasst wird. |
 | `WearTool(src, name, amount)` | `ok, left`. Senkt die Haltbarkeit des Slots, den `FindItemSlot` wählt, um `amount`, nie unter 0. |
@@ -271,9 +269,8 @@ Item-Namen sind kleingeschrieben und haben höchstens 50 Zeichen. `usable` ist `
 | Inventar | Ergebnis | Nutzbar |
 |----------|----------|---------|
 | di_inventory | `added` | sofort |
-| qb-inventory (QBCore) | `added`: qb-core nimmt sie in `QBCore.Shared.Items` auf | sofort |
 | ESX-Standardinventar, ox_inventory auf ESX | `pending`: ein `INSERT IGNORE` pro Item in die SQL-Tabelle `items`. Das Gewicht steht in der Einheit des Inventars, das die Tabelle liest: ganze kg, aufgerundet, mindestens 1, beim ESX-Standardinventar; Gramm bei ox_inventory, das die Zahl unverändert übernimmt. | nach dem nächsten Serverneustart |
-| ox_inventory auf Qbox, QBCore und Standalone, qs-inventory | `missing` | sobald du sie einträgst |
+| ox_inventory auf Qbox und Standalone, qs-inventory | `missing` | sobald du sie einträgst |
 
 Für Items in `missing` zeigt die Konsole einen Block zum Einfügen und die Datei, in die er gehört (`ox_inventory/data/items.lua` oder `qs-inventory/shared/items.lua`), jedes Item einmal pro Start des Scripts, auch wenn das Script in einem späteren Aufruf weitere Items anlegt. Mit `Config.Items.writeEsx = false` zeigt ESX die SQL-Zeilen, statt sie zu schreiben, siehe [Items](./configuration.md#items). `RegisterItems` antwortet sofort, auf ESX kommen die Items also als `pending` zurück; lehnt die Datenbank ein Insert danach ab, zeigt die Konsole eine Zeile, die das Item nennt und seinen Block zum selbst Eintragen enthält. Eine Konsolenzeile pro Fall sagt, was passiert ist:
 
@@ -290,20 +287,19 @@ local result = DI.RegisterItems({
 }, GetCurrentResourceName())
 ```
 
-`di_core` merkt sich, was jedes Script angelegt hat, bis das Script stoppt. Startet di_inventory oder qb-core neu, sind die zur Laufzeit angelegten Items weg, und `di_core` legt sie erneut an. Startet di_inventory erst nach `di_core` (es sollte in der server.cfg vor `di_core` stehen), wechselt `di_core` zu ihm, legt die Items dort an und zeigt eine Zeile. Startet `di_core` selbst neu, vergisst es die angelegten Items, und der `ItemMoved`-Hook für `separate` ist weg; beides kommt zurück, sobald die Scripts `RegisterItems` wieder aufrufen. Starte nach einem Neustart von `di_core` also die Scripts neu, die es nutzen (oder den ganzen Server). di_farming, di_crafting, di_drugplants und di_methlab legen ihre Items außerdem von selbst wieder an und bauen ihre Targets im Spiel jedes Spielers neu auf, wenn sie noch laufen. Ein Script behält die `di_core`-Version, die es bei seinem eigenen Start gesehen hat; nach einem Update von einem älteren `di_core` auf 0.5.0 oder neuer startest du die Scripts also einmal neu.
+`di_core` merkt sich, was jedes Script angelegt hat, bis das Script stoppt. Startet di_inventory neu, sind die zur Laufzeit angelegten Items weg, und `di_core` legt sie erneut an. Startet di_inventory erst nach `di_core` (es sollte in der server.cfg vor `di_core` stehen), wechselt `di_core` zu ihm, legt die Items dort an und zeigt eine Zeile. Startet `di_core` selbst neu, vergisst es die angelegten Items; sie kommen zurück, sobald die Scripts `RegisterItems` wieder aufrufen. Starte nach einem Neustart von `di_core` also die Scripts neu, die es nutzen (oder den ganzen Server). di_farming, di_crafting, di_drugplants und di_methlab legen ihre Items außerdem von selbst wieder an und bauen ihre Targets im Spiel jedes Spielers neu auf, wenn sie noch laufen. Ein Script behält die `di_core`-Version, die es bei seinem eigenen Start gesehen hat; nach einem Update von einem älteren `di_core` auf 0.5.0 oder neuer startest du die Scripts also einmal neu.
 
-**Werkzeuge.** Die Haltbarkeit ist `metadata.durability` bei di_inventory und ox_inventory, `info.quality` bei qb-inventory und qs-inventory. Ein Werkzeug ohne Wert gilt als neu (100). `WearTool` antwortet `false, nil`, wenn der Spieler kein solches Item hat. Das ESX-Standardinventar speichert keine Metadaten: Dort antwortet `WearTool` mit `true, nil` und schlägt nie fehl, und `ToolUsable` prüft nur, ob der Spieler das Item hat.
+**Werkzeuge.** Die Haltbarkeit ist `metadata.durability` bei di_inventory und ox_inventory, `info.quality` bei qs-inventory. Ein Werkzeug ohne Wert gilt als neu (100). `WearTool` antwortet `false, nil`, wenn der Spieler kein solches Item hat. Das ESX-Standardinventar speichert keine Metadaten: Dort antwortet `WearTool` mit `true, nil` und schlägt nie fehl, und `ToolUsable` prüft nur, ob der Spieler das Item hat.
 
-**Kofferräume.** `Trunk(netId)` nimmt die Netzwerk-ID des Fahrzeugs. Es wartet bis zu 5 Sekunden auf das Inventar (ox_inventory fragt eventuell erst das Spiel des Fahrzeugbesitzers; auf QBCore wartet `di_core` bis zu 2 Sekunden, bis das Spiel des Besitzers die Fahrzeugklasse eines Kofferraums nennt, den noch kein Spieler geöffnet hat), ruf es also in einem Thread auf. Es ist `nil`, wenn das Fahrzeug keinen Kofferraum hat oder das Inventar keinen Zugang bietet:
+**Kofferräume.** `Trunk(netId)` nimmt die Netzwerk-ID des Fahrzeugs. Es wartet bis zu 5 Sekunden auf das Inventar (ox_inventory fragt eventuell erst das Spiel des Fahrzeugbesitzers), ruf es also in einem Thread auf. Es ist `nil`, wenn das Fahrzeug keinen Kofferraum hat oder das Inventar keinen Zugang bietet:
 
 | Inventar | Kofferraum |
 |----------|------------|
 | di_inventory | sein Fahrzeug-Kofferraum |
 | ox_inventory | das Inventar `trunk<plate>` |
-| qb-inventory (QBCore) | der Stash `trunk-<plate>`. Ein Kofferraum, den seit dem Start noch kein Spieler geöffnet hat, bekommt die Größe, die qb-inventory seiner Fahrzeugklasse gibt, aus `Config.Vehicles.qbTrunks` (siehe [Fahrzeuge](./configuration.md#fahrzeuge)). Die Klasse kommt vom Spiel des Spielers, dem das Fahrzeug gehört. Ohne Besitzer, ohne Antwort innerhalb von 2 Sekunden oder bei einer Klasse ohne Kofferraum (Fahrräder, Dienst-, Militär- und Nutzfahrzeuge, Züge, auch wenn ein Spieler ihn geöffnet hat): `nil`. |
 | qs-inventory, ESX-Standardinventar | keiner (`nil`) |
 
-**Bilder.** `GetItemImage(name)` liefert den eigenen Pfad von di_inventory, das Bild von ox_inventory (`inventory:imagepath`, standardmäßig `nui://ox_inventory/web/images/<name>.png`), die Datei aus dem Feld `image` des qb-core-Items (`nui://qb-inventory/html/images/...`) oder das Bild von qs-inventory (`nui://qs-inventory/html/images/<name>.png`).
+**Bilder.** `GetItemImage(name)` liefert den eigenen Pfad von di_inventory, das Bild von ox_inventory (`inventory:imagepath`, standardmäßig `nui://ox_inventory/web/images/<name>.png`) oder das Bild von qs-inventory (`nui://qs-inventory/html/images/<name>.png`).
 
 ### Berechtigungen
 
@@ -311,7 +307,7 @@ local result = DI.RegisterItems({
 |----------|----------|
 | `IsAdmin(src)` | `true`, wenn der Spieler `Config.AdminAce` hat oder bei ESX eine Gruppe aus `Config.AdminGroups`. Siehe [Admins](./configuration.md#admins). |
 | `HasPermission(src, ace)` | `true`, wenn das Ace für den Spieler erlaubt ist. |
-| `GetGroup(src)` | Die ESX-Gruppe (`'user'`, `'admin'`, ...). `nil` bei Qbox, QBCore und Standalone. |
+| `GetGroup(src)` | Die ESX-Gruppe (`'user'`, `'admin'`, ...). `nil` bei Qbox und Standalone. |
 
 ### Benachrichtigungen
 
@@ -334,8 +330,8 @@ TriggerClientEvent('di_core:client:notify', source, 'Saved', 'success', 5000, 'G
 | Funktion | Rückgabe |
 |----------|----------|
 | `GetActive()` | `{ framework, inventory, target, gangs, version }`. |
-| `GetFramework()` | `'qbox'`, `'qbcore'`, `'esx'`, `'standalone'` oder `nil`. |
-| `SupportsGangs()` | `true` bei Qbox und QBCore, sonst `false`. |
+| `GetFramework()` | `'qbox'`, `'esx'`, `'standalone'` oder `nil`. |
+| `SupportsGangs()` | `true` bei Qbox, sonst `false`. |
 | `GetLocale()` | Der Sprachcode aus `Config.Locale`, `'en'`, wenn er nicht gesetzt ist. |
 
 ### Spieler
@@ -408,7 +404,7 @@ end
 
 ### Target
 
-Target-Funktionen brauchen `ox_target` oder `qb-target`. Ohne Target schreiben sie einen Fehler in die Konsole und liefern `nil`. Alles, was ein Script hinzufügt, wird entfernt, wenn dieses Script stoppt.
+Target-Funktionen brauchen `ox_target`. Ohne Target schreiben sie einen Fehler in die Konsole und liefern `nil`. Alles, was ein Script hinzufügt, wird entfernt, wenn dieses Script stoppt.
 
 | Funktion | Rückgabe |
 |----------|----------|
@@ -448,9 +444,6 @@ Eine Target-Option:
 
 Optionen ohne `name` bekommen einen (`di_core_option_<start>_<n>`, eindeutig für jeden Start von `di_core`). Übergib die zurückgegebenen Namen an `RemoveLocalEntity` oder `RemoveModel`, um einzelne Optionen zu entfernen.
 
-> [!NOTE]
-> qb-target nutzt eine Interaktionsdistanz pro Zone, Entity oder Modell. `di_core` nimmt die größte `distance` der Optionen, mindestens `2.0`. In `canInteract` ist `coords` bei qb-target `nil`, wenn es keine Entity gibt.
-
 ## Events
 
 `di_core` löst seine Events als lokale Events aus. Höre mit `AddEventHandler` auf derselben Seite darauf, oder nutze die Helfer aus `import.lua`.
@@ -463,7 +456,7 @@ Optionen ohne `name` bekommen einen (`di_core_option_<start>_<n>`, eindeutig fü
 | `di_core:server:playerUnloaded` | `src` |
 | `di_core:server:jobUpdated` | `src, job` |
 | `di_core:server:dutyChanged` | `src, onDuty` |
-| `di_core:server:gangUpdated` | `src, gang` (Qbox und QBCore) |
+| `di_core:server:gangUpdated` | `src, gang` (Qbox) |
 | `di_core:server:moneyChanged` | `src, account, amount, action, reason` |
 | `di_core:server:metadataChanged` | `src, key, value` |
 
@@ -477,11 +470,11 @@ Optionen ohne `name` bekommen einen (`di_core_option_<start>_<n>`, eindeutig fü
 | `di_core:client:playerUnloaded` | keine |
 | `di_core:client:jobUpdated` | `job` |
 | `di_core:client:dutyChanged` | `onDuty` |
-| `di_core:client:gangUpdated` | `gang` (Qbox und QBCore) |
+| `di_core:client:gangUpdated` | `gang` (Qbox) |
 | `di_core:client:moneyChanged` | `account, amount, action` |
 | `di_core:client:metadataChanged` | `key, value` |
 
-Auf dem Client wartet `playerLoaded` bis zu 5 Sekunden, bis das Framework seine Spielerdaten gefüllt hat. `data` ist `nil`, wenn sie dann noch fehlen. Es wird pro Charakter einmal bis zum nächsten `playerUnloaded` ausgelöst, bei jedem Framework, auch wenn das Framework sein eigenes Lade-Event mehrmals sendet (QBCore tut das). Ein Charakterwechsel löst es wieder aus.
+Auf dem Client wartet `playerLoaded` bis zu 5 Sekunden, bis das Framework seine Spielerdaten gefüllt hat. `data` ist `nil`, wenn sie dann noch fehlen. Es wird pro Charakter einmal bis zum nächsten `playerUnloaded` ausgelöst, bei jedem Framework, auch wenn das Framework sein eigenes Lade-Event mehrmals sendet. Ein Charakterwechsel löst es wieder aus.
 
 In `moneyChanged` ist `account` der Name von `di_core` (`'cash'`, nicht `'money'` von ESX) und `action` ist `'add'`, `'remove'` oder `'set'`. Bei `add` und `remove` ist `amount` die Änderung. Bei `set` ist `amount` der neue Kontostand.
 
@@ -509,12 +502,10 @@ end)
 
 `di_core` gleicht die Frameworks an, wo es geht. Diese Unterschiede kommen von den Frameworks:
 
-- **moneyChanged:** Bei Qbox und QBCore gibt `di_core` die Geld-Events des Frameworks weiter, auch `set`. Item-Konten (Schwarzgeld bei Qbox und QBCore) lösen es nur bei Änderungen über `di_core` aus. Auf dem ESX-Server wird `set` nur weitergegeben, wenn im selben Tick kein `add` oder `remove` für dasselbe Konto folgt. Auf dem ESX-Client vergleicht `di_core` den Kontostand vorher und nachher, das Event ist dort also immer `add` oder `remove`.
+- **moneyChanged:** Bei Qbox gibt `di_core` die Geld-Events des Frameworks weiter, auch `set`. Item-Konten (Schwarzgeld bei Qbox) lösen es nur bei Änderungen über `di_core` aus. Auf dem ESX-Server wird `set` nur weitergegeben, wenn im selben Tick kein `add` oder `remove` für dasselbe Konto folgt. Auf dem ESX-Client vergleicht `di_core` den Kontostand vorher und nachher, das Event ist dort also immer `add` oder `remove`.
 - **metadataChanged:** Auf dem ESX-Server werden nur Änderungen über `SetMetadata` gemeldet, weil ESX für Metadaten kein Server-Event auslöst. Auf dem ESX-Client wird jede Änderung gemeldet, die ESX sendet.
-- **metadataChanged bei QBCore:** qb-core sendet die Metadaten als ganze Tabelle. `di_core` vergleicht sie mit der letzten und meldet jeden Schlüssel, der sich geändert hat.
-- **Dienst bei QBCore:** Ändert sich nur der Dienst, wird `dutyChanged` ausgelöst und kein `jobUpdated`. `SetDuty` löst außerdem die eigenen Dienst-Events von QBCore aus, auf die qb-policejob und qb-ambulancejob hören.
 - **Dienst bei ESX:** Ändert sich nur der Dienst, wird `dutyChanged` ausgelöst und auf dem Server kein `jobUpdated`. Auf dem Client löst das Job-Update von ESX zusätzlich `jobUpdated` aus. ESX-Versionen ohne Dienst-System zählen jeden Spieler als im Dienst.
-- **Gangs:** Qbox und QBCore.
+- **Gangs:** nur Qbox.
 - **Standalone:** löst nur `playerLoaded` und `playerUnloaded` aus. Siehe [Standalone](./standalone.md#grenzen-von-standalone).
 
 ## Eigenes System hinzufügen

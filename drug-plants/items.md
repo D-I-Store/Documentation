@@ -44,9 +44,8 @@ An item your server already has needs no entry: put its name into the config ins
 | Inventory | What di_core does | Usable |
 |-----------|-------------------|--------|
 | di_inventory | Adds them. | at once |
-| qb-inventory (QBCore) | Adds them to `QBCore.Shared.Items`. | at once |
 | ESX default inventory, ox_inventory on ESX | Writes one row per item into the SQL table `items` (never changes a row). | after the next server restart |
-| ox_inventory on Qbox, QBCore or standalone, qs-inventory | Prints the entries to paste, with the file they belong in. | once you add them and restart |
+| ox_inventory on Qbox or standalone, qs-inventory | Prints the entries to paste, with the file they belong in. | once you add them and restart |
 
 di_core names the case in the console. On ESX, for example:
 
@@ -75,11 +74,11 @@ With `Config.Quality.metadata = true` (the default), a harvested item carries th
 | `strain` | `green_leaf`, the strain's key |
 | `description` | `Green Leaf, quality 80 %`, the text with the strain's name |
 
-The potency has its own key because `quality` is the durability of qb-inventory and qs-inventory: a bud of 0 % would show as broken there. The strain is stored by its key, so renaming a strain or changing the language keeps its items in one stack.
+The potency has its own key because `quality` is the durability of qs-inventory: a bud of 0 % would show as broken there. The strain is stored by its key, so renaming a strain or changing the language keeps its items in one stack.
 
 Packing passes it on: the packed item takes the potency and the strain of what it is made of. Items of the same potency and strain are taken together, the best ones first, and the packed item gets their average potency. A harvest item without a potency (one made before 1.1, or by a hook that writes none) counts at `Config.Quality.unknown` (50 by default). If no input carries a potency, the packed item is plain. If the packed item does not fit, the inputs come back with all the data they had.
 
-Items made before 1.1 carry `quality` and the strain's name. On ox_inventory and di_inventory, packing reads them as potency and strain. On qb-inventory and qs-inventory, `quality` is the durability, so those items count as plain.
+Items made before 1.1 carry `quality` and the strain's name. On ox_inventory and di_inventory, packing reads them as potency and strain. On qs-inventory, `quality` is the durability, so those items count as plain.
 
 This works through di_core on every inventory that keeps item data:
 
@@ -87,7 +86,6 @@ This works through di_core on every inventory that keeps item data:
 |-----------|---------------------|
 | di_inventory, ox_inventory | Yes. Items of another potency or strain get a slot of their own. |
 | qs-inventory | Yes, in `info`. Items of another potency or strain get a slot of their own, and packing takes exactly the items it counted. Players can still drag stacks of another potency or strain together by hand: qs-inventory has no hook to refuse it. |
-| qb-inventory (QBCore) | Yes, in `info`. Items of another potency or strain get a slot of their own, packing takes exactly the items it counted, and di_core refuses dragging a stack onto one of another potency or strain. qb-inventory shows the description of the item in `QBCore.Shared.Items`, not the one with the potency. |
 | ESX default inventory | No: it keeps no item data. The items are plain, and everything else works the same. |
 
 A larger `Config.Quality.step` means fewer stacks: at `10` a strain makes up to 11, at `25` up to 5.
@@ -96,7 +94,7 @@ The buyers count items by name, so they take every potency at the same price. To
 
 ## Pictures
 
-The plant card shows the picture of the harvest tool next to the hint "Harvesting needs". It comes from your inventory through di_core: di_inventory's own path, ox_inventory's `web/images/`, the `image` of the qb-core item in `qb-inventory/html/images/` or qs-inventory's `html/images/`. The ESX default inventory has no pictures: the card then shows the text alone.
+The plant card shows the picture of the harvest tool next to the hint "Harvesting needs". It comes from your inventory through di_core: di_inventory's own path, ox_inventory's `web/images/` or qs-inventory's `html/images/`. The ESX default inventory has no pictures: the card then shows the text alone.
 
 > [!NOTE]
 > The script ships no item pictures. Add your own images under the item names (or the `image` of the entry), the way your inventory documents it.

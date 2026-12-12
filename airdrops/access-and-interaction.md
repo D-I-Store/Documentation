@@ -16,7 +16,7 @@ Config.CrateDefaults = {
         jobs = nil,                                -- allowed jobs, nil = no job rule
         onDutyOnly = false,                        -- with jobs: only on duty
         blacklistJobs = { 'police', 'ambulance' }, -- these jobs can never loot
-        gangs = nil,                               -- Qbox and QBCore only
+        gangs = nil,                               -- Qbox only
         requiredItem = nil,                        -- an item the player must carry
     },
 }
@@ -53,7 +53,7 @@ access = { gangs = { 'ballas', 'vagos' } }
 access = { gangs = { ballas = 2 } }  -- from gang grade 2 up
 ```
 
-`gangs` uses the same formats as `jobs`. Gangs exist on Qbox and QBCore only. ESX has no gang system, so a crate with a gang rule cannot be looted on ESX.
+`gangs` uses the same formats as `jobs`. Gangs exist on Qbox only. ESX has no gang system, so a crate with a gang rule cannot be looted on ESX.
 
 ### Required item
 
@@ -112,7 +112,7 @@ Config.Interaction = {
 }
 ```
 
-Every landed box gets a target option `Loot airdrop` with the icon `targetIcon`, usable within `radius` metres. di_core picks the target resource (`Config.Target` there: ox_target or qb-target).
+Every landed box gets a target option `Loot airdrop` with the icon `targetIcon`, usable within `radius` metres. di_core picks the target resource (`Config.Target` there: ox_target).
 
 > [!NOTE]
 > The look of the prompt, the progress bar and the notifications comes from di_core's `Config.UI`, the same for every D.I-Store script. To change them for the airdrop only, edit `client/open.lua` (see [Customization](./customization.md#client-hooks)).
@@ -167,6 +167,6 @@ Several players can loot the same box at the same time. The first to finish gets
 
 ### Death and vehicles
 
-With `Config.Security.blockWhenDead = true`, dead or downed players cannot loot. The check uses the ped health, the death metadata of Qbox and QBCore and the `isDead` or `dead` state bags many death scripts set. If your death script uses something else, add it to `Open.IsDead` in `server/open.lua`.
+With `Config.Security.blockWhenDead = true`, dead or downed players cannot loot. The check uses the ped health, the death metadata of Qbox and the `isDead` or `dead` state bags many death scripts set. If your death script uses something else, add it to `Open.IsDead` in `server/open.lua`.
 
 With `Config.Security.blockInVehicle = true`, players cannot loot from a vehicle.

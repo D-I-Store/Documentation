@@ -12,13 +12,13 @@ Vom leeren Ressourcen-Ordner zum laufenden D.I-Store Script. Jedes Script brauch
 | Was | Erforderlich | Unterstützt |
 |-----|--------------|-------------|
 | FiveM-Server | ja | |
-| [ox_lib](https://github.com/overextended/ox_lib) | ja | Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen. |
-| Framework | nein | Qbox (`qbx_core`), QBCore (`qb-core`), ESX Legacy (`es_extended`) oder keins (Standalone) |
-| Inventar | bei Qbox: ja | `ox_inventory`, `qs-inventory`, `qb-inventory` (QBCore), das ESX-Standardinventar |
-| Target | nein | `ox_target`, `qb-target` |
+| [ox_lib](https://github.com/overextended/ox_lib) | ja | |
+| Framework | nein | Qbox (`qbx_core`), ESX Legacy (`es_extended`) oder keins (Standalone) |
+| Inventar | bei Qbox: ja | `ox_inventory`, `qs-inventory`, das ESX-Standardinventar |
+| Target | nein | `ox_target` |
 
-- **Framework:** Ohne Qbox, QBCore oder ESX läuft `di_core` im Standalone-Modus, nur mit FiveM-Natives. Siehe [Standalone](../di_core/standalone.md).
-- **Inventar:** Qbox hat kein eigenes Inventar und braucht deshalb `ox_inventory` oder `qs-inventory`. QBCore nutzt sein Standardinventar `qb-inventory`, außer `ox_inventory` oder `qs-inventory` läuft. ESX kann sein Standardinventar nutzen. Standalone läuft auch ohne Inventar.
+- **Framework:** Ohne Qbox oder ESX läuft `di_core` im Standalone-Modus, nur mit FiveM-Natives. Siehe [Standalone](../di_core/standalone.md).
+- **Inventar:** Qbox hat kein eigenes Inventar und braucht deshalb `ox_inventory` oder `qs-inventory`. ESX kann sein Standardinventar nutzen. Standalone läuft auch ohne Inventar.
 - **Target:** Ohne Target nutzen Scripts ihren Modus ohne Target.
 - **oxmysql:** keine Abhängigkeit. `di_core` ruft es nur bei ESX auf, um Offline-Spieler aus der Tabelle `users` zu lesen, und ESX braucht oxmysql ohnehin.
 
@@ -60,21 +60,6 @@ ensure di_core
 ensure di_airdrop
 ```
 
-Beispiel für QBCore:
-
-```bash
-ensure oxmysql
-ensure ox_lib
-ensure qb-core
-ensure qb-inventory
-ensure qb-target
-
-ensure di_core
-ensure di_airdrop
-```
-
-Das QBCore-Serverrezept startet seine Ressourcen mit `ensure [qb]` und `ensure [standalone]`. Trage `ensure ox_lib` davor ein und starte `di_core` und deine D.I-Store Scripts danach.
-
 Beispiel für ESX:
 
 ```bash
@@ -107,21 +92,19 @@ ensure di_airdrop
 Starte den Server und beobachte die Konsole. Sobald `di_core` bereit ist, gibt es seine Version aus und was es erkannt hat:
 
 ```bash
-[di_core] v0.4.0 ready | framework: qbox | inventory: ox_inventory
+[di_core] v0.6.0 ready | framework: qbox | inventory: ox_inventory
 ```
-
-Auf QBCore mit seinem Standardinventar lautet die Zeile `framework: qbcore | inventory: framework`: `framework` ist der Adapter, der `qb-inventory` nutzt.
 
 Die Versionsnummer entspricht der Version, die du heruntergeladen hast. Weitere Zeilen, die erscheinen können:
 
 | Konsolenzeile | Bedeutung |
 |---------------|-----------|
-| `running standalone: no framework found (Qbox / QBCore / ESX). See custom/server.lua for money and jobs.` | Kein Framework läuft, `di_core` arbeitet im Standalone-Modus. |
+| `running standalone: no framework found (Qbox / ESX). See custom/server.lua for money and jobs.` | Kein Framework läuft, `di_core` arbeitet im Standalone-Modus. |
 | `no inventory resource found; scripts fall back to their non-inventory mode` | Standalone-Server ohne Inventar-Ressource. Item-Funktionen liefern nichts. |
 | `no supported inventory found (supported: ...). Start it before di_core in server.cfg.` | Bei Qbox läuft keine Inventar-Ressource, und `di_inventory` ist nicht installiert. Prüfe, ob `ox_inventory` oder `qs-inventory` vor `di_core` startet. |
 | `di_inventory is not started yet; it starts after di_core and becomes the inventory adapter then.` | `di_inventory` ist installiert und startet nach `di_core`, so wie es sein muss. Du musst nichts tun. Bis es startet, zeigt die Bereit-Zeile `inventory: none`. |
 | `di_inventory started: the inventory adapter switches from none to di_inventory.` | `di_inventory` ist gestartet, und `di_core` nutzt es ab jetzt. Siehst du die Zeile davor, aber diese nicht, prüfe, ob `ensure di_inventory` in deiner `server.cfg` steht. |
-| `unknown framework "..." in config.lua` | In `Config.Framework` steht ein Name, den `di_core` nicht kennt. Bei Qbox, QBCore und ESX gibt ein unbekanntes `Config.Inventory` dieselbe Zeile mit `inventory` aus. |
+| `unknown framework "..." in config.lua` | In `Config.Framework` steht ein Name, den `di_core` nicht kennt. Bei Qbox und ESX gibt ein unbekanntes `Config.Inventory` dieselbe Zeile mit `inventory` aus. |
 
 Ohne Target-Ressource zeigt die Client-Konsole (F8) `no target resource found; scripts fall back to their non-target mode`. Das ist normal, wenn du kein Target nutzt.
 

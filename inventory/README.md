@@ -5,7 +5,7 @@ icon: i-lucide-backpack
 
 # Inventory
 
-Inventory (`di_inventory`) is a slot inventory for Qbox, QBCore, ESX and standalone servers. Players drag items between their pockets, a backpack, three equipment slots, the ground, trunks, gloveboxes, stashes and shops. It keeps your saved inventories where your old inventory kept them, and it stands in for ox_inventory and qb-inventory: two small open resources with those names pass every call of your other scripts on to `di_inventory`, so those scripts keep working unchanged.
+Inventory (`di_inventory`) is a slot inventory for Qbox, ESX and standalone servers. Players drag items between their pockets, a backpack, three equipment slots, the ground, trunks, gloveboxes, stashes and shops. It keeps your saved inventories where your old inventory kept them, and it stands in for ox_inventory: a small open resource with that name passes every call of your other scripts on to `di_inventory`, so those scripts keep working unchanged.
 
 ## The screen
 
@@ -44,15 +44,15 @@ The tooltip of an item shows only its name. Set `Config.Tooltip.details` to `tru
 - Trunks and gloveboxes with the sizes of your old inventory, stashes (shared or one per player), shops with stock, licences and job grades.
 - Weapons with ammunition, attachments, tints, durability and serial numbers. Reloading takes the ammunition items.
 - Item pictures from your old inventory's folder. Items your server does not know yet are kept, never deleted.
-- Exports and hooks of ox_inventory and qb-inventory, plus own exports for new scripts.
+- Exports and hooks of ox_inventory, plus own exports for new scripts.
 - Saving in the background every 30 seconds and whenever a player leaves or the server stops.
 - A way back: console commands write everything back into the format of your old inventory.
 - English and German included.
 
 ## Requirements
 
-- [di_core](../di_core/README.md) 0.5.0 or newer, on Qbox, QBCore, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
+- [di_core](../di_core/README.md) 0.5.0 or newer, on Qbox, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql).
 
 Optional:
@@ -60,18 +60,16 @@ Optional:
 | Resource | What it adds |
 |----------|--------------|
 | esx_status (ESX) | Food and drink change hunger and thirst, see [Items](./items.md#status). Without it, item status does nothing on ESX. |
-| qb-weapons (QBCore) | While it runs, it handles weapons on QBCore as before. Without it, di_inventory handles them. |
 
 ## Installation
 
-The download has `di_inventory` and a folder `[compat]` with two open resources: `ox_inventory` (for Qbox and ESX) and `qb-inventory` (for QBCore). Use the one of your framework.
+The download has `di_inventory` and a folder `[compat]` with the open resource `ox_inventory`. It passes the calls of scripts written for ox_inventory on to `di_inventory`.
 
 1. Stop your old inventory first, see [Switching inventories](./switching.md). Keep its item files and pictures.
 2. Put `di_inventory` into your `resources` folder. Keep the folder name.
-3. Put the compat resource of your framework into `resources`. Keep its folder name (`ox_inventory` or `qb-inventory`).
+3. Put the compat resource `ox_inventory` into `resources`. Keep its folder name.
 4. Copy your item files and pictures into the compat resource:
    - Qbox and ESX: the old `data/*.lua` files into `ox_inventory/data`, the old pictures into `ox_inventory/web/images`.
-   - QBCore: the old pictures into `qb-inventory/html/images`. The items stay in qb-core's `shared/items.lua`.
 5. Start the framework core first, then `di_inventory`, then the compat resource.
 
 **Qbox**
@@ -98,17 +96,6 @@ ensure ox_inventory
 
 On ESX, stop `esx_inventory`, and leave `Config.CustomInventory` of es_extended at `'ox'` or unset. With any other value `di_inventory` does not start: it prints one console line and answers every request with `not_ready`.
 
-**QBCore**
-
-```bash
-ensure oxmysql
-ensure ox_lib
-ensure qb-core
-ensure di_core
-ensure di_inventory
-ensure qb-inventory
-```
-
 **Standalone**
 
 ```bash
@@ -126,7 +113,7 @@ Standalone needs no compat resource. Each player's inventory is saved under thei
 > The framework core must start before `di_inventory`, and the compat resource after it. The compat resource declares `di_inventory` as its dependency.
 
 > [!IMPORTANT]
-> Set `sv_stateBagStrictMode true` in your `server.cfg`. Without it, a client can write its own statebags, for example clear the dead, cuffed or busy state and open the inventory anyway. On Qbox and QBCore, dead and cuffed also come from the framework's metadata, which a client cannot clear this way. On ESX they come from the statebags only.
+> Set `sv_stateBagStrictMode true` in your `server.cfg`. Without it, a client can write its own statebags, for example clear the dead, cuffed or busy state and open the inventory anyway. On Qbox, dead and cuffed also come from the framework's metadata, which a client cannot clear this way. On ESX they come from the statebags only.
 
 > [!NOTE]
 > These files stay editable when the resource is escrowed: `config.lua`, `locales/*.lua`, `data/*.lua`, `server/open.lua` and `client/open.lua`. The screen (`html/`, its source in `web/`) is never escrowed.
@@ -135,9 +122,9 @@ Standalone needs no compat resource. Each player's inventory is saved under thei
 
 | Key | Default | What it does |
 |-----|---------|--------------|
-| Open | Qbox and ESX: the first key of the `inventory:keys` convar (`F2`). QBCore: `TAB`. | Opens and closes the inventory. |
+| Open | Qbox and ESX: the first key of the `inventory:keys` convar (`F2`). | Opens and closes the inventory. |
 | Second | Qbox and ESX: the second key of `inventory:keys` (`K`). | Opens the trunk or glovebox, or a stash. |
-| Hotbar | Qbox and ESX: the third key of `inventory:keys` (`TAB`). QBCore: `Z`. | Shows the hotbar. |
+| Hotbar | Qbox and ESX: the third key of `inventory:keys` (`TAB`). | Shows the hotbar. |
 | `1` to `5` | | Use the hotbar slots. |
 | Reload | `R` | Reloads the drawn weapon from the ammunition items. |
 | Main weapon | `6` | Draws or holsters the weapon in the long weapon slot. |
@@ -157,7 +144,7 @@ Set your own in [Configuration](./configuration.md#keys). Every player can chang
 | `di_inventory export` | Console only. Writes everything back for your old inventory, see [Switching back](./switching.md#switching-back). |
 | `di_inventory esxexport` | Console only, ESX only. Writes everything back into ESX's own format. |
 
-The commands need the ace in `Config.Admin.ace` (`group.admin`) or di_core admin rights. The console may always use them. The ox_inventory and qb-inventory commands work as well, see [Compatibility](./compatibility.md#commands).
+The commands need the ace in `Config.Admin.ace` (`group.admin`) or di_core admin rights. The console may always use them. The ox_inventory commands work as well, see [Compatibility](./compatibility.md#commands).
 
 ## Saving
 
@@ -168,8 +155,8 @@ Changed inventories are written every `Config.Save.interval` seconds (30, at lea
 
 ## Pages
 
-- [Switching inventories](./switching.md): installing over ox_inventory, qb-inventory or ESX's own inventory, what is converted, and the way back.
+- [Switching inventories](./switching.md): installing over ox_inventory or ESX's own inventory, what is converted, and the way back.
 - [Items](./items.md): the item format, pictures, backpacks, vests, long weapons, status and durability.
 - [Configuration](./configuration.md): every option in `config.lua` with its default.
 - [Customization](./customization.md): languages, the open files, exports, hooks and events.
-- [Compatibility](./compatibility.md): every ox_inventory and qb-inventory export and event, and where `di_inventory` differs.
+- [Compatibility](./compatibility.md): every ox_inventory export and event, and where `di_inventory` differs.

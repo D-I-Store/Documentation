@@ -17,7 +17,7 @@ Airdrops (`di_airdrop`) wirft Versorgungskisten am Fallschirm ab, und wer eine K
 - Ruf-Items: Jedes Item kann einen Drop rufen, mit Abklingzeiten, Job-Voraussetzungen und Platzierungsregeln.
 - Admin-Befehle und automatische Drops an zufälligen Orten.
 - Zugangsregeln: erlaubte Jobs (mit Mindestrang und Dienst), gesperrte Jobs, Gangs und ein benötigtes Item.
-- Plündern per Taste oder per Target (ox_target oder qb-target).
+- Plündern per Taste oder per Target (ox_target).
 - Karten-Blip mit Gebietskreis, roter Rauch an der gelandeten Kiste und eine serverweite Ankündigung mit Straßenname.
 - Der Server misst bei jedem Plündern die Zeit und prüft jede Sekunde, ob der Spieler lebt, zu Fuß ist und an der Box steht.
 - Wer später beitritt, sieht eine fallende Kiste an ihrer aktuellen Position und gelandete Kisten sofort.
@@ -25,9 +25,9 @@ Airdrops (`di_airdrop`) wirft Versorgungskisten am Fallschirm ab, und wer eine K
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone.
-- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
-- Nur für die Target-Interaktion: ox_target oder qb-target.
+- [di_core](../di_core/README.md), die kostenlose Bridge von D.I-Store, auf Qbox, ESX oder Standalone.
+- [ox_lib](https://github.com/overextended/ox_lib).
+- Nur für die Target-Interaktion: ox_target.
 
 ## Installation
 

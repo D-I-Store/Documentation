@@ -9,10 +9,10 @@ Crafting (`di_crafting`) stellt Werkbänke auf deinen Server, an denen Spieler a
 
 ## Funktionen
 
-- Werkbänke aus einer Liste in `config.lua`, jede mit eigenen Rezepten, einem Prop, einem Blip und einem Tasten-Hinweis oder ox_target / qb-target. Das Script kommt ohne Werkbänke, Rezepte und Items: Du baust deine eigenen, und jede Tabelle in `config.lua` hat ein vollständiges Beispiel zum Kopieren.
+- Werkbänke aus einer Liste in `config.lua`, jede mit eigenen Rezepten, einem Prop, einem Blip und einem Tasten-Hinweis oder ox_target. Das Script kommt ohne Werkbänke, Rezepte und Items: Du baust deine eigenen, und jede Tabelle in `config.lua` hat ein vollständiges Beispiel zum Kopieren.
 - Mengen: Ein Stück dauert die Zeit des Rezepts, eine Menge von 4 dauert viermal so lange. Die Materialien der ganzen Menge werden beim Start des Auftrags genommen.
 - Aufträge laufen auf der Uhr des Servers: auch bei geschlossenem Bildschirm, wenn der Spieler offline ist, und über einen Neustart hinweg. Eine Nachricht sagt dem Spieler, wann ein Auftrag fertig ist.
-- Fertige Items warten an der Werkbank, bis der Spieler sie abholt: ins Inventar oder in den Kofferraum eines eigenen Fahrzeugs, das an der Werkbank parkt (di_inventory, ox_inventory und qb-inventory).
+- Fertige Items warten an der Werkbank, bis der Spieler sie abholt: ins Inventar oder in den Kofferraum eines eigenen Fahrzeugs, das an der Werkbank parkt (di_inventory und ox_inventory).
 - Ein laufender Auftrag lässt sich abbrechen. Der Spieler bekommt jedes Material zurück.
 - Werkzeuge, die gebraucht, aber behalten werden, und Baupläne, die ein Rezept freischalten. Ein Werkzeug kann sich abnutzen: Jedes hergestellte Stück senkt seine Haltbarkeit, und mit einem kaputten Werkzeug startet kein Auftrag.
 - Eigene Items in `Config.Items`: di_core fügt sie deinem Inventar hinzu, wo das Inventar es erlaubt, und schreibt einen fertigen Eintrag zum Einfügen in die Konsole, wo nicht.
@@ -24,18 +24,18 @@ Crafting (`di_crafting`) stellt Werkbänke auf deinen Server, an denen Spieler a
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das einmal beim Start, und bis du es aktualisierst, nutzen sich Werkzeuge nie ab, es werden keine Kofferräume angeboten und `Config.Items` kommt nicht in dein Inventar.
-- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
+- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D.I-Store, auf Qbox, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das einmal beim Start, und bis du es aktualisierst, nutzen sich Werkzeuge nie ab, es werden keine Kofferräume angeboten und `Config.Items` kommt nicht in dein Inventar.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql). Crafting speichert die Aufträge in einer eigenen Tabelle, die beim ersten Start angelegt wird.
-- Ein Inventar, das di_core unterstützt: di_inventory, ox_inventory, qs-inventory, qb-inventory auf QBCore oder das ESX-Standardinventar. Die Materialien und die Produkte sind Items.
+- Ein Inventar, das di_core unterstützt: di_inventory, ox_inventory, qs-inventory oder das ESX-Standardinventar. Die Materialien und die Produkte sind Items.
 
 Optional:
 
 | Ressource | Was sie hinzufügt |
 |-----------|-------------------|
-| `ox_target` oder `qb-target` | Werkbänke öffnen sich über das Target statt über den Tasten-Hinweis. |
+| `ox_target` | Werkbänke öffnen sich über das Target statt über den Tasten-Hinweis. |
 
-Die Lieferung in den Kofferraum eines eigenen Fahrzeugs klappt mit jedem Inventar, dessen Kofferräume di_core füllen kann: di_inventory, ox_inventory und qb-inventory. Mit qs-inventory und dem ESX-Standardinventar gehen die Produkte in die Taschen.
+Die Lieferung in den Kofferraum eines eigenen Fahrzeugs klappt mit jedem Inventar, dessen Kofferräume di_core füllen kann: di_inventory und ox_inventory. Mit qs-inventory und dem ESX-Standardinventar gehen die Produkte in die Taschen.
 
 ## Installation
 

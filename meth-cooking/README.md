@@ -15,7 +15,7 @@ The script ships without content: no recipe, no packing, no buyers. You write th
 - Fixed labs as well: places from the config that work as a lab without a vehicle and without a kit, for example a room in an interior.
 - Cooking as a process: two gauges from 0 to 100, a burner with levels, "Vent" and "Stir". Each step of a recipe has a green range for both gauges, a time and optionally an ingredient that goes in when it begins.
 - Events at random times: a pressure spike, foam, a burner that goes out, a hot spot, clumps. Each needs the right control within a few seconds. A missed event costs purity and raises the danger.
-- Purity from 0 to 100 %: every second in the green raises it, every second outside lowers it. It is written on the tray and the bags as item metadata on di_inventory, ox_inventory and qb-inventory, where players cannot merge two purities. On the ESX default inventory and on qs-inventory it becomes one of three grades with an item each.
+- Purity from 0 to 100 %: every second in the green raises it, every second outside lowers it. It is written on the tray and the bags as item metadata on di_inventory and ox_inventory, where players cannot merge two purities. On the ESX default inventory and on qs-inventory it becomes one of three grades with an item each.
 - Danger: time outside the ranges and missed events raise it. A lab in high danger smokes, at 100 it burns or blows up, and the kit can be lost with it.
 - A helper: a second player at the lab vents and stirs as well, and the purity rises faster. The cook can send a helper away.
 - Smoke everybody nearby sees, fumes that hurt without a gas mask, and a hook for your dispatch script with a chance per cause.
@@ -27,10 +27,10 @@ The script ships without content: no recipe, no packing, no buyers. You write th
 
 ## Requirements
 
-- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so at the start: the items of `Config.Items` are then not registered, and the purity goes on the items only with ox_inventory and di_inventory.
-- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
+- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, ESX or standalone. With an older di_core the console says so at the start: the items of `Config.Items` are then not registered, and the purity goes on the items only with ox_inventory and di_inventory.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql).
-- An inventory di_core supports: di_inventory, ox_inventory, qs-inventory, qb-inventory (QBCore) or the ESX default inventory. A standalone server needs one of them too.
+- An inventory di_core supports: di_inventory, ox_inventory, qs-inventory or the ESX default inventory. A standalone server needs one of them too.
 - OneSync, which current servers run by default: the server reads positions, plates and the engine state itself.
 
 ## Installation

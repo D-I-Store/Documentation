@@ -24,9 +24,8 @@ The settings of Vehicle Shop are in `config.lua`, the dealers in `shops.lua` and
 
 | Value | The list |
 |-------|----------|
-| `'auto'` | The list of your framework: `'qbox'`, `'qbcore'` or `'esx'`. Without a framework `'config'`. |
+| `'auto'` | The list of your framework: `'qbox'` or `'esx'`. Without a framework `'config'`. |
 | `'qbox'` | The vehicles of qbx_core (its `shared/vehicles.lua`): name, brand, price, category and type. |
-| `'qbcore'` | The vehicles of qb-core (its `shared/vehicles.lua`): name, brand, price, category and the `shop` they belong to. |
 | `'esx'` | The table `vehicles`, as esx_vehicleshop fills it: name, model, price and category. |
 | `'config'` | The list in `vehicles.lua` of this resource. |
 
@@ -102,7 +101,6 @@ The filter `vehicles` takes these fields. A vehicle must pass every one that is 
 | `categories` | Only these categories: `{ 'compacts', 'sedans' }`. |
 | `except` | Every category but these: `{ 'boats', 'helicopters', 'planes' }`. |
 | `models` | Only these models, whatever their category: `{ 'sultan', 'adder' }`. |
-| `shop` | QBCore: only the vehicles whose `shop` in `shared/vehicles.lua` names this, for example `'pdm'` or `'luxury'`. |
 | `minPrice`, `maxPrice` | Nothing cheaper, nothing more expensive. |
 
 A second dealer, here for boats and only for one job:
@@ -221,7 +219,7 @@ Config.Delivery = {
 | Option | Meaning |
 |--------|---------|
 | `mode` | `'spawn'`: the vehicle stands on the first free `delivery` spot of the dealer. When no spot is free, or the dealer has none, it waits in the garage. `'garage'`: every vehicle goes straight into the garage. |
-| `garage` | The garage a vehicle waits in. `'auto'`: with [Garage](../garage/README.md) the public garage closest to the dealer that takes this kind of vehicle, otherwise `'pillboxgarage'` on Qbox and QBCore and no fixed garage on ESX. Or the id of a garage of your garage script. |
+| `garage` | The garage a vehicle waits in. `'auto'`: with [Garage](../garage/README.md) the public garage closest to the dealer that takes this kind of vehicle, otherwise `'pillboxgarage'` on Qbox and no fixed garage on ESX. Or the id of a garage of your garage script. |
 | `clearance` | Metres around a delivery spot that must be free of vehicles. |
 | `fuel` | Percent in the tank of a new vehicle. |
 | `secondary` | The chosen colour also paints the second colour of the vehicle. |
@@ -237,7 +235,6 @@ Config.Delivery = {
 |-------|-------|
 | `'auto'` | Where your server keeps its vehicles: your framework's table, or the own table of Garage (without a framework, or when Garage runs with its `Config.Storage = 'own'`). |
 | `'qbox'` | `player_vehicles`, through qbx_vehicles. |
-| `'qbcore'` | `player_vehicles`. |
 | `'esx'` | `owned_vehicles`. |
 | `'di_garage'` | The own table of Garage. |
 | `'custom'` | `Open.StoreVehicle` in `server/open.lua`: your own table or export, see [Your own vehicle table](./customization.md#your-own-vehicle-table). |
@@ -259,7 +256,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'key'`: press a key at the dealer. `'target'`: ox_target or qb-target. When neither runs, the key is used. |
+| `method` | `'key'`: press a key at the dealer. `'target'`: ox_target. When neither runs, the key is used. |
 | `key`, `keyLabel` | The [control id](https://docs.fivem.net/docs/game-references/controls/) and what the prompt shows. `38` is `E`. |
 | `range` | Metres from the dealer's point where the screen opens. Walking further away closes it. |
 | `targetRadius`, `icon` | Target mode: the size of the zone you aim at, and the icon of the option. |

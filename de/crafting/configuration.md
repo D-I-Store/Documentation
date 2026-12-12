@@ -26,7 +26,7 @@ Config.TargetIcon = 'fa-solid fa-screwdriver-wrench'
 
 | Option | Bedeutung |
 |--------|-----------|
-| `Config.Interaction` | `'auto'`: das Target von di_core (ox_target oder qb-target), wenn eines läuft, sonst der Tasten-Hinweis. `'target'`: nur das Target (der Tasten-Hinweis, wenn kein Target läuft). `'key'`: immer der Tasten-Hinweis. |
+| `Config.Interaction` | `'auto'`: das Target von di_core (ox_target), wenn eines läuft, sonst der Tasten-Hinweis. `'target'`: nur das Target (der Tasten-Hinweis, wenn kein Target läuft). `'key'`: immer der Tasten-Hinweis. |
 | `Config.Key` | Der Tasten-Hinweis: die Control-ID (`38` ist `E`) und der Buchstabe im Hinweis. |
 | `Config.TargetIcon` | Das Symbol der Target-Option (Font Awesome). |
 
@@ -50,7 +50,7 @@ Config.Distance = {
 
 ## Bilder
 
-`Config.ImagePath = 'auto'` zeigt die Bilder deines Inventars, so wie di_core sie findet: die von di_inventory, die von ox_inventory (`nui://ox_inventory/web/images/<item>.png` oder der Ordner seiner Einstellung `inventory:imagepath`), mit qb-inventory die Datei aus dem Feld `image` des Items, oder die von qs-inventory (`nui://qs-inventory/html/images/<item>.png`). Das ESX-Standardinventar hat keine Bilder: Dann nutzt der Bildschirm den Ordner `images/` von di_crafting. Lege deine Bilder dort als `<item>.png` ab (`my_product.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_inventory/html/images/%s.png'`: Er gilt für jedes Item. Ein Item ohne Bild zeigt ein Kisten-Symbol.
+`Config.ImagePath = 'auto'` zeigt die Bilder deines Inventars, so wie di_core sie findet: die von di_inventory, die von ox_inventory (`nui://ox_inventory/web/images/<item>.png` oder der Ordner seiner Einstellung `inventory:imagepath`) oder die von qs-inventory (`nui://qs-inventory/html/images/<item>.png`). Das ESX-Standardinventar hat keine Bilder: Dann nutzt der Bildschirm den Ordner `images/` von di_crafting. Lege deine Bilder dort als `<item>.png` ab (`my_product.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_inventory/html/images/%s.png'`: Er gilt für jedes Item. Ein Item ohne Bild zeigt ein Kisten-Symbol.
 
 ## Items
 
@@ -112,16 +112,15 @@ Die Lieferung in einen Kofferraum läuft über di_core und klappt mit jedem Inve
 |----------|------------|
 | di_inventory | sein Fahrzeug-Kofferraum |
 | ox_inventory | der Kofferraum des Fahrzeugs |
-| qb-inventory (QBCore) | der Kofferraum-Stash des Fahrzeugs. Ein Fahrzeug ohne Kofferraum (ein Fahrrad) wird nie befüllt. |
 | qs-inventory, ESX-Standardinventar | keiner: Es werden keine Fahrzeuge angeboten, die Produkte kommen in die Taschen |
 
 `enabled = false` schaltet die Lieferung mit jedem Inventar aus. Welche Inventare als Inventare mit Kofferraum zählen, entscheidet `Open.TrunkSupported` (siehe [Anpassung](./customization.md#server-hooks)).
 
-Ist die Lieferung an, zeigt der Bildschirm eine Kachel für jedes eigene Fahrzeug, das gespawnt ist und im `radius` der Werkbank steht: den Namen des Fahrzeugs, sein Kennzeichen und, auf Qbox, QBCore und mit di_garage, seine Nummer (`# 519`). Der Spieler wählt eines vor dem Start. Beim Abholen kommt das Produkt in seinen Kofferraum. Ist das Fahrzeug weggefahren, sein Kofferraum voll oder hat es keinen Kofferraum, den das Inventar öffnet (di_core antwortet ohne Kofferraum), wird das Abholen abgelehnt und **Ins Inventar holen** angeboten.
+Ist die Lieferung an, zeigt der Bildschirm eine Kachel für jedes eigene Fahrzeug, das gespawnt ist und im `radius` der Werkbank steht: den Namen des Fahrzeugs, sein Kennzeichen und, auf Qbox und mit di_garage, seine Nummer (`# 519`). Der Spieler wählt eines vor dem Start. Beim Abholen kommt das Produkt in seinen Kofferraum. Ist das Fahrzeug weggefahren, sein Kofferraum voll oder hat es keinen Kofferraum, den das Inventar öffnet (di_core antwortet ohne Kofferraum), wird das Abholen abgelehnt und **Ins Inventar holen** angeboten.
 
 Ein Kofferraum hat 3 Sekunden für eine Antwort. Antwortet er zu spät, sieht der Spieler `Keine Antwort vom Server.` Der Auftrag wartet dann an seiner Werkbank, bis die Antwort kommt: Er zählt weiter zu `Config.Orders.max`, und Abholen oder Abbrechen wird mit `Deine letzte Lieferung ist noch unterwegs. Versuch es gleich noch einmal.` abgelehnt. Hat der Kofferraum geantwortet, ist das Produkt im Kofferraum, oder der Auftrag ist zurück an der Werkbank und lässt sich wieder abholen.
 
-Welche Fahrzeuge als eigene zählen, entscheidet `Open.OwnedVehicles` (`server/open.lua`): `player_vehicles` von Qbox und QBCore, `owned_vehicles` von ESX und auf Standalone die Tabelle von di_garage, solange di_garage läuft.
+Welche Fahrzeuge als eigene zählen, entscheidet `Open.OwnedVehicles` (`server/open.lua`): `player_vehicles` von Qbox, `owned_vehicles` von ESX und auf Standalone die Tabelle von di_garage, solange di_garage läuft.
 
 ## Sicherheit
 
@@ -173,7 +172,7 @@ Config.Stations = {
 | `blip` | keiner | `{ sprite = 446, color = 5, scale = 0.7, label = nil }`, eine Markierung auf der Karte. Ohne `label` zeigt der Blip den Locale-Text `msg_blip` ("Werkbank"). `false` oder kein `blip`: keiner. |
 | `recipes` | (Pflicht) | Die IDs aus `Config.Recipes`, die es hier gibt, in dieser Reihenfolge. |
 | `jobs` | keine | Nur für diese Jobs, siehe [Jobs und Gangs](#jobs-und-gangs). |
-| `gangs` | keine | Nur für diese Gangs (Qbox, QBCore). |
+| `gangs` | keine | Nur für diese Gangs (Qbox). |
 | `item` | keins | Ein Item, das der Spieler tragen muss, um die Werkbank zu benutzen: ein Schlüssel, eine Karte. Es wird nicht verbraucht. |
 
 Ein Spieler außerhalb der Jobs und Gangs einer Werkbank sieht weder ihren Blip noch ihren Prop noch ihren Hinweis. Eine Werkbank mit `item` bleibt sichtbar: Der Spieler ohne das Item bekommt beim Öffnen `Das darfst du nicht benutzen.`
@@ -238,7 +237,7 @@ Ein Werkzeug bei 0 ist kaputt. Die Karte zeigt `Dein Werkzeug ist abgenutzt. Bes
 
 Eine Werkzeug-Zeile mit einer Anzahl über 1 (`{ 'my_tool', 2, wear = 5 }`) braucht so viele Werkzeuge, aber nur das mit der meisten Haltbarkeit wird geprüft und abgenutzt: di_core nimmt immer dieses und kann kein zweites, anderes auswählen.
 
-Die Haltbarkeit hält dein Inventar: in `metadata.durability` bei di_inventory und ox_inventory, in `info.quality` bei qb-inventory und qs-inventory. Ein Werkzeug ohne Wert zählt als neu (100). Für ein Werkzeug aus `Config.Items` setze `durability = true`: Es bekommt dann einen eigenen Slot, damit jedes Werkzeug seine eigene Haltbarkeit behält. Ein Werkzeug, das dein Inventar schon hat, behält seinen eigenen Eintrag: Stapelt es sich dort, teilt sich ein ganzer Stapel eine Haltbarkeit. Gib ihm dann im Inventar einen eigenen Slot (`stack = false`, `unique = true`). Das ESX-Standardinventar hält keine Haltbarkeit: Dort muss das Werkzeug nur da sein und nutzt sich nie ab. Eine Werkzeug-Zeile ohne `wear` prüft die Haltbarkeit nie. Dasselbe Werkzeug zweimal in einer Liste zählt seine Anzahl und seinen `wear` zusammen.
+Die Haltbarkeit hält dein Inventar: in `metadata.durability` bei di_inventory und ox_inventory, in `info.quality` bei qs-inventory. Ein Werkzeug ohne Wert zählt als neu (100). Für ein Werkzeug aus `Config.Items` setze `durability = true`: Es bekommt dann einen eigenen Slot, damit jedes Werkzeug seine eigene Haltbarkeit behält. Ein Werkzeug, das dein Inventar schon hat, behält seinen eigenen Eintrag: Stapelt es sich dort, teilt sich ein ganzer Stapel eine Haltbarkeit. Gib ihm dann im Inventar einen eigenen Slot (`stack = false`, `unique = true`). Das ESX-Standardinventar hält keine Haltbarkeit: Dort muss das Werkzeug nur da sein und nutzt sich nie ab. Eine Werkzeug-Zeile ohne `wear` prüft die Haltbarkeit nie. Dasselbe Werkzeug zweimal in einer Liste zählt seine Anzahl und seinen `wear` zusammen.
 
 ### Ein Rezept hinzufügen
 
@@ -259,7 +258,7 @@ Ein laufender Auftrag behält, womit er gestartet wurde. Entfernst du ein Rezept
 jobs = 'mechanic'                    -- ein Job, jeder Rang
 jobs = { 'mechanic', 'police' }      -- einer davon, jeder Rang
 jobs = { mechanic = 2 }              -- Name = niedrigster Rang
-gangs = { ballas = 2, vagos = 0 }    -- dasselbe für Gangs (Qbox, QBCore)
+gangs = { ballas = 2, vagos = 0 }    -- dasselbe für Gangs (Qbox)
 ```
 
 Ohne `jobs` und `gangs` darf jeder sie benutzen. Mit beiden reicht eines davon. Der Zugang folgt einem Wechsel von Job oder Gang sofort: Die Werkbank erscheint oder verschwindet, und ein offener Bildschirm einer Werkbank, die der Spieler nicht mehr benutzen darf, schließt sich.

@@ -116,7 +116,7 @@ Die Telefonnummer ist die von di_phone, solange di_phone läuft, damit ein Anruf
 
 Der Server legt den Namen und den Kontakt fest. Ein Spieler kann keine andere Nummer eintippen, und der Bildschirm zeigt den Kontakt als gesperrtes Feld.
 
-Die Telefonnummer kommt aus dem Hook `Open.GetPhoneNumber` in der `server/open.lua`. Standardmäßig liest er die Nummer aus den Charakterdaten des Frameworks. Qbox und QBCore speichern eine für jeden Charakter (`charinfo.phone`). ESX speichert keine: Der Standard findet nur dann eine Nummer, wenn ein Handy-Script nach Art von esx_phone `phoneNumber` am Spieler setzt. Für jedes andere Handy-Script änderst du den Hook, zum Beispiel:
+Die Telefonnummer kommt aus dem Hook `Open.GetPhoneNumber` in der `server/open.lua`. Standardmäßig liest er die Nummer aus den Charakterdaten des Frameworks. Qbox speichert eine für jeden Charakter (`charinfo.phone`). ESX speichert keine: Der Standard findet nur dann eine Nummer, wenn ein Handy-Script nach Art von esx_phone `phoneNumber` am Spieler setzt. Für jedes andere Handy-Script änderst du den Hook, zum Beispiel:
 
 ```lua
 function Open.GetPhoneNumber(src, player)
@@ -209,7 +209,7 @@ Config.Interaction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'key'` zeigt am Büro einen Prompt und öffnet den Bildschirm mit einer Taste. `'target'` nutzt ox_target oder qb-target. Läuft keins von beiden, nimmt das Script die Taste. |
+| `method` | `'key'` zeigt am Büro einen Prompt und öffnet den Bildschirm mit einer Taste. `'target'` nutzt ox_target. Läuft keins von beiden, nimmt das Script die Taste. |
 | `key` | Control-ID der Taste. `38` ist E. Siehe die [Liste der Controls](https://docs.fivem.net/docs/game-references/controls/). |
 | `keyLabel` | Die Taste, wie der Prompt sie zeigt. |
 | `icon` | Target-Modus: das Icon der Option. |

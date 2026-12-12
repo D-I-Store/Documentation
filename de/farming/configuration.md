@@ -67,13 +67,13 @@ items = {
 | `close` | `true` | `false`: Das Inventar bleibt offen, wenn das Item benutzt wird. |
 | `image` | `<name>.png` | Der Dateiname seines Bildes im Inventar. |
 | `durability` | keine | `true`: Das Item trägt eine Haltbarkeit von 0 bis 100, neue starten bei 100. Ein Werkzeug, das eine Sammelstelle abnutzt (`toolWear`), bekommt sie von selbst. |
-| `usable` | `false` | `true`: QBCore zeigt dafür "Benutzen". di_farming registriert selbst keine Benutzung. |
+| `usable` | `false` | `true` markiert das Item im Inventar als benutzbar. di_farming registriert selbst keine Benutzung. |
 
 Beim Start gibt di_farming diese Items über di_core an dein Inventar. Item-Namen sind kleingeschrieben. Ein Item, das dein Inventar schon hat, bleibt genau so, wie es ist. Der Rest hängt vom Inventar ab:
 
 | Inventar | Was passiert |
 |----------|--------------|
-| di_inventory, qb-inventory (QBCore) | Beim Start hinzugefügt, sofort nutzbar. |
+| di_inventory | Beim Start hinzugefügt, sofort nutzbar. |
 | ESX-Standardinventar, ox_inventory auf ESX | In die Tabelle `items` deiner Datenbank geschrieben: nutzbar nach dem nächsten Serverneustart. |
 | ox_inventory auf Qbox oder Standalone, qs-inventory | Die Konsole druckt einen Block zum Einfügen in `ox_inventory/data/items.lua` oder `qs-inventory/shared/items.lua`, einmal pro Start. |
 
@@ -160,7 +160,7 @@ Die Shops werden über [di_shops](../item-shop/README.md) aufgestellt, wenn es l
 
 ### Abnutzung der Werkzeuge
 
-Die Abnutzung läuft über di_core und funktioniert so mit jedem Inventar, das Item-Metadaten speichert: `metadata.durability` bei di_inventory und ox_inventory, `info.quality` bei qb-inventory und qs-inventory. Ein Werkzeug ohne Wert zählt als neu (100). Hat der Spieler mehrere Werkzeuge derselben Art, wird das mit der meisten Haltbarkeit zuerst genutzt. Ein kaputtes Werkzeug bleibt im Inventar; der Spieler braucht ein neues. Das ESX-Standardinventar speichert keine Metadaten: Dort nutzen sich Werkzeuge nie ab und gehen nie kaputt. Mit einem di_core älter als 0.5.0 sagt die Konsole das beim Start; ein Werkzeug, das der Spieler dabeihat, zählt dann als nutzbar und nutzt sich nie ab.
+Die Abnutzung läuft über di_core und funktioniert so mit jedem Inventar, das Item-Metadaten speichert: `metadata.durability` bei di_inventory und ox_inventory, `info.quality` bei qs-inventory. Ein Werkzeug ohne Wert zählt als neu (100). Hat der Spieler mehrere Werkzeuge derselben Art, wird das mit der meisten Haltbarkeit zuerst genutzt. Ein kaputtes Werkzeug bleibt im Inventar; der Spieler braucht ein neues. Das ESX-Standardinventar speichert keine Metadaten: Dort nutzen sich Werkzeuge nie ab und gehen nie kaputt. Mit einem di_core älter als 0.5.0 sagt die Konsole das beim Start; ein Werkzeug, das der Spieler dabeihat, zählt dann als nutzbar und nutzt sich nie ab.
 
 ### Bestand
 
@@ -209,9 +209,9 @@ Der Server kürzt die Runden auf das, wofür die Waren wirklich reichen, und auf
 
 ### Waren aus dem Kofferraum
 
-Mit di_inventory, ox_inventory und qb-inventory (QBCore) listet der Bildschirm auch die Fahrzeuge, die höchstens `Config.Processing.vehicleRange` Meter vom Arbeiter entfernt stehen und die der Spieler nutzen darf. Ein Klick auf eines arbeitet aus seinem Kofferraum: Die Waren verlassen den Kofferraum und die Produkte gehen hinein. Die Kofferräume erreicht das Script über di_core.
+Mit di_inventory und ox_inventory listet der Bildschirm auch die Fahrzeuge, die höchstens `Config.Processing.vehicleRange` Meter vom Arbeiter entfernt stehen und die der Spieler nutzen darf. Ein Klick auf eines arbeitet aus seinem Kofferraum: Die Waren verlassen den Kofferraum und die Produkte gehen hinein. Die Kofferräume erreicht das Script über di_core.
 
-- Welche Fahrzeuge der Spieler nutzen darf, entscheidet `Open.CanUseVehicle` (`server/open.lua`): die Schlüssel von qbx_vehiclekeys oder qb-vehiclekeys (QBCore), wenn eines davon läuft, sonst saß der Spieler zuletzt auf dem Fahrersitz. Trag dort dein eigenes Schlüssel-Script ein.
+- Welche Fahrzeuge der Spieler nutzen darf, entscheidet `Open.CanUseVehicle` (`server/open.lua`): die Schlüssel von qbx_vehiclekeys, wenn es läuft, sonst saß der Spieler zuletzt auf dem Fahrersitz. Trag dort dein eigenes Schlüssel-Script ein.
 - Ein Kofferraum, der sich nicht innerhalb von 3 Sekunden öffnet (das Inventar fragt vielleicht erst das Spiel des Fahrzeugbesitzers), fehlt eine Minute lang in der Liste.
 - Fährt das Fahrzeug weg, stoppt die Arbeit am Ende der laufenden Runde.
 - qs-inventory und das ESX-Standardinventar bieten keinen Weg in Kofferräume: Der Bildschirm zeigt nur die Taschen. `Open.Trunk` in `server/open.lua` enthält die Funktionen, die du änderst, wenn dein Inventar das kann.
@@ -237,7 +237,7 @@ Mit di_inventory, ox_inventory und qb-inventory (QBCore) listet der Bildschirm a
 | `label`, `ped`, `scenario`, `coords` | | Wie bei einem Arbeiter. |
 | `description` | eine Standardzeile | Die Zeile unter dem Titel des Bildschirms. |
 | `buys` | (Pflicht) | Was er kauft: `item`, `min` und `max`. Der Preis einer Einheit wird zwischen den beiden ausgelost, beide eingeschlossen. `price = 20` setzt einen festen Preis. |
-| `pay` | `'cash'` | Wie er bezahlt. Ein Konto: `'cash'`, `'bank'`, `'black'` oder jedes Konto aus `Config.Accounts` von di_core. Eine Liste von Konten (`{ 'cash', 'bank' }`): Der Spieler wählt. Ein Item: `{ item = 'black_money' }`, ein Item pro Geldeinheit. Nicht `markedbills` von QBCore, siehe [Markiertes Geld](./items.md#markiertes-geld). |
+| `pay` | `'cash'` | Wie er bezahlt. Ein Konto: `'cash'`, `'bank'`, `'black'` oder jedes Konto aus `Config.Accounts` von di_core. Eine Liste von Konten (`{ 'cash', 'bank' }`): Der Spieler wählt. Ein Item: `{ item = 'black_money' }`, ein Item pro Geldeinheit. Siehe [Markiertes Geld](./items.md#markiertes-geld). |
 | `prices` | `Config.Prices.interval` | Minuten zwischen zwei Auslosungen seiner Preise, zum Beispiel `30`, mindestens 1. Ein Wert unter 1 wird zu 1; ein Wert, der keine Zahl über 0 ist, nutzt den Standard. Beides steht in der Konsole. |
 | `limit` | keins | Die meisten Einheiten, die er pro Stunde kauft: `200` (pro Spieler) oder `{ amount = 200, per = 'everyone' }` (alle Spieler zusammen). |
 | `range` | `Config.Selling.range` | Meter um den Ankäufer, in denen der Bildschirm öffnet. |
@@ -273,7 +273,7 @@ groups = { 'lumber', 'miner' }        -- einer davon, jeder Rang
 groups = { lumber = 0, ballas = 2 }   -- Name = Mindestrang
 ```
 
-Jobs und Gangs zählen beide (Gangs gibt es nur auf Qbox und QBCore). Ein Spieler ohne Zugang sieht weder den Blip noch den Prop, den Ped oder den Hinweis, und der Server lehnt die Arbeit ab. Der Zugang folgt einem Jobwechsel sofort.
+Jobs und Gangs zählen beide (Gangs gibt es nur auf Qbox). Ein Spieler ohne Zugang sieht weder den Blip noch den Prop, den Ped oder den Hinweis, und der Server lehnt die Arbeit ab. Der Zugang folgt einem Jobwechsel sofort.
 
 ## Blips
 
@@ -319,7 +319,7 @@ Config.Look = {
 
 ### Bilder
 
-`Config.ImagePath = 'auto'` fragt di_core nach dem Bild des Inventars für jedes Item: das von di_inventory, ox_inventory, qs-inventory oder, mit qb-inventory, die Datei aus dem Feld `image` des Items. Wo das Inventar keines hat, sucht es in `images/` von di_farming. Setze deinen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_images/items/%s.webp'`. Dem Script liegen keine Bilder bei: Ein Item ohne Bild zeigt ein Kisten-Symbol.
+`Config.ImagePath = 'auto'` fragt di_core nach dem Bild des Inventars für jedes Item: das von di_inventory, ox_inventory oder qs-inventory. Wo das Inventar keines hat, sucht es in `images/` von di_farming. Setze deinen eigenen Pfad mit `%s` für den Item-Namen, zum Beispiel `'nui://my_images/items/%s.webp'`. Dem Script liegen keine Bilder bei: Ein Item ohne Bild zeigt ein Kisten-Symbol.
 
 ## Sammeln
 
@@ -377,7 +377,7 @@ Config.Processing = {
 |--------|-----------|
 | `range` | Meter um den Arbeiter, in denen der Bildschirm öffnet und der Spieler wartet. |
 | `maxRounds` | Die meisten Runden, die ein Start laufen kann. |
-| `trunks` | Waren aus dem Kofferraum eines Fahrzeugs beim Arbeiter (di_inventory, ox_inventory, qb-inventory). `false` schaltet das für jeden Arbeiter ab. |
+| `trunks` | Waren aus dem Kofferraum eines Fahrzeugs beim Arbeiter (di_inventory, ox_inventory). `false` schaltet das für jeden Arbeiter ab. |
 | `vehicleRange` | Meter vom Arbeiter zum Fahrzeug. |
 | `maxVehicles` | Die meisten Fahrzeuge, die der Bildschirm listet. |
 
@@ -412,7 +412,7 @@ Config.Interaction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'auto'` nutzt ox_target oder qb-target, wo eines läuft, und sonst überall die Taste. `'key'` oder `'target'` erzwingt eines. Ohne Target-Script fällt `'target'` auf die Taste zurück. |
+| `method` | `'auto'` nutzt ox_target, wo eines läuft, und sonst überall die Taste. `'key'` oder `'target'` erzwingt eines. Ohne Target-Script fällt `'target'` auf die Taste zurück. |
 | `key`, `keyLabel` | Control-ID der Taste (`38` ist `E`) und ihr Name im Hinweis. |
 | `cancelKey`, `cancelLabel` | Die Taste, die die Arbeit stoppt (`73` ist `X`), und ihr Name unter dem Fortschrittsbalken. |
 | `spotIcon`, `workerIcon`, `buyerIcon` | Symbole der Target-Optionen. |

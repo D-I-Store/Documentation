@@ -37,7 +37,7 @@ The plant card gets its texts from the same file. The name of a strain is the te
 | `Open.CanPlant(src, strain, coords)` | Before a seed is planted, after every built-in check. `strain` is the key in `Config.Strains`, `coords` is `{ x, y, z }`. Return `false` and a message to refuse. |
 | `Open.CanUse(src, action, plant)` | Before each action at a plant, after every built-in check. `action` is `'open'` (the card), `'water'`, `'fertilize'`, `'harvest'`, `'dig'` or `'destroy'`. Return `false` and a message to refuse. |
 | `Open.GetHarvest(src, plant, amount)` | Returns how many items a harvest gives. `amount` is what the strain's range, the quality and the fertiliser made of it. |
-| `Open.GetHarvestMetadata(src, plant, metadata)` | Returns the data written on the harvested item, or `nil` for a plain item. `metadata` is what `Config.Quality.metadata` wrote (`potency`, `strain` = the strain's key, `description`), or `nil`. It reaches every inventory that keeps item data, through di_core. Packing reads `potency` and `strain`. Do not use an inventory's own keys: `quality` is the durability of qb-inventory and qs-inventory. |
+| `Open.GetHarvestMetadata(src, plant, metadata)` | Returns the data written on the harvested item, or `nil` for a plain item. `metadata` is what `Config.Quality.metadata` wrote (`potency`, `strain` = the strain's key, `description`), or `nil`. It reaches every inventory that keeps item data, through di_core. Packing reads `potency` and `strain`. Do not use an inventory's own keys: `quality` is the durability of qs-inventory. |
 | `Open.OnDestroyed(src, plant)` | A police officer destroyed a plant: the place for your evidence script. |
 | `Open.Dispatch(src, action, coords, plant)` | With the chance of `Config.Police.alert`, after `action` = `'plant'` or `'harvest'`. Empty by default: call your dispatch script here. |
 | `Open.CanProcess(src, action, place)` | Before packing (`action` = `'pack'`) and selling (`'sell'`). `place` is the entry of the config, or `nil` for the packing table. Return `false` and a message to refuse. |
@@ -55,7 +55,7 @@ The hooks, the exports and the events get a plant as a table:
 | Field | Content |
 |-------|---------|
 | `plant.id` | The plant's number. |
-| `plant.owner` | The identifier of the player who planted it (citizenid on Qbox and QBCore, the ESX identifier). |
+| `plant.owner` | The identifier of the player who planted it (citizenid on Qbox, the ESX identifier). |
 | `plant.strain`, `plant.label` | The key in `Config.Strains` and the strain's name. |
 | `plant.coords`, `plant.heading`, `plant.bucket` | Where it stands: `{ x, y, z }`, its heading and its routing bucket. |
 | `plant.status` | `'growing'`, `'dry'`, `'ripe'` or `'dead'`. `'unknown'` for a plant whose strain left the config. |
@@ -135,7 +135,7 @@ end
 
 -- Pay in marked bills instead of money.
 function Open.Payout(src, account, amount, reason)
-    return DI.AddItem(src, 'markedbills', 1, { worth = amount })
+    return DI.AddItem(src, 'marked_bills', 1, { worth = amount })
 end
 ```
 
@@ -186,7 +186,7 @@ A hook in `client/open.lua` that raises an error is named in the client console 
 local plant = exports.di_drugplants:GetPlant(12)
 
 -- Server: every plant, or the plants of one player.
--- target = a server id or an identifier (citizenid on Qbox and QBCore, the ESX identifier).
+-- target = a server id or an identifier (citizenid on Qbox, the ESX identifier).
 local all = exports.di_drugplants:GetPlants()
 local mine = exports.di_drugplants:GetPlants(source)
 

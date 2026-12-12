@@ -67,13 +67,13 @@ items = {
 | `close` | `true` | `false`: the inventory stays open when the item is used. |
 | `image` | `<name>.png` | The file name of its picture in the inventory. |
 | `durability` | none | `true`: the item carries a durability from 0 to 100, new ones start at 100. A tool that a spot wears (`toolWear`) gets it by itself. |
-| `usable` | `false` | `true`: QBCore shows "Use" for it. di_farming registers no use of its own. |
+| `usable` | `false` | `true` marks the item as usable in the inventory. di_farming registers no use of its own. |
 
 At the start, di_farming hands these items to your inventory through di_core. Item names are lower case. An item your inventory already has stays exactly as it is. The rest depends on the inventory:
 
 | Inventory | What happens |
 |-----------|--------------|
-| di_inventory, qb-inventory (QBCore) | Added at the start, usable at once. |
+| di_inventory | Added at the start, usable at once. |
 | ESX default inventory, ox_inventory on ESX | Written into the `items` table of your database: usable after the next server restart. |
 | ox_inventory on Qbox or standalone, qs-inventory | The console prints a block to paste into `ox_inventory/data/items.lua` or `qs-inventory/shared/items.lua`, once per start. |
 
@@ -160,7 +160,7 @@ The shops are put up through [di_shops](../item-shop/README.md) when it runs: th
 
 ### Tool wear
 
-The wear goes through di_core, so it works on every inventory that keeps item metadata: `metadata.durability` on di_inventory and ox_inventory, `info.quality` on qb-inventory and qs-inventory. A tool without a value counts as new (100). With several tools of the same kind, the one with the most durability is used first. A broken tool stays in the inventory; the player needs another one. The ESX default inventory keeps no metadata: there tools never wear and never break. With di_core older than 0.5.0 the console says so at the start; a held tool then counts as usable and never wears.
+The wear goes through di_core, so it works on every inventory that keeps item metadata: `metadata.durability` on di_inventory and ox_inventory, `info.quality` on qs-inventory. A tool without a value counts as new (100). With several tools of the same kind, the one with the most durability is used first. A broken tool stays in the inventory; the player needs another one. The ESX default inventory keeps no metadata: there tools never wear and never break. With di_core older than 0.5.0 the console says so at the start; a held tool then counts as usable and never wears.
 
 ### Stock
 
@@ -209,9 +209,9 @@ The server cuts the rounds to what the goods are really enough for, and to `Conf
 
 ### Goods from a trunk
 
-With di_inventory, ox_inventory and qb-inventory (QBCore), the screen also lists the vehicles that stand within `Config.Processing.vehicleRange` metres of the worker and that the player may use. A click on one works from its trunk: the goods leave the trunk and the products go into it. The trunks are reached through di_core.
+With di_inventory and ox_inventory, the screen also lists the vehicles that stand within `Config.Processing.vehicleRange` metres of the worker and that the player may use. A click on one works from its trunk: the goods leave the trunk and the products go into it. The trunks are reached through di_core.
 
-- Which vehicles the player may use is decided in `Open.CanUseVehicle` (`server/open.lua`): the keys of qbx_vehiclekeys or qb-vehiclekeys (QBCore) when one of them runs, otherwise the player was the last one in the driver's seat. Put your own key script there.
+- Which vehicles the player may use is decided in `Open.CanUseVehicle` (`server/open.lua`): the keys of qbx_vehiclekeys when it runs, otherwise the player was the last one in the driver's seat. Put your own key script there.
 - A trunk that does not open within 3 seconds (the inventory may first ask the game of the vehicle's owner) is left out of the list for a minute.
 - If the vehicle drives off, the work stops at the end of the running round.
 - qs-inventory and the ESX default inventory give no way into trunks: the screen shows the pockets only. `Open.Trunk` in `server/open.lua` holds the functions to change if your inventory can do it.
@@ -237,7 +237,7 @@ With di_inventory, ox_inventory and qb-inventory (QBCore), the screen also lists
 | `label`, `ped`, `scenario`, `coords` | | As for a worker. |
 | `description` | a standard line | The line under the title of the screen. |
 | `buys` | (required) | What he buys: `item`, `min` and `max`. The price of one unit is drawn between the two, both included. `price = 20` sets a fixed price. |
-| `pay` | `'cash'` | How he pays. An account: `'cash'`, `'bank'`, `'black'` or any account of di_core's `Config.Accounts`. A list of accounts (`{ 'cash', 'bank' }`): the player picks. An item: `{ item = 'black_money' }`, one item per unit of money. Not QBCore's `markedbills`, see [Marked money](./items.md#marked-money). |
+| `pay` | `'cash'` | How he pays. An account: `'cash'`, `'bank'`, `'black'` or any account of di_core's `Config.Accounts`. A list of accounts (`{ 'cash', 'bank' }`): the player picks. An item: `{ item = 'black_money' }`, one item per unit of money. See [Marked money](./items.md#marked-money). |
 | `prices` | `Config.Prices.interval` | Minutes between two draws of his prices, for example `30`, at least 1. A value below 1 becomes 1; a value that is no number above 0 uses the default. Both are named in the console. |
 | `limit` | none | The most units he buys per hour: `200` (per player) or `{ amount = 200, per = 'everyone' }` (all players together). |
 | `range` | `Config.Selling.range` | Metres from the buyer where the screen opens. |
@@ -273,7 +273,7 @@ groups = { 'lumber', 'miner' }        -- any of them, any grade
 groups = { lumber = 0, ballas = 2 }   -- name = minimum grade
 ```
 
-Jobs and gangs both count (gangs exist on Qbox and QBCore). A player without access sees neither the blip nor the prop, the ped or the prompt, and the server refuses the work. Access follows a job change at once.
+Jobs and gangs both count (gangs exist on Qbox). A player without access sees neither the blip nor the prop, the ped or the prompt, and the server refuses the work. Access follows a job change at once.
 
 ## Blips
 
@@ -319,7 +319,7 @@ Config.Look = {
 
 ### Pictures
 
-`Config.ImagePath = 'auto'` asks di_core for the inventory's own picture of every item: di_inventory's, ox_inventory's, qs-inventory's or, with qb-inventory, the file named in the item's `image` field. Where the inventory has none, it looks in `images/` of di_farming. Set your own path with `%s` for the item name, for example `'nui://my_images/items/%s.webp'`. No pictures ship with the script: an item without one shows a box icon.
+`Config.ImagePath = 'auto'` asks di_core for the inventory's own picture of every item: di_inventory's, ox_inventory's or qs-inventory's. Where the inventory has none, it looks in `images/` of di_farming. Set your own path with `%s` for the item name, for example `'nui://my_images/items/%s.webp'`. No pictures ship with the script: an item without one shows a box icon.
 
 ## Gathering
 
@@ -377,7 +377,7 @@ Config.Processing = {
 |--------|---------|
 | `range` | Metres from the worker where the screen opens and where the player waits. |
 | `maxRounds` | The most rounds one start can run. |
-| `trunks` | Goods from the trunk of a vehicle near the worker (di_inventory, ox_inventory, qb-inventory). `false` turns it off for every worker. |
+| `trunks` | Goods from the trunk of a vehicle near the worker (di_inventory, ox_inventory). `false` turns it off for every worker. |
 | `vehicleRange` | Metres from the worker to the vehicle. |
 | `maxVehicles` | The most vehicles the screen lists. |
 
@@ -412,7 +412,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'auto'` uses ox_target or qb-target where one runs, and the key everywhere else. `'key'` or `'target'` forces one. Without a target script, `'target'` falls back to the key. |
+| `method` | `'auto'` uses ox_target where one runs, and the key everywhere else. `'key'` or `'target'` forces one. Without a target script, `'target'` falls back to the key. |
 | `key`, `keyLabel` | Control id of the key (`38` is `E`) and its name in the prompt. |
 | `cancelKey`, `cancelLabel` | The key that stops the work (`73` is `X`) and its name under the progress bar. |
 | `spotIcon`, `workerIcon`, `buyerIcon` | Icons of the target options. |

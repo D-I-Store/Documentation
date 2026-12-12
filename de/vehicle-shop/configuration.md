@@ -24,9 +24,8 @@ Die Einstellungen von Vehicle Shop stehen in der `config.lua`, die Händler in d
 
 | Wert | Die Liste |
 |------|-----------|
-| `'auto'` | Die Liste deines Frameworks: `'qbox'`, `'qbcore'` oder `'esx'`. Ohne Framework `'config'`. |
+| `'auto'` | Die Liste deines Frameworks: `'qbox'` oder `'esx'`. Ohne Framework `'config'`. |
 | `'qbox'` | Die Fahrzeuge von qbx_core (seine `shared/vehicles.lua`): Name, Marke, Preis, Kategorie und Typ. |
-| `'qbcore'` | Die Fahrzeuge von qb-core (seine `shared/vehicles.lua`): Name, Marke, Preis, Kategorie und der `shop`, zu dem sie gehören. |
 | `'esx'` | Die Tabelle `vehicles`, wie esx_vehicleshop sie füllt: Name, Modell, Preis und Kategorie. |
 | `'config'` | Die Liste in der `vehicles.lua` dieser Ressource. |
 
@@ -102,7 +101,6 @@ Der Filter `vehicles` kennt diese Felder. Ein Fahrzeug muss jedes gesetzte erfü
 | `categories` | Nur diese Kategorien: `{ 'compacts', 'sedans' }`. |
 | `except` | Jede Kategorie außer diesen: `{ 'boats', 'helicopters', 'planes' }`. |
 | `models` | Nur diese Modelle, egal welche Kategorie: `{ 'sultan', 'adder' }`. |
-| `shop` | QBCore: nur die Fahrzeuge, deren `shop` in der `shared/vehicles.lua` diesen nennt, zum Beispiel `'pdm'` oder `'luxury'`. |
 | `minPrice`, `maxPrice` | Nichts Günstigeres, nichts Teureres. |
 
 Ein zweiter Händler, hier für Boote und nur für einen Job:
@@ -221,7 +219,7 @@ Config.Delivery = {
 | Option | Bedeutung |
 |--------|-----------|
 | `mode` | `'spawn'`: Das Fahrzeug steht auf dem ersten freien `delivery`-Platz des Händlers. Ist kein Platz frei oder hat der Händler keinen, wartet es in der Garage. `'garage'`: Jedes Fahrzeug geht direkt in die Garage. |
-| `garage` | Die Garage, in der ein Fahrzeug wartet. `'auto'`: mit [Garage](../garage/README.md) die öffentliche Garage, die dem Händler am nächsten ist und diese Art Fahrzeug annimmt, sonst `'pillboxgarage'` auf Qbox und QBCore und keine feste Garage auf ESX. Oder die ID einer Garage deines Garagen-Scripts. |
+| `garage` | Die Garage, in der ein Fahrzeug wartet. `'auto'`: mit [Garage](../garage/README.md) die öffentliche Garage, die dem Händler am nächsten ist und diese Art Fahrzeug annimmt, sonst `'pillboxgarage'` auf Qbox und keine feste Garage auf ESX. Oder die ID einer Garage deines Garagen-Scripts. |
 | `clearance` | Meter um einen Übergabeplatz, die frei von Fahrzeugen sein müssen. |
 | `fuel` | Prozent im Tank eines neuen Fahrzeugs. |
 | `secondary` | Die gewählte Farbe lackiert auch die Zweitfarbe des Fahrzeugs. |
@@ -237,7 +235,6 @@ Config.Delivery = {
 |------|-------|
 | `'auto'` | Dorthin, wo dein Server seine Fahrzeuge hält: in die Tabelle deines Frameworks oder in die eigene Tabelle von Garage (ohne Framework, oder wenn Garage mit seinem `Config.Storage = 'own'` läuft). |
 | `'qbox'` | `player_vehicles`, über qbx_vehicles. |
-| `'qbcore'` | `player_vehicles`. |
 | `'esx'` | `owned_vehicles`. |
 | `'di_garage'` | Die eigene Tabelle von Garage. |
 | `'custom'` | `Open.StoreVehicle` in der `server/open.lua`: deine eigene Tabelle oder ein Export, siehe [Deine eigene Fahrzeugtabelle](./customization.md#deine-eigene-fahrzeugtabelle). |
@@ -259,7 +256,7 @@ Config.Interaction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'key'`: eine Taste am Händler drücken. `'target'`: ox_target oder qb-target. Läuft keines von beiden, wird die Taste genutzt. |
+| `method` | `'key'`: eine Taste am Händler drücken. `'target'`: ox_target. Läuft keines von beiden, wird die Taste genutzt. |
 | `key`, `keyLabel` | Die [Control-ID](https://docs.fivem.net/docs/game-references/controls/) und was die Tastenanzeige zeigt. `38` ist `E`. |
 | `range` | Meter vom Punkt des Händlers, in denen sich der Bildschirm öffnet. Wer weiter weggeht, schließt ihn. |
 | `targetRadius`, `icon` | Target-Modus: die Größe der Zone, auf die du zielst, und das Icon der Option. |

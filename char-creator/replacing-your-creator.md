@@ -12,9 +12,9 @@ The creator of a new character opens in one of three ways:
 
 | Way | Who uses it |
 |-----|-------------|
-| A client event from `Config.NewCharacter.events` fires | Qbox and QBCore: `qb-clothes:client:CreateFirstCharacter` is on the list already. |
+| A client event from `Config.NewCharacter.events` fires | Qbox: `qb-clothes:client:CreateFirstCharacter` is on the list already. |
 | The client event `di_charcreator:client:newCharacter` is triggered, or `exports.di_charcreator:NewCharacter()` is called | ESX after the edits below, and your own scripts. |
-| A character loads without any stored look (`Config.NewCharacter.openOnLoad`) | Qbox, QBCore, ESX without esx_identity, and standalone. It also catches the player who lost the connection in their first creator. |
+| A character loads without any stored look (`Config.NewCharacter.openOnLoad`) | Qbox, ESX without esx_identity, and standalone. It also catches the player who lost the connection in their first creator. |
 
 The server opens the creator of a new character only when that character has no stored look. A character that has a look is left alone, whoever asks. That includes a look the creator cannot edit, such as a ped model picked in illenium-appearance.
 
@@ -49,38 +49,6 @@ qbx_core asks for the name, the date of birth and the gender when the character 
 
 > [!NOTE]
 > If you leave the handler in, both creators open at the same time.
-
-## QBCore
-
-On QBCore the looks belong to qb-clothing, and qb-clothing opens its creator when a character is new. Without qb-apartments, qb-multicharacter asks for it with the client event `qb-clothes:client:CreateFirstCharacter`. With qb-apartments, qb-spawn puts the new character into the first apartment, and qb-interior fires the same event in there. Take qb-clothing's handler out:
-
-1. Open `qb-clothing/client.lua`.
-2. Find this handler (around line 1016) and delete the whole block up to its closing `end)`, or put `--` in front of each of its lines:
-
-```lua
-RegisterNetEvent('qb-clothes:client:CreateFirstCharacter', function()
-    QBCore.Functions.GetPlayerData(function(pData)
-        ...
-    end)
-end)
-```
-
-3. Restart your server.
-
-Nothing else changes. qb-clothing keeps its clothing shops, barbers and outfits, and it still puts the look on when a character joins. Character Creator writes the look into the `playerskins` table in qb-clothing's format. What a qb-clothing skin cannot hold (tattoos, the hair fade, the strength of an overlay, the second hair tone, five overlays, freckles of style 0) is kept in the script's own storage and put back on after qb-clothing, see [What a qb-clothing skin cannot hold](./README.md#what-a-qb-clothing-skin-cannot-hold).
-
-The creator opens where the new character spawned, and the player stays there when it closes. With qb-apartments that is inside the apartment. If the camera clips into a wall there, set `Config.Scene.location.new` to a fixed place, see [The scene and the camera](./configuration.md#the-scene-and-the-camera).
-
-qb-multicharacter says only once that a character is new. As on Qbox, the creator also opens for a character that loads without any look (`Config.NewCharacter.openOnLoad`).
-
-qb-multicharacter asks for the name, the date of birth and the gender when the character is made, so the data page stays off. The creator starts on that gender. When the player picks the other one in the creator, `charinfo.gender` of the character is updated at once, so qb-clothing loads the right model. Set `Config.NewCharacter.lockGender = true` to keep the gender of the character.
-
-> [!NOTE]
-> If you leave the handler in, both creators open at the same time.
-
-### QBCore with illenium-appearance
-
-When illenium-appearance runs on QBCore, it is the storage (`Config.Appearance = 'auto'` picks it before qb-clothing). Take out the same handler as on Qbox, in `illenium-appearance/client/framework/qb/main.lua`, see [Qbox](#qbox). If qb-clothing still runs next to it, take its handler out as well.
 
 ## ESX with esx_skin
 
@@ -172,7 +140,6 @@ Instead of a selection screen, every player can have one character that loads by
 | Framework | Turn off | Also |
 |-----------|----------|------|
 | Qbox | In qbx_core's `config/client.lua` set `characters.useExternalCharacters = true`. | Take illenium-appearance's handler out as described under [Qbox](#qbox). With `characters.startingApartment = true` qbx_properties puts a new character into the hotel after the creator and then asks for a creator again: without that handler only Character Creator answers, and it leaves a finished character alone. |
-| QBCore | Remove `ensure qb-multicharacter` from your `server.cfg`, or move the folder out of `resources`. | Take qb-clothing's handler out as described under [QBCore](#qbcore). qb-spawn and qb-apartments open only through qb-multicharacter and stay quiet. |
 | ESX | Stop esx_multicharacter and esx_identity: remove their `ensure` lines, or move them into a folder your `server.cfg` does not start, such as `[disabled]`. | Keep the esx_multicharacter folder in `resources`. es_extended then keeps the `char1:license` ids, so existing characters stay where they are. |
 
 The data page then comes before the creator on every framework: first name, last name, origin and date of birth. The gender is picked in the creator. Existing characters load as they are and never see the data page.

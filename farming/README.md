@@ -10,13 +10,13 @@ Farming (`di_farming`) brings farming routes to your server: players gather with
 ## Features
 
 - One block per route holds everything: its items, the shop that sells its tool, the spots, the workers with their peds, the buyers, every amount, time, place and price. No routes ship with the script: `routes.lua` comes empty, with a commented example that shows every field.
-- The items of a route are handed to your inventory at the start through di_core: added at once on di_inventory and QBCore, written for the next restart on ESX, printed as a block to paste for ox_inventory and qs-inventory.
+- The items of a route are handed to your inventory at the start through di_core: added at once on di_inventory, written for the next restart on ESX, printed as a block to paste for ox_inventory and qs-inventory.
 - A shop in the route sells its tools through di_shops, with a shopkeeper ped and a blip.
 - Gathering: a tool item that wears a little every round and breaks at 0, a way of working (chop, mine, pick) or an own animation and prop per spot, and a progress bar per round. Every point of a spot has its own stock. A used-up point disappears for everyone and comes back after a random time.
-- Processing: a worker's screen with his recipes, what a round needs and gives, how many rounds your goods are enough for, and a start button. With di_inventory, ox_inventory and qb-inventory the goods can come straight from the trunk of a vehicle nearby.
+- Processing: a worker's screen with his recipes, what a round needs and gives, how many rounds your goods are enough for, and a start button. With di_inventory and ox_inventory the goods can come straight from the trunk of a vehicle nearby.
 - Selling: a buyer's screen with the price of every good. Prices are drawn again every hour, or on each buyer's own time, the same for every player. Paid in cash, to the bank, into any di_core account or with an item such as marked money. A buyer can have an hourly limit.
 - Every spot, worker, buyer and shop can be limited to jobs or gangs and can have a blip or none.
-- A key prompt or ox_target / qb-target, as your server uses it.
+- A key prompt or ox_target, as your server uses it.
 - The server runs every round as a timer of its own and decides every amount, price and time. A round only pays out when its time has really passed and the player still stands there.
 - Hooks for your own rule before work (a level, a license), for what happens after a round (skill points, logs), for your own way to pay and your own shop script. Exports and events for other scripts.
 - English and German texts included. You can add your own language.
@@ -25,9 +25,9 @@ Not part of this version: planted crops that grow, animals, and levels or skills
 
 ## Requirements
 
-- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so at the start; tools then never wear and trunks are off.
-- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
-- An inventory di_core supports, on a standalone server too: without one there are no items to gather. Processing from a trunk needs di_inventory, ox_inventory or qb-inventory; with qs-inventory and the ESX default inventory the goods come from the pockets. Tools wear on every inventory that keeps item metadata (not the ESX default inventory).
+- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, ESX or standalone. With an older di_core the console says so at the start; tools then never wear and trunks are off.
+- [ox_lib](https://github.com/overextended/ox_lib).
+- An inventory di_core supports, on a standalone server too: without one there are no items to gather. Processing from a trunk needs di_inventory or ox_inventory; with qs-inventory and the ESX default inventory the goods come from the pockets. Tools wear on every inventory that keeps item metadata (not the ESX default inventory).
 - [di_shops](../item-shop/README.md) for the shops of your routes (optional: without it the routes work, only their shops are not put up).
 
 ## Installation

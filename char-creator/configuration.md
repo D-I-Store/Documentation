@@ -22,10 +22,9 @@ Config.Appearance = 'auto'
 
 | Value | Meaning |
 |-------|---------|
-| `'auto'` | `'illenium'` when illenium-appearance runs, `'esx_skin'` when esx_skin runs, `'qb-clothing'` when qb-clothing runs, otherwise `'own'`. |
-| `'illenium'` | illenium-appearance's format: the `playerskins` table on Qbox and QBCore, `users.skin` on ESX. Tattoos are written the way illenium-appearance's tattoo shop knows them. |
+| `'auto'` | `'illenium'` when illenium-appearance runs, `'esx_skin'` when esx_skin runs, otherwise `'own'`. |
+| `'illenium'` | illenium-appearance's format: the `playerskins` table on Qbox, `users.skin` on ESX. Tattoos are written the way illenium-appearance's tattoo shop knows them. |
 | `'esx_skin'` | esx_skin and skinchanger's format in `users.skin`, saved through esx_skin's export. Tattoos and the hair fade are kept in the script's own storage. |
-| `'qb-clothing'` | qb-clothing's format in the `playerskins` table (QBCore). Tattoos, the hair fade, the strength of an overlay, the second hair tone, five overlays and freckles of style 0 are kept in the script's own storage. |
 | `'own'` | The script stores the whole look itself (in the resource's key-value storage, no database table) and puts it on the player when they join and respawn. |
 
 How a look is read and written is in `Open.LoadLook` and `Open.SaveLook`, see [Customization](./customization.md#server-hooks). The conversion between the formats is in `shared/formats.lua`.
@@ -47,9 +46,9 @@ Config.Characters = {
 | Option | Meaning |
 |--------|---------|
 | `enabled` | `'auto'`: on when your framework's own selection is off, see [One character per player](./replacing-your-creator.md#one-character-per-player). `true`: always (the console warns while the old selection still runs). `false`: never. Standalone has no selection, so nothing changes there. |
-| `newSpawn` | Where a new character appears. `false`: your framework's default spawn (`defaultSpawn` in qbx_core's `config/shared.lua`, `QBCore.Config.DefaultSpawn`, the ESX default spawn). Or a place of your own, such as `vec4(-1037.7, -2737.9, 20.2, 330.0)`. |
-| `lastLocation` | A returning character appears where they logged out. A character who logged out in a qbx_properties property (Qbox), a qb-apartments apartment or a qb-houses house (QBCore) goes back in there, with the way out. |
-| `starterItems` | A new character gets your framework's starter items once the creator is finished, so the ID card carries the real name: `starterItems` in qbx_core's `config/shared.lua` on Qbox, `QBCore.Shared.StarterItems` on QBCore. ESX has none. Change them in `Open.StarterItems`, see [Customization](./customization.md#server-hooks). |
+| `newSpawn` | Where a new character appears. `false`: your framework's default spawn (`defaultSpawn` in qbx_core's `config/shared.lua`, the ESX default spawn). Or a place of your own, such as `vec4(-1037.7, -2737.9, 20.2, 330.0)`. |
+| `lastLocation` | A returning character appears where they logged out. A character who logged out in a qbx_properties property (Qbox) goes back in there, with the way out. |
+| `starterItems` | A new character gets your framework's starter items once the creator is finished, so the ID card carries the real name: `starterItems` in qbx_core's `config/shared.lua` on Qbox. ESX has none. Change them in `Open.StarterItems`, see [Customization](./customization.md#server-hooks). |
 | `esxPrefix` | ESX gives each character an id like `char1:license`. This is the part before the number. The player always plays the character with the lowest number. |
 
 A new character on ESX gets the id `char1:` again after the old one was deleted. The creator then forgets what it stored for the old character, so the new one starts empty.
@@ -69,8 +68,8 @@ Config.NewCharacter = {
 
 | Option | Meaning |
 |--------|---------|
-| `events` | Client events that ask for the creator of a new character. Qbox and QBCore (qb-multicharacter, or qb-interior in the first apartment) fire the one on the list. See [Replacing your creator](./replacing-your-creator.md). |
-| `openOnLoad` | Open the creator when a character loads without any stored look. That also catches the player who lost the connection in their first creator. `'auto'`: on Qbox and QBCore, on ESX without esx_identity (esx_identity announces a character without a skin itself, on every join) and with `Config.Appearance` `'own'`. `true`: always. `false`: never. A character whose look the creator cannot edit, such as a ped model, is left alone either way. |
+| `events` | Client events that ask for the creator of a new character. Qbox fires the one on the list. See [Replacing your creator](./replacing-your-creator.md). |
+| `openOnLoad` | Open the creator when a character loads without any stored look. That also catches the player who lost the connection in their first creator. `'auto'`: on Qbox, on ESX without esx_identity (esx_identity announces a character without a skin itself, on every join) and with `Config.Appearance` `'own'`. `true`: always. `false`: never. A character whose look the creator cannot edit, such as a ped model, is left alone either way. |
 | `lockGender` | `true`: the gender comes from the character (or from the data page) and cannot be changed in the creator. |
 | `cancel` | `true`: Escape leaves the creator of a new character without a look. With `false` there is no Cancel button. |
 | `privateBucket` | The player builds their look in a routing bucket of their own, so nobody walks through the picture. They are put back when the creator closes, or when they move more than 50 m away from where it opened. The creator holds the player in place, so only a cheat moves. |
@@ -103,7 +102,7 @@ Config.Identity = {
 
 | Option | Meaning |
 |--------|---------|
-| `enabled` | `'auto'`: shown where nothing asked before, which is standalone, ESX without esx_identity, and every framework where [`Config.Characters`](#one-character-per-player) took over the selection. qbx_core's and qb-multicharacter's own selection and esx_identity ask themselves. `true`: always. `false`: never. |
+| `enabled` | `'auto'`: shown where nothing asked before, which is standalone, ESX without esx_identity, and every framework where [`Config.Characters`](#one-character-per-player) took over the selection. qbx_core's own selection and esx_identity ask themselves. `true`: always. `false`: never. |
 | `background` | The picture behind the data page. With `false` the game world shows behind it, darkened. |
 | `name.min`, `name.max` | Letters per name, at least and at most. |
 | `name.esxMax` | ESX keeps the first and the last name in columns of 16 letters, so on ESX a name is never longer than this. Raise it only after you widened `users.firstname` and `users.lastname`. |
@@ -111,11 +110,11 @@ Config.Identity = {
 | `name.extra` | Other characters a name may contain: by default a space, a hyphen and an apostrophe. Never as the first character. |
 | `name.capitalize` | "anna" becomes "Anna". |
 | `age.min`, `age.max` | The age in years, counted from the date of birth. |
-| `nationality.enabled` | The origin field: a list of countries with their flags and a search. The names show in the player's language. With `false` there is no field, and Qbox and QBCore store `Unknown`. |
+| `nationality.enabled` | The origin field: a list of countries with their flags and a search. The names show in the player's language. With `false` there is no field, and Qbox stores `Unknown`. |
 | `nationality.countries` | Empty: every country. Or the ISO codes of the countries to offer, such as `{ 'US', 'MX', 'DE' }`. All codes are in `shared/countries.lua`. |
 | `blockedWords` | A name that contains one of these is refused. Upper and lower case do not matter. |
 
-The server checks every field and answers with what is wrong, so the rules cannot be skipped by a changed client. What happens with the answers is in `Open.SaveIdentity`: Qbox through qbx_core, QBCore in the character's `charinfo`, ESX the way esx_identity stores them, standalone in the script's own storage. The origin is stored as the English name of the country, such as `Germany`: in `charinfo.nationality` on Qbox and QBCore, in the script's own storage on ESX and standalone. See [Customization](./customization.md#server-hooks).
+The server checks every field and answers with what is wrong, so the rules cannot be skipped by a changed client. What happens with the answers is in `Open.SaveIdentity`: Qbox through qbx_core, ESX the way esx_identity stores them, standalone in the script's own storage. The origin is stored as the English name of the country, such as `Germany`: in `charinfo.nationality` on Qbox, in the script's own storage on ESX and standalone. See [Customization](./customization.md#server-hooks).
 
 ## Existing characters and the staff command
 

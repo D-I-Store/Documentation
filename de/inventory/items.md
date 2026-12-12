@@ -12,7 +12,6 @@ order: 2
 |-----------|------------|
 | Qbox und ESX | `ox_inventory/data/items.lua` und `ox_inventory/data/weapons.lua` in der Compat-Ressource. Ohne `items.lua` gilt die eigene Liste in `di_inventory/data`, mit einer Warnung in der Konsole. |
 | ESX, zusätzlich | Die Zeilen der SQL-Tabelle `items` von ESX, die die Item-Datei nicht definiert. Das Gewicht wird übernommen, wie es ist (ox_inventory macht es genauso), ein ESX-Gewicht von `1` heißt also 1 g. Trag echte Gewichte in `items.lua` ein. |
-| QBCore | `shared/items.lua` von qb-core. `unique = true` wird zu `stack = false`, `shouldClose` zu `close`. Die Ausrüstungsfelder `backpack`, `vest` und `long` werden übernommen, wenn du sie dort an einem Item ergänzt (siehe unten). |
 | Ohne Framework | `di_inventory/data/items.lua` und `di_inventory/data/weapons.lua`. |
 
 Andere Scripts legen ihre Items über den Item-Hub von di_core an (`DI.RegisterItems`, siehe [di_core](../di_core/api.md)) oder über den Export `RegisterItems` von `di_inventory`. Ein Name, den es schon gibt, wird nie geändert. Ein so angelegtes Item zeigt **Benutzen** auf dem Bildschirm, wenn seine Angaben `usable = true` enthalten.
@@ -59,11 +58,11 @@ water = {
 | `vest` | keine | `true` macht das Item zur Weste, siehe unten. |
 | `long` | keine | `true` an einer Waffe erlaubt ihr den Langwaffen-Slot, siehe unten. |
 
-Ohne `consume` bekommt ein Item `consume = 1`, wenn es einen Client-Block mit `status`, `usetime` oder `export` hat oder einen `server.export`. Ein Item, das ein Usable-Item-Callback deines Frameworks behandelt und das selbst kein `consume` setzt, bekommt `0`: Dann entfernt es der Callback, nicht das Inventar. Ein QBCore-Item bekommt aus einem kopierten Client-Block nie ein `consume` oder einen Status, das erledigt sein Usable-Callback.
+Ohne `consume` bekommt ein Item `consume = 1`, wenn es einen Client-Block mit `status`, `usetime` oder `export` hat oder einen `server.export`. Ein Item, das ein Usable-Item-Callback deines Frameworks behandelt und das selbst kein `consume` setzt, bekommt `0`: Dann entfernt es der Callback, nicht das Inventar.
 
 ### Waffen
 
-Die Waffen-Datei hat die Tabellen `Weapons`, `Components`, `Ammo` und `Tints`, wie bei ox_inventory. An einer Waffe ist `durability` der Verschleiß pro Schuss, `ammoname` das Munitions-Item, und `throwable = true` lässt sie stapeln, ohne Seriennummer. Eine neue Waffe bekommt `durability` 100, `ammo` 0, `components` und, wenn sie keine Wurfwaffe ist, eine Seriennummer und den Namen des Spielers, der sie bekommen hat (`registered`). Auf QBCore bekommen Waffen stattdessen `serie` und `quality` von qb.
+Die Waffen-Datei hat die Tabellen `Weapons`, `Components`, `Ammo` und `Tints`, wie bei ox_inventory. An einer Waffe ist `durability` der Verschleiß pro Schuss, `ammoname` das Munitions-Item, und `throwable = true` lässt sie stapeln, ohne Seriennummer. Eine neue Waffe bekommt `durability` 100, `ammo` 0, `components` und, wenn sie keine Wurfwaffe ist, eine Seriennummer und den Namen des Spielers, der sie bekommen hat (`registered`).
 
 Beim Nachladen nimmt die Waffe Munitions-Items vom Spieler: so viele Schuss, wie noch hineinpassen, höchstens den Stapel und nie mehr als 250 auf einmal.
 
@@ -77,8 +76,7 @@ Mit `Config.ImagePath = 'auto'` kommen die Bilder vom ersten Treffer aus:
 
 1. der Convar `inventory:imagepath`;
 2. dem Ordner `web/images` der Compat-Ressource `ox_inventory`;
-3. dem Ordner `html/images` der Compat-Ressource `qb-inventory`;
-4. dem Ordner `web/images` von `di_inventory`, der bei Auslieferung leer ist.
+3. dem Ordner `web/images` von `di_inventory`, der bei Auslieferung leer ist.
 
 Nach einem Wechsel werden also die Bilder genutzt, die du in die Compat-Ressource kopiert hast. Ein Item ohne Bild zeigt einen Platzhalter. Nennt `metadata.image` eines Slots eine Datei oder Adresse, zeigt der Slot stattdessen dieses Bild.
 
@@ -114,34 +112,13 @@ vest = { label = 'Body Armour', weight = 3000, stack = false, close = false, ves
 
 Eine Waffe mit `long = true` darf in den Langwaffen-Slot. Solange sie nicht gezogen ist, hängt sie auf dem Rücken (`Config.Equipment.weaponOnBack`), und die Hauptwaffen-Taste (`6`) zieht sie oder steckt sie weg. Die eigene `di_inventory/data/weapons.lua` setzt `long = true` bei Gewehren, Schrotflinten, Maschinengewehren, Scharfschützengewehren und Werfern. Die originale Waffen-Datei von ox_inventory kennt `long` nicht: Ergänze `long = true` in deiner `ox_inventory/data/weapons.lua` bei den Waffen, die in diesen Slot passen sollen.
 
-## Ausrüstungs-Items auf QBCore
-
-Die Items von qb-core haben kein Feld `backpack`, `vest` oder `long`. Auf QBCore bleiben die Ausrüstungs-Slots deshalb leer, bis du Items markierst. Ergänze die Felder an den Items in `shared/items.lua` von qb-core:
-
-```lua
-backpack = {
-    name = 'backpack', label = 'Backpack', weight = 900, type = 'item', image = 'backpack.png', unique = true,
-    backpack = { slots = 20, maxWeight = 25000 },
-},
-vest = {
-    name = 'vest', label = 'Body Armour', weight = 3000, type = 'item', image = 'vest.png', unique = true,
-    vest = true,
-},
-weapon_carbinerifle = {
-    -- die Felder, die qb-core schon hat, plus:
-    long = true,
-},
-```
-
-`backpack` muss eine Tabelle sein, `vest` muss `true` sein, und `long` zählt nur bei Items mit `type = 'weapon'`.
-
 ## Status
 
 `client.status` von ox_inventory (zum Beispiel `{ hunger = 200000 }`) wendet der Server an, einmal pro erfolgreicher Benutzung und bevor das Item verbraucht wird:
 
 - **Qbox:** nur `hunger`, `thirst` und `stress`, andere Schlüssel werden ignoriert. Ein Wert jenseits von plus oder minus 100 wird mit 0.0001 multipliziert (aus 200000 wird 20), ein Wert von -100 bis 100 gilt, wie er ist. Der neue Wert ist der aktuelle plus dieser, gehalten zwischen 0 und 100, geschrieben mit `SetMetadata` von qbx_core.
 - **ESX:** nur solange esx_status läuft. Jeder Schlüssel geht mit unverändertem Wert an esx_status, also funktionieren alle Status von esx_status.
-- **QBCore und ohne Framework:** nichts. Auf QBCore übernimmt das wie bisher der Usable-Callback des Items.
+- **Ohne Framework:** nichts.
 
 ## Haltbarkeit
 

@@ -221,7 +221,7 @@ Purity runs from 0 to 100 %. Every second in which both gauges are in the green 
 | `loss` | Percent lost per second, for each gauge outside the green. Both outside cost twice. |
 | `idleAfter` | Seconds the cook may wait with **Add** before the wait costs purity. |
 | `idleLoss` | Percent lost per second after that. |
-| `metadata` | `'auto'`: writes the purity on the tray and the bags as item metadata, through di_core, wherever the inventory keeps metadata and keeps two purities apart, also when a player drags one stack onto another: di_inventory, ox_inventory and qb-inventory (QBCore). The ESX default inventory keeps no metadata, and qs-inventory would let players merge two purities by hand: there the grades are used, and nothing fails. `false` = always the grades. `true` = as `'auto'`, and the console says so when the grades are used. See [Items](./items.md#purity-on-the-item). |
+| `metadata` | `'auto'`: writes the purity on the tray and the bags as item metadata, through di_core, wherever the inventory keeps metadata and keeps two purities apart, also when a player drags one stack onto another: di_inventory and ox_inventory. The ESX default inventory keeps no metadata, and qs-inventory would let players merge two purities by hand: there the grades are used, and nothing fails. `false` = always the grades. `true` = as `'auto'`, and the console says so when the grades are used. See [Items](./items.md#purity-on-the-item). |
 | `step` | With metadata: the purity is rounded to this, so that items stack. |
 | `grades` | Without metadata: a batch becomes one of these grades. From the top, the first grade whose `from` the purity reaches. The keys are part of the item names (`meth_tray_high`). |
 
@@ -484,7 +484,7 @@ A buyer takes every bag of `goods` the player carries, the best first, at a pric
 | `enabled` | `false` = no buyers, for a server whose own script sells the bags. |
 | `active` | How many of the places are drawn at every start. `0` = all of them. |
 | `account` | What the buyer pays in: `'cash'`, `'bank'` or `'black'`. |
-| `item` | An item to pay in instead, one piece per dollar: `'marked_bills'`. `false` = the account. Not QBCore's `markedbills`: there, keep `false` and pay with `account = 'black'` (see [Items](./items.md#qbcore)). |
+| `item` | An item to pay in instead, one piece per dollar: `'marked_bills'`. `false` = the account. |
 | `reroll` | Minutes after which a buyer rolls new prices. `0` = only at the start. |
 | `maxPerSale` | The most bags a buyer takes at once. `0` = everything. |
 | `noPolice` | The jobs of `Config.Police` cannot sell. |
@@ -520,7 +520,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'auto'`: a target on the lab vehicles and the buyers where ox_target or qb-target runs, the key everywhere else. `'key'` or `'target'` to force one. |
+| `method` | `'auto'`: a target on the lab vehicles and the buyers where ox_target runs, the key everywhere else. `'key'` or `'target'` to force one. |
 | `key`, `keyLabel` | The control id of the key (38 = E) and what the prompt shows. |
 | `labIcon`, `sellIcon` | The icons of the target options. |
 | `pedDistance` | Metres from which a buyer's ped exists. |

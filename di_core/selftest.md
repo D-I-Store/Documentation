@@ -17,16 +17,16 @@ Join the server and type in the chat:
 In the F8 console, type it without the slash: `dicore_selftest`.
 
 - Run it in-game. The test needs a player with a loaded character. From the server console it only prints `Run /dicore_selftest in-game, it needs a player.`
-- The command needs the ace `command.dicore_selftest`. Admins usually have it, because the default Qbox, QBCore and ESX `server.cfg` files grant `command` to `group.admin`. To allow it explicitly:
+- The command needs the ace `command.dicore_selftest`. Admins usually have it, because the default Qbox and ESX `server.cfg` files grant `command` to `group.admin`. To allow it explicitly:
 
 ```bash
 add_ace group.admin command.dicore_selftest allow
 ```
 
-The test item comes from `Config.SelfTest.item` (default `'water'`). It must exist in your inventory. When it does not and `water_bottle` exists (the name in QBCore's default items), the test uses `water_bottle`. See [Configuration](./configuration.md#selftest).
+The test item comes from `Config.SelfTest.item` (default `'water'`). It must exist in your inventory. See [Configuration](./configuration.md#selftest).
 
 > [!CAUTION]
-> The test changes your character for a moment and sets everything back afterwards: it adds and removes `1` cash and `1` bank, sets cash to `+5` and back, adds and removes `1` black money when black money is an inventory item (one bag of marked bills worth `1` on QBCore), toggles your duty and back, writes and clears the metadata key `di_core_selftest`, adds and removes one test item, and creates and removes a target zone where you stand. Run it on a test character, not on a player's character.
+> The test changes your character for a moment and sets everything back afterwards: it adds and removes `1` cash and `1` bank, sets cash to `+5` and back, adds and removes `1` black money when black money is an inventory item (for a worth item, one bag worth `1`), toggles your duty and back, writes and clears the metadata key `di_core_selftest`, adds and removes one test item, and creates and removes a target zone where you stand. Run it on a test character, not on a player's character.
 
 ## What it checks
 
@@ -36,7 +36,7 @@ The test item comes from `Config.SelfTest.item` (default `'water'`). It must exi
 | Player | `GetPlayer`, `GetRawPlayer`, `GetIdentifier`, `GetName`, `GetCharInfo`, `GetPlayerByIdentifier`, `GetOfflinePlayer` (online path), the player is in `GetPlayers`, `IsLoaded`. |
 | Jobs | `GetJob`, `HasJob` in all three filter forms, `HasJob` rejects a job you do not have, `GetJobs` and `DoesJobExist` contain your job and grade, `GetPlayersByJob` finds you. |
 | Duty | `SetDuty` toggles your duty and back, and `dutyChanged` fired. Skipped when your job is `unemployed`. |
-| Gangs | On Qbox and QBCore: `GetGang`, `HasGang`, `GetGangs` is not empty. On ESX and standalone: `GetGang` returns `nil` and `SetGang` refuses. |
+| Gangs | On Qbox: `GetGang`, `HasGang`, `GetGangs` is not empty. On ESX and standalone: `GetGang` returns `nil` and `SetGang` refuses. |
 | Money | `AddMoney` and `RemoveMoney` round trips for `cash` and `bank`, `SetMoney` round trip for `cash`, `RemoveMoney` refuses an overdraft, `AddMoney` refuses a negative amount, an `AddMoney`/`RemoveMoney` round trip for `black` when it is an inventory item that exists, `GetAccounts`, and `moneyChanged` fired. |
 | Metadata | `GetMetadata` returns a table, `SetMetadata`/`GetMetadata` round trip, and `metadataChanged` fired. |
 | Items | `GetItemLabel`, `GetItems` contains the test item, `AddItem`/`RemoveItem` round trip, `GetInventory` shows the item, `HasItem`, `RemoveItem` refuses a missing amount, `CanCarryItem`. `FindItemSlot` and `ToolUsable` find the test item, `RegisterItems` leaves the known test item unchanged (skipped when the test item is unknown, so the selftest never creates an item), `GetItemImage` gives a path (none on the ESX default inventory), `Trunk` of no vehicle is `nil`. Skipped without an inventory. |

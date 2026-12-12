@@ -15,7 +15,7 @@ Das Script kommt ohne Inhalt: kein Rezept, kein Verpacken, keine Abnehmer. Du sc
 - Auch feste Labore: Orte aus der Config, die ohne Fahrzeug und ohne Set als Labor funktionieren, zum Beispiel ein Raum in einem Interior.
 - Kochen als Prozess: zwei Anzeigen von 0 bis 100, ein Brenner mit Stufen, "Lüften" und "Rühren". Jeder Schritt eines Rezepts hat einen grünen Bereich für beide Anzeigen, eine Zeit und wahlweise eine Zutat, die zu Beginn dazukommt.
 - Ereignisse zu zufälligen Zeiten: ein Druckstoß, Schaum, ein Brenner, der ausgeht, eine heiße Stelle, Klumpen. Jedes braucht innerhalb weniger Sekunden die richtige Taste. Ein verpasstes Ereignis kostet Reinheit und erhöht die Gefahr.
-- Reinheit von 0 bis 100 %: Jede Sekunde im grünen Bereich erhöht sie, jede Sekunde außerhalb senkt sie. Sie steht als Item-Metadaten auf dem Blech und den Tüten, in di_inventory, ox_inventory und qb-inventory, wo Spieler zwei Reinheiten nicht zusammenlegen können. Im ESX-Standardinventar und in qs-inventory wird sie zu einer von drei Güten mit je einem Item.
+- Reinheit von 0 bis 100 %: Jede Sekunde im grünen Bereich erhöht sie, jede Sekunde außerhalb senkt sie. Sie steht als Item-Metadaten auf dem Blech und den Tüten, in di_inventory und ox_inventory, wo Spieler zwei Reinheiten nicht zusammenlegen können. Im ESX-Standardinventar und in qs-inventory wird sie zu einer von drei Güten mit je einem Item.
 - Gefahr: Zeit außerhalb der Bereiche und verpasste Ereignisse erhöhen sie. Ein Labor in hoher Gefahr qualmt, bei 100 brennt oder explodiert es, und das Set kann dabei verloren gehen.
 - Ein Helfer: Ein zweiter Spieler am Labor lüftet und rührt mit, und die Reinheit steigt schneller. Der Koch kann einen Helfer wegschicken.
 - Qualm, den jeder in der Nähe sieht, Dämpfe, die ohne Gasmaske schaden, und ein Hook für dein Dispatch-Script mit einer Chance pro Anlass.
@@ -27,10 +27,10 @@ Das Script kommt ohne Inhalt: kein Rezept, kein Verpacken, keine Abnehmer. Du sc
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das beim Start: Die Items aus `Config.Items` werden dann nicht angemeldet, und die Reinheit steht nur mit ox_inventory und di_inventory auf den Items.
-- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
+- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D.I-Store, auf Qbox, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das beim Start: Die Items aus `Config.Items` werden dann nicht angemeldet, und die Reinheit steht nur mit ox_inventory und di_inventory auf den Items.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql).
-- Ein Inventar, das di_core unterstützt: di_inventory, ox_inventory, qs-inventory, qb-inventory (QBCore) oder das ESX-Standardinventar. Auch ein Standalone-Server braucht eines davon.
+- Ein Inventar, das di_core unterstützt: di_inventory, ox_inventory, qs-inventory oder das ESX-Standardinventar. Auch ein Standalone-Server braucht eines davon.
 - OneSync, das bei aktuellen Servern der Standard ist: Der Server liest Positionen, Kennzeichen und den Motorzustand selbst.
 
 ## Installation

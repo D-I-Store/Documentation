@@ -116,7 +116,7 @@ The phone number is the one of di_phone while di_phone runs, so a call from the 
 
 The server sets the name and the contact. A player cannot type another number, and the screen shows the contact as a locked field.
 
-The phone number comes from the `Open.GetPhoneNumber` hook in `server/open.lua`. By default it reads the number from the framework's character data. Qbox and QBCore store one for every character (`charinfo.phone`). ESX stores none: the default finds a number only when a phone script in the style of esx_phone sets `phoneNumber` on the player. For every other phone script, change the hook, for example:
+The phone number comes from the `Open.GetPhoneNumber` hook in `server/open.lua`. By default it reads the number from the framework's character data. Qbox stores one for every character (`charinfo.phone`). ESX stores none: the default finds a number only when a phone script in the style of esx_phone sets `phoneNumber` on the player. For every other phone script, change the hook, for example:
 
 ```lua
 function Open.GetPhoneNumber(src, player)
@@ -209,7 +209,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'key'` shows a prompt at the office and opens the screen with a key. `'target'` uses ox_target or qb-target. When neither runs, the script uses the key. |
+| `method` | `'key'` shows a prompt at the office and opens the screen with a key. `'target'` uses ox_target. When neither runs, the script uses the key. |
 | `key` | Control id of the key. `38` is E. See the [control list](https://docs.fivem.net/docs/game-references/controls/). |
 | `keyLabel` | The key as the prompt shows it. |
 | `icon` | Target mode: the icon of the option. |

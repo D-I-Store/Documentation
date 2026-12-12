@@ -13,7 +13,7 @@ Several settings also exist as ox_inventory convars (`inventory:keys`, `inventor
 | Option | Default | Meaning |
 |--------|---------|---------|
 | `Config.Locale` | `'en'` | Language of every text: `'en'` or `'de'`. |
-| `Config.Framework` | `'auto'` | Follows di_core (Qbox, QBCore, ESX or standalone). di_core's choice always wins. |
+| `Config.Framework` | `'auto'` | Follows di_core (Qbox, ESX or standalone). di_core's choice always wins. |
 | `Config.Identifier` | `'license'` | Standalone only: the identifier type that keys a player's saved inventory (`'license'`, `'fivem'`, ...). A player without one plays with an inventory that is never saved. |
 
 ## Pockets
@@ -24,8 +24,8 @@ Config.Pockets = { slots = 'auto', weight = 'auto', columns = 6 }
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `slots` | `'auto'` | Number of pocket slots. `'auto'`: the `inventory:slots` convar on Qbox and ESX (else 50), 40 on QBCore, 50 standalone. |
-| `weight` | `'auto'` | Most weight in grams. `'auto'`: the `inventory:weight` convar on Qbox and ESX, 120000 on QBCore, 30000 otherwise. |
+| `slots` | `'auto'` | Number of pocket slots. `'auto'`: the `inventory:slots` convar on Qbox and ESX (else 50), 50 standalone. |
+| `weight` | `'auto'` | Most weight in grams. `'auto'`: the `inventory:weight` convar on Qbox and ESX, 30000 otherwise. |
 | `columns` | `6` | Slots per row on the screen. |
 
 ## Backpack
@@ -70,9 +70,9 @@ Config.Keys = { open = 'auto', second = 'auto', hotbar = 'auto', reload = 'R' }
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `open` | `'auto'` | Opens the inventory. `'auto'`: the first key of the `inventory:keys` convar (`F2`), `TAB` on QBCore. |
-| `second` | `'auto'` | Opens the trunk, glovebox or a stash. `'auto'`: the second key of `inventory:keys` (`K`). None on QBCore. |
-| `hotbar` | `'auto'` | Shows the hotbar. `'auto'`: the third key of `inventory:keys` (`TAB`), `Z` on QBCore. |
+| `open` | `'auto'` | Opens the inventory. `'auto'`: the first key of the `inventory:keys` convar (`F2`). |
+| `second` | `'auto'` | Opens the trunk, glovebox or a stash. `'auto'`: the second key of `inventory:keys` (`K`). |
+| `hotbar` | `'auto'` | Shows the hotbar. `'auto'`: the third key of `inventory:keys` (`TAB`). |
 | `reload` | `'R'` | Reloads the drawn weapon. |
 
 These are defaults: every player can change the keys under **Settings > Key Bindings > FiveM**.
@@ -104,7 +104,7 @@ Config.Drops = { model = 'auto', lifetime = 1800, slots = 50, maxWeight = 100000
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `model` | `'auto'` | The prop of a drop. `'auto'`: on Qbox and ESX the `inventory:dropmodel` convar when `inventory:dropprops` is `true` (else no prop), on QBCore a duffel bag. |
+| `model` | `'auto'` | The prop of a drop. `'auto'`: on Qbox and ESX the `inventory:dropmodel` convar when `inventory:dropprops` is `true` (else no prop). |
 | `lifetime` | `1800` | Seconds until a drop disappears. `0`: until the restart. Drops always end with a restart. |
 | `slots` | `50` | Slots of one drop. |
 | `maxWeight` | `1000000` | Most weight of one drop in grams. |
@@ -138,7 +138,7 @@ Config.Reach = { trunk = 2.5, drop = 2.5, closeExtra = 1.5, trunkFacing = 72 }
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `Config.Vehicles.source` | `'auto'` | Where trunk and glovebox sizes come from. `'auto'`: the sizes of your old inventory. `'ox'`: ox_inventory's `data/vehicles.lua`. `'qb'`: qb-inventory's sizes per vehicle class. `'own'`: the sizes of `di_inventory`. |
+| `Config.Vehicles.source` | `'auto'` | Where trunk and glovebox sizes come from. `'auto'`: the sizes of your old inventory. `'ox'`: ox_inventory's `data/vehicles.lua`. `'own'`: the sizes of `di_inventory`. |
 | `keepUnowned` | `false` | Keeps the trunk of a vehicle nobody owns in memory after the last player closed it. |
 | `gloveboxSeatRestriction` | `'auto'` | `true`: only the driver and the front passenger open the glovebox. `'auto'`: the `inventory:gloveboxseatrestriction` convar. |
 
@@ -148,7 +148,6 @@ Without a framework, a trunk's size depends on the vehicle class, at most 60 slo
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `Config.Weapons.owner` | `'auto'` | Who handles weapons. `'auto'`: `di_inventory`, or qb-weapons on QBCore while it runs. `'inventory'` or `'qb-weapons'` fixes the choice. |
 | `autoReload` | `false` | Reloads on its own when the clip is empty. |
 | `disableWheel` | `true` | Turns off GTA's weapon wheel. |
 | `mismatch` | `'auto'` | Takes away weapons the inventory did not give. `'auto'`: the `inventory:weaponmismatch` convar, else on. Set it to `false` when other scripts give weapons directly. |
@@ -205,7 +204,6 @@ A player in another routing bucket than the inventory is always too far away.
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `Config.Compat.qbLegacyStashOpen` | `false` | Lets qb-inventory's legacy client event open a stash by its name. Any client could send that event and open any stash, so it is off. Turn it on only for an old script that needs it. |
 | `Config.Compat.dumpsterModels` | `nil` | Qbox and ESX: the dumpster models players may search. `nil` keeps the built-in list (`prop_dumpster_01a`, `prop_dumpster_02a`, `prop_dumpster_02b`, `prop_dumpster_3a`, `prop_dumpster_4a`, `prop_dumpster_4b`). A list of model names replaces it. |
 
 ## Converting from ESX

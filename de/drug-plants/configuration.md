@@ -270,7 +270,7 @@ Die Qualität ist der Anteil ihres Lebens, in dem eine Pflanze Wasser hatte: Ein
 | `enabled` | `false` = jede Pflanze zählt als 100 % und die Karte zeigt keine Qualität. |
 | `grace` | Minuten ohne Wasser, die nie zählen, damit Zeit bleibt, Wasser zu holen. |
 | `minYield` | Anteil der Ernte, den eine Pflanze mit 0 % Qualität noch gibt. `0.5` = die Hälfte. |
-| `metadata` | Schreibt die Qualität als Stärke (Schlüssel `potency`) mit dem Schlüssel der Sorte auf das geerntete Item, und das Verpacken gibt sie an das verpackte Item weiter. Das klappt mit jedem Inventar, das Item-Daten speichert: di_inventory, ox_inventory, qs-inventory und qb-inventory. Das ESX-Standardinventar speichert keine: Dort tragen die Items nichts, und alles andere läuft genauso. Siehe [Items](./items.md#qualität-auf-dem-item). `false` = schlichte Items. |
+| `metadata` | Schreibt die Qualität als Stärke (Schlüssel `potency`) mit dem Schlüssel der Sorte auf das geerntete Item, und das Verpacken gibt sie an das verpackte Item weiter. Das klappt mit jedem Inventar, das Item-Daten speichert: di_inventory, ox_inventory und qs-inventory. Das ESX-Standardinventar speichert keine: Dort tragen die Items nichts, und alles andere läuft genauso. Siehe [Items](./items.md#qualität-auf-dem-item). `false` = schlichte Items. |
 | `step` | Die Stärke auf dem Item wird darauf gerundet, damit Items in wenigen Gruppen stapeln. Größerer Schritt, weniger Stapel. |
 | `unknown` | Die Stärke, mit der das Verpacken ein Ernte-Item ohne Stärke zählt (eines von vor 1.1 oder von einem Hook, der keine schreibt). `0` bis `100`. |
 
@@ -306,7 +306,7 @@ Config.Interaction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'auto'` = ein Target an jeder Pflanze, wo ox_target oder qb-target läuft, sonst die Taste. `'key'` oder `'target'` erzwingt eines. |
+| `method` | `'auto'` = ein Target an jeder Pflanze, wo ox_target läuft, sonst die Taste. `'key'` oder `'target'` erzwingt eines. |
 | `key`, `keyLabel` | Die Control-ID und der Buchstabe im Hinweis. `38` = E. |
 | `range` | Meter von der Pflanze. Der Server prüft dieselbe Entfernung. |
 | `targetIcon` | Das Icon der Target-Option. |
@@ -330,7 +330,7 @@ Config.Access = {
 | `'group'` | Der Besitzer und jeder mit dem Job oder der Gang des Besitzers. |
 | `'anyone'` | Jeder, der an der Pflanze steht. |
 
-`care` umfasst Gießen und Düngen, `dig` das Ausgraben. `ignoreGroups` listet die Jobs und Gangs, die nie als Gruppe zählen: Ohne sie würden sich alle Spieler ohne Job eine teilen. Gangs gibt es nur auf Qbox und QBCore.
+`care` umfasst Gießen und Düngen, `dig` das Ausgraben. `ignoreGroups` listet die Jobs und Gangs, die nie als Gruppe zählen: Ohne sie würden sich alle Spieler ohne Job eine teilen. Gangs gibt es nur auf Qbox.
 
 ### Erntewerkzeug
 
@@ -501,7 +501,7 @@ Config.Places = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'auto'` = ein Target, wo der Ort einen Ped hat und ox_target oder qb-target läuft, sonst die Taste. `'key'` oder `'target'` erzwingt eines. |
+| `method` | `'auto'` = ein Target, wo der Ort einen Ped hat und ox_target läuft, sonst die Taste. `'key'` oder `'target'` erzwingt eines. |
 | `pedDistance` | Meter, ab denen ein Ped existiert. |
 | `scenario` | Was die Peds tun. `false` = sie stehen still. |
 | `packIcon`, `sellIcon` | Die Icons der Target-Optionen. |

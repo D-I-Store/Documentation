@@ -9,10 +9,10 @@ Crafting (`di_crafting`) puts workbenches on your server where players turn mate
 
 ## Features
 
-- Benches from a list in `config.lua`, each with its own recipes, a prop, a blip, and a key prompt or ox_target / qb-target. The script ships without benches, recipes and items: you build your own, and every table in `config.lua` has one complete example to copy.
+- Benches from a list in `config.lua`, each with its own recipes, a prop, a blip, and a key prompt or ox_target. The script ships without benches, recipes and items: you build your own, and every table in `config.lua` has one complete example to copy.
 - Batches: one unit takes the recipe's time, a batch of 4 takes four times as long. The ingredients of the whole batch are taken when the order starts.
 - Orders run on the server's clock: also with the screen closed, with the player offline and across a restart. A message tells the player when an order is done.
-- Finished items wait at the bench until the player claims them: into the inventory or into the trunk of an own vehicle parked at the bench (di_inventory, ox_inventory and qb-inventory).
+- Finished items wait at the bench until the player claims them: into the inventory or into the trunk of an own vehicle parked at the bench (di_inventory and ox_inventory).
 - A running order can be cancelled. The player gets every ingredient back.
 - Tools that are needed but kept, and blueprints that unlock a recipe. A tool can wear: each crafted unit lowers its durability, and a broken tool refuses the start.
 - Items of your own in `Config.Items`: di_core adds them to your inventory where the inventory allows it, and prints a ready entry to paste where it does not.
@@ -24,18 +24,18 @@ Crafting (`di_crafting`) puts workbenches on your server where players turn mate
 
 ## Requirements
 
-- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone. With an older di_core the console says so once at the start, and until you update it tools never wear, no trunks are offered and `Config.Items` is not added to your inventory.
-- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
+- [di_core](../di_core/README.md) 0.5.0 or newer, the free D.I-Store bridge, on Qbox, ESX or standalone. With an older di_core the console says so once at the start, and until you update it tools never wear, no trunks are offered and `Config.Items` is not added to your inventory.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql). Crafting keeps the orders in a table of its own, created on the first start.
-- An inventory di_core supports: di_inventory, ox_inventory, qs-inventory, qb-inventory on QBCore or the ESX default inventory. The ingredients and the products are items.
+- An inventory di_core supports: di_inventory, ox_inventory, qs-inventory or the ESX default inventory. The ingredients and the products are items.
 
 Optional:
 
 | Resource | What it adds |
 |----------|--------------|
-| `ox_target` or `qb-target` | Benches open with the target instead of the key prompt. |
+| `ox_target` | Benches open with the target instead of the key prompt. |
 
-Delivery into the trunk of an own vehicle works with every inventory that has trunks di_core can fill: di_inventory, ox_inventory and qb-inventory. With qs-inventory and the ESX default inventory the products go into the pockets.
+Delivery into the trunk of an own vehicle works with every inventory that has trunks di_core can fill: di_inventory and ox_inventory. With qs-inventory and the ESX default inventory the products go into the pockets.
 
 ## Installation
 

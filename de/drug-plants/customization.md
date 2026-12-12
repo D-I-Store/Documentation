@@ -37,7 +37,7 @@ Die Pflanzenkarte bekommt ihre Texte aus derselben Datei. Der Name einer Sorte i
 | `Open.CanPlant(src, strain, coords)` | Bevor ein Samen gepflanzt wird, nach jeder eingebauten Prüfung. `strain` ist der Schlüssel in `Config.Strains`, `coords` ist `{ x, y, z }`. Gib `false` und eine Meldung zurück, um abzulehnen. |
 | `Open.CanUse(src, action, plant)` | Vor jeder Aktion an einer Pflanze, nach jeder eingebauten Prüfung. `action` ist `'open'` (die Karte), `'water'`, `'fertilize'`, `'harvest'`, `'dig'` oder `'destroy'`. Gib `false` und eine Meldung zurück, um abzulehnen. |
 | `Open.GetHarvest(src, plant, amount)` | Gibt zurück, wie viele Items eine Ernte gibt. `amount` ist das, was die Spanne der Sorte, die Qualität und der Dünger daraus gemacht haben. |
-| `Open.GetHarvestMetadata(src, plant, metadata)` | Gibt die Daten zurück, die auf das geerntete Item geschrieben werden, oder `nil` für ein normales Item. `metadata` ist das, was `Config.Quality.metadata` geschrieben hat (`potency`, `strain` = der Schlüssel der Sorte, `description`), oder `nil`. Es erreicht über di_core jedes Inventar, das Item-Daten speichert. Das Verpacken liest `potency` und `strain`. Nutze keine eigenen Schlüssel des Inventars: `quality` ist bei qb-inventory und qs-inventory die Haltbarkeit. |
+| `Open.GetHarvestMetadata(src, plant, metadata)` | Gibt die Daten zurück, die auf das geerntete Item geschrieben werden, oder `nil` für ein normales Item. `metadata` ist das, was `Config.Quality.metadata` geschrieben hat (`potency`, `strain` = der Schlüssel der Sorte, `description`), oder `nil`. Es erreicht über di_core jedes Inventar, das Item-Daten speichert. Das Verpacken liest `potency` und `strain`. Nutze keine eigenen Schlüssel des Inventars: `quality` ist bei qs-inventory die Haltbarkeit. |
 | `Open.OnDestroyed(src, plant)` | Ein Polizist hat eine Pflanze vernichtet: der Platz für dein Beweis-Script. |
 | `Open.Dispatch(src, action, coords, plant)` | Mit der Chance aus `Config.Police.alert`, nach `action` = `'plant'` oder `'harvest'`. Standardmäßig leer: Rufe hier dein Dispatch-Script auf. |
 | `Open.CanProcess(src, action, place)` | Vor dem Verpacken (`action` = `'pack'`) und dem Verkaufen (`'sell'`). `place` ist der Eintrag aus der Config, oder `nil` beim Packtisch. Gib `false` und eine Meldung zurück, um abzulehnen. |
@@ -55,7 +55,7 @@ Die Hooks, die Exports und die Events bekommen eine Pflanze als Tabelle:
 | Feld | Inhalt |
 |------|--------|
 | `plant.id` | Die Nummer der Pflanze. |
-| `plant.owner` | Der Identifier des Spielers, der sie gepflanzt hat (citizenid auf Qbox und QBCore, der ESX-Identifier). |
+| `plant.owner` | Der Identifier des Spielers, der sie gepflanzt hat (citizenid auf Qbox, der ESX-Identifier). |
 | `plant.strain`, `plant.label` | Der Schlüssel in `Config.Strains` und der Name der Sorte. |
 | `plant.coords`, `plant.heading`, `plant.bucket` | Wo sie steht: `{ x, y, z }`, ihre Ausrichtung und ihr Routing-Bucket. |
 | `plant.status` | `'growing'`, `'dry'`, `'ripe'` oder `'dead'`. `'unknown'` bei einer Pflanze, deren Sorte nicht mehr in der Config steht. |
@@ -135,7 +135,7 @@ end
 
 -- In markierten Scheinen statt in Geld zahlen.
 function Open.Payout(src, account, amount, reason)
-    return DI.AddItem(src, 'markedbills', 1, { worth = amount })
+    return DI.AddItem(src, 'marked_bills', 1, { worth = amount })
 end
 ```
 
@@ -186,7 +186,7 @@ Ein Hook in `client/open.lua`, der einen Fehler wirft, wird in der Client-Konsol
 local plant = exports.di_drugplants:GetPlant(12)
 
 -- Server: jede Pflanze, oder die Pflanzen eines Spielers.
--- target = eine Server-ID oder ein Identifier (citizenid auf Qbox und QBCore, der ESX-Identifier).
+-- target = eine Server-ID oder ein Identifier (citizenid auf Qbox, der ESX-Identifier).
 local all = exports.di_drugplants:GetPlants()
 local mine = exports.di_drugplants:GetPlants(source)
 

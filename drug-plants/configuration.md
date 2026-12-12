@@ -270,7 +270,7 @@ The quality is the share of its life a plant had water: a plant that never stood
 | `enabled` | `false` = every plant counts as 100 % and the card shows no quality. |
 | `grace` | Minutes without water that never count, so there is time to fetch water. |
 | `minYield` | Share of the harvest a plant with 0 % quality still gives. `0.5` = half. |
-| `metadata` | Writes the quality on the harvested item as its potency (key `potency`), with the strain's key, and packing passes them on to the packed item. Works on every inventory that keeps item data: di_inventory, ox_inventory, qs-inventory and qb-inventory. The ESX default inventory keeps none: there the items carry nothing and everything else works the same. See [Items](./items.md#quality-on-the-item). `false` = plain items. |
+| `metadata` | Writes the quality on the harvested item as its potency (key `potency`), with the strain's key, and packing passes them on to the packed item. Works on every inventory that keeps item data: di_inventory, ox_inventory and qs-inventory. The ESX default inventory keeps none: there the items carry nothing and everything else works the same. See [Items](./items.md#quality-on-the-item). `false` = plain items. |
 | `step` | The potency on the item is rounded to this, so items stack in a few groups. A larger step, fewer stacks. |
 | `unknown` | The potency packing counts for a harvest item that carries none (made before 1.1, or by a hook that writes none). `0` to `100`. |
 
@@ -306,7 +306,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'auto'` = a target on every plant where ox_target or qb-target runs, the key everywhere else. `'key'` or `'target'` forces one. |
+| `method` | `'auto'` = a target on every plant where ox_target runs, the key everywhere else. `'key'` or `'target'` forces one. |
 | `key`, `keyLabel` | The control id and the letter shown in the prompt. `38` = E. |
 | `range` | Metres from the plant. The server checks the same distance. |
 | `targetIcon` | The icon of the target option. |
@@ -330,7 +330,7 @@ Config.Access = {
 | `'group'` | The owner, and everyone with the owner's job or gang. |
 | `'anyone'` | Everybody who stands at the plant. |
 
-`care` covers watering and fertilising, `dig` digging the plant out. `ignoreGroups` lists the jobs and gangs that never count as a group: without it, every player without a job would share one. Gangs exist on Qbox and QBCore.
+`care` covers watering and fertilising, `dig` digging the plant out. `ignoreGroups` lists the jobs and gangs that never count as a group: without it, every player without a job would share one. Gangs exist on Qbox.
 
 ### Harvest tool
 
@@ -501,7 +501,7 @@ Config.Places = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'auto'` = a target where the place has a ped and ox_target or qb-target runs, the key everywhere else. `'key'` or `'target'` forces one. |
+| `method` | `'auto'` = a target where the place has a ped and ox_target runs, the key everywhere else. `'key'` or `'target'` forces one. |
 | `pedDistance` | Metres from which a ped exists. |
 | `scenario` | What the peds do. `false` = they stand still. |
 | `packIcon`, `sellIcon` | The icons of the target options. |

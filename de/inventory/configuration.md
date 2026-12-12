@@ -13,7 +13,7 @@ Einige Einstellungen gibt es auch als Convars von ox_inventory (`inventory:keys`
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
 | `Config.Locale` | `'en'` | Sprache aller Texte: `'en'` oder `'de'`. |
-| `Config.Framework` | `'auto'` | Folgt di_core (Qbox, QBCore, ESX oder ohne Framework). Die Wahl von di_core gilt immer. |
+| `Config.Framework` | `'auto'` | Folgt di_core (Qbox, ESX oder ohne Framework). Die Wahl von di_core gilt immer. |
 | `Config.Identifier` | `'license'` | Nur ohne Framework: der Identifier-Typ, unter dem das Inventar eines Spielers gespeichert wird (`'license'`, `'fivem'`, ...). Ein Spieler ohne diesen Identifier spielt mit einem Inventar, das nie gespeichert wird. |
 
 ## Taschen
@@ -24,8 +24,8 @@ Config.Pockets = { slots = 'auto', weight = 'auto', columns = 6 }
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
-| `slots` | `'auto'` | Zahl der Taschen-Slots. `'auto'`: die Convar `inventory:slots` auf Qbox und ESX (sonst 50), 40 auf QBCore, 50 ohne Framework. |
-| `weight` | `'auto'` | Höchstgewicht in Gramm. `'auto'`: die Convar `inventory:weight` auf Qbox und ESX, 120000 auf QBCore, sonst 30000. |
+| `slots` | `'auto'` | Zahl der Taschen-Slots. `'auto'`: die Convar `inventory:slots` auf Qbox und ESX (sonst 50), 50 ohne Framework. |
+| `weight` | `'auto'` | Höchstgewicht in Gramm. `'auto'`: die Convar `inventory:weight` auf Qbox und ESX, sonst 30000. |
 | `columns` | `6` | Slots pro Reihe im Fenster. |
 
 ## Rucksack
@@ -70,9 +70,9 @@ Config.Keys = { open = 'auto', second = 'auto', hotbar = 'auto', reload = 'R' }
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
-| `open` | `'auto'` | Öffnet das Inventar. `'auto'`: die erste Taste der Convar `inventory:keys` (`F2`), `TAB` auf QBCore. |
-| `second` | `'auto'` | Öffnet Kofferraum, Handschuhfach oder einen Stash. `'auto'`: die zweite Taste von `inventory:keys` (`K`). Keine auf QBCore. |
-| `hotbar` | `'auto'` | Zeigt die Hotbar. `'auto'`: die dritte Taste von `inventory:keys` (`TAB`), `Z` auf QBCore. |
+| `open` | `'auto'` | Öffnet das Inventar. `'auto'`: die erste Taste der Convar `inventory:keys` (`F2`). |
+| `second` | `'auto'` | Öffnet Kofferraum, Handschuhfach oder einen Stash. `'auto'`: die zweite Taste von `inventory:keys` (`K`). |
+| `hotbar` | `'auto'` | Zeigt die Hotbar. `'auto'`: die dritte Taste von `inventory:keys` (`TAB`). |
 | `reload` | `'R'` | Lädt die gezogene Waffe nach. |
 
 Das sind Standardwerte: Jeder Spieler kann die Tasten unter **Einstellungen > Tastenbelegung > FiveM** ändern.
@@ -104,7 +104,7 @@ Config.Drops = { model = 'auto', lifetime = 1800, slots = 50, maxWeight = 100000
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
-| `model` | `'auto'` | Das Prop einer Ablage. `'auto'`: auf Qbox und ESX die Convar `inventory:dropmodel`, wenn `inventory:dropprops` auf `true` steht (sonst kein Prop), auf QBCore eine Sporttasche. |
+| `model` | `'auto'` | Das Prop einer Ablage. `'auto'`: auf Qbox und ESX die Convar `inventory:dropmodel`, wenn `inventory:dropprops` auf `true` steht (sonst kein Prop). |
 | `lifetime` | `1800` | Sekunden, bis eine Ablage verschwindet. `0`: bis zum Neustart. Ablagen enden immer mit einem Neustart. |
 | `slots` | `50` | Slots einer Ablage. |
 | `maxWeight` | `1000000` | Höchstgewicht einer Ablage in Gramm. |
@@ -138,7 +138,7 @@ Config.Reach = { trunk = 2.5, drop = 2.5, closeExtra = 1.5, trunkFacing = 72 }
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
-| `Config.Vehicles.source` | `'auto'` | Woher die Größen von Kofferraum und Handschuhfach kommen. `'auto'`: die Größen deines alten Inventars. `'ox'`: `data/vehicles.lua` von ox_inventory. `'qb'`: die Größen pro Fahrzeugklasse von qb-inventory. `'own'`: die Größen von `di_inventory`. |
+| `Config.Vehicles.source` | `'auto'` | Woher die Größen von Kofferraum und Handschuhfach kommen. `'auto'`: die Größen deines alten Inventars. `'ox'`: `data/vehicles.lua` von ox_inventory. `'own'`: die Größen von `di_inventory`. |
 | `keepUnowned` | `false` | Behält den Kofferraum eines Fahrzeugs ohne Besitzer im Speicher, nachdem der letzte Spieler ihn geschlossen hat. |
 | `gloveboxSeatRestriction` | `'auto'` | `true`: Nur Fahrer und Beifahrer öffnen das Handschuhfach. `'auto'`: die Convar `inventory:gloveboxseatrestriction`. |
 
@@ -148,7 +148,6 @@ Ohne Framework hängt die Größe eines Kofferraums von der Fahrzeugklasse ab, h
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
-| `Config.Weapons.owner` | `'auto'` | Wer sich um Waffen kümmert. `'auto'`: `di_inventory`, oder auf QBCore qb-weapons, solange es läuft. `'inventory'` oder `'qb-weapons'` legt die Wahl fest. |
 | `autoReload` | `false` | Lädt von selbst nach, wenn das Magazin leer ist. |
 | `disableWheel` | `true` | Schaltet das Waffenrad von GTA ab. |
 | `mismatch` | `'auto'` | Nimmt Waffen weg, die nicht vom Inventar kommen. `'auto'`: die Convar `inventory:weaponmismatch`, sonst an. Setz es auf `false`, wenn andere Scripts Waffen direkt geben. |
@@ -205,7 +204,6 @@ Ein Spieler in einem anderen Routing-Bucket als das Inventar ist immer zu weit w
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
-| `Config.Compat.qbLegacyStashOpen` | `false` | Erlaubt dem alten Client-Event von qb-inventory, einen Stash über seinen Namen zu öffnen. Jeder Client könnte dieses Event schicken und jeden Stash öffnen, deshalb ist es aus. Schalte es nur für ein altes Script an, das es braucht. |
 | `Config.Compat.dumpsterModels` | `nil` | Qbox und ESX: die Müllcontainer-Modelle, die Spieler durchsuchen dürfen. `nil` behält die eingebaute Liste (`prop_dumpster_01a`, `prop_dumpster_02a`, `prop_dumpster_02b`, `prop_dumpster_3a`, `prop_dumpster_4a`, `prop_dumpster_4b`). Eine Liste von Modellnamen ersetzt sie. |
 
 ## Von ESX umstellen

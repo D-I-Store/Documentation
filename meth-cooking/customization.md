@@ -48,7 +48,7 @@ A recipe, step or event you add yourself needs either such a text in every langu
 | `Open.CanHelp(src, cook, lab)` | Before a second player joins a cook as the helper. `cook` is the server id of the cook. Return `false` and a message to refuse. As shipped anybody at the lab can join, and the cook can send them away. |
 | `Open.GetPurity(src, cook, purity, outcome)` | Returns the purity of a batch that is handed out, 0 to 100. `outcome` is `'done'` or `'salvaged'`. |
 | `Open.GetMetadata(src, item, purity, metadata)` | Returns the data written on the tray and the bags, on every inventory that keeps metadata. `metadata` is what `Config.Purity.metadata` wrote (`{ purity, description }`), or `nil`. Keep `purity` in it: packing and the buyers read it. |
-| `Open.SupportsMetadata()` | Whether the purity can be written on items at all. Default: the inventory di_core uses keeps metadata and keeps two purities apart, also when a player drags one stack onto another (di_inventory, ox_inventory, and qb-inventory on QBCore). The ESX default inventory and qs-inventory answer false. |
+| `Open.SupportsMetadata()` | Whether the purity can be written on items at all. Default: the inventory di_core uses keeps metadata and keeps two purities apart, also when a player drags one stack onto another (di_inventory and ox_inventory). The ESX default inventory and qs-inventory answer false. |
 | `Open.HasMask(src)` | Whether a player is protected from the fumes. Default: the mask item of `Config.Fumes` is carried. |
 | `Open.Dispatch(src, reason, coords, lab)` | With the chance of `Config.Alert`. `reason` is `'vent'`, `'smoke'` or `'fire'`. Empty by default: call your dispatch script here. |
 | `Open.OnFire(src, lab, coords, outcome, destroyed)` | The lab burned or blew up. `outcome` is `'fire'` or `'explosion'`, `destroyed` says whether the kit is lost. The script has already ended the cook and started the effect. |
@@ -75,7 +75,7 @@ The hooks, the exports and the events get a lab as a table:
 | `lab.plate`, `lab.model` | Vehicles: the plate and the model name from `Config.Lab.models`. |
 | `lab.id` | Fixed labs: the id from the config. |
 | `lab.label` | The title of its screen. |
-| `lab.owner` | The identifier of the player who set the kit up (citizenid on Qbox and QBCore, the ESX identifier). `nil` for a fixed lab. |
+| `lab.owner` | The identifier of the player who set the kit up (citizenid on Qbox, the ESX identifier). `nil` for a fixed lab. |
 | `lab.coords` | `{ x, y, z }`, where it stands right now. `nil` for a vehicle that is not on the map. |
 | `lab.cooking` | `true` while a cook runs in it. |
 

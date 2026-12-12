@@ -12,24 +12,24 @@ Vehicle Shop (`di_vehicleshop`) is a dealer screen for the vehicles of your serv
 - The dealer screen: a narrow panel on the left or the right side of the screen with the dealer's name, the list of vehicles with their prices, the colour row and the button. The game stays visible next to it.
 - A live preview: the picked vehicle stands in the world in the chosen colour, seen through a camera that moves back for large models. Dragging the mouse turns it. Only the player who looks at it sees it.
 - Smooth motion: the panel glides in when the screen opens, the marker glides through the list to the picked vehicle, and the vehicle fades in. One setting turns it off.
-- Keeps your vehicle list: the vehicles and prices of qbx_core (Qbox), qb-core (QBCore) or the ESX table `vehicles`. Without a framework it uses its own `vehicles.lua`.
-- Writes where your server keeps its vehicles: `player_vehicles` on Qbox and QBCore, `owned_vehicles` on ESX, the own table of [Garage](../garage/README.md), or your own table through a hook.
+- Keeps your vehicle list: the vehicles and prices of qbx_core (Qbox) or the ESX table `vehicles`. Without a framework it uses its own `vehicles.lua`.
+- Writes where your server keeps its vehicles: `player_vehicles` on Qbox, `owned_vehicles` on ESX, the own table of [Garage](../garage/README.md), or your own table through a hook.
 - Any number of dealers, each with its own vehicles (by category, model or price), its own place, salesperson, blip, delivery spots and, if you want, its own jobs or gangs that may buy there.
 - A bought vehicle stands on a free delivery spot with its plate, its colour, a full tank and the keys, and the buyer sits in it. When no spot is free, it waits in a garage.
-- Blips, a salesperson, a key prompt or ox_target / qb-target.
+- Blips, a salesperson, a key prompt or ox_target.
 - Hooks for your key script, your fuel script, the price per player, the payment and your own rules. Exports give other scripts the dealers, the offers and a way to hand out a vehicle.
 - The server checks every purchase: the distance, the access, that the dealer sells this vehicle, and the price. The screen only sends which vehicle and which colour. The money is taken first and given back if the vehicle cannot be registered.
 - English and German texts included. You can add your own language.
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
+- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql).
 
 ## Installation
 
-1. Stop your framework's own vehicle shop: remove `ensure qbx_vehicleshop`, `ensure qb-vehicleshop` or `ensure esx_vehicleshop` from your `server.cfg` (or the resource from its folder). Your vehicle list, your prices and the vehicles your players own stay where they are.
+1. Stop your framework's own vehicle shop: remove `ensure qbx_vehicleshop` or `ensure esx_vehicleshop` from your `server.cfg` (or the resource from its folder). Your vehicle list, your prices and the vehicles your players own stay where they are.
 2. Put the resource into your `resources` folder. Keep the folder name `di_vehicleshop`.
 3. Start it after `oxmysql`, `ox_lib`, `di_core` and your framework in your `server.cfg`:
 

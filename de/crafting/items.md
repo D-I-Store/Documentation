@@ -41,9 +41,8 @@ Ein Eintrag, der diese Regeln bricht (ein Name mit Großbuchstaben, `usable`, da
 | Inventar | Was passiert | Benutzbar |
 |----------|--------------|-----------|
 | di_inventory | Die Items werden hinzugefügt. | sofort |
-| qb-inventory (QBCore) | qb-core nimmt sie in seine Item-Liste auf, während der Server läuft. | sofort |
 | ESX-Standardinventar, ox_inventory auf ESX | Pro Item wird eine Zeile in die SQL-Tabelle `items` geschrieben (`INSERT IGNORE`, eine Zeile, die es schon gibt, bleibt also, wie sie ist). | nach dem nächsten Serverneustart |
-| ox_inventory auf Qbox, QBCore und Standalone, qs-inventory | Es wird nichts geschrieben. Die Konsole zeigt die Einträge zum Einfügen und die Datei, in die sie gehören. | sobald du sie eingefügt und neu gestartet hast |
+| ox_inventory auf Qbox und Standalone, qs-inventory | Es wird nichts geschrieben. Die Konsole zeigt die Einträge zum Einfügen und die Datei, in die sie gehören. | sobald du sie eingefügt und neu gestartet hast |
 
 Jeder Fall ist eine Zeile in der Serverkonsole, zum Beispiel:
 
@@ -98,7 +97,7 @@ ox_inventory, in `ox_inventory/data/items.lua`:
 },
 ```
 
-qs-inventory, in `qs-inventory/shared/items.lua`, und QBCore mit qb-inventory, in der Tabelle `QBCore.Shared.Items` von `qb-core/shared/items.lua`:
+qs-inventory, in `qs-inventory/shared/items.lua`:
 
 ```lua
 my_item = { name = 'my_item', label = 'My Item', weight = 100, type = 'item', image = 'my_item.png', unique = false, useable = false, shouldClose = true, description = 'What it is' },
@@ -111,10 +110,10 @@ INSERT IGNORE INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VAL
     ('my_item', 'My Item', 1, 0, 1);
 ```
 
-Gib einem Werkzeug einen eigenen Slot: `stack = false` bei ox_inventory, `unique = true` bei qs-inventory und QBCore. Starte den Server nach einer Änderung neu: Diese Inventare lesen ihre Items beim Start. QBCore und ESX mit ox_inventory nutzen den Eintrag für ox_inventory.
+Gib einem Werkzeug einen eigenen Slot: `stack = false` bei ox_inventory, `unique = true` bei qs-inventory. Starte den Server nach einer Änderung neu: Diese Inventare lesen ihre Items beim Start. ESX mit ox_inventory nutzt den Eintrag für ox_inventory.
 
 ## Bilder
 
-Der Bildschirm zeigt die Bilder deines Inventars (`Config.ImagePath = 'auto'`), so wie di_core sie findet: die von di_inventory, ox_inventory oder qs-inventory, oder mit qb-inventory die Datei aus dem Feld `image` des Items. Leg dort für jedes neue Item ein Bild ab, benannt nach dem Item (`my_product.png`) oder so, wie sein `image` sagt.
+Der Bildschirm zeigt die Bilder deines Inventars (`Config.ImagePath = 'auto'`), so wie di_core sie findet: die von di_inventory, ox_inventory oder qs-inventory. Leg dort für jedes neue Item ein Bild ab, benannt nach dem Item (`my_product.png`).
 
 Das ESX-Standardinventar hat keine Bilder: Dann nutzt der Bildschirm den Ordner `images/` von di_crafting. Leg dort für jedes Item ein Bild ab, benannt nach ihm (`my_product.png`). Der Ordner liegt leer bei, mit einer kurzen README. Setze einen eigenen Pfad mit `%s` für den Item-Namen, siehe [Konfiguration](./configuration.md#bilder). Ein Item ohne Bild zeigt ein Kisten-Symbol.

@@ -13,7 +13,6 @@ Gas Station only replaces what happens at the pump. Your fuel system keeps the r
 | Fuel system | How the fill goes in |
 |-------------|----------------------|
 | `ox_fuel` | The server sets the vehicle's `fuel` state, as ox_fuel does. A vehicle nobody has driven yet has no state: the server creates it with the level the game reports plus the paid amount. |
-| `qb-fuel` | its `SetFuel` export (the fuel script of the QBCore recipe) |
 | `LegacyFuel` | its `SetFuel` export |
 | `cdn-fuel` | its `SetFuel` export |
 | `ps-fuel` | its `SetFuel` export |
@@ -47,19 +46,6 @@ ox_fuel then offers nothing at the pumps, in key mode or with a target. Its blip
 > [!NOTE]
 > ox_fuel sells and refills its petrol can at the pumps. With its pump interaction off, that goes too.
 
-### qb-fuel
-
-qb-fuel offers its nozzle, its fill menu and its petrol can at every pump through qb-target. Until you turn that off, its options show next to Gas Station's. In `qb-fuel/Config.lua`, empty the pump list:
-
-```lua
-Config.PumpModels = {}
-```
-
-qb-fuel then offers nothing at the pumps. Its blips (`Config.GasStations`), the fuel consumption and the refill of a vehicle from a petrol can in the hand stay.
-
-> [!NOTE]
-> qb-fuel sells and refills its petrol can at the pumps. With its pump list empty, that goes too.
-
 ### LegacyFuel
 
 In `LegacyFuel/config.lua`, empty the pump list:
@@ -80,7 +66,7 @@ On a server without a fuel script (a plain ESX Legacy install has none), Gas Sta
 
 Gas Station can replace your fuel script completely. Remove its `ensure` line (or move its folder out of `resources`) and restart the server. Gas Station then keeps the level, runs its own consumption and shows the blips.
 
-Other scripts often ask a fuel script by its name, for example `exports['LegacyFuel']:GetFuel(vehicle)` in a HUD or `SetFuel` in a job that hands out a vehicle. Gas Station answers the `GetFuel` and `SetFuel` exports of the scripts in `Config.StandIn` (LegacyFuel, qb-fuel, cdn-fuel, ps-fuel, lj-fuel) when they do not run, so these scripts work without a change. A fuel script that runs always answers for itself.
+Other scripts often ask a fuel script by its name, for example `exports['LegacyFuel']:GetFuel(vehicle)` in a HUD or `SetFuel` in a job that hands out a vehicle. Gas Station answers the `GetFuel` and `SetFuel` exports of the scripts in `Config.StandIn` (LegacyFuel, cdn-fuel, ps-fuel, lj-fuel) when they do not run, so these scripts work without a change. A fuel script that runs always answers for itself.
 
 ox_fuel has no such exports: its level is a state on the vehicle. A script that reads the game's level directly needs one line instead, as the two HUDs below.
 

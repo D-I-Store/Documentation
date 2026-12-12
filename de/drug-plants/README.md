@@ -15,8 +15,8 @@ Es sind keine Sorten, Rezepte oder Abnehmer vorgegeben: Jeder Server baut seine 
 - Pflanzen mit einer Vorschau, die dem Blick folgt: grün, wo die Pflanze stehen darf, rot, wo nicht, mit dem Grund. Regeln für den Boden (nur Erde oder überall), erlaubte und verbotene Gebiete, den Abstand zwischen Pflanzen, Pflanzen pro Spieler und einen optionalen Topf.
 - Wachstum nach der Uhr: Auf dem Server läuft kein Takt. Ein Neustart kostet nichts, und Hunderte Pflanzen kosten nichts. Eine Pflanze ohne Wasser pausiert und kann daran eingehen, wenn du das einschaltest.
 - Qualität von 0 bis 100 %: wie gut die Pflanze gegossen wurde. Sie verändert die Ernte und steht als Stärke mit der Sorte auf dem Item, in jedem Inventar, das Item-Daten speichert. Das Verpacken gibt sie an das verpackte Item weiter.
-- Items in einer Liste, `Config.Items`: di_core legt sie auf Qbox, QBCore, ESX und Standalone in deinem Inventar an oder gibt die Einträge zum Einfügen aus.
-- Die Pflanzenkarte: Sorte, Stufe, Wachstum, Wasser, Qualität, Dünger, Restzeit und die Schaltflächen zum Gießen, Düngen, Ernten und Ausgraben. Öffnet sich mit einem Tasten-Hinweis oder ox_target / qb-target.
+- Items in einer Liste, `Config.Items`: di_core legt sie auf Qbox, ESX und Standalone in deinem Inventar an oder gibt die Einträge zum Einfügen aus.
+- Die Pflanzenkarte: Sorte, Stufe, Wachstum, Wasser, Qualität, Dünger, Restzeit und die Schaltflächen zum Gießen, Düngen, Ernten und Ausgraben. Öffnet sich mit einem Tasten-Hinweis oder ox_target.
 - Wer ernten darf: der Besitzer, der Job oder die Gang des Besitzers, oder jeder. Polizei-Jobs vernichten Pflanzen, mit einem Hook für Beweise und einem für einen Dispatch-Alarm.
 - Pflanzen gibt es nur in den Spielen in ihrer Nähe, als lokale Objekte. Der Server führt die Liste und nennt jedem Spiel die Pflanzen in seiner Umgebung, mehr nicht.
 - Nach der Ernte: Verpackungsrezepte an Orten, die du festlegst, oder mit einem Tisch-Item, und eine kleine Liste von Abnehmern mit einer Preisspanne pro Item. Beides lässt sich abschalten, mit Hooks für dein eigenes Verkaufs-Script.
@@ -25,10 +25,10 @@ Es sind keine Sorten, Rezepte oder Abnehmer vorgegeben: Jeder Server baut seine 
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D.I-Store, auf Qbox, QBCore, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das einmal beim Start: Das Script läuft dann mit schlichten Items, legt nichts in deinem Inventar an und zeigt keine Bilder.
-- [ox_lib](https://github.com/overextended/ox_lib). Das QBCore-Rezept bringt es nicht mit: auf QBCore musst du es hinzufügen.
+- [di_core](../di_core/README.md) 0.5.0 oder neuer, die kostenlose Bridge von D.I-Store, auf Qbox, ESX oder Standalone. Mit einem älteren di_core sagt die Konsole das einmal beim Start: Das Script läuft dann mit schlichten Items, legt nichts in deinem Inventar an und zeigt keine Bilder.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql).
-- Ein Inventar, das di_core unterstützt: di_inventory, ox_inventory, qs-inventory, qb-inventory (QBCore) oder das ESX-Standardinventar.
+- Ein Inventar, das di_core unterstützt: di_inventory, ox_inventory, qs-inventory oder das ESX-Standardinventar.
 
 ## Installation
 

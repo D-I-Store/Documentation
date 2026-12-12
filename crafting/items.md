@@ -41,9 +41,8 @@ An entry that breaks these rules (a name with capital letters, `usable` that is 
 | Inventory | What happens | Usable |
 |-----------|--------------|--------|
 | di_inventory | The items are added. | at once |
-| qb-inventory (QBCore) | qb-core adds them to its item list while the server runs. | at once |
 | ESX default inventory, ox_inventory on ESX | One row per item is written into the SQL table `items` (`INSERT IGNORE`, so a row that exists stays as it is). | after the next server restart |
-| ox_inventory on Qbox, QBCore and standalone, qs-inventory | Nothing is written. The console prints the entries to paste and the file they go into. | once you pasted them and restarted |
+| ox_inventory on Qbox and standalone, qs-inventory | Nothing is written. The console prints the entries to paste and the file they go into. | once you pasted them and restarted |
 
 Each case is one line in the server console, for example:
 
@@ -98,7 +97,7 @@ ox_inventory, in `ox_inventory/data/items.lua`:
 },
 ```
 
-qs-inventory, in `qs-inventory/shared/items.lua`, and QBCore with qb-inventory, in the table `QBCore.Shared.Items` of `qb-core/shared/items.lua`:
+qs-inventory, in `qs-inventory/shared/items.lua`:
 
 ```lua
 my_item = { name = 'my_item', label = 'My Item', weight = 100, type = 'item', image = 'my_item.png', unique = false, useable = false, shouldClose = true, description = 'What it is' },
@@ -111,10 +110,10 @@ INSERT IGNORE INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VAL
     ('my_item', 'My Item', 1, 0, 1);
 ```
 
-For a tool, give it a slot of its own: `stack = false` on ox_inventory, `unique = true` on qs-inventory and QBCore. Restart the server after a change: these inventories read their items at the start. QBCore and ESX with ox_inventory use the ox_inventory entry.
+For a tool, give it a slot of its own: `stack = false` on ox_inventory, `unique = true` on qs-inventory. Restart the server after a change: these inventories read their items at the start. ESX with ox_inventory uses the ox_inventory entry.
 
 ## Pictures
 
-The screen shows your inventory's pictures (`Config.ImagePath = 'auto'`), as di_core finds them: di_inventory's, ox_inventory's, qs-inventory's, or with qb-inventory the file named in the item's `image` field. Put a picture there for each new item, named after the item (`my_product.png`) or as its `image` says.
+The screen shows your inventory's pictures (`Config.ImagePath = 'auto'`), as di_core finds them: di_inventory's, ox_inventory's or qs-inventory's. Put a picture there for each new item, named after the item (`my_product.png`).
 
 The ESX default inventory has no pictures: the screen then uses the `images/` folder of di_crafting. Put a picture there for every item, named after it (`my_product.png`). The folder ships empty, with a short README. Set your own path with `%s` for the item name, see [Configuration](./configuration.md#pictures). An item without a picture shows a box icon.

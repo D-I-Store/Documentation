@@ -31,8 +31,8 @@ Prop Placer (`di_propplacer`) lets you map live in the game and lets players dec
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
+- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql). Prop Placer keeps everything in tables of its own, created on the first start.
 - `di_propplacer_maps`, the second resource in the download. It streams the exported `.ymap` files.
 
@@ -41,7 +41,7 @@ Optional:
 | Resource | What it adds |
 |----------|--------------|
 | [ox_doorlock](https://github.com/overextended/ox_doorlock) | With `Config.Doors.system = 'auto'` (the default), new doors are made in ox_doorlock while it runs. See [Doors](./mapping.md#doors). |
-| `ox_target` or `qb-target` | Doors open with the target instead of the key prompt. di_core finds the target resource. |
+| `ox_target` | Doors open with the target instead of the key prompt. di_core finds the target resource. |
 
 ## Installation
 

@@ -5,7 +5,7 @@ icon: i-lucide-backpack
 
 # Inventory
 
-Inventory (`di_inventory`) ist ein Slot-Inventar für Server mit Qbox, QBCore, ESX oder ohne Framework. Spieler ziehen Items zwischen ihren Taschen, einem Rucksack, drei Ausrüstungs-Slots, dem Boden, Kofferräumen, Handschuhfächern, Stashes und Shops hin und her. Die gespeicherten Inventare bleiben dort, wo dein altes Inventar sie abgelegt hat. Außerdem übernimmt es die Rolle von ox_inventory und qb-inventory: Zwei kleine offene Ressourcen mit diesen Namen reichen jeden Aufruf deiner anderen Scripts an `di_inventory` weiter, sodass diese Scripts unverändert weiterlaufen.
+Inventory (`di_inventory`) ist ein Slot-Inventar für Server mit Qbox, ESX oder ohne Framework. Spieler ziehen Items zwischen ihren Taschen, einem Rucksack, drei Ausrüstungs-Slots, dem Boden, Kofferräumen, Handschuhfächern, Stashes und Shops hin und her. Die gespeicherten Inventare bleiben dort, wo dein altes Inventar sie abgelegt hat. Außerdem übernimmt es die Rolle von ox_inventory: Eine kleine offene Ressource mit diesem Namen reicht jeden Aufruf deiner anderen Scripts an `di_inventory` weiter, sodass diese Scripts unverändert weiterlaufen.
 
 ## Das Fenster
 
@@ -44,15 +44,15 @@ Der Tooltip eines Items zeigt nur seinen Namen. Setze `Config.Tooltip.details` a
 - Kofferräume und Handschuhfächer in den Größen deines alten Inventars, Stashes (gemeinsam oder einer pro Spieler), Shops mit Bestand, Lizenzen und Job-Rängen.
 - Waffen mit Munition, Aufsätzen, Tints, Haltbarkeit und Seriennummern. Nachladen nimmt die Munitions-Items.
 - Item-Bilder aus dem Ordner deines alten Inventars. Items, die dein Server noch nicht kennt, bleiben erhalten und werden nie gelöscht.
-- Die Exports und Hooks von ox_inventory und qb-inventory, dazu eigene Exports für neue Scripts.
+- Die Exports und Hooks von ox_inventory, dazu eigene Exports für neue Scripts.
 - Speichern im Hintergrund alle 30 Sekunden und immer, wenn ein Spieler geht oder der Server stoppt.
 - Ein Weg zurück: Konsolenbefehle schreiben alles in das Format deines alten Inventars zurück.
 - Englisch und Deutsch enthalten.
 
 ## Voraussetzungen
 
-- [di_core](../di_core/README.md) ab 0.5.0, auf Qbox, QBCore, ESX oder ohne Framework.
-- [ox_lib](https://github.com/overextended/ox_lib). Das Server-Rezept von QBCore bringt es nicht mit: Auf QBCore musst du es ergänzen.
+- [di_core](../di_core/README.md) ab 0.5.0, auf Qbox, ESX oder ohne Framework.
+- [ox_lib](https://github.com/overextended/ox_lib).
 - [oxmysql](https://github.com/overextended/oxmysql).
 
 Optional:
@@ -60,18 +60,16 @@ Optional:
 | Ressource | Was sie bringt |
 |-----------|----------------|
 | esx_status (ESX) | Essen und Trinken ändern Hunger und Durst, siehe [Items](./items.md#status). Ohne esx_status bewirkt der Item-Status auf ESX nichts. |
-| qb-weapons (QBCore) | Solange es läuft, kümmert es sich auf QBCore wie bisher um die Waffen. Ohne qb-weapons übernimmt das `di_inventory`. |
 
 ## Installation
 
-Im Download liegen `di_inventory` und ein Ordner `[compat]` mit zwei offenen Ressourcen: `ox_inventory` (für Qbox und ESX) und `qb-inventory` (für QBCore). Nimm die für dein Framework.
+Im Download liegen `di_inventory` und ein Ordner `[compat]` mit der offenen Ressource `ox_inventory`. Sie reicht die Aufrufe von Scripts, die für ox_inventory geschrieben sind, an `di_inventory` weiter.
 
 1. Stoppe zuerst dein altes Inventar, siehe [Inventar wechseln](./switching.md). Behalte seine Item-Dateien und Bilder.
 2. Lege `di_inventory` in deinen `resources`-Ordner. Behalte den Ordnernamen.
-3. Lege die Compat-Ressource deines Frameworks in `resources`. Behalte ihren Ordnernamen (`ox_inventory` oder `qb-inventory`).
+3. Lege die Compat-Ressource `ox_inventory` in `resources`. Behalte ihren Ordnernamen.
 4. Kopiere deine Item-Dateien und Bilder in die Compat-Ressource:
    - Qbox und ESX: die alten `data/*.lua`-Dateien nach `ox_inventory/data`, die alten Bilder nach `ox_inventory/web/images`.
-   - QBCore: die alten Bilder nach `qb-inventory/html/images`. Die Items bleiben in `shared/items.lua` von qb-core.
 5. Starte zuerst den Framework-Kern, dann `di_inventory`, dann die Compat-Ressource.
 
 **Qbox**
@@ -98,17 +96,6 @@ ensure ox_inventory
 
 Auf ESX stoppst du `esx_inventory` und lässt `Config.CustomInventory` von es_extended auf `'ox'` oder ungesetzt. Bei jedem anderen Wert startet `di_inventory` nicht: Es schreibt eine Zeile in die Konsole und beantwortet jede Anfrage mit `not_ready`.
 
-**QBCore**
-
-```bash
-ensure oxmysql
-ensure ox_lib
-ensure qb-core
-ensure di_core
-ensure di_inventory
-ensure qb-inventory
-```
-
 **Ohne Framework**
 
 ```bash
@@ -126,7 +113,7 @@ Ohne Framework brauchst du keine Compat-Ressource. Das Inventar jedes Spielers w
 > Der Framework-Kern muss vor `di_inventory` starten und die Compat-Ressource danach. Die Compat-Ressource trägt `di_inventory` als Abhängigkeit.
 
 > [!IMPORTANT]
-> Setze `sv_stateBagStrictMode true` in deiner `server.cfg`. Ohne diese Einstellung kann ein Client seine eigenen Statebags schreiben, zum Beispiel den Status tot, gefesselt oder beschäftigt löschen und das Inventar trotzdem öffnen. Auf Qbox und QBCore kommen tot und gefesselt zusätzlich aus den Metadaten des Frameworks, die ein Client so nicht löschen kann. Auf ESX kommen sie nur aus den Statebags.
+> Setze `sv_stateBagStrictMode true` in deiner `server.cfg`. Ohne diese Einstellung kann ein Client seine eigenen Statebags schreiben, zum Beispiel den Status tot, gefesselt oder beschäftigt löschen und das Inventar trotzdem öffnen. Auf Qbox kommen tot und gefesselt zusätzlich aus den Metadaten des Frameworks, die ein Client so nicht löschen kann. Auf ESX kommen sie nur aus den Statebags.
 
 > [!NOTE]
 > Diese Dateien bleiben bearbeitbar, auch wenn die Ressource verschlüsselt ist: `config.lua`, `locales/*.lua`, `data/*.lua`, `server/open.lua` und `client/open.lua`. Das Fenster (`html/`, der Quellcode in `web/`) wird nie verschlüsselt.
@@ -135,9 +122,9 @@ Ohne Framework brauchst du keine Compat-Ressource. Das Inventar jedes Spielers w
 
 | Taste | Standard | Was sie macht |
 |-------|----------|---------------|
-| Öffnen | Qbox und ESX: die erste Taste der Convar `inventory:keys` (`F2`). QBCore: `TAB`. | Öffnet und schließt das Inventar. |
+| Öffnen | Qbox und ESX: die erste Taste der Convar `inventory:keys` (`F2`). | Öffnet und schließt das Inventar. |
 | Zweite | Qbox und ESX: die zweite Taste von `inventory:keys` (`K`). | Öffnet Kofferraum, Handschuhfach oder einen Stash. |
-| Hotbar | Qbox und ESX: die dritte Taste von `inventory:keys` (`TAB`). QBCore: `Z`. | Zeigt die Hotbar. |
+| Hotbar | Qbox und ESX: die dritte Taste von `inventory:keys` (`TAB`). | Zeigt die Hotbar. |
 | `1` bis `5` | | Benutzen die Hotbar-Slots. |
 | Nachladen | `R` | Lädt die gezogene Waffe aus den Munitions-Items nach. |
 | Hauptwaffe | `6` | Zieht die Waffe im Langwaffen-Slot oder steckt sie weg. |
@@ -157,7 +144,7 @@ Eigene Tasten stellst du in der [Konfiguration](./configuration.md#tasten) ein. 
 | `di_inventory export` | Nur Konsole. Schreibt alles für dein altes Inventar zurück, siehe [Zurückwechseln](./switching.md#zurückwechseln). |
 | `di_inventory esxexport` | Nur Konsole, nur ESX. Schreibt alles in das eigene Format von ESX zurück. |
 
-Die Befehle brauchen das Ace aus `Config.Admin.ace` (`group.admin`) oder Admin-Rechte in di_core. Die Konsole darf sie immer. Die Befehle von ox_inventory und qb-inventory funktionieren ebenfalls, siehe [Kompatibilität](./compatibility.md#befehle).
+Die Befehle brauchen das Ace aus `Config.Admin.ace` (`group.admin`) oder Admin-Rechte in di_core. Die Konsole darf sie immer. Die Befehle von ox_inventory funktionieren ebenfalls, siehe [Kompatibilität](./compatibility.md#befehle).
 
 ## Speichern
 
@@ -168,8 +155,8 @@ Geänderte Inventare werden alle `Config.Save.interval` Sekunden geschrieben (30
 
 ## Seiten
 
-- [Inventar wechseln](./switching.md): die Installation über ox_inventory, qb-inventory oder das eigene Inventar von ESX, was umgewandelt wird und der Weg zurück.
+- [Inventar wechseln](./switching.md): die Installation über ox_inventory oder das eigene Inventar von ESX, was umgewandelt wird und der Weg zurück.
 - [Items](./items.md): das Item-Format, Bilder, Rucksäcke, Westen, Langwaffen, Status und Haltbarkeit.
 - [Konfiguration](./configuration.md): jede Option in `config.lua` mit ihrem Standardwert.
 - [Anpassung](./customization.md): Sprachen, die offenen Dateien, Exports, Hooks und Events.
-- [Kompatibilität](./compatibility.md): jeder Export und jedes Event von ox_inventory und qb-inventory und wo `di_inventory` abweicht.
+- [Kompatibilität](./compatibility.md): jeder Export und jedes Event von ox_inventory und wo `di_inventory` abweicht.

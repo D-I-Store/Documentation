@@ -16,8 +16,8 @@ Diese Funktionen stehen in `server/open.lua`.
 
 | Funktion | Was sie entscheidet |
 |----------|---------------------|
-| `OpenServer.IsDead(src)` | Ob ein Spieler als tot gilt: Er kann sein Inventar nicht benutzen, und andere dürfen ihn durchsuchen. Auf Qbox und QBCore liest es zuerst die Metadaten `isdead` des Frameworks, dann die Statebags `dead` und `isDead`; eines davon reicht. Auf ESX und Standalone nur die Statebags. |
-| `OpenServer.IsCuffed(src)` | Ob ein Spieler gefesselt ist: Er kann sein Inventar nicht benutzen, und andere dürfen ihn durchsuchen. Auf Qbox und QBCore liest es zuerst die Metadaten `ishandcuffed` des Frameworks, dann die Statebags `isCuffed`, `cuffed` und `handcuffed`; eines davon reicht. Auf ESX und Standalone nur die Statebags. |
+| `OpenServer.IsDead(src)` | Ob ein Spieler als tot gilt: Er kann sein Inventar nicht benutzen, und andere dürfen ihn durchsuchen. Auf Qbox liest es zuerst die Metadaten `isdead` des Frameworks, dann die Statebags `dead` und `isDead`; eines davon reicht. Auf ESX und Standalone nur die Statebags. |
+| `OpenServer.IsCuffed(src)` | Ob ein Spieler gefesselt ist: Er kann sein Inventar nicht benutzen, und andere dürfen ihn durchsuchen. Auf Qbox liest es zuerst die Metadaten `ishandcuffed` des Frameworks, dann die Statebags `isCuffed`, `cuffed` und `handcuffed`; eines davon reicht. Auf ESX und Standalone nur die Statebags. |
 | `OpenServer.HandsUp(src)` | Ob ein Spieler die Hände hebt, sodass andere ihn durchsuchen dürfen. Liest `handsUp` und `handsup`. |
 | `OpenServer.CanOpen(src, inv)` | Das letzte Wort, bevor sich ein Inventar oder Shop für einen Spieler öffnet. Antwortet standardmäßig `true`. |
 | `OpenServer.HasLicense(src, name)` | Lizenzen auf einem Server ohne Framework: das Statebag `licenses` als `{ weapon = true, ... }`. |
@@ -42,7 +42,7 @@ Diese Funktionen stehen in `client/open.lua`.
 
 ## Exports
 
-Neue Scripts können `di_inventory` direkt aufrufen. Jeder Export antwortet wie der Export von ox_inventory mit demselben Zweck. Alte Scripts rufen weiter `ox_inventory` oder `qb-inventory` auf, siehe [Kompatibilität](./compatibility.md). Scripts von D.I-Store nutzen das Inventar über den Item-Hub von di_core und brauchen nichts davon.
+Neue Scripts können `di_inventory` direkt aufrufen. Jeder Export antwortet wie der Export von ox_inventory mit demselben Zweck. Alte Scripts rufen weiter `ox_inventory` auf, siehe [Kompatibilität](./compatibility.md). Scripts von D.I-Store nutzen das Inventar über den Item-Hub von di_core und brauchen nichts davon.
 
 Ein Inventar ist die Server-ID eines Spielers oder eine volle Inventar-ID:
 
@@ -52,7 +52,7 @@ Ein Inventar ist die Server-ID eines Spielers oder eine volle Inventar-ID:
 | `'police_locker'` | Ein Stash. |
 | `'police_locker:<Identifier>'` | Die Kopie eines Spielers von einem Stash, der mit `owner = true` registriert ist. |
 | `'returned_<Identifier>'` | Der Stash mit zurückgelegten Items nach einer Umwandlung oder einem Export. |
-| `'trunkABC123'`, `'gloveABC123'` | Kofferraum oder Handschuhfach eines Kennzeichens (ohne Leerzeichen am Rand). Auf QBCore gehen auch `'trunk-<Kennzeichen>'` und `'glovebox-<Kennzeichen>'` von qb-inventory. |
+| `'trunkABC123'`, `'gloveABC123'` | Kofferraum oder Handschuhfach eines Kennzeichens (ohne Leerzeichen am Rand). |
 | `'drop-000123'` | Eine Ablage auf dem Boden. |
 
 Eine Tabelle `{ id = 'police_locker', owner = 'char1:abc' }` nennt den Besitzer eines Stashes pro Spieler.
@@ -120,36 +120,13 @@ end, { print = true })
 
 Optionen: `itemFilter`, `inventoryFilter`, `typeFilter` und `print`. Ein Hook antwortet `false`, um abzulehnen. Hook-IDs sehen aus wie `<resource>:<event>:<n>`. `removeHooks(id)` entfernt einen Hook, `removeHooks()` ohne ID entfernt jeden Hook der aufrufenden Ressource. Stoppt eine Ressource, verschwinden ihre Hooks. Wo die Payloads von ox_inventory abweichen, steht unter [Kompatibilität](./compatibility.md#ox_inventory).
 
-### Hooks von qb-inventory (QBCore)
-
-```lua
-local index = exports['qb-inventory']:AddHook('ItemMoved', function(subType, payload)
-    if payload.toId == 'police_evidence' and payload.fromType == 'player' then
-        return false -- ablehnen
-    end
-end)
-```
-
-| Hook | Wann er läuft |
-|------|---------------|
-| `ItemMoved` | Vor einem Verschieben. |
-| `ItemDropped` | Bevor ein Item abgelegt wird. |
-| `ItemUsed` | Bevor ein Item benutzt wird. |
-| `ItemBought` | Vor einem Kauf. |
-| `ItemAdded` | Bevor ein Item hinzukommt. Er darf eine neue `info`-Tabelle zurückgeben. |
-| `ItemRemoved` | Bevor ein Item entfernt wird. |
-| `InventoryOpened` | Bevor sich ein Inventar öffnet. |
-| `ShopOpened` | Bevor sich ein Shop öffnet. |
-
-Ein Hook bekommt die Art der Aktion (bei `ItemMoved` zum Beispiel `moved` oder `split`) und eine Payload, wie bei qb-inventory. Er antwortet genau `false`, um abzulehnen. `AddListener` nimmt dieselben Namen und läuft, nachdem die Aktion geklappt hat. `RemoveHook(name, index)` und `RemoveListener(name, index)` entfernen einen. Stoppt eine Ressource, verschwinden ihre Hooks und Listener.
-
 ## Events
 
 | Event | Seite | Wann |
 |-------|-------|------|
 | `di_inventory:currentWeapon` | Client | Die gezogene Waffe hat sich geändert. Das Argument ist die Waffe (`name`, `slot`, `count`, `metadata`, `label`, `hash`, `ammo`, `throwable`, `melee`) oder `nil`. |
 
-Auf Qbox und ESX feuern zusätzlich die Events von ox_inventory (`ox_inventory:openedInventory`, `ox_inventory:closedInventory`, `ox_inventory:usedItem`, `ox_inventory:currentWeapon`, ...), auf QBCore die von qb-inventory. Siehe [Kompatibilität](./compatibility.md).
+Auf Qbox und ESX feuern zusätzlich die Events von ox_inventory (`ox_inventory:openedInventory`, `ox_inventory:closedInventory`, `ox_inventory:usedItem`, `ox_inventory:currentWeapon`, ...). Siehe [Kompatibilität](./compatibility.md).
 
 ## Das Fenster
 

@@ -10,18 +10,18 @@ Item Shop (`di_shops`) gives your shops a shop window: product tiles, a basket, 
 ## Features
 
 - The shop window: every product as a tile with its picture and price, optional categories, a basket with plus and minus, the total, pay by cash or bank card.
-- Keeps your shops: finds and reads ox_inventory's `data/shops.lua`, the config of esx_shops or the config of qb-shops on its own. Without either, it uses its own `shops.lua`.
+- Keeps your shops: finds and reads ox_inventory's `data/shops.lua` or the config of esx_shops on its own. Without either, it uses its own `shops.lua`.
 - Everything of ox_inventory's shops carries over: job groups, minimum grades, licenses, stock, black money and items as a currency, weapon metadata, vending machines.
-- Shopkeepers, blips, vending machines, a key prompt or ox_target / qb-target, as the shop had them.
+- Shopkeepers, blips, vending machines, a key prompt or ox_target, as the shop had them.
 - Optional buy-back: a shop buys its own goods back for a share of the price.
 - The server prices every basket from the shop's own list and checks the counter, the job, the license, the stock and the space in the pockets before it takes the money. It then counts every item that arrives. What does not fit is refunded, and the player is told what.
 - English and German texts included. You can add your own language.
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
-- An inventory di_core supports: ox_inventory, qs-inventory, the ESX inventory or qb-inventory on QBCore.
+- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib).
+- An inventory di_core supports: ox_inventory, qs-inventory or the ESX inventory.
 
 ## Installation
 

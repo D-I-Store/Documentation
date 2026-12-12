@@ -48,7 +48,7 @@ Ein Rezept, ein Schritt oder ein Ereignis, das du selbst hinzufügst, braucht en
 | `Open.CanHelp(src, cook, lab)` | Bevor ein zweiter Spieler als Helfer einsteigt. `cook` ist die Server-ID des Kochs. Gib `false` und eine Meldung zurück, um abzulehnen. Im Auslieferungszustand kann jeder am Labor einsteigen, und der Koch kann ihn wegschicken. |
 | `Open.GetPurity(src, cook, purity, outcome)` | Gibt die Reinheit einer Charge zurück, die ausgegeben wird, 0 bis 100. `outcome` ist `'done'` oder `'salvaged'`. |
 | `Open.GetMetadata(src, item, purity, metadata)` | Gibt die Daten zurück, die auf dem Blech und den Tüten stehen, in jedem Inventar, das Metadaten speichert. `metadata` ist, was `Config.Purity.metadata` geschrieben hat (`{ purity, description }`), oder `nil`. Behalte `purity` darin: Das Verpacken und die Abnehmer lesen es. |
-| `Open.SupportsMetadata()` | Ob die Reinheit überhaupt auf Items stehen kann. Standard: Das Inventar, das di_core nutzt, speichert Metadaten und hält zwei Reinheiten getrennt, auch wenn ein Spieler einen Stapel auf einen anderen zieht (di_inventory, ox_inventory und qb-inventory auf QBCore). Das ESX-Standardinventar und qs-inventory antworten false. |
+| `Open.SupportsMetadata()` | Ob die Reinheit überhaupt auf Items stehen kann. Standard: Das Inventar, das di_core nutzt, speichert Metadaten und hält zwei Reinheiten getrennt, auch wenn ein Spieler einen Stapel auf einen anderen zieht (di_inventory und ox_inventory). Das ESX-Standardinventar und qs-inventory antworten false. |
 | `Open.HasMask(src)` | Ob ein Spieler vor den Dämpfen geschützt ist. Standard: Er hat das Masken-Item aus `Config.Fumes` dabei. |
 | `Open.Dispatch(src, reason, coords, lab)` | Mit der Chance aus `Config.Alert`. `reason` ist `'vent'`, `'smoke'` oder `'fire'`. Standardmäßig leer: Rufe hier dein Dispatch-Script auf. |
 | `Open.OnFire(src, lab, coords, outcome, destroyed)` | Das Labor hat gebrannt oder ist explodiert. `outcome` ist `'fire'` oder `'explosion'`, `destroyed` sagt, ob das Set verloren ist. Das Script hat den Kochvorgang schon beendet und den Effekt gestartet. |
@@ -75,7 +75,7 @@ Die Hooks, die Exports und die Events bekommen ein Labor als Tabelle:
 | `lab.plate`, `lab.model` | Fahrzeuge: das Kennzeichen und der Modellname aus `Config.Lab.models`. |
 | `lab.id` | Feste Labore: die ID aus der Config. |
 | `lab.label` | Der Titel seines Bildschirms. |
-| `lab.owner` | Der Identifier des Spielers, der das Set eingebaut hat (citizenid auf Qbox und QBCore, der ESX-Identifier). `nil` bei einem festen Labor. |
+| `lab.owner` | Der Identifier des Spielers, der das Set eingebaut hat (citizenid auf Qbox, der ESX-Identifier). `nil` bei einem festen Labor. |
 | `lab.coords` | `{ x, y, z }`, wo es gerade steht. `nil` bei einem Fahrzeug, das nicht auf der Karte ist. |
 | `lab.cooking` | `true`, solange darin gekocht wird. |
 

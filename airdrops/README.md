@@ -17,7 +17,7 @@ Airdrops (`di_airdrop`) drops supply crates by parachute, and the first player t
 - Call items: any item can call a drop, with cooldowns, job requirements and placement rules.
 - Admin commands and automatic drops at random locations.
 - Access rules: allowed jobs (with minimum grade and duty), blacklisted jobs, gangs and a required item.
-- Looting by key or by target (ox_target or qb-target).
+- Looting by key or by target (ox_target).
 - Map blip with an area circle, red smoke on the landed crate and a server-wide announcement with the street name.
 - The server times every loot and checks every second that the looter is alive, on foot and at the box.
 - Players who join late see a falling crate where it is now, and landed crates at once.
@@ -25,9 +25,9 @@ Airdrops (`di_airdrop`) drops supply crates by parachute, and the first player t
 
 ## Requirements
 
-- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, QBCore, ESX or standalone.
-- [ox_lib](https://github.com/overextended/ox_lib). The QBCore server recipe does not ship it: add it on QBCore.
-- For target interaction only: ox_target or qb-target.
+- [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, ESX or standalone.
+- [ox_lib](https://github.com/overextended/ox_lib).
+- For target interaction only: ox_target.
 
 ## Installation
 
