@@ -61,7 +61,7 @@ Config.Card = {
 |--------|---------|
 | `fields` | `false` hides a line. First and last name are always printed. |
 | `extra` | The line in the top right. `'auto'` shows the citizen ID on Qbox and QBCore, the height on ESX and nothing on standalone. `'id'` (the ID number), `'height'` (ESX) or `'phone'` (Qbox and QBCore) force one of them. `false` hides the line. |
-| `nationality` | Text printed as origin when the framework has none (ESX and standalone), for example `'San Andreas'`. `false` prints `-`. |
+| `nationality` | Text printed as origin when the character has none, for example `'San Andreas'`. `false` prints `-`. Qbox and QBCore keep the origin in the character. On ESX and standalone the card takes the origin the Character Creator (`di_charcreator`) stored, when that script runs. |
 | `dateFormat` | How the date of birth is written. `'auto'` prints it as the framework stores it. A pattern from `DD`, `MM` and `YYYY`, for example `'DD.MM.YYYY'`, rewrites dates stored as `YYYY-MM-DD` (Qbox and QBCore). |
 | `hiddenJobs` | Jobs that are not printed. The line shows `-` for them, for example `{ 'unemployed' }`. |
 

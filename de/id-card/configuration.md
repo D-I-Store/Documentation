@@ -61,7 +61,7 @@ Config.Card = {
 |--------|-----------|
 | `fields` | `false` blendet eine Zeile aus. Vor- und Nachname stehen immer auf dem Ausweis. |
 | `extra` | Die Zeile oben rechts. `'auto'` zeigt auf Qbox und QBCore die Citizen ID, auf ESX die Größe und auf Standalone nichts. `'id'` (die Ausweisnummer), `'height'` (ESX) oder `'phone'` (Qbox und QBCore) legen eine davon fest. `false` blendet die Zeile aus. |
-| `nationality` | Text, der als Herkunft erscheint, wenn das Framework keine hat (ESX und Standalone), zum Beispiel `'San Andreas'`. `false` zeigt `-`. |
+| `nationality` | Text, der als Herkunft erscheint, wenn der Charakter keine hat, zum Beispiel `'San Andreas'`. `false` zeigt `-`. Qbox und QBCore führen die Herkunft im Charakter. Auf ESX und Standalone nimmt die Karte die Herkunft, die der Character Creator (`di_charcreator`) gespeichert hat, wenn das Script läuft. |
 | `dateFormat` | Wie das Geburtsdatum geschrieben wird. `'auto'` zeigt es so, wie das Framework es speichert. Ein Muster aus `DD`, `MM` und `YYYY`, zum Beispiel `'DD.MM.YYYY'`, schreibt Daten um, die als `YYYY-MM-DD` gespeichert sind (Qbox und QBCore). |
 | `hiddenJobs` | Jobs, die nicht auf dem Ausweis stehen. Die Zeile zeigt für sie `-`, zum Beispiel `{ 'unemployed' }`. |
 

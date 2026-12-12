@@ -52,7 +52,7 @@ ensure di_idcard
 | Line | Qbox | QBCore | ESX | Standalone |
 |------|------|--------|-----|------------|
 | First and last name | Character | Character | Character | The FiveM name |
-| Origin | Nationality | Nationality | `-` (see `Config.Card.nationality`) | `-` |
+| Origin | Nationality | Nationality | From `di_charcreator`, else `-` (see `Config.Card.nationality`) | From `di_charcreator`, else `-` |
 | Date of birth | Character | Character | Character | `-` |
 | Gender | Character | Character | Character | `-` |
 | Top right line | Citizen ID | Citizen ID | Height | Hidden |
