@@ -31,6 +31,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Vehicle Shop](./vehicle-shop/README.md): der Händler-Bildschirm, deine Fahrzeugliste, die Händler und die Konfiguration.
 - [Drug Plants Props](./drug-plants-props/README.md): 18 Weed-Pflanzen als Props, sechs Farben in drei Stufen, und wie eine Sorte sie nutzt.
 - [Airdrop Props](./airdrop-props/README.md): eine Versorgungskiste für den Fall und für den Boden und ein Signal, und wie Airdrops sie nutzt.
+- [Lootbags](./lootbags/README.md): sieben Beutetaschen als Props und wie du eine spawnst.
 
 ## Aufbau der Seiten
 
