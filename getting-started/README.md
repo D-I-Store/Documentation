@@ -136,6 +136,7 @@ The test checks every `di_core` function against your framework, inventory and t
 - [Radial Menu](../radial-menu/README.md): the actions of your server on one key.
 - [Phone](../phone/README.md): a phone with calls, messages, a bank, dispatch, a radio, a camera and social apps.
 - [Police Tablet](../police-tablet/README.md): a tablet for police, FIB, army, medics, mechanics and the DMV.
+- [Admin Menu](../admin-menu/README.md): a menu for your team with players, tickets, reports, logs and team ranks.
 - [Crafting](../crafting/README.md): crafting benches with recipes, batches and timers.
 - [Prop Placer](../prop-placer/README.md): place props live and export them as a ymap.
 - [Vehicle Shop](../vehicle-shop/README.md): vehicle dealers with a live preview for the vehicles you already have.

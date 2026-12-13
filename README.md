@@ -25,6 +25,7 @@ Installation, configuration and reference for every D.I-Store resource. All of t
 - [Radial Menu](./radial-menu/README.md): the ring, your menu items, items from other scripts and the configuration.
 - [Phone](./phone/README.md): the apps, replacing your phone, photos and the configuration.
 - [Police Tablet](./police-tablet/README.md): the tablet, its departments and apps, and the configuration.
+- [Admin Menu](./admin-menu/README.md): the menu for your team, its pages and team ranks, and the configuration.
 - [Crafting](./crafting/README.md): the benches, the recipes and the configuration.
 - [Prop Placer](./prop-placer/README.md): mapping for staff, decorating for players, doors and the ymap export.
 - [Inventory](./inventory/README.md): the screen, switching from your old inventory and back, items, compatibility and the configuration.
