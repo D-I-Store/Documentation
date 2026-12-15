@@ -126,7 +126,7 @@ end
 | `OpenClient.SetFuel(vehicle, level)` | Puts the stored level into a vehicle that came out. |
 | `OpenClient.DescribeVehicle(model, vehicle)` | Returns the name and the category on a card. Default: the game's own name and vehicle class. |
 | `OpenClient.OnSpawned(vehicle, data)` | A vehicle came out and exists in the player's game. `data` is `{ plate, fuel, engineOn, warp }`. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The `[E]` prompt. Default: di_core's text UI. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | The `[E]` prompt. Default: di_core's text UI. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.Notify(message, kind)` | A refusal while the screen is closed. Default: di_core's notification. |
 | `OpenClient.OnOpen(garage)`, `OpenClient.OnClose()` | The screen opened or closed, for example to hide your HUD meanwhile. |
 

@@ -155,7 +155,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | On foot: `'auto'` uses a target where the garage has an attendant and ox_target runs, and the key everywhere else. `'key'` or `'target'` forces one. In a vehicle it is always the key. |
+| `method` | On foot: `'auto'` follows [`Config.Interaction` of di_core](../di_core/configuration.md#interaction): by default the key while di_interact is installed, else a target where the garage has an attendant and ox_target runs (the key everywhere else). `'key'` or `'target'` forces one. In a vehicle it is always the key. |
 | `key`, `keyLabel` | The control id of the key (38 = E) and the letter in the prompt. |
 | `range` | Metres from the garage's point in which it opens on foot. |
 | `vehicleRange` | Metres from the point or the drop-off point in which it opens from the driver's seat. |

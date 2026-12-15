@@ -126,7 +126,7 @@ end
 | `OpenClient.SetFuel(vehicle, level)` | Schreibt den gespeicherten Füllstand in ein Fahrzeug, das herausgekommen ist. |
 | `OpenClient.DescribeVehicle(model, vehicle)` | Gibt den Namen und die Kategorie auf einer Karte zurück. Standard: der Name und die Fahrzeugklasse des Spiels. |
 | `OpenClient.OnSpawned(vehicle, data)` | Ein Fahrzeug ist herausgekommen und existiert im Spiel des Spielers. `data` ist `{ plate, fuel, engineOn, warp }`. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der `[E]`-Hinweis. Standard: die Text-UI von di_core. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | Der `[E]`-Hinweis. Standard: die Text-UI von di_core. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.Notify(message, kind)` | Eine Ablehnung, während der Bildschirm zu ist. Standard: die Benachrichtigung von di_core. |
 | `OpenClient.OnOpen(garage)`, `OpenClient.OnClose()` | Der Bildschirm hat sich geöffnet oder geschlossen, zum Beispiel um solange dein HUD auszublenden. |
 

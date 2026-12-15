@@ -155,7 +155,7 @@ Config.Interaction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | Zu Fuß: `'auto'` nutzt ein Target, wo die Garage einen Parkwächter hat und ox_target läuft, und überall sonst die Taste. `'key'` oder `'target'` erzwingt eines. Im Fahrzeug ist es immer die Taste. |
+| `method` | Zu Fuß: `'auto'` folgt [`Config.Interaction` von di_core](../di_core/configuration.md#interaktion): standardmäßig die Taste, solange di_interact installiert ist, sonst ein Target, wo die Garage einen Parkwächter hat und ox_target läuft (überall sonst die Taste). `'key'` oder `'target'` erzwingt eines. Im Fahrzeug ist es immer die Taste. |
 | `key`, `keyLabel` | Die Control-ID der Taste (38 = E) und der Buchstabe im Hinweis. |
 | `range` | Meter um den Punkt der Garage, in denen sie sich zu Fuß öffnet. |
 | `vehicleRange` | Meter um den Punkt oder den Abgabepunkt, in denen sie sich vom Fahrersitz aus öffnet. |
