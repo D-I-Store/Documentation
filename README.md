@@ -33,6 +33,18 @@ Installation, configuration and reference for every D.I-Store resource. All of t
 - [Drug Plants Props](./drug-plants-props/README.md): 18 weed plants as props, six colours in three stages, and how a strain uses them.
 - [Airdrop Props](./airdrop-props/README.md): a supply crate for the fall and for the ground and a supply signal, and how Airdrops uses them.
 - [Lootbags](./lootbags/README.md): seven loot bags as props and how to spawn one.
+- [Progress & Prompt](./interact/README.md): the progress bar and the key prompt in the Cloud look, for every script of your server.
+- [Chat](./chat/README.md): the chat window, badges, staff commands, suggestions and what works from FiveM's chat.
+- [Tuning](./tuning/README.md): the tuning screen, the shops, parts and prices, and mounting the parts by hand.
+- [Clothing & Tattoos](./clothing/README.md): the clothing stores and tattoo parlors, prices, tattoos and where a look is stored.
+- [HUD](./hud/README.md): the on-screen display with minimap, status, cash, speedometer, odometer and a scoreboard.
+- [Paintball](./paintball/README.md): team paintball in lobbies of their own, with own maps, weapons, passwords and timed rounds.
+- [Gang War](./gangwar/README.md): gangs fight over territories, with flags, points, respawns, war cars and the holder saved across restarts.
+- [Marketplace](./marketplace/README.md): players sell items to each other, with partial purchases, offline payouts, price charts and a history.
+- [Hitmarker](./hitmarker/README.md): damage numbers over the target and sounds for hits, headshots and broken armour, with the real damage confirmed by the server.
+- [Tracer](./tracer/README.md): a fading line from the muzzle to the impact for every shot, in a colour each player picks.
+- [Drone](./drone/README.md): a recon drone players fly from an item, with a chase and a gimbal camera, a battery and a range, seen and shot at by everyone.
+- [Weapon Mods](./weaponmods/README.md): a full-screen editor for the weapon in hand, with attachments, variants, skins and tints on a turning 3D model, saved per character.
 
 ## How these pages are organised
 

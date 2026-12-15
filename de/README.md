@@ -33,6 +33,18 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Drug Plants Props](./drug-plants-props/README.md): 18 Weed-Pflanzen als Props, sechs Farben in drei Stufen, und wie eine Sorte sie nutzt.
 - [Airdrop Props](./airdrop-props/README.md): eine Versorgungskiste für den Fall und für den Boden und ein Signal, und wie Airdrops sie nutzt.
 - [Lootbags](./lootbags/README.md): sieben Beutetaschen als Props und wie du eine spawnst.
+- [Progress & Prompt](./interact/README.md): die Progressbar und der Tasten-Hinweis im Cloud-Look, für jedes Script deines Servers.
+- [Chat](./chat/README.md): das Chat-Fenster, Abzeichen, Team-Befehle, Vorschläge und was vom Chat von FiveM funktioniert.
+- [Tuning](./tuning/README.md): der Tuning-Bildschirm, die Werkstätten, Teile und Preise und der Einbau der Teile von Hand.
+- [Kleidung & Tattoos](./clothing/README.md): die Kleidungsläden und Tattoostudios, Preise, Tattoos und wo ein Aussehen gespeichert wird.
+- [HUD](./hud/README.md): die Bildschirmanzeige mit Minimap, Status, Bargeld, Tacho, Kilometerzähler und einer Punktetafel.
+- [Paintball](./paintball/README.md): Team-Paintball in eigenen Lobbys, mit eigenen Maps, Waffen, Passwörtern und Runden auf Zeit.
+- [Gang War](./gangwar/README.md): Gangs kämpfen um Gebiete, mit Flaggen, Punkten, Respawns, Kriegsfahrzeugen und dem Halter über Neustarts gespeichert.
+- [Marketplace](./marketplace/README.md): Spieler verkaufen sich Items, mit Teilkäufen, Auszahlung offline, Preisdiagrammen und Verlauf.
+- [Hitmarker](./hitmarker/README.md): Schadenszahlen über dem Ziel und Sounds für Treffer, Kopftreffer und gebrochene Rüstung, mit echtem Schaden vom Server bestätigt.
+- [Tracer](./tracer/README.md): eine ausblendende Linie vom Lauf zum Einschlag für jeden Schuss, in einer Farbe, die jeder Spieler wählt.
+- [Drohne](./drone/README.md): eine Aufklärungsdrohne, die Spieler über ein Item fliegen, mit Verfolger- und Gimbal-Kamera, Akku und Reichweite, für alle sichtbar und abschießbar.
+- [Weapon Mods](./weaponmods/README.md): ein Vollbild-Editor für die Waffe in der Hand, mit Aufsätzen, Varianten, Skins und Farben an einem drehbaren 3D-Modell, pro Charakter gespeichert.
 
 ## Aufbau der Seiten
 
