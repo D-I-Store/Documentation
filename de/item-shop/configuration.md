@@ -88,7 +88,7 @@ Config.Interaction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'auto'` nutzt ox_target, wo der Shop Target-Zonen, einen Verkäufer oder Verkaufsautomaten hat, und überall sonst die Taste. `'key'` oder `'target'` erzwingt eines davon. |
+| `method` | `'auto'` folgt [`Config.Interaction` von di_core](../di_core/configuration.md#interaktion): standardmäßig die Taste, solange di_interact installiert ist, sonst ox_target, wo der Shop Target-Zonen, einen Verkäufer oder Verkaufsautomaten hat (überall sonst die Taste). `'key'` oder `'target'` erzwingt eines davon. |
 | `key`, `keyLabel` | Control-ID der Taste (`38` ist `E`) und ihr Name im Hinweis. |
 | `range` | Wie nah der Spieler an einem Tastenpunkt oder Verkaufsautomaten stehen muss. Auch die Reichweite des Targets an einem Verkaufsautomaten. |
 | `targetIcon` | Icon der Target-Option. |

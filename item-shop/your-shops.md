@@ -51,7 +51,7 @@ Everything of a shop carries over:
 
 ### Vending machines
 
-A shop with `model` (ox_inventory's `VendingMachineDrinks`) opens at every prop of those models on the map. With ox_target running, the machines get the target option (unless `Config.Interaction.method` is `'key'`). Otherwise the player walks up to one and gets the same `[E]` prompt as at a counter. `Config.Interaction.range` is the reach in both cases.
+A shop with `model` (ox_inventory's `VendingMachineDrinks`) opens at every prop of those models on the map. When `Config.Interaction.method` takes the target and ox_target runs, the machines get the target option. Otherwise the player walks up to one and gets the same `[E]` prompt as at a counter. `Config.Interaction.range` is the reach in both cases.
 
 The server does not know the props of the map. When a player opens a machine, the server takes the machine's position from the player's game, checks that the model belongs to the shop and holds the player to that position on every purchase. That position is the one thing the server takes on the client's word, as with the ATMs of [Banking](../banking/configuration.md#security).
 

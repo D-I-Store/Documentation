@@ -63,7 +63,7 @@ end
 | Hook | When it runs |
 |------|--------------|
 | `OpenClient.CanOpenShop(shopType)` | Before a shop opens. Return `false` to block it, for example while handcuffed. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The `[E] 24/7 Supermarket` prompt in key mode. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | The `[E] 24/7 Supermarket` prompt in key mode. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.Notify(message, kind)` | Messages outside the window. |
 | `OpenClient.OnOpen(shopType)`, `OpenClient.OnClose()` | The window opened or closed, for example to hide your HUD meanwhile. `shopType` is the shop's key. When a script switches the open window to another shop, `OnClose` runs, then `OnOpen` with the new shop. |
 

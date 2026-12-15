@@ -51,7 +51,7 @@ Von einem Shop wird alles übernommen:
 
 ### Verkaufsautomaten
 
-Ein Shop mit `model` (bei ox_inventory `VendingMachineDrinks`) öffnet an jedem Prop dieser Modelle auf der Karte. Läuft ox_target, bekommen die Automaten die Target-Option (außer `Config.Interaction.method` ist `'key'`). Sonst geht der Spieler zu einem Automaten und bekommt denselben `[E]`-Hinweis wie an einer Theke. `Config.Interaction.range` ist in beiden Fällen die Reichweite.
+Ein Shop mit `model` (bei ox_inventory `VendingMachineDrinks`) öffnet an jedem Prop dieser Modelle auf der Karte. Nimmt `Config.Interaction.method` das Target und läuft ox_target, bekommen die Automaten die Target-Option. Sonst geht der Spieler zu einem Automaten und bekommt denselben `[E]`-Hinweis wie an einer Theke. `Config.Interaction.range` ist in beiden Fällen die Reichweite.
 
 Der Server kennt die Props der Karte nicht. Öffnet ein Spieler einen Automaten, nimmt der Server dessen Position aus dem Spiel des Spielers, prüft, ob das Modell zum Shop gehört, und bindet den Spieler bei jedem Kauf an diese Position. Diese Position ist das Einzige, was der Server dem Client glaubt, wie bei den Geldautomaten von [Banking](../banking/configuration.md#sicherheit).
 

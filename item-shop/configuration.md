@@ -88,7 +88,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'auto'` uses ox_target where the shop has target zones, a shopkeeper or vending machines, and the key everywhere else. `'key'` or `'target'` forces one. |
+| `method` | `'auto'` follows [`Config.Interaction` of di_core](../di_core/configuration.md#interaction): by default the key while di_interact is installed, else ox_target where the shop has target zones, a shopkeeper or vending machines (the key everywhere else). `'key'` or `'target'` forces one. |
 | `key`, `keyLabel` | Control id of the key (`38` is `E`) and its name in the prompt. |
 | `range` | How close the player must stand to a key point or a vending machine. Also the reach of the target on a vending machine. |
 | `targetIcon` | Icon of the target option. |

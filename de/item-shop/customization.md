@@ -63,7 +63,7 @@ end
 | Hook | Wann er läuft |
 |------|---------------|
 | `OpenClient.CanOpenShop(shopType)` | Bevor ein Shop öffnet. Gib `false` zurück, um ihn zu sperren, zum Beispiel in Handschellen. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der Hinweis `[E] 24/7 Supermarket` im Tastenmodus. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | Der Hinweis `[E] 24/7 Supermarket` im Tastenmodus. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.Notify(message, kind)` | Meldungen außerhalb des Fensters. |
 | `OpenClient.OnOpen(shopType)`, `OpenClient.OnClose()` | Das Fenster wurde geöffnet oder geschlossen, zum Beispiel um solange dein HUD auszublenden. `shopType` ist der Schlüssel des Shops. Wechselt ein Script das offene Fenster auf einen anderen Shop, läuft `OnClose`, dann `OnOpen` mit dem neuen Shop. |
 
