@@ -130,7 +130,7 @@ Der zweite Wert ist ein Locale-Schlüssel, kein Text. Für eine eigene Meldung f
 | `OpenClient.IsDead()` | Ob der Spieler als tot oder am Boden gilt: Dann öffnet sich keine Werkbank, und ein offener Bildschirm schließt sich. Der Server prüft dasselbe in `Open.IsDead`. |
 | `OpenClient.OnOpen(stationId)`, `OpenClient.OnClose()` | Der Bildschirm hat sich geöffnet oder geschlossen, zum Beispiel um dein HUD so lange auszublenden. |
 | `OpenClient.Notify(message, kind)` | Jede Nachricht außerhalb des Bildschirms: "Dein Auftrag ist fertig", eine Ablehnung, wenn sich eine Werkbank nicht öffnet, "2x Lockpick abgeholt". `kind` ist `'inform'`, `'success'` oder `'error'`. Standard: die Benachrichtigung von di_core. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der Hinweis `[E] Workbench benutzen` im Tasten-Modus. Standard: die Text-UI von di_core. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | Der Hinweis `[E] Workbench benutzen` im Tasten-Modus. Standard: die Text-UI von di_core. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.VehicleName(model)` | Der Name, den eine Fahrzeug-Kachel zeigt, wenn der Server keinen geliefert hat. `model` ist der Hash des Modells. Standard: Hersteller und Modellname aus dem Spiel, zum Beispiel `Bravado Buffalo S`. Gib `''` zurück, wenn das Spiel das Modell nicht kennt. |
 
 Ein Client-Hook, der einen Fehler wirft, steht in der Client-Konsole (F8). Ein Fehler in `CanOpen` oder `IsDead` hält die Werkbank geschlossen.

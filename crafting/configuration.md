@@ -26,7 +26,7 @@ Config.TargetIcon = 'fa-solid fa-screwdriver-wrench'
 
 | Option | Meaning |
 |--------|---------|
-| `Config.Interaction` | `'auto'`: di_core's target (ox_target) when one runs, else the key prompt. `'target'`: the target only (the key prompt when no target runs). `'key'`: always the key prompt. |
+| `Config.Interaction` | `'auto'`: as [`Config.Interaction` of di_core](../di_core/configuration.md#interaction) says. By default the key prompt while di_interact is installed, else di_core's target (ox_target) when one runs. `'target'`: the target only (the key prompt when no target runs). `'key'`: always the key prompt. |
 | `Config.Key` | The key prompt: the control id (`38` is `E`) and the letter shown in the prompt. |
 | `Config.TargetIcon` | The icon of the target option (Font Awesome). |
 

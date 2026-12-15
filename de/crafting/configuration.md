@@ -26,7 +26,7 @@ Config.TargetIcon = 'fa-solid fa-screwdriver-wrench'
 
 | Option | Bedeutung |
 |--------|-----------|
-| `Config.Interaction` | `'auto'`: das Target von di_core (ox_target), wenn eines läuft, sonst der Tasten-Hinweis. `'target'`: nur das Target (der Tasten-Hinweis, wenn kein Target läuft). `'key'`: immer der Tasten-Hinweis. |
+| `Config.Interaction` | `'auto'`: wie [`Config.Interaction` von di_core](../di_core/configuration.md#interaktion) es sagt. Standard: der Tasten-Hinweis, solange di_interact installiert ist, sonst das Target von di_core (ox_target), wenn eines läuft. `'target'`: nur das Target (der Tasten-Hinweis, wenn kein Target läuft). `'key'`: immer der Tasten-Hinweis. |
 | `Config.Key` | Der Tasten-Hinweis: die Control-ID (`38` ist `E`) und der Buchstabe im Hinweis. |
 | `Config.TargetIcon` | Das Symbol der Target-Option (Font Awesome). |
 

@@ -130,7 +130,7 @@ The second value is a locale key, not a text. For a message of your own, add a k
 | `OpenClient.IsDead()` | Whether the player counts as dead or downed: no bench opens then, and an open screen closes. The server checks the same in `Open.IsDead`. |
 | `OpenClient.OnOpen(stationId)`, `OpenClient.OnClose()` | The screen opened or closed, for example to hide your HUD meanwhile. |
 | `OpenClient.Notify(message, kind)` | Every message outside the screen: "Your 2x Lockpick is ready", a refusal when a bench does not open, "2x Lockpick collected". `kind` is `'inform'`, `'success'` or `'error'`. Default: di_core's notification. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The `[E] Use the Workbench` prompt in key mode. Default: di_core's text UI. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | The `[E] Use the Workbench` prompt in key mode. Default: di_core's text UI. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.VehicleName(model)` | The name a vehicle tile shows when the server gave none. `model` is the model hash. Default: the game's maker and model name, for example `Bravado Buffalo S`. Return `''` when the game does not know the model. |
 
 A client hook that raises an error is named in the client console (F8). An error in `CanOpen` or `IsDead` keeps the bench closed.
