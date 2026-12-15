@@ -246,7 +246,7 @@ Config.Doors = {
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
 | `system` | `'auto'` | `'auto'`: neue Türen gehen an ox_doorlock, solange es läuft, sonst eingebaut. `'builtin'`: immer eingebaut. `'ox_doorlock'`: ox_doorlock (eingebaut, mit Warnung in der Konsole, wenn es nicht läuft). |
-| `interaction` | `'auto'` | `'auto'`: das Target, wenn di_core eines hat (`OpenClient.UseTarget`), sonst der Hinweis mit `E`. `'target'`: immer das Target, nie der Hinweis (Türen lassen sich nicht benutzen, wenn kein Target läuft). `'key'`: immer der Hinweis. |
+| `interaction` | `'auto'` | `'auto'`: fragt `OpenClient.UseTarget`, das [`Config.Interaction` von di_core](../di_core/configuration.md#interaktion) folgt: standardmäßig der Hinweis mit `E`, solange di_interact installiert ist, sonst das Target, wenn di_core eines hat. `'target'`: immer das Target, nie der Hinweis (Türen lassen sich nicht benutzen, wenn kein Target läuft). `'key'`: immer der Hinweis. |
 | `saveState` | `true` | Abgeschlossen und offen über einen Neustart behalten. `false`: Jede Tür startet so, wie sie im Menü eingestellt wurde. |
 | `distance` | `2.0` | Standard-Meter zum Benutzen einer neuen Tür. |
 | `locked` | `true` | Standardzustand einer neuen Tür. |

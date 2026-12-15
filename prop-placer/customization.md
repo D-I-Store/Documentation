@@ -101,10 +101,10 @@ Put this into `server.cfg`, never into `config.lua`: `config.lua` reaches every 
 | `OpenClient.OnOpen(mode)` | The editor opened, for example to hide your HUD. | Ignored. | Nothing. |
 | `OpenClient.OnClose()` | The editor closed. | Ignored. | Nothing. |
 | `OpenClient.Notify(message, kind)` | Every message: refusals, exports, refunds, doors. `kind` is `'info'`, `'success'` or `'error'`. | Ignored. | `DI.Notify` |
-| `OpenClient.ShowPrompt(text)` | The key prompt of a door appears. | Ignored. | `DI.ShowTextUI` |
+| `OpenClient.ShowPrompt(text, entity)` | The key prompt of a door appears. `entity` is what it belongs to (outlined by di_interact) or `nil`. | Ignored. | `DI.ShowTextUI` |
 | `OpenClient.HidePrompt()` | The key prompt goes. | Ignored. | `DI.HideTextUI` |
 | `OpenClient.DoorPrompt(door, key)` | The text of a door's prompt and target option. `door` is `{ id, label, locked }`, `key` is the key label (`nil` for the target). | The text. | `[E] Office: Unlock the door`, without the key for the target. |
-| `OpenClient.UseTarget()` | With `Config.Doors.interaction = 'auto'`: target option or key prompt. | `true` for the target. | `true` when di_core found a target resource. |
+| `OpenClient.UseTarget()` | With `Config.Doors.interaction = 'auto'`: target option or key prompt. | `true` for the target. | What `Config.Interaction` of di_core says (`UseTarget()`): the key prompt while di_interact is installed, else `true` when di_core found a target resource. |
 
 Example: not while handcuffed.
 

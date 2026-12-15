@@ -101,10 +101,10 @@ Trag das in die `server.cfg` ein, nie in die `config.lua`: Die `config.lua` erre
 | `OpenClient.OnOpen(mode)` | Der Editor hat sich geöffnet, zum Beispiel um dein HUD auszublenden. | Wird ignoriert. | Nichts. |
 | `OpenClient.OnClose()` | Der Editor hat sich geschlossen. | Wird ignoriert. | Nichts. |
 | `OpenClient.Notify(message, kind)` | Jede Meldung: Ablehnungen, Exporte, Erstattungen, Türen. `kind` ist `'info'`, `'success'` oder `'error'`. | Wird ignoriert. | `DI.Notify` |
-| `OpenClient.ShowPrompt(text)` | Der Tasten-Hinweis einer Tür erscheint. | Wird ignoriert. | `DI.ShowTextUI` |
+| `OpenClient.ShowPrompt(text, entity)` | Der Tasten-Hinweis einer Tür erscheint. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. | Wird ignoriert. | `DI.ShowTextUI` |
 | `OpenClient.HidePrompt()` | Der Tasten-Hinweis verschwindet. | Wird ignoriert. | `DI.HideTextUI` |
 | `OpenClient.DoorPrompt(door, key)` | Der Text des Hinweises und der Target-Option einer Tür. `door` ist `{ id, label, locked }`, `key` ist die Bezeichnung der Taste (`nil` beim Target). | Der Text. | `[E] Büro: Tür aufschließen`, ohne Taste beim Target. |
-| `OpenClient.UseTarget()` | Mit `Config.Doors.interaction = 'auto'`: Target-Option oder Tasten-Hinweis. | `true` für das Target. | `true`, wenn di_core eine Target-Ressource gefunden hat. |
+| `OpenClient.UseTarget()` | Mit `Config.Doors.interaction = 'auto'`: Target-Option oder Tasten-Hinweis. | `true` für das Target. | Was `Config.Interaction` von di_core sagt (`UseTarget()`): der Tasten-Hinweis, solange di_interact installiert ist, sonst `true`, wenn di_core eine Target-Ressource gefunden hat. |
 
 Beispiel: nicht in Handschellen.
 

@@ -41,7 +41,7 @@ Optional:
 | Ressource | Was sie hinzufügt |
 |-----------|-------------------|
 | [ox_doorlock](https://github.com/overextended/ox_doorlock) | Mit `Config.Doors.system = 'auto'` (Standard) entstehen neue Türen in ox_doorlock, solange es läuft. Siehe [Türen](./mapping.md#türen). |
-| `ox_target` | Türen öffnen sich über das Target statt über den Tasten-Hinweis. di_core findet die Target-Ressource. |
+| `ox_target` | Türen öffnen sich über das Target statt über den Tasten-Hinweis (`Config.Doors.interaction`; bei `'auto'` nur ohne di_interact). di_core findet die Target-Ressource. |
 
 ## Installation
 

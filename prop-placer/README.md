@@ -41,7 +41,7 @@ Optional:
 | Resource | What it adds |
 |----------|--------------|
 | [ox_doorlock](https://github.com/overextended/ox_doorlock) | With `Config.Doors.system = 'auto'` (the default), new doors are made in ox_doorlock while it runs. See [Doors](./mapping.md#doors). |
-| `ox_target` | Doors open with the target instead of the key prompt. di_core finds the target resource. |
+| `ox_target` | Doors open with the target instead of the key prompt (`Config.Doors.interaction`; with `'auto'` only without di_interact). di_core finds the target resource. |
 
 ## Installation
 

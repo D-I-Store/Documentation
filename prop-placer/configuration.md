@@ -246,7 +246,7 @@ Config.Doors = {
 | Option | Default | Meaning |
 |--------|---------|---------|
 | `system` | `'auto'` | `'auto'`: new doors go to ox_doorlock while it runs, else built in. `'builtin'`: always built in. `'ox_doorlock'`: ox_doorlock (built in, with a console warning, when it does not run). |
-| `interaction` | `'auto'` | `'auto'`: the target when di_core has one (`OpenClient.UseTarget`), else the `E` prompt. `'target'`: always the target, never the prompt (doors cannot be used when no target runs). `'key'`: always the prompt. |
+| `interaction` | `'auto'` | `'auto'`: asks `OpenClient.UseTarget`, which follows [`Config.Interaction` of di_core](../di_core/configuration.md#interaction): by default the `E` prompt while di_interact is installed, else the target when di_core has one. `'target'`: always the target, never the prompt (doors cannot be used when no target runs). `'key'`: always the prompt. |
 | `saveState` | `true` | Keep locked and open over a restart. `false`: every door starts as it was set in the menu. |
 | `distance` | `2.0` | Default metres to use a new door. |
 | `locked` | `true` | Default state of a new door. |
