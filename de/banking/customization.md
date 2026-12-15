@@ -61,7 +61,7 @@ end
 | `OpenClient.CanOpenBank(kind)` | Bevor die Bank öffnet. Gib `false` zurück, um sie zu sperren, zum Beispiel in Handschellen. |
 | `OpenClient.IsDead()` | Ob der Spieler als tot oder am Boden gilt. Dann öffnet die Bank nicht, noch bevor eine Animation läuft, und ein offenes Fenster schließt. Dieselben Prüfungen wie `Open.IsDead` auf dem Server: Ändere beide zusammen. |
 | `OpenClient.Progress(options)` | Der kurze Balken vor dem Fenster ([Öffnungsanimation](./configuration.md#öffnungsanimation)). Nutzt standardmäßig den Fortschrittsbalken von di_core. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der Hinweis `[E] Geldautomat benutzen` im Tasten-Modus. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | Der Hinweis `[E] Geldautomat benutzen` im Tasten-Modus. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | Das Fenster wurde geöffnet oder geschlossen, zum Beispiel um dein HUD so lange auszublenden. `OnClose` läuft auch, wenn `di_banking` stoppt, während das Fenster offen ist. |
 
 ## Server-Exports

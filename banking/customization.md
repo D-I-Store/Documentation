@@ -61,7 +61,7 @@ end
 | `OpenClient.CanOpenBank(kind)` | Before the bank opens. Return `false` to block it, for example while handcuffed. |
 | `OpenClient.IsDead()` | Whether the player counts as dead or downed. Then the bank does not open, before any animation plays, and an open screen closes. The same checks as `Open.IsDead` on the server: change both together. |
 | `OpenClient.Progress(options)` | The short bar before the screen ([Opening animation](./configuration.md#opening-animation)). Uses di_core's progress bar by default. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The `[E] Use the ATM` prompt in key mode. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | The `[E] Use the ATM` prompt in key mode. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | The screen opened or closed, for example to hide your HUD meanwhile. `OnClose` also runs when `di_banking` stops while the screen is open. |
 
 ## Server exports
