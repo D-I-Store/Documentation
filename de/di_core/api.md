@@ -333,6 +333,7 @@ TriggerClientEvent('di_core:client:notify', source, 'Saved', 'success', 5000, 'G
 | `GetFramework()` | `'qbox'`, `'esx'`, `'standalone'` oder `nil`. |
 | `SupportsGangs()` | `true` bei Qbox, sonst `false`. |
 | `GetLocale()` | Der Sprachcode aus `Config.Locale`, `'en'`, wenn er nicht gesetzt ist. |
+| `UseTarget()` | `true`, wenn ein Script auf `'auto'` das Target nutzt, `false` für die Taste E. Folgt `Config.Interaction`, siehe [Konfiguration](./configuration.md#interaktion). |
 
 ### Spieler
 
@@ -387,7 +388,9 @@ Alle UI-Funktionen laufen über den Provider aus `Config.UI`, siehe [UI-Provider
 | `Progress(options)` | Wartet, bis der Balken endet. `true`, wenn abgeschlossen, `false`, wenn abgebrochen. `options` nutzen das progressBar-Format von ox_lib. |
 | `CancelProgress()` | Nichts. Bricht den laufenden Fortschrittsbalken ab. |
 | `IsProgressActive()` | `true`, solange ein Fortschrittsbalken läuft. |
-| `ShowTextUI(text, options?)` | Nichts. Zeigt einen Hinweis wie `[E] Open`. `options` sind die textUI-Optionen von ox_lib. |
+| `ShowProgress(info)` | `true`, wenn der Provider einen Balken gezeichnet hat, der nur anzeigt, `false`, wenn er keinen hat (ox_lib): Zeichne dann deinen eigenen. `info` = `{ label, detail, hint, duration, icon }`. Dein Script führt die Zeit. |
+| `HideProgress()` | Nichts. Blendet den Balken von `ShowProgress` aus. |
+| `ShowTextUI(text, options?)` | Nichts. Zeigt einen Hinweis wie `[E] Open`. `options` sind die textUI-Optionen von ox_lib. `options.entity` ist das Prop, die Person oder das Fahrzeug, wozu der Hinweis gehört: [di_interact](../interact/configuration.md#die-umrandung) umrandet es, solange der Hinweis zu sehen ist. |
 | `HideTextUI()` | Nichts. Blendet den Hinweis aus. Rufe es auf, wenn der Spieler weggeht. |
 
 ```lua

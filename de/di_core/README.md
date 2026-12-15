@@ -38,6 +38,11 @@ Laufen mehrere Inventare, hat `di_inventory` Vorrang (auch während es noch star
 - **Eine Spracheinstellung.** `Config.Locale` legt die Sprache jedes D.I-Store Scripts fest, dessen eigene Sprache auf `'auto'` steht.
 - **Ein Selbsttest.** `/dicore_selftest` prüft jede Funktion auf deinem Server. Siehe [Selbsttest](./selftest.md).
 
+## Änderungen in 0.7.0
+
+- Ein neuer UI-Provider: [Progress & Prompt](../interact/README.md) (`di_interact`). `Config.UI.notify`, `Config.UI.progress` und `Config.UI.textUI` stehen jetzt von Haus aus auf `'auto'`: di_interact, solange es läuft, sonst ox_lib. Ohne di_interact ändert sich nichts.
+- `ShowProgress(info)` und `HideProgress()` auf dem Client: ein Fortschrittsbalken, der nur anzeigt, für Scripts, die die Zeit selbst führen.
+
 ## Änderungen in 0.6.0
 
 - QBCore wird nicht mehr unterstützt. Der Framework-Adapter `qbcore`, der UI-Provider `qbcore` und die Adapter für qb-inventory und qb-target sind entfernt. `di_core` läuft auf Qbox, ESX und Standalone.

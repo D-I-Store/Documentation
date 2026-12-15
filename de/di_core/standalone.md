@@ -17,7 +17,7 @@ Die Konsole meldet das beim Start:
 
 ```bash
 [di_core] running standalone: no framework found (Qbox / ESX). See custom/server.lua for money and jobs.
-[di_core] v0.6.0 ready | framework: standalone | inventory: none
+[di_core] v0.7.0 ready | framework: standalone | inventory: none
 ```
 
 ## Was ohne Framework funktioniert

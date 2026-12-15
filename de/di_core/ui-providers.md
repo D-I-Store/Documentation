@@ -10,10 +10,10 @@ Jedes D.I-Store Script zeigt seine Benachrichtigungen, Fortschrittsbalken und Hi
 
 ```lua
 Config.UI = {
-    notify = 'ox_lib',
-    progress = 'ox_lib',     -- 'ox_lib' | 'esx' | 'custom' (braucht ein Ergebnis, daher kein 'event')
+    notify = 'auto',         -- 'auto' | 'di_interact' | 'ox_lib' | 'esx' | 'qbox' | 'event' | 'custom'
+    progress = 'auto',       -- 'auto' | 'di_interact' | 'ox_lib' | 'esx' | 'custom' (braucht ein Ergebnis, daher kein 'event')
     progressStyle = 'bar',   -- nur ox_lib: 'bar' | 'circle'
-    textUI = 'ox_lib',
+    textUI = 'auto',         -- 'auto' | 'di_interact' | 'ox_lib' | 'esx' | 'event' | 'custom'
     events = { ... },        -- für 'event', siehe unten
 }
 ```
@@ -21,7 +21,7 @@ Config.UI = {
 | Schlüssel | Was er steuert |
 |-----------|----------------|
 | `notify` | Benachrichtigungen (`Notify` auf Client und Server). |
-| `progress` | Fortschrittsbalken (`Progress`, `CancelProgress`, `IsProgressActive`). |
+| `progress` | Fortschrittsbalken (`Progress`, `CancelProgress`, `IsProgressActive`, `ShowProgress`, `HideProgress`). |
 | `progressStyle` | `'bar'` oder `'circle'`, nur für den Fortschrittsbalken von ox_lib. |
 | `textUI` | Hinweise wie `[E] Open` (`ShowTextUI`, `HideTextUI`). |
 | `events` | Event-Namen und Argumente für den Provider `'event'`. |
@@ -32,15 +32,23 @@ Was ein Provider nicht bietet, übernimmt ox_lib. Bei einem Provider-Namen, den 
 
 | Provider | Benachrichtigung | Fortschrittsbalken | Hinweis |
 |----------|------------------|--------------------|---------|
-| `ox_lib` (Standard) | `lib.notify` | `lib.progressBar` oder `lib.progressCircle` | `lib.showTextUI` |
+| `auto` (Standard) | di_interact, solange es läuft, sonst ox_lib | di_interact, solange es läuft, sonst ox_lib | di_interact, solange es läuft, sonst ox_lib |
+| `di_interact` | seine Benachrichtigungen | seine Progressbar | sein Tasten-Hinweis |
+| `ox_lib` | `lib.notify` | `lib.progressBar` oder `lib.progressCircle` | `lib.showTextUI` |
 | `esx` | `esx_notify` | `esx_progressbar` | `esx_textui` |
 | `qbox` | Notify von `qbx_core` | ox_lib | ox_lib |
 | `event` | dein Client- oder Server-Event | ox_lib | dein Event |
 | `custom` | deine Funktion | deine Funktion | deine Funktion |
 
+### auto und di_interact
+
+`'auto'` ist der Standard für `notify`, `progress` und `textUI`. Es nutzt [Progress & Prompt](../interact/README.md) (`di_interact`), solange diese Resource gestartet ist, und sonst ox_lib. Du installierst also di_interact und änderst hier nichts. `'di_interact'` verlangt es beim Namen und nutzt trotzdem ox_lib, solange die Resource gestoppt ist. Mit `'ox_lib'` bleibt es bei ox_lib, auch wenn di_interact läuft.
+
+Stammt deine `config.lua` von einem di_core vor 0.7.0, steht dort noch `'ox_lib'`. Stelle `notify`, `progress` und `textUI` auf `'auto'`, um di_interact zu nutzen.
+
 ### ox_lib
 
-Der Standard. Fortschrittsbalken nutzen `lib.progressBar`, oder `lib.progressCircle` bei `progressStyle = 'circle'`. Alle Optionen des ox_lib-Fortschrittsbalkens funktionieren.
+Der Standard für Benachrichtigungen. Fortschrittsbalken nutzen `lib.progressBar`, oder `lib.progressCircle` bei `progressStyle = 'circle'`. Alle Optionen des ox_lib-Fortschrittsbalkens funktionieren.
 
 ### esx
 

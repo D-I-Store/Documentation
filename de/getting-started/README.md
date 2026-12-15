@@ -92,7 +92,7 @@ ensure di_airdrop
 Starte den Server und beobachte die Konsole. Sobald `di_core` bereit ist, gibt es seine Version aus und was es erkannt hat:
 
 ```bash
-[di_core] v0.6.0 ready | framework: qbox | inventory: ox_inventory
+[di_core] v0.7.0 ready | framework: qbox | inventory: ox_inventory
 ```
 
 Die Versionsnummer entspricht der Version, die du heruntergeladen hast. Weitere Zeilen, die erscheinen können:

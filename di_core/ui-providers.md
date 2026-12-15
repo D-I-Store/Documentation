@@ -10,10 +10,10 @@ Every D.I-Store script shows its notifications, progress bars and prompts throug
 
 ```lua
 Config.UI = {
-    notify = 'ox_lib',
-    progress = 'ox_lib',     -- 'ox_lib' | 'esx' | 'custom' (needs a result, so no 'event')
+    notify = 'auto',         -- 'auto' | 'di_interact' | 'ox_lib' | 'esx' | 'qbox' | 'event' | 'custom'
+    progress = 'auto',       -- 'auto' | 'di_interact' | 'ox_lib' | 'esx' | 'custom' (needs a result, so no 'event')
     progressStyle = 'bar',   -- ox_lib only: 'bar' | 'circle'
-    textUI = 'ox_lib',
+    textUI = 'auto',         -- 'auto' | 'di_interact' | 'ox_lib' | 'esx' | 'event' | 'custom'
     events = { ... },        -- used with 'event', see below
 }
 ```
@@ -21,7 +21,7 @@ Config.UI = {
 | Key | What it controls |
 |-----|------------------|
 | `notify` | Notifications (`Notify` on client and server). |
-| `progress` | Progress bars (`Progress`, `CancelProgress`, `IsProgressActive`). |
+| `progress` | Progress bars (`Progress`, `CancelProgress`, `IsProgressActive`, `ShowProgress`, `HideProgress`). |
 | `progressStyle` | `'bar'` or `'circle'`, only for the ox_lib progress. |
 | `textUI` | Prompts such as `[E] Open` (`ShowTextUI`, `HideTextUI`). |
 | `events` | Event names and arguments for the `'event'` provider. |
@@ -32,15 +32,23 @@ Anything a provider does not offer falls back to ox_lib. A provider name `di_cor
 
 | Provider | Notify | Progress | Text UI |
 |----------|--------|----------|---------|
-| `ox_lib` (default) | `lib.notify` | `lib.progressBar` or `lib.progressCircle` | `lib.showTextUI` |
+| `auto` (default) | di_interact while it runs, else ox_lib | di_interact while it runs, else ox_lib | di_interact while it runs, else ox_lib |
+| `di_interact` | its notifications | its progress bar | its key prompt |
+| `ox_lib` | `lib.notify` | `lib.progressBar` or `lib.progressCircle` | `lib.showTextUI` |
 | `esx` | `esx_notify` | `esx_progressbar` | `esx_textui` |
 | `qbox` | `qbx_core` notify | ox_lib | ox_lib |
 | `event` | your client or server event | ox_lib | your event |
 | `custom` | your function | your function | your function |
 
+### auto and di_interact
+
+`'auto'` is the default for `notify`, `progress` and `textUI`. It uses [Progress & Prompt](../interact/README.md) (`di_interact`) while that resource is started and ox_lib otherwise, so you install di_interact and change nothing here. `'di_interact'` asks for it by name and still uses ox_lib while the resource is stopped. Set `'ox_lib'` to keep ox_lib although di_interact runs.
+
+If your `config.lua` is from a di_core before 0.7.0, it still says `'ox_lib'` there. Change `notify`, `progress` and `textUI` to `'auto'` to use di_interact.
+
 ### ox_lib
 
-The default. Progress uses `lib.progressBar`, or `lib.progressCircle` when `progressStyle = 'circle'`. All progress options of ox_lib work.
+The default for notifications. Progress uses `lib.progressBar`, or `lib.progressCircle` when `progressStyle = 'circle'`. All progress options of ox_lib work.
 
 ### esx
 

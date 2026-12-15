@@ -15,7 +15,8 @@ Every option in `di_core`'s `config.lua`, with its default and what it does. Res
 | `Config.Framework` | `'auto'` | Which framework `di_core` talks to. |
 | `Config.Inventory` | `'auto'` | Which inventory `di_core` talks to. |
 | `Config.Target` | `'auto'` | Which target `di_core` talks to. |
-| `Config.UI` | ox_lib for everything | Which system shows notifications, progress bars and prompts. |
+| `Config.Interaction` | `'auto'` | Whether the scripts are used with the E key or the target. |
+| `Config.UI` | `'auto'` | Which system shows notifications, progress bars and prompts. |
 | `Config.AdminAce` | `'command'` | Ace that makes a player an admin. |
 | `Config.AdminGroups` | `{ admin = true, superadmin = true }` | ESX groups that count as admin. |
 | `Config.Accounts` | `cash`, `bank`, `black` | Account names scripts use, mapped to each framework. |
@@ -66,27 +67,43 @@ How `'auto'` decides:
 > [!WARNING]
 > A fixed value is used as it is, without checking that the resource runs. A name `di_core` does not know leaves that category inactive. For the framework, and for the inventory on Qbox or ESX, the console then prints `unknown <category> "<name>" in config.lua`.
 
+## Interaction
+
+```lua
+Config.Interaction = 'auto'
+```
+
+How players use every D.I-Store script whose own interaction setting is `'auto'`: with the E key (a prompt when they stand at the thing) or with the target (`Alt`, ox_target).
+
+| Value | What happens |
+|-------|--------------|
+| `'auto'` | The E key while [di_interact](../interact/README.md) is in your resources: its prompt, and the outline of the thing the player uses. Without di_interact: the target where one runs, else the E key. |
+| `'key'` | Always the E key, even when a target runs. |
+| `'target'` | Always the target while one runs, else the E key. |
+
+A script set to `'key'` or `'target'` in its own config keeps that. di_interact counts as soon as it is in your resources, also while it still starts after the scripts. Restart the scripts after a change. Scripts read this value with `UseTarget()`, see [API](./api.md#info-1).
+
 ## UI
 
 ```lua
 Config.UI = {
-    notify = 'ox_lib',
-    progress = 'ox_lib',
+    notify = 'auto',
+    progress = 'auto',
     progressStyle = 'bar',
-    textUI = 'ox_lib',
+    textUI = 'auto',
     events = { ... },
 }
 ```
 
 | Key | Default | Values |
 |-----|---------|--------|
-| `notify` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'qbox'`, `'event'`, `'custom'` |
-| `progress` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'custom'` |
+| `notify` | `'auto'` | `'auto'`, `'di_interact'`, `'ox_lib'`, `'esx'`, `'qbox'`, `'event'`, `'custom'` |
+| `progress` | `'auto'` | `'auto'`, `'di_interact'`, `'ox_lib'`, `'esx'`, `'custom'` |
 | `progressStyle` | `'bar'` | `'bar'`, `'circle'` (ox_lib only) |
-| `textUI` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'event'`, `'custom'` |
+| `textUI` | `'auto'` | `'auto'`, `'di_interact'`, `'ox_lib'`, `'esx'`, `'event'`, `'custom'` |
 | `events` | okokNotify and cd_drawtextui examples | Event definitions for the `'event'` provider |
 
-Anything a provider does not offer falls back to ox_lib. [UI providers](./ui-providers.md) explains the providers, the `events` table and your own functions.
+`'auto'` uses [Progress & Prompt](../interact/README.md) (`di_interact`) while that resource runs and ox_lib otherwise. Anything a provider does not offer falls back to ox_lib. [UI providers](./ui-providers.md) explains the providers, the `events` table and your own functions.
 
 ## Admins
 

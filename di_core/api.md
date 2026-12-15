@@ -333,6 +333,7 @@ TriggerClientEvent('di_core:client:notify', source, 'Saved', 'success', 5000, 'G
 | `GetFramework()` | `'qbox'`, `'esx'`, `'standalone'` or `nil`. |
 | `SupportsGangs()` | `true` on Qbox, `false` otherwise. |
 | `GetLocale()` | The language code from `Config.Locale`, `'en'` when it is not set. |
+| `UseTarget()` | `true` when a script set to `'auto'` uses the target, `false` for the E key. Follows `Config.Interaction`, see [Configuration](./configuration.md#interaction). |
 
 ### Player
 
@@ -387,7 +388,9 @@ All UI functions go through the provider set in `Config.UI`, see [UI providers](
 | `Progress(options)` | Waits until the bar ends. `true` when completed, `false` when cancelled. `options` use the ox_lib progressBar format. |
 | `CancelProgress()` | Nothing. Cancels the running progress bar. |
 | `IsProgressActive()` | `true` while a progress bar runs. |
-| `ShowTextUI(text, options?)` | Nothing. Shows a prompt such as `[E] Open`. `options` are ox_lib textUI options. |
+| `ShowProgress(info)` | `true` when the provider drew a bar that only shows, `false` when it has none (ox_lib): draw your own then. `info` = `{ label, detail, hint, duration, icon }`. Your script keeps the time. |
+| `HideProgress()` | Nothing. Hides the bar of `ShowProgress`. |
+| `ShowTextUI(text, options?)` | Nothing. Shows a prompt such as `[E] Open`. `options` are ox_lib textUI options. `options.entity` is the prop, person or vehicle the prompt belongs to: [di_interact](../interact/configuration.md#the-outline) outlines it while the prompt shows. |
 | `HideTextUI()` | Nothing. Hides the prompt. Call it when the player walks away. |
 
 ```lua

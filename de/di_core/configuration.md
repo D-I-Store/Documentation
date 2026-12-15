@@ -15,7 +15,8 @@ Jede Option in der `config.lua` von `di_core`, mit Standardwert und Wirkung. Sta
 | `Config.Framework` | `'auto'` | Mit welchem Framework `di_core` arbeitet. |
 | `Config.Inventory` | `'auto'` | Mit welchem Inventar `di_core` arbeitet. |
 | `Config.Target` | `'auto'` | Mit welchem Target `di_core` arbeitet. |
-| `Config.UI` | ox_lib für alles | Welches System Benachrichtigungen, Fortschrittsbalken und Hinweise anzeigt. |
+| `Config.Interaction` | `'auto'` | Ob die Scripts mit der Taste E oder mit dem Target genutzt werden. |
+| `Config.UI` | `'auto'` | Welches System Benachrichtigungen, Fortschrittsbalken und Hinweise anzeigt. |
 | `Config.AdminAce` | `'command'` | Ace, das einen Spieler zum Admin macht. |
 | `Config.AdminGroups` | `{ admin = true, superadmin = true }` | ESX-Gruppen, die als Admin zählen. |
 | `Config.Accounts` | `cash`, `bank`, `black` | Kontonamen, die Scripts nutzen, zugeordnet zu jedem Framework. |
@@ -66,27 +67,43 @@ So entscheidet `'auto'`:
 > [!WARNING]
 > Ein fester Wert gilt unverändert, ohne Prüfung, ob die Ressource läuft. Ein Name, den `di_core` nicht kennt, lässt die Kategorie inaktiv. Beim Framework und beim Inventar auf Qbox oder ESX gibt die Konsole dann `unknown <category> "<name>" in config.lua` aus.
 
+## Interaktion
+
+```lua
+Config.Interaction = 'auto'
+```
+
+Wie Spieler jedes D.I-Store Script nutzen, dessen eigene Interaktion auf `'auto'` steht: mit der Taste E (ein Hinweis, wenn sie davor stehen) oder mit dem Target (`Alt`, ox_target).
+
+| Wert | Was passiert |
+|------|--------------|
+| `'auto'` | Die Taste E, solange [di_interact](../interact/README.md) in deinen Ressourcen liegt: sein Hinweis und die Umrandung dessen, was der Spieler benutzt. Ohne di_interact: das Target, wo eines läuft, sonst die Taste E. |
+| `'key'` | Immer die Taste E, auch wenn ein Target läuft. |
+| `'target'` | Immer das Target, solange eines läuft, sonst die Taste E. |
+
+Ein Script, das in seiner eigenen Config auf `'key'` oder `'target'` steht, behält das. di_interact zählt, sobald es in deinen Ressourcen liegt, auch während es erst nach den Scripts startet. Starte die Scripts nach einer Änderung neu. Scripts lesen den Wert mit `UseTarget()`, siehe [API](./api.md#info-1).
+
 ## UI
 
 ```lua
 Config.UI = {
-    notify = 'ox_lib',
-    progress = 'ox_lib',
+    notify = 'auto',
+    progress = 'auto',
     progressStyle = 'bar',
-    textUI = 'ox_lib',
+    textUI = 'auto',
     events = { ... },
 }
 ```
 
 | Schlüssel | Standard | Werte |
 |-----------|----------|-------|
-| `notify` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'qbox'`, `'event'`, `'custom'` |
-| `progress` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'custom'` |
+| `notify` | `'auto'` | `'auto'`, `'di_interact'`, `'ox_lib'`, `'esx'`, `'qbox'`, `'event'`, `'custom'` |
+| `progress` | `'auto'` | `'auto'`, `'di_interact'`, `'ox_lib'`, `'esx'`, `'custom'` |
 | `progressStyle` | `'bar'` | `'bar'`, `'circle'` (nur ox_lib) |
-| `textUI` | `'ox_lib'` | `'ox_lib'`, `'esx'`, `'event'`, `'custom'` |
+| `textUI` | `'auto'` | `'auto'`, `'di_interact'`, `'ox_lib'`, `'esx'`, `'event'`, `'custom'` |
 | `events` | Beispiele für okokNotify und cd_drawtextui | Event-Definitionen für den Provider `'event'` |
 
-Was ein Provider nicht bietet, übernimmt ox_lib. [UI-Provider](./ui-providers.md) erklärt die Provider, die Tabelle `events` und deine eigenen Funktionen.
+`'auto'` nutzt [Progress & Prompt](../interact/README.md) (`di_interact`), solange diese Resource läuft, und sonst ox_lib. Was ein Provider nicht bietet, übernimmt ox_lib. [UI-Provider](./ui-providers.md) erklärt die Provider, die Tabelle `events` und deine eigenen Funktionen.
 
 ## Admins
 
