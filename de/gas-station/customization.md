@@ -61,7 +61,7 @@ end
 |------|---------------|
 | `OpenClient.CanUsePump()` | Bevor die Zapfsäule irgendetwas tut. Gib `false` zurück, um sie zu sperren, zum Beispiel in Handschellen. |
 | `OpenClient.FindVehicle(coords, range)` | Wählt das Fahrzeug, das betankt wird: im Standard das nächste. Gib `0` zurück für keines. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der Hinweis `[E] Tanken` im Tastenmodus. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | Der Hinweis `[E] Tanken` im Tastenmodus. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.Notify(message, kind)` | Meldungen wie „Stell dein Fahrzeug neben die Zapfsäule.“ |
 | `OpenClient.ConsumptionFactor(vehicle)` | Ein zusätzlicher Faktor auf den eigenen Verbrauch des Fahrzeugs, das der Spieler fährt, zum Beispiel weniger für einen Job. `1.0` = wie eingestellt, `0` = verbraucht nichts. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | Der Bildschirm wurde geöffnet oder geschlossen, zum Beispiel um solange dein HUD auszublenden. `OnClose` läuft auch, wenn di_fuel stoppt, während der Bildschirm offen ist. |

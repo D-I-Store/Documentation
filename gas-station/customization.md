@@ -61,7 +61,7 @@ end
 |------|--------------|
 | `OpenClient.CanUsePump()` | Before the pump does anything. Return `false` to block it, for example while handcuffed. |
 | `OpenClient.FindVehicle(coords, range)` | Picks the vehicle to fill: the nearest one by default. Return `0` for none. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The `[E] Refuel` prompt in key mode. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | The `[E] Refuel` prompt in key mode. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.Notify(message, kind)` | Messages such as "Park your vehicle next to the pump." |
 | `OpenClient.ConsumptionFactor(vehicle)` | An extra factor on the own consumption of the vehicle the player drives, for example less for a job. `1.0` = as configured, `0` = uses nothing. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | The screen opened or closed, for example to hide your HUD meanwhile. `OnClose` also runs when di_fuel stops while the screen is open. |
