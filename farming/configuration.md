@@ -145,7 +145,7 @@ The shops are put up through [di_shops](../item-shop/README.md) when it runs: th
 | `stock` | `20` | Units a point gives before it is used up. |
 | `seconds` | `6` | How long a round takes. |
 | `respawn` | `{ 5, 8 }` | Minutes until a used-up point is back, drawn between the two numbers. |
-| `model` | none | The prop that stands at every point while it has stock: a model name, a list of names (one per point, in turn), or `false` when the place is part of the map, like a tree. |
+| `model` | none | The prop that stands at every point while it has stock: a model name, a list of names (one per point, in turn), or `false` when the place is part of the map, like a tree. One of GTA's own plants shows the outline of di_interact only once its model is named there, see [A model without an outline](../interact/configuration.md#a-model-without-an-outline). |
 | `points` | (required) | The places, as `vec3`. A spot is one place or an area with several. |
 | `range` | `Config.Gather.range` | Metres from a point where the work starts and where the player has to stay. Raise it for a big prop. |
 | `id` | `<route>_spot_<n>` | An own id, see [Ids](#ids). |
@@ -166,7 +166,7 @@ The wear goes through di_core, so it works on every inventory that keeps item me
 
 Every point has its own stock, and every unit handed out comes out of it. What does not fit into the pockets goes back into the stock. Two players at the same point share it: together they never get more than it holds.
 
-A point with no stock left disappears for everyone, with its prop, its prompt and its target, and comes back after its respawn time. While working, the progress bar shows what the point has left (`14 left`); turn that off with `Config.Gather.showStock = false`. The stock is kept in memory: a restart of `di_farming` fills every point up.
+A point with no stock left disappears for everyone, with its prop, its prompt and its target, and comes back after its respawn time. While working, the built-in progress bar of Farming shows what the point has left (`14 left`); turn that off with `Config.Gather.showStock = false`. The bar of di_interact shows only the label. The stock is kept in memory: a restart of `di_farming` fills every point up.
 
 ## Workers
 
@@ -326,8 +326,10 @@ Config.Look = {
 ```lua
 Config.Gather = {
     range = 2.5,
+    turnMs = 200,
     showStock = true,
     notifyRounds = true,
+    toolHint = true,
     toolProp = true,
     propDistance = 80.0,
 }
@@ -336,8 +338,10 @@ Config.Gather = {
 | Option | Meaning |
 |--------|---------|
 | `range` | Metres from a point where the work starts and where the player has to stay. A spot can set its own. |
+| `turnMs` | Milliseconds the player takes to turn to the point when the work starts, less for a small angle. The animation starts at once, beside the turn. `0`: the player faces the point at once. |
 | `showStock` | The progress bar shows what the point has left. |
 | `notifyRounds` | A notification with what every round gave. |
+| `toolHint` | At a spot whose tool the player does not carry, a line on the screen names it: "You need this here: Axe". With `false` the player only hears it after starting the work. |
 | `toolProp` | The tool in the hand while working. |
 | `propDistance` | Metres from which the prop of a point exists in a player's game. |
 
@@ -412,7 +416,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'auto'` uses ox_target where one runs, and the key everywhere else. `'key'` or `'target'` forces one. Without a target script, `'target'` falls back to the key. |
+| `method` | `'auto'` follows [`Config.Interaction` of di_core](../di_core/configuration.md#interaction): by default the key while di_interact is installed, else ox_target where one runs. `'key'` or `'target'` forces one. Without a target script, `'target'` falls back to the key. |
 | `key`, `keyLabel` | Control id of the key (`38` is `E`) and its name in the prompt. |
 | `cancelKey`, `cancelLabel` | The key that stops the work (`73` is `X`) and its name under the progress bar. |
 | `spotIcon`, `workerIcon`, `buyerIcon` | Icons of the target options. |

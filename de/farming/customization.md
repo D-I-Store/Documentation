@@ -98,9 +98,9 @@ Gib genau `true` zurück, wenn das Geld gebucht ist. Jede andere Antwort gilt al
 | Hook | Wann er läuft |
 |------|---------------|
 | `OpenClient.CanInteract(place)` | Bevor der Spieler zu sammeln beginnt oder einen Arbeiter oder Ankäufer öffnet. Gib `false` zurück, um es zu sperren, zum Beispiel in Handschellen. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der Hinweis im Tasten-Modus, zum Beispiel `[E] Holz hacken (Lumber yard)` an einer Sammelstelle mit diesem Namen. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | Der Hinweis im Tasten-Modus, zum Beispiel `[E] Holz hacken (Lumber yard)` an einer Sammelstelle mit diesem Namen. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.Notify(message, kind)` | Jede Meldung außerhalb der Bildschirme. |
-| `OpenClient.ShowProgress(info)`, `OpenClient.HideProgress()` | Der Fortschrittsbalken einer Runde. Gib aus `ShowProgress` `true` zurück, wenn du deinen eigenen Balken gezeigt hast; dann bleibt der eingebaute verborgen. `info` enthält `kind`, `label`, `detail`, `duration` (Millisekunden), `round`, `rounds`, `left`, `total` und `hint`. |
+| `OpenClient.ShowProgress(info)`, `OpenClient.HideProgress()` | Der Fortschrittsbalken einer Runde. Gib aus `ShowProgress` `true` zurück, wenn du deinen eigenen Balken gezeigt hast; dann bleibt der eingebaute verborgen. Ohne eigenen Balken nutzt Farming [Progress & Prompt](../interact/README.md) (`di_interact`), wenn es läuft, und sonst seinen eingebauten Balken. `info` enthält `kind`, `label`, `detail`, `duration` (Millisekunden), `round`, `rounds`, `left`, `total` und `hint`. |
 | `OpenClient.OnWorkStart(place)`, `OpenClient.OnWorkEnd(place)` | Die Arbeit hat begonnen oder ist zu Ende, zum Beispiel um solange deine eigenen Menüs zu sperren. |
 | `OpenClient.OnOpen(place)`, `OpenClient.OnClose()` | Ein Bildschirm wurde geöffnet oder geschlossen, zum Beispiel um solange dein HUD zu verbergen. |
 

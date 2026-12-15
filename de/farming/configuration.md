@@ -145,7 +145,7 @@ Die Shops werden über [di_shops](../item-shop/README.md) aufgestellt, wenn es l
 | `stock` | `20` | Einheiten, die ein Punkt hergibt, bevor er leer ist. |
 | `seconds` | `6` | Wie lange eine Runde dauert. |
 | `respawn` | `{ 5, 8 }` | Minuten, bis ein leerer Punkt zurück ist, ausgelost zwischen den beiden Zahlen. |
-| `model` | keins | Der Prop, der an jedem Punkt steht, solange er Bestand hat: ein Modellname, eine Liste von Namen (einer pro Punkt, der Reihe nach) oder `false`, wenn der Ort Teil der Karte ist, wie ein Baum. |
+| `model` | keins | Der Prop, der an jedem Punkt steht, solange er Bestand hat: ein Modellname, eine Liste von Namen (einer pro Punkt, der Reihe nach) oder `false`, wenn der Ort Teil der Karte ist, wie ein Baum. Eine von GTAs eigenen Pflanzen zeigt die Umrandung von di_interact erst, wenn ihr Modell dort eingetragen ist, siehe [Ein Modell ohne Umrandung](../interact/configuration.md#ein-modell-ohne-umrandung). |
 | `points` | (Pflicht) | Die Orte, als `vec3`. Eine Sammelstelle ist ein Ort oder ein Gebiet mit mehreren. |
 | `range` | `Config.Gather.range` | Meter um einen Punkt, in denen die Arbeit startet und der Spieler bleiben muss. Erhöhe den Wert bei einem großen Prop. |
 | `id` | `<route>_spot_<n>` | Eine eigene ID, siehe [IDs](#ids). |
@@ -166,7 +166,7 @@ Die Abnutzung läuft über di_core und funktioniert so mit jedem Inventar, das I
 
 Jeder Punkt hat seinen eigenen Bestand, und jede ausgegebene Einheit kommt daraus. Was nicht in die Taschen passt, geht zurück in den Bestand. Zwei Spieler am selben Punkt teilen ihn sich: Zusammen bekommen sie nie mehr, als er hält.
 
-Ein Punkt ohne Bestand verschwindet für alle, mit Prop, Hinweis und Target, und kommt nach seiner Respawn-Zeit zurück. Während der Arbeit zeigt der Fortschrittsbalken, was der Punkt noch hat (`Noch 14`); das schaltest du mit `Config.Gather.showStock = false` ab. Der Bestand liegt im Arbeitsspeicher: Ein Neustart von `di_farming` füllt jeden Punkt auf.
+Ein Punkt ohne Bestand verschwindet für alle, mit Prop, Hinweis und Target, und kommt nach seiner Respawn-Zeit zurück. Während der Arbeit zeigt der eingebaute Fortschrittsbalken von Farming, was der Punkt noch hat (`Noch 14`); das schaltest du mit `Config.Gather.showStock = false` ab. Der Balken von di_interact zeigt nur den Text. Der Bestand liegt im Arbeitsspeicher: Ein Neustart von `di_farming` füllt jeden Punkt auf.
 
 ## Arbeiter
 
@@ -326,8 +326,10 @@ Config.Look = {
 ```lua
 Config.Gather = {
     range = 2.5,
+    turnMs = 200,
     showStock = true,
     notifyRounds = true,
+    toolHint = true,
     toolProp = true,
     propDistance = 80.0,
 }
@@ -336,8 +338,10 @@ Config.Gather = {
 | Option | Bedeutung |
 |--------|-----------|
 | `range` | Meter um einen Punkt, in denen die Arbeit startet und der Spieler bleiben muss. Eine Sammelstelle kann ihren eigenen Wert setzen. |
+| `turnMs` | Millisekunden, in denen sich der Spieler beim Start der Arbeit zum Punkt dreht, bei kleinem Winkel weniger. Die Animation startet sofort, neben der Drehung. `0`: der Spieler schaut sofort zum Punkt. |
 | `showStock` | Der Fortschrittsbalken zeigt, was der Punkt noch hat. |
 | `notifyRounds` | Eine Benachrichtigung mit dem, was jede Runde ergeben hat. |
+| `toolHint` | An einer Stelle, deren Werkzeug der Spieler nicht dabeihat, nennt eine Zeile auf dem Bildschirm es: "Das brauchst du hier: Axt". Mit `false` erfährt der Spieler es erst, nachdem er die Arbeit gestartet hat. |
 | `toolProp` | Das Werkzeug in der Hand während der Arbeit. |
 | `propDistance` | Meter, ab denen der Prop eines Punktes im Spiel eines Spielers existiert. |
 
@@ -412,7 +416,7 @@ Config.Interaction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'auto'` nutzt ox_target, wo eines läuft, und sonst überall die Taste. `'key'` oder `'target'` erzwingt eines. Ohne Target-Script fällt `'target'` auf die Taste zurück. |
+| `method` | `'auto'` folgt [`Config.Interaction` von di_core](../di_core/configuration.md#interaktion): standardmäßig die Taste, solange di_interact installiert ist, sonst ox_target, wo eines läuft. `'key'` oder `'target'` erzwingt eines. Ohne Target-Script fällt `'target'` auf die Taste zurück. |
 | `key`, `keyLabel` | Control-ID der Taste (`38` ist `E`) und ihr Name im Hinweis. |
 | `cancelKey`, `cancelLabel` | Die Taste, die die Arbeit stoppt (`73` ist `X`), und ihr Name unter dem Fortschrittsbalken. |
 | `spotIcon`, `workerIcon`, `buyerIcon` | Symbole der Target-Optionen. |

@@ -98,9 +98,9 @@ Return exactly `true` when the money is booked. Every other answer counts as not
 | Hook | When it runs |
 |------|--------------|
 | `OpenClient.CanInteract(place)` | Before the player starts to gather or opens a worker or a buyer. Return `false` to block it, for example while handcuffed. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The prompt in key mode, for example `[E] Chop (Lumber yard)` at a spot with that label. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | The prompt in key mode, for example `[E] Chop (Lumber yard)` at a spot with that label. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.Notify(message, kind)` | Every message outside the screens. |
-| `OpenClient.ShowProgress(info)`, `OpenClient.HideProgress()` | The progress bar of a round. Return `true` from `ShowProgress` when you showed your own bar; then the built-in one stays hidden. `info` holds `kind`, `label`, `detail`, `duration` (milliseconds), `round`, `rounds`, `left`, `total` and `hint`. |
+| `OpenClient.ShowProgress(info)`, `OpenClient.HideProgress()` | The progress bar of a round. Return `true` from `ShowProgress` when you showed your own bar; then the built-in one stays hidden. Without your own bar, Farming uses [Progress & Prompt](../interact/README.md) (`di_interact`) when it runs, and its built-in bar otherwise. `info` holds `kind`, `label`, `detail`, `duration` (milliseconds), `round`, `rounds`, `left`, `total` and `hint`. |
 | `OpenClient.OnWorkStart(place)`, `OpenClient.OnWorkEnd(place)` | The work started or ended, for example to lock your own menus meanwhile. |
 | `OpenClient.OnOpen(place)`, `OpenClient.OnClose()` | A screen opened or closed, for example to hide your HUD meanwhile. |
 
