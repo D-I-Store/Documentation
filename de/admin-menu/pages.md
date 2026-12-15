@@ -42,7 +42,7 @@ Die Werte aus `Config.PlayerInfo`, die aktiven Verwarnungen des Accounts, die No
 | Kicken | Fragt nach einem Grund. Der Spieler verlässt den Server und darf wieder beitreten. |
 | Verwarnen | Fragt nach einem Grund. Der Spieler liest ihn, und er steht auf seiner Seite, solange er aktiv ist. |
 | Einfrieren | Der Spieler kann sich nicht bewegen, nicht schießen und sein Fahrzeug nicht verlassen. Dieselbe Aktion taut ihn wieder auf. |
-| Beobachten | Du schaust dem Spieler zu; dein Charakter ist versteckt und kann nicht verletzt werden. Die `Rücktaste` beendet es und bringt dich zurück. |
+| Beobachten | Du schaust dem Spieler zu; dein Charakter ist versteckt und kann nicht verletzt werden. Mit [di_tracer](../tracer/README.md) siehst du die Tracer des Spielers. Die `Rücktaste` beendet es und bringt dich zurück. |
 | Hingehen | Bringt dich zum Spieler, in seine Dimension. |
 | Herholen | Bringt den Spieler zu dir, in deine Dimension. |
 | Beleben | Belebt den Spieler über dein Medizin-Skript oder heilt ihn, wenn es keines gibt. |

@@ -42,7 +42,7 @@ The values of `Config.PlayerInfo`, the active warnings of the account, the notes
 | Kick | Asks for a reason. The player leaves the server and may join again. |
 | Warn | Asks for a reason. The player reads it, and it shows on their page while it is active. |
 | Freeze | The player cannot move, shoot or leave their vehicle. The same action unfreezes them. |
-| Spectate | You watch the player; your character is hidden and cannot be hurt. `Backspace` ends it and brings you back. |
+| Spectate | You watch the player; your character is hidden and cannot be hurt. With [di_tracer](../tracer/README.md) you see the player's tracers. `Backspace` ends it and brings you back. |
 | Goto | Brings you to the player, into their dimension. |
 | Get | Brings the player to you, into your dimension. |
 | Revive | Revives the player through your medical script, or heals them when there is none. |

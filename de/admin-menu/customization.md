@@ -40,7 +40,7 @@ Ein Text, den du auslässt, erscheint auf Englisch. Der Bildschirm nimmt seine T
 |------|---------------|--------------------|
 | `Open.CanOpen(src, staff)` | Bevor das Menü öffnet. | `false` zum Ablehnen (und optional einen Textschlüssel, der mit `msg_` beginnt). |
 | `Open.Revive(src)` | Ein Teammitglied belebt einen Spieler. Standard: qbx_medical, esx_death oder esx_ambulancejob. | `true`, wenn der Spieler belebt wurde. `false`: Das Menü heilt den Spieler in seinem eigenen Spiel. |
-| `Open.Announce(text, staff)` | Eine Ankündigung wird gesendet. Standard: eine Benachrichtigung von di_core für alle. | Nichts. |
+| `Open.Announce(text, staff)` | Eine Ankündigung wird gesendet. Standard: die Ansage-Karte von [Progress & Prompt](../interact/README.md), solange es läuft, sonst eine Benachrichtigung von di_core für alle. | Nichts. |
 | `Open.Restart(reason)` | Direkt bevor die Spieler gekickt werden und der Server stoppt. | Nichts. Speichere hier, was gespeichert werden muss. |
 | `Open.GiveKeys(src, entity, netId, plate)` | Ein Teammitglied hat mit der Werkzeugseite ein Fahrzeug gespawnt. Standard: qbx_vehiclekeys, auf ESX das Event `esx_garage:giveKeys`. | Nichts. Ruf hier dein Schlüssel-Skript auf. |
 | `Open.Log(entry)` | Nach jedem Log-Eintrag. `entry` = `{ type, at, name, ref, license, text }`. | Nichts. Sende ihn hier an dein eigenes Logging. Discord braucht keinen Hook, siehe [Discord-Webhooks](./configuration.md#discord-webhooks). |
@@ -171,6 +171,7 @@ Das Lager eines Hauses oder einer Lagerhalle öffnet, wenn `Config.Storages.hous
 | `OpenClient.WorldSync(kind, own)` | Das Menü beginnt oder beendet, Wetter oder Uhrzeit selbst gleich zu halten, siehe [Wetter und Uhrzeit](#wetter-und-uhrzeit). |
 | `OpenClient.ResetPed(model)` | Gibt dem Spieler seinen eigenen Charakter zurück, nachdem ein Teammitglied sein Ped geändert hat. `model` ist das Modell, das er vorher hatte. Standard: illenium-appearance (Qbox), esx_skin mit skinchanger (ESX) und das Aussehen, das di_charcreator speichert. Ruf hier dein Kleidungs-Skript auf. |
 | `OpenClient.Duty(on)` | Läuft, wenn dieses Teammitglied den Dienst begonnen oder beendet hat. Ein Dienst-Outfit oder ein Ton gehört hierher. |
+| `OpenClient.Spectate(target)` | Läuft, wenn dieses Teammitglied beginnt, einen Spieler zu beobachten, erneut für jeden nächsten Spieler und mit `target = nil`, wenn das Beobachten endet. Standard: Mit gestartetem [di_tracer](../tracer/README.md) sieht das Teammitglied die Tracer des beobachteten Spielers. |
 
 ## Exports
 

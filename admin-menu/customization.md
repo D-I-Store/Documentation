@@ -40,7 +40,7 @@ A text you leave out shows in English. The screen takes its texts from the same 
 |------|--------------|-----------------|
 | `Open.CanOpen(src, staff)` | Before the menu opens. | `false` to refuse (and optionally a text key that starts with `msg_`). |
 | `Open.Revive(src)` | A team member revives a player. Default: qbx_medical, esx_death or esx_ambulancejob. | `true` when the player was revived. `false`: the menu heals the player in their own game. |
-| `Open.Announce(text, staff)` | An announcement is posted. Default: a notification of di_core for everyone. | Nothing. |
+| `Open.Announce(text, staff)` | An announcement is posted. Default: the announcement card of [Progress & Prompt](../interact/README.md) while it runs, a notification of di_core for everyone otherwise. | Nothing. |
 | `Open.Restart(reason)` | Right before the players are kicked and the server stops. | Nothing. Save what must be saved here. |
 | `Open.GiveKeys(src, entity, netId, plate)` | A team member spawned a vehicle with the tools page. Default: qbx_vehiclekeys, and on ESX the event `esx_garage:giveKeys`. | Nothing. Call your key script here. |
 | `Open.Log(entry)` | After every log entry. `entry` = `{ type, at, name, ref, license, text }`. | Nothing. Send it to your own logging here. Discord needs no hook, see [Discord webhooks](./configuration.md#discord-webhooks). |
@@ -171,6 +171,7 @@ The storage of a house or warehouse opens when `Config.Storages.house` or `Confi
 | `OpenClient.WorldSync(kind, own)` | The menu starts or stops keeping the weather or the time in step itself, see [Weather and time](#weather-and-time). |
 | `OpenClient.ResetPed(model)` | Gives the player their own character back after a team member changed their ped. `model` is the model they had before. Default: illenium-appearance (Qbox), esx_skin with skinchanger (ESX), and the look di_charcreator stores. Call your clothing script here. |
 | `OpenClient.Duty(on)` | Runs when this team member went on or off duty. A duty outfit or a sound goes here. |
+| `OpenClient.Spectate(target)` | Runs when this team member starts watching a player, again for every next player, and with `target = nil` when the watching ends. Default: with [di_tracer](../tracer/README.md) started, the team member sees the watched player's tracers. |
 
 ## Exports
 
