@@ -12,7 +12,7 @@ Es sind keine Sorten, Rezepte oder Abnehmer vorgegeben: Jeder Server baut seine 
 ## Funktionen
 
 - Sorten als Liste: jede mit ihrem Samen, ihrem Ernte-Item samt Menge, einem Modell pro Stufe (so viele Stufen, wie du willst), ihrer Wachstumszeit, der Zeit, die ihr Wasser reicht, und der Angabe, ob sie nachwächst. Die Liste kommt leer, mit einem Beispiel auf spieleigenen Modellen.
-- Pflanzen mit einer Vorschau, die dem Blick folgt: grün, wo die Pflanze stehen darf, rot, wo nicht, mit dem Grund. Regeln für den Boden (nur Erde oder überall), erlaubte und verbotene Gebiete, den Abstand zwischen Pflanzen, Pflanzen pro Spieler und einen optionalen Topf.
+- Pflanzen mit einer Vorschau, die dem Blick folgt: grün, wo die Pflanze stehen darf, rot, wo nicht, mit dem Grund. Die Pflanze steht in ihrem Topf, jeder Boden geht also, auch drinnen; Regeln für erlaubte und verbotene Gebiete, den Abstand zwischen Pflanzen, Pflanzen pro Spieler und einen optionalen Topf.
 - Wachstum nach der Uhr: Auf dem Server läuft kein Takt. Ein Neustart kostet nichts, und Hunderte Pflanzen kosten nichts. Eine Pflanze ohne Wasser pausiert und kann daran eingehen, wenn du das einschaltest.
 - Qualität von 0 bis 100 %: wie gut die Pflanze gegossen wurde. Sie verändert die Ernte und steht als Stärke mit der Sorte auf dem Item, in jedem Inventar, das Item-Daten speichert. Das Verpacken gibt sie an das verpackte Item weiter.
 - Items in einer Liste, `Config.Items`: di_core legt sie auf Qbox, ESX und Standalone in deinem Inventar an oder gibt die Einträge zum Einfügen aus.

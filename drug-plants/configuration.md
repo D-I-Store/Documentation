@@ -19,7 +19,7 @@ The code on this page shows examples, not what ships.
 | Option | Default | Meaning |
 |--------|---------|---------|
 | `Config.Locale` | `'auto'` | Language of the texts, in the game and on the plant card. `'auto'` uses di_core's `Config.Locale`. |
-| `Config.Debug` | `false` | Prints every planting, harvest and malformed request to the server console. While it is on, the planting preview also shows the name of the ground under it. |
+| `Config.Debug` | `false` | Prints every planting, harvest and malformed request to the server console. |
 | `Config.Database.table` | `'di_drugplants'` | Name of the table, created on the first start. Letters, digits and `_` only. |
 
 ## The plant card
@@ -126,10 +126,7 @@ Add the items `seed_tobacco` and `tobacco_leaf` to `Config.Items`, and packing r
 ```lua
 Config.Planting = {
     max = 5,
-    ground = 'soil',
-    soil = { 'Grass', 'GrassLong', 'GrassShort', 'Soil', 'DirtTrack', 'MudHard', 'MudSoft', 'MudDeep',
-             'MudPothole', 'ClayHard', 'ClaySoft', 'SandCompact', 'Marsh', 'Hay', 'Leaves', 'Woodchips' },
-    outdoorsOnly = true,
+    outdoorsOnly = false,
     world = 'main',
     spacing = 1.2,
     reach = 3.0,
@@ -143,9 +140,7 @@ Config.Planting = {
 | Option | Meaning |
 |--------|---------|
 | `max` | Plants one player may have at once. `0` = no limit. |
-| `ground` | `'soil'` = only on the ground materials of `soil`. `'any'` = on every ground. |
-| `soil` | The ground materials that count as soil, by the game's names (see below). |
-| `outdoorsOnly` | No planting inside buildings (interiors). |
+| `outdoorsOnly` | `true` = no planting inside buildings (interiors). `false` (the default) = indoors too. |
 | `world` | `'main'` = only in the normal world (routing bucket 0). `'any'` = also inside instances. A plant is only shown to players in the bucket it was planted in. |
 | `spacing` | Metres two plants stand apart at least. |
 | `reach` | Metres from the player the preview may stand. |
@@ -160,21 +155,12 @@ Config.Planting = {
 2. A see-through plant follows the player's view: green where it may stand, red where not, with the reason under the keys. `E` plants, the arrow keys turn it, Backspace cancels.
 3. The server checks the spot again, runs the planting work, checks everything once more and only then takes the seed and writes the plant. If a later step fails, what was taken comes back.
 
-### Ground materials
+### Where a plant may stand
 
-The names the script knows:
-
-| Kind | Names |
-|------|-------|
-| Grass and plants | `Grass`, `GrassLong`, `GrassShort`, `Hay`, `Bushes`, `Twigs`, `Leaves`, `Woodchips` |
-| Earth | `Soil`, `DirtTrack`, `MudHard`, `MudSoft`, `MudDeep`, `MudPothole`, `ClayHard`, `ClaySoft`, `Marsh`, `MarshDeep` |
-| Sand | `SandLoose`, `SandCompact`, `SandWet`, `SandTrack`, `SandDryDeep`, `SandWetDeep` |
-| Gravel | `GravelSmall`, `GravelLarge`, `GravelDeep` |
-
-A ground the script has no name for can be entered as its number (the material hash). To find out what a spot is made of, set `Config.Debug = true` and use a seed: the preview shows the name or the number of the ground under it.
+A plant stands in its pot, so the ground does not matter: grass, a street, a floor, a roof. What counts is the slope (`maxSlope`), the areas, the spacing and, with `outdoorsOnly = true`, that it is outdoors.
 
 > [!NOTE]
-> The ground, its slope and the "outdoors" check are read by the player's game, because the server has no map. The server checks everything it can know itself: that the reported ground is in your list, the distance to the player, that the spot lies at a height the player can reach, the areas, the spacing, the limit and the items. A modified game could claim grass where there is concrete, or a flat spot on a steep one. It cannot plant far from the player, right under their feet deep in the ground, in a forbidden area, more plants than allowed or without the items. `/plants` lists every plant with its place for your staff.
+> The slope and the "outdoors" check are read by the player's game, because the server has no map. The server checks everything it can know itself: the distance to the player, that the spot lies at a height the player can reach, the areas, the spacing, the limit and the items. A modified game could claim a flat spot on a steep one. It cannot plant far from the player, right under their feet deep in the ground, in a forbidden area, more plants than allowed or without the items. `/plants` lists every plant with its place for your staff.
 
 ### Areas
 
@@ -309,7 +295,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'auto'` = a target on every plant where ox_target runs, the key everywhere else. `'key'` or `'target'` forces one. |
+| `method` | `'auto'` follows [`Config.Interaction` of di_core](../di_core/configuration.md#interaction): by default the key while di_interact is installed, else a target on every plant where ox_target runs. `'key'` or `'target'` forces one. |
 | `key`, `keyLabel` | The control id and the letter shown in the prompt. `38` = E. |
 | `range` | Metres from the plant. The server checks the same distance. |
 | `targetIcon` | The icon of the target option. |
@@ -504,7 +490,7 @@ Config.Places = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'auto'` = a target where the place has a ped and ox_target runs, the key everywhere else. `'key'` or `'target'` forces one. |
+| `method` | `'auto'` follows [`Config.Interaction` of di_core](../di_core/configuration.md#interaction): by default the key while di_interact is installed, else a target where the place has a ped and ox_target runs (the key everywhere else). `'key'` or `'target'` forces one. |
 | `pedDistance` | Metres from which a ped exists. |
 | `scenario` | What the peds do. `false` = they stand still. |
 | `packIcon`, `sellIcon` | The icons of the target options. |

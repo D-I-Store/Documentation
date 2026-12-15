@@ -161,7 +161,7 @@ AddEventHandler('di_drugplants:server:sold', function(src, buyerId, lines, total
 |------|---------------|
 | `OpenClient.CanInteract(plant)` | Bevor eine Pflanze ihren Hinweis zeigt und bevor die Karte angefragt wird. Gib `false` zurück, um das zu blockieren, zum Beispiel in Handschellen. |
 | `OpenClient.CanPlace(strain, coords)` | Bevor die Pflanzvorschau an einer Stelle grün wird. Gib `false` und einen kurzen Text zurück, damit sie rot bleibt. Der Hook färbt nur die Vorschau: Die Regel selbst gehört in `Open.CanPlant` auf dem Server. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der `[E]`-Hinweis an einer Pflanze, einem Verpackungsort oder einem Abnehmer, und die Tasten der Pflanzvorschau. Standard: die Text-UI von di_core. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | Der `[E]`-Hinweis an einer Pflanze, einem Verpackungsort oder einem Abnehmer, und die Tasten der Pflanzvorschau. Standard: die Text-UI von di_core. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.Notify(message, kind)` | Eine Ablehnung, während die Karte geschlossen ist. Standard: die Benachrichtigung von di_core. |
 | `OpenClient.Work(kind, options)` | Eine Arbeit mit Balken. `kind` ist `'plant'`, `'water'`, `'fertilize'`, `'harvest'`, `'dig'`, `'destroy'`, `'pack'` oder `'sell'`, `options` ist das Progress-Format von ox_lib. Gib `true` zurück, wenn der Spieler sie durchgezogen hat. Standard: der Fortschrittsbalken von di_core. |
 | `OpenClient.OnOpen(plant)`, `OpenClient.OnClose()` | Die Pflanzenkarte wurde geöffnet oder geschlossen, zum Beispiel, um währenddessen dein HUD auszublenden. |

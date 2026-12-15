@@ -17,7 +17,7 @@ Config.Items = {
     plant_pot = { label = 'Plant Pot', weight = 800, description = 'A pot for one plant.' },
     garden_shears = { label = 'Garden Shears', weight = 300, description = 'For harvesting plants.' },
     packing_table = { label = 'Packing Table', weight = 5000, stack = false, description = 'Set it up anywhere to pack your harvest.' },
-    -- seed_green_leaf = { label = 'Green Leaf Seed', weight = 10, usable = true, description = 'Plant it on soil and keep it watered.' },
+    -- seed_green_leaf = { label = 'Green Leaf Seed', weight = 10, usable = true, description = 'Plant it in a pot and keep it watered.' },
     -- green_leaf = { label = 'Green Leaf', weight = 10, description = 'Freshly harvested.' },
     -- plastic_bag = { label = 'Plastic Bag', weight = 5, description = 'An empty bag.' },
     -- green_leaf_pack = { label = 'Green Leaf Pack', weight = 60, description = 'Five pieces, packed and ready to sell.' },

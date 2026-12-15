@@ -161,7 +161,7 @@ AddEventHandler('di_drugplants:server:sold', function(src, buyerId, lines, total
 |------|--------------|
 | `OpenClient.CanInteract(plant)` | Before a plant shows its prompt and before the card is asked for. Return `false` to block it, for example while handcuffed. |
 | `OpenClient.CanPlace(strain, coords)` | Before the planting preview turns green at a spot. Return `false` and a short text to keep it red. It only colours the preview: the rule itself belongs into `Open.CanPlant` on the server. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The `[E]` prompt at a plant, a packing place or a buyer, and the keys of the planting preview. Default: di_core's text UI. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | The `[E]` prompt at a plant, a packing place or a buyer, and the keys of the planting preview. Default: di_core's text UI. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.Notify(message, kind)` | A refusal while the card is closed. Default: di_core's notification. |
 | `OpenClient.Work(kind, options)` | A piece of work with a bar. `kind` is `'plant'`, `'water'`, `'fertilize'`, `'harvest'`, `'dig'`, `'destroy'`, `'pack'` or `'sell'`, `options` is ox_lib's progress format. Return `true` when the player went through with it. Default: di_core's progress bar. |
 | `OpenClient.OnOpen(plant)`, `OpenClient.OnClose()` | The plant card opened or closed, for example to hide your HUD meanwhile. |

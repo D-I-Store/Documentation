@@ -19,7 +19,7 @@ Der Code auf dieser Seite zeigt Beispiele, nicht das, was mitkommt.
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
 | `Config.Locale` | `'auto'` | Sprache der Texte, im Spiel und auf der Pflanzenkarte. `'auto'` nutzt `Config.Locale` von di_core. |
-| `Config.Debug` | `false` | Schreibt jedes Pflanzen, jede Ernte und jede fehlerhafte Anfrage in die Serverkonsole. Solange es an ist, zeigt die Pflanzvorschau auch den Namen des Bodens unter ihr. |
+| `Config.Debug` | `false` | Schreibt jedes Pflanzen, jede Ernte und jede fehlerhafte Anfrage in die Serverkonsole. |
 | `Config.Database.table` | `'di_drugplants'` | Name der Tabelle, wird beim ersten Start angelegt. Nur Buchstaben, Ziffern und `_`. |
 
 ## Die Pflanzenkarte
@@ -126,10 +126,7 @@ Trage die Items `seed_tobacco` und `tobacco_leaf` in `Config.Items` ein, und erg
 ```lua
 Config.Planting = {
     max = 5,
-    ground = 'soil',
-    soil = { 'Grass', 'GrassLong', 'GrassShort', 'Soil', 'DirtTrack', 'MudHard', 'MudSoft', 'MudDeep',
-             'MudPothole', 'ClayHard', 'ClaySoft', 'SandCompact', 'Marsh', 'Hay', 'Leaves', 'Woodchips' },
-    outdoorsOnly = true,
+    outdoorsOnly = false,
     world = 'main',
     spacing = 1.2,
     reach = 3.0,
@@ -143,9 +140,7 @@ Config.Planting = {
 | Option | Bedeutung |
 |--------|-----------|
 | `max` | Pflanzen, die ein Spieler gleichzeitig haben darf. `0` = keine Grenze. |
-| `ground` | `'soil'` = nur auf den Bodenmaterialien aus `soil`. `'any'` = auf jedem Boden. |
-| `soil` | Die Bodenmaterialien, die als Erde zählen, mit den Namen des Spiels (siehe unten). |
-| `outdoorsOnly` | Kein Pflanzen in Gebäuden (Interiors). |
+| `outdoorsOnly` | `true` = kein Pflanzen in Gebäuden (Interiors). `false` (Standard) = auch drinnen. |
 | `world` | `'main'` = nur in der normalen Welt (Routing-Bucket 0). `'any'` = auch in Instanzen. Eine Pflanze sehen nur Spieler in dem Bucket, in dem sie gepflanzt wurde. |
 | `spacing` | Meter, die zwei Pflanzen mindestens auseinander stehen. |
 | `reach` | Meter vom Spieler, in denen die Vorschau stehen darf. |
@@ -160,21 +155,12 @@ Config.Planting = {
 2. Eine durchsichtige Pflanze folgt dem Blick des Spielers: grün, wo sie stehen darf, rot, wo nicht, mit dem Grund unter den Tasten. `E` pflanzt, die Pfeiltasten drehen sie, die Rücktaste bricht ab.
 3. Der Server prüft die Stelle noch einmal, lässt die Pflanzarbeit laufen, prüft danach alles erneut und nimmt erst dann den Samen und schreibt die Pflanze. Scheitert ein späterer Schritt, kommt das Genommene zurück.
 
-### Bodenmaterialien
+### Wo eine Pflanze stehen darf
 
-Die Namen, die das Script kennt:
-
-| Art | Namen |
-|-----|-------|
-| Gras und Pflanzen | `Grass`, `GrassLong`, `GrassShort`, `Hay`, `Bushes`, `Twigs`, `Leaves`, `Woodchips` |
-| Erde | `Soil`, `DirtTrack`, `MudHard`, `MudSoft`, `MudDeep`, `MudPothole`, `ClayHard`, `ClaySoft`, `Marsh`, `MarshDeep` |
-| Sand | `SandLoose`, `SandCompact`, `SandWet`, `SandTrack`, `SandDryDeep`, `SandWetDeep` |
-| Kies | `GravelSmall`, `GravelLarge`, `GravelDeep` |
-
-Einen Boden, für den das Script keinen Namen hat, trägst du als Zahl ein (den Material-Hash). Um herauszufinden, woraus eine Stelle besteht, setzt du `Config.Debug = true` und benutzt einen Samen: Die Vorschau zeigt den Namen oder die Zahl des Bodens unter ihr.
+Eine Pflanze steht in ihrem Topf, der Boden ist also egal: Gras, eine Straße, ein Fußboden, ein Dach. Es zählen die Neigung (`maxSlope`), die Gebiete, der Abstand und mit `outdoorsOnly = true`, dass sie im Freien steht.
 
 > [!NOTE]
-> Den Boden, seine Neigung und die Prüfung "im Freien" liest das Spiel des Spielers, denn der Server hat keine Karte. Der Server prüft alles, was er selbst wissen kann: dass der gemeldete Boden in deiner Liste steht, die Entfernung zum Spieler, dass die Stelle auf einer Höhe liegt, die der Spieler erreicht, die Gebiete, den Abstand, die Grenze und die Items. Ein verändertes Spiel könnte Gras melden, wo Beton ist, oder eine flache Stelle an einem Steilhang. Es kann nicht weit weg vom Spieler pflanzen, nicht direkt unter seinen Füßen tief im Boden, nicht in einem verbotenen Gebiet, nicht mehr Pflanzen als erlaubt und nicht ohne die Items. `/plants` listet deinem Team jede Pflanze mit ihrem Ort.
+> Die Neigung und die Prüfung "im Freien" liest das Spiel des Spielers, denn der Server hat keine Karte. Der Server prüft alles, was er selbst wissen kann: die Entfernung zum Spieler, dass die Stelle auf einer Höhe liegt, die der Spieler erreicht, die Gebiete, den Abstand, die Grenze und die Items. Ein verändertes Spiel könnte eine flache Stelle an einem Steilhang melden. Es kann nicht weit weg vom Spieler pflanzen, nicht direkt unter seinen Füßen tief im Boden, nicht in einem verbotenen Gebiet, nicht mehr Pflanzen als erlaubt und nicht ohne die Items. `/plants` listet deinem Team jede Pflanze mit ihrem Ort.
 
 ### Gebiete
 
@@ -309,7 +295,7 @@ Config.Interaction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'auto'` = ein Target an jeder Pflanze, wo ox_target läuft, sonst die Taste. `'key'` oder `'target'` erzwingt eines. |
+| `method` | `'auto'` folgt [`Config.Interaction` von di_core](../di_core/configuration.md#interaktion): standardmäßig die Taste, solange di_interact installiert ist, sonst ein Target an jeder Pflanze, wo ox_target läuft. `'key'` oder `'target'` erzwingt eines. |
 | `key`, `keyLabel` | Die Control-ID und der Buchstabe im Hinweis. `38` = E. |
 | `range` | Meter von der Pflanze. Der Server prüft dieselbe Entfernung. |
 | `targetIcon` | Das Icon der Target-Option. |
@@ -504,7 +490,7 @@ Config.Places = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'auto'` = ein Target, wo der Ort einen Ped hat und ox_target läuft, sonst die Taste. `'key'` oder `'target'` erzwingt eines. |
+| `method` | `'auto'` folgt [`Config.Interaction` von di_core](../di_core/configuration.md#interaktion): standardmäßig die Taste, solange di_interact installiert ist, sonst ein Target, wo der Ort einen Ped hat und ox_target läuft (überall sonst die Taste). `'key'` oder `'target'` erzwingt eines. |
 | `pedDistance` | Meter, ab denen ein Ped existiert. |
 | `scenario` | Was die Peds tun. `false` = sie stehen still. |
 | `packIcon`, `sellIcon` | Die Icons der Target-Optionen. |

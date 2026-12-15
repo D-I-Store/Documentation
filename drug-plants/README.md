@@ -12,7 +12,7 @@ No strains, recipes or buyers are preset: every server builds its own. `config.l
 ## Features
 
 - Strains as a list: each with its seed, its harvest item and amount, one model per stage (as many stages as you like), its growing time, how long its water lasts and whether it grows again. The list ships empty with an example on the game's own models.
-- Planting with a preview that follows the view: green where the plant may stand, red where not, with the reason. Rules for the ground (only soil, or anywhere), allowed and forbidden areas, the distance between plants, plants per player and an optional pot.
+- Planting with a preview that follows the view: green where the plant may stand, red where not, with the reason. The plant stands in its pot, so any ground will do, indoors too; rules for allowed and forbidden areas, the distance between plants, plants per player and an optional pot.
 - Growth counted from the clock: nothing ticks on the server. A restart costs nothing, and hundreds of plants cost nothing. A plant without water pauses, and can die of it if you turn that on.
 - Quality from 0 to 100 %: how well the plant was watered. It changes the harvest and is written on the item as its potency, with the strain, on every inventory that keeps item data. Packing passes it on to the packed item.
 - Items in one list, `Config.Items`: di_core registers them in your inventory on Qbox, ESX and standalone, or prints the entries to paste.
