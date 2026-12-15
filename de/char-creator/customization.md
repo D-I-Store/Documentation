@@ -108,6 +108,12 @@ exports.di_charcreator:IsOpen(source)
 -- Server: das gespeicherte Aussehen des Charakters im Format des Creators, oder nil.
 local look = exports.di_charcreator:GetLook(source)
 
+-- Server: ein geändertes Aussehen speichern, z. B. aus einem Kleidungsladen oder Tattoo-Studio.
+-- Es durchläuft dieselben Prüfungen wie ein Aussehen aus dem Creator; das Geschlecht bleibt.
+-- Gibt true, den gespeicherten Datensatz und den Speicher zurück ('illenium', 'esx_skin'
+-- oder 'own'), oder false und einen Grund.
+local ok, stored, system = exports.di_charcreator:SaveLook(source, look)
+
 -- Server: was die Datenseite auf einem Server ohne Framework gespeichert hat, oder nil.
 local identity = exports.di_charcreator:GetIdentity(source)
 
@@ -145,7 +151,7 @@ end
 
 ## Das Aussehen
 
-`Open.SaveLook`, `Open.OnSaved` und `GetLook` nutzen das eigene Format des Creators. `shared/formats.lua` wandelt es in die anderen Formate um und zurück.
+`Open.SaveLook`, `Open.OnSaved`, `GetLook` und `SaveLook` nutzen das eigene Format des Creators. `shared/formats.lua` wandelt es in die anderen Formate um und zurück.
 
 | Feld | Inhalt |
 |------|--------|
