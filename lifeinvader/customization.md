@@ -131,7 +131,7 @@ end
 | `OpenClient.CanOpen(office)` | Before the player asks for the screen. `office` is the office's place in `Config.Offices`, or `nil` away from one. Return `false` to block it. An error in a client hook is printed to the client console (F8): a failing `CanOpen` blocks, every other one is skipped. |
 | `OpenClient.Announce(ad)` | A new ad went online: how this player is told about it. `ad` holds `id`, `kind`, `text`, `name`, `contact` and `contactKind`. A notification by default. |
 | `OpenClient.IsDead()` | Whether the player counts as dead or downed. The screen does not open then, and an open one closes. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The prompt at an office in key mode. di_core's text UI by default. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | The prompt at an office in key mode. di_core's text UI by default. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | The screen opened or closed, for example to hide your HUD meanwhile. |
 | `OpenClient.CanReachByPhone()`, `OpenClient.CallNumber(number)`, `OpenClient.MessageNumber(number)` | The call and message buttons next to a phone number in the list. They show when `CanReachByPhone` returns `true`, by default when di_phone runs. A button closes the screen and opens the keypad with the number, or the chat with it. For another phone script, return `true` and open its call and chat there. |
 

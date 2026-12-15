@@ -131,7 +131,7 @@ end
 | `OpenClient.CanOpen(office)` | Bevor der Spieler den Bildschirm anfordert. `office` ist der Platz des Büros in `Config.Offices`, oder `nil` abseits eines Büros. Gib `false` zurück, um es zu blockieren. Ein Fehler in einem Client-Hook wird in die Client-Konsole (F8) geschrieben: Ein fehlerhaftes `CanOpen` blockiert, jeder andere wird übersprungen. |
 | `OpenClient.Announce(ad)` | Eine neue Anzeige ist online gegangen: wie dieser Spieler davon erfährt. `ad` enthält `id`, `kind`, `text`, `name`, `contact` und `contactKind`. Standard ist eine Benachrichtigung. |
 | `OpenClient.IsDead()` | Ob der Spieler als tot oder am Boden gilt. Dann öffnet sich der Bildschirm nicht, und ein offener schließt sich. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der Prompt am Büro im Tasten-Modus. Standard ist die Text-UI von di_core. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | Der Prompt am Büro im Tasten-Modus. Standard ist die Text-UI von di_core. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | Der Bildschirm wurde geöffnet oder geschlossen, zum Beispiel um dein HUD solange auszublenden. |
 | `OpenClient.CanReachByPhone()`, `OpenClient.CallNumber(number)`, `OpenClient.MessageNumber(number)` | Die Anruf- und Nachrichten-Buttons neben einer Telefonnummer in der Liste. Sie erscheinen, wenn `CanReachByPhone` `true` zurückgibt, standardmäßig wenn di_phone läuft. Ein Button schließt den Bildschirm und öffnet den Ziffernblock mit der Nummer oder den Chat mit ihr. Für ein anderes Handy-Script gib `true` zurück und öffne dort dessen Anruf und Chat. |
 
