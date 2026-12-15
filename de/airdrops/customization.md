@@ -192,7 +192,7 @@ end
 | `OpenClient.Announce(label, message, street, position)` | Eine Kiste beginnt zu fallen. `street` kann `nil` sein. |
 | `OpenClient.Progress(options)` | Der Fortschrittsbalken für Plündern und Ruf-Items. Muss warten und `true` zurückgeben, wenn er durchgelaufen ist, `false` bei Abbruch. |
 | `OpenClient.CancelProgress()` | Ein laufendes Plündern wird gestoppt. |
-| `OpenClient.ShowPrompt(text)` | Der Hinweis `[E] Airdrop plündern` im Tastenmodus. |
+| `OpenClient.ShowPrompt(text, entity)` | Der Hinweis `[E] Airdrop plündern` im Tastenmodus. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.HidePrompt()` | Der Hinweis wird ausgeblendet. |
 | `OpenClient.OnLanded(id, crateName, coords)` | Eine Box ist auf diesem Client gelandet. `coords` ist die Stelle, an der sie liegt. |
 

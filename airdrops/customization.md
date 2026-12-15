@@ -192,7 +192,7 @@ end
 | `OpenClient.Announce(label, message, street, position)` | A crate starts to fall. `street` can be `nil`. |
 | `OpenClient.Progress(options)` | The loot and call item progress bar. Must wait and return `true` when completed, `false` when cancelled. |
 | `OpenClient.CancelProgress()` | A loot in progress is stopped. |
-| `OpenClient.ShowPrompt(text)` | The `[E] Loot airdrop` prompt in key mode. |
+| `OpenClient.ShowPrompt(text, entity)` | The `[E] Loot airdrop` prompt in key mode. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.HidePrompt()` | The prompt is hidden. |
 | `OpenClient.OnLanded(id, crateName, coords)` | A box landed on this client. `coords` is where it settled. |
 
