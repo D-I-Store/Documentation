@@ -520,7 +520,7 @@ Config.Interaction = {
 
 | Option | Bedeutung |
 |--------|-----------|
-| `method` | `'auto'`: ein Target an den Laborfahrzeugen und den Abnehmern, wo ox_target läuft, sonst überall die Taste. `'key'` oder `'target'` erzwingt eins von beiden. |
+| `method` | `'auto'` folgt [`Config.Interaction` von di_core](../di_core/configuration.md#interaktion): standardmäßig die Taste, solange di_interact installiert ist, sonst ein Target an den Laborfahrzeugen und den Abnehmern, wo ox_target läuft. `'key'` oder `'target'` erzwingt eins von beiden. |
 | `key`, `keyLabel` | Die Control-ID der Taste (38 = E) und was der Hinweis zeigt. |
 | `labIcon`, `sellIcon` | Die Symbole der Target-Optionen. |
 | `pedDistance` | Meter, ab denen der Ped eines Abnehmers existiert. |

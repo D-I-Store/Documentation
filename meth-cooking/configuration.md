@@ -520,7 +520,7 @@ Config.Interaction = {
 
 | Option | Meaning |
 |--------|---------|
-| `method` | `'auto'`: a target on the lab vehicles and the buyers where ox_target runs, the key everywhere else. `'key'` or `'target'` to force one. |
+| `method` | `'auto'` follows [`Config.Interaction` of di_core](../di_core/configuration.md#interaction): by default the key while di_interact is installed, else a target on the lab vehicles and the buyers where ox_target runs. `'key'` or `'target'` to force one. |
 | `key`, `keyLabel` | The control id of the key (38 = E) and what the prompt shows. |
 | `labIcon`, `sellIcon` | The icons of the target options. |
 | `pedDistance` | Metres from which a buyer's ped exists. |

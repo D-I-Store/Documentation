@@ -215,7 +215,7 @@ AddEventHandler('di_methlab:server:sold', function(src, buyerId, lines, total) e
 | Hook | Wann er läuft |
 |------|---------------|
 | `OpenClient.CanInteract(kind, data)` | Bevor ein Labor oder ein Abnehmer seinen Hinweis oder sein Target anbietet. `kind` ist `'lab'` (`data` = `{ vehicle }` oder `{ place }`) oder `'buyer'` (`data` = `{ id, label }`). Gib `false` zurück, um es zu sperren, zum Beispiel in Handschellen. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Der `[E]`-Hinweis an einem Labor und an einem Abnehmer. Standard: die Text-UI von di_core. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | Der `[E]`-Hinweis an einem Labor und an einem Abnehmer. Standard: die Text-UI von di_core. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.Notify(message, kind)` | Eine Meldung des Scripts, während der Bildschirm zu ist. Standard: die Benachrichtigung von di_core. |
 | `OpenClient.Work(kind, options)` | Eine Arbeit mit Balken. `kind` ist `'install'`, `'remove'`, `'pack'` oder `'sell'`, `options` hat das Progress-Format von ox_lib. Gib `true` zurück, wenn der Spieler sie durchgezogen hat. Standard: der Fortschrittsbalken von di_core. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | Der Kochbildschirm wurde geöffnet oder geschlossen, zum Beispiel um dein HUD so lange auszublenden. |

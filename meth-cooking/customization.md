@@ -215,7 +215,7 @@ AddEventHandler('di_methlab:server:sold', function(src, buyerId, lines, total) e
 | Hook | When it runs |
 |------|--------------|
 | `OpenClient.CanInteract(kind, data)` | Before a lab or a buyer offers its prompt or its target. `kind` is `'lab'` (`data` = `{ vehicle }` or `{ place }`) or `'buyer'` (`data` = `{ id, label }`). Return `false` to block it, for example while handcuffed. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The `[E]` prompt at a lab and at a buyer. Default: di_core's text UI. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | The `[E]` prompt at a lab and at a buyer. Default: di_core's text UI. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.Notify(message, kind)` | A message of the script while the screen is closed. Default: di_core's notification. |
 | `OpenClient.Work(kind, options)` | A piece of work with a bar. `kind` is `'install'`, `'remove'`, `'pack'` or `'sell'`, `options` is ox_lib's progress format. Return `true` when the player went through with it. Default: di_core's progress bar. |
 | `OpenClient.OnOpen()`, `OpenClient.OnClose()` | The cook screen opened or closed, for example to hide your HUD meanwhile. |
