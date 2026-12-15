@@ -143,7 +143,7 @@ end
 | `OpenClient.SetProperties(vehicle, props)` | Writes the plate and the colour on a bought vehicle, in your framework's format. |
 | `OpenClient.SetFuel(vehicle, level)` | Fills the tank of a bought vehicle. Looks for di_fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel and qs-fuelstations. Without a fuel script the game's own level is set. |
 | `OpenClient.OnDelivered(vehicle, data)` | A bought vehicle stands in the world. `data` is `{ plate, fuel, engineOn, warp }`. For example to set a waypoint to it. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | The "[E] Vehicle dealer" prompt in key mode. Default: di_core's text UI. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | The "[E] Vehicle dealer" prompt in key mode. Default: di_core's text UI. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
 | `OpenClient.Notify(message, kind)` | The messages of the dealer. Default: di_core's notification. |
 | `OpenClient.OnOpen(shop)`, `OpenClient.OnClose()` | The screen opened or closed, for example to hide your HUD meanwhile. |
 

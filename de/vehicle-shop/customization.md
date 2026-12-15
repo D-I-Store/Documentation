@@ -143,7 +143,7 @@ end
 | `OpenClient.SetProperties(vehicle, props)` | Schreibt das Kennzeichen und die Farbe auf ein gekauftes Fahrzeug, im Format deines Frameworks. |
 | `OpenClient.SetFuel(vehicle, level)` | Füllt den Tank eines gekauften Fahrzeugs. Sucht nach di_fuel, LegacyFuel, cdn-fuel, ps-fuel, lj-fuel und qs-fuelstations. Ohne Tank-Script wird der Füllstand des Spiels gesetzt. |
 | `OpenClient.OnDelivered(vehicle, data)` | Ein gekauftes Fahrzeug steht in der Welt. `data` ist `{ plate, fuel, engineOn, warp }`. Zum Beispiel, um einen Wegpunkt dorthin zu setzen. |
-| `OpenClient.ShowPrompt(text)`, `OpenClient.HidePrompt()` | Die Tastenanzeige "[E] Fahrzeughändler" im Tasten-Modus. Standard: die Text-UI von di_core. |
+| `OpenClient.ShowPrompt(text, entity)`, `OpenClient.HidePrompt()` | Die Tastenanzeige "[E] Fahrzeughändler" im Tasten-Modus. Standard: die Text-UI von di_core. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
 | `OpenClient.Notify(message, kind)` | Die Meldungen des Händlers. Standard: die Benachrichtigung von di_core. |
 | `OpenClient.OnOpen(shop)`, `OpenClient.OnClose()` | Der Bildschirm hat sich geöffnet oder geschlossen, zum Beispiel um solange dein HUD auszublenden. |
 
