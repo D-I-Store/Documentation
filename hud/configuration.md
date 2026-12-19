@@ -11,21 +11,20 @@ Everything is set in `config.lua`. The file stays editable when the resource is 
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `Config.Locale` | `'auto'` | The language of the compass letters and the speed unit. `'auto'` uses di_core's `Config.Locale`. |
-| `Config.Debug` | `false` | Writes to the console where the minimap was placed (F8) and when an odometer report was too fast (server console). |
+| `Config.Debug` | `false` | Writes to the server console when an odometer report was too fast. |
 | `Config.ToggleCommand` | `'hud'` | The command that hides and shows the whole HUD. `false` for none. |
-| `Config.Scale` | `1.0` | The size of the whole HUD. `1.2` is a fifth larger. The minimap follows. |
+| `Config.Scale` | `1.0` | The size of the whole HUD. `1.2` is a fifth larger. The game's own minimap keeps its size. |
 
 ## Colours
 
 ```lua
 Config.Colors = {
     accent = '#09A4FC',   -- the compass letter, the weapon name
-    health = '#81C514',
-    armour = '#09A4FC',
     money = '#8ED336',    -- the currency sign and a gain of cash
     loss = '#FD4264',     -- a loss of cash
     food = '#F7C329',
     drink = '#09A4FC',
+    stress = '#B580E9',
     fuel = '#FCC73D',
     warning = '#FCC73D',  -- an engine that is damaged
     danger = '#FD4264',   -- an engine that is about to die, little fuel
@@ -58,18 +57,16 @@ Config.Info = {
 > [!TIP]
 > Put your own logo into `html/` and set `logo = 'my-logo.png'`. Add the file to `files` in the `fxmanifest.lua` when it is not an SVG in `html/icons/`.
 
-## Voice and radio
+## Voice
 
 ```lua
 Config.Voice = {
     enabled = true,
     ranges = { '#09A4FC', '#82DB59', '#FD4264' },
-    radio = '#FCC73D',
-    radioTalking = '#82DB59',
 }
 ```
 
-The microphone is white while the player talks and grey otherwise. Its dot takes the colour of the voice range: the first colour for pma-voice's first range (whisper), the second for the second and so on. The radio is white with its waves while the player is in a radio channel, and its dot turns from `radio` to `radioTalking` while the player talks on the radio.
+The microphone is white while the player talks and grey otherwise. Under it, bars show the voice range, drawn like the signal bars of the phone: one bar per entry in `ranges`, as many lit as the range has (1 for pma-voice's first range, whisper, 2 for the second and so on). The lit bars take the colour of the range, the others stay grey. For pma-voice's three ranges keep three colours; with more ranges add a colour for each.
 
 ## Weapon
 
@@ -88,7 +85,6 @@ Config.Map = {
     show = 'always',
     items = { 'phone', 'gps' },
     vehicleWithItem = true,
-    place = true,
 }
 ```
 
@@ -97,16 +93,8 @@ Config.Map = {
 | `show` | `'always'` | `'always'`: the map always shows. `'vehicle'`: only in a vehicle, like a navigation system. `'item'`: only with one of `items` in the inventory. |
 | `items` | `{ 'phone', 'gps' }` | With `'item'`: the items that show the map. One is enough. |
 | `vehicleWithItem` | `true` | With `'item'`: a vehicle shows the map too, as if it had a navigation system. |
-| `place` | `true` | Moves the game's minimap into the frame above the bars. Turn it off when another resource places the minimap. |
 
-The map follows `Config.Scale`, the game's safe zone and wide screens by itself.
-
-## Health and armour
-
-| Key | Default | Meaning |
-|-----|---------|---------|
-| `Config.Bars.enabled` | `true` | The two bars under the map. Health blinks below 20 percent. |
-| `Config.Bars.hideArmourWhenEmpty` | `false` | Hides the armour bar while the player wears none. |
+The HUD only shows and hides the game's own minimap. Its place, its size and the health and armour bars under it stay the game's.
 
 ## Hunger and thirst
 
@@ -116,6 +104,16 @@ The map follows `Config.Scale`, the game's safe zone and wide screens by itself.
 | `Config.Status.low` | `20` | Below this many percent the hexagon blinks. |
 
 On Qbox the values come from the player's metadata, on ESX from esx_status. A server without them shows full hexagons. Another system goes into `OpenClient.GetStatus`, see [Customization](./customization.md#hunger-and-thirst).
+
+## Stress
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `Config.Stress.enabled` | `true` | A third hexagon beside hunger and thirst. It fills up from the bottom with the stress. |
+| `Config.Stress.hideWhenCalm` | `true` | The hexagon only shows while the player has some stress. |
+| `Config.Stress.high` | `80` | From this many percent on the hexagon blinks. |
+
+The HUD only shows the stress, it does not raise or lower it. The value comes from esx_status (a status named `stress`) or from the player's metadata `stress`, where Qbox keeps it. What raises it (shooting, fast driving) and what lowers it (items) stays with your framework and your other resources. A server without stress never shows the hexagon. Another system goes into `OpenClient.GetStress`, see [Customization](./customization.md#stress).
 
 ## Cash
 
@@ -159,6 +157,11 @@ Config.Speedometer = {
     engineWarning = 600,
     engineDanger = 300,
     noFuel = { [13] = true },
+    seatbelt = true,
+    cruise = true,
+    nitro = true,
+    noSeatbelt = { [8] = true, [13] = true, [14] = true, [15] = true, [16] = true, [21] = true },
+    altitude = true,
 }
 ```
 
@@ -172,8 +175,17 @@ Config.Speedometer = {
 | `engineWarning` | `600` | Engine health (0 to 1000) below which the engine icon turns yellow. |
 | `engineDanger` | `300` | Below this it turns red and blinks. |
 | `noFuel` | `{ [13] = true }` | Vehicle classes (the number of `GetVehicleClass`) without fuel. Their fuel ring and icon stay hidden. 13 is bicycles. |
+| `seatbelt` | `true` | The seatbelt light over the speed: grey while the player is buckled up, white with a racing harness, red while not (blinking while the vehicle moves). |
+| `cruise` | `true` | The cruise control light. It only shows while the cruise control holds the speed. |
+| `nitro` | `true` | The nitro light. It shows while the vehicle has nitro and turns blue while the nitro burns. |
+| `noSeatbelt` | motorcycles, bicycles, boats, helicopters, planes, trains | Vehicle classes without a seatbelt light. |
+| `altitude` | `true` | In a helicopter or a plane the field of the odometer shows the height above the sea, in metres (feet with `mph`). |
 
 The doors icon turns white while a door, the bonnet or the boot is open. The engine icon is dim while the engine is off.
+
+### Dashboard lights
+
+The lights over the speed only show what your server has. The seatbelt comes from the player's state bags `seatbelt` and `harness` (qbx_seatbelt and many others set them), the cruise control from qbx_cruise or a state bag `cruise`, and the nitro from the vehicle's state bags `nitro` and `nitroFlames` or the event `hud:client:UpdateNitrous`. A server without one of them never shows its light. Other systems go into the hooks, see [Customization](./customization.md#dashboard-lights).
 
 ### The odometer
 

@@ -11,8 +11,13 @@ order: 2
 | Hook | Returns | Default |
 |------|---------|---------|
 | `OpenClient.GetStatus()` | `hunger, thirst` from 0 to 100, or `nil` for a value your server does not have | esx_status, then the player's metadata (Qbox) |
-| `OpenClient.GetVoice()` | `{ talking, range, radio, radioTalking }` | pma-voice |
+| `OpenClient.GetStress()` | the stress from 0 to 100, or `nil` when your server has none | esx_status, then the player's metadata `stress` (Qbox) |
+| `OpenClient.GetVoice()` | `{ talking, range }` | pma-voice |
 | `OpenClient.GetFuel(vehicle)` | the fuel from 0 to 100 | the state bag `fuel` (ox_fuel and others), then LegacyFuel, cdn-fuel, ps-fuel or lj-fuel, then the game's value |
+| `OpenClient.GetSeatbelt()` | `true` buckled up, `'harness'`, `false` not buckled up, or `nil` without seatbelts | the player's state bags `harness` and `seatbelt` (qbx_seatbelt) |
+| `OpenClient.GetCruise(vehicle)` | `true` while the cruise control holds the speed | the player's state bag `cruise`, then the event of qbx_cruise |
+| `OpenClient.GetNitro(vehicle)` | `{ level, active }`, or `nil` when the vehicle has no nitro | the vehicle's state bags `nitro` and `nitroFlames`, then the event `hud:client:UpdateNitrous` |
+| `OpenClient.LeftVehicle()` | nothing; called when the player leaves a vehicle | forgets the cruise control and the nitro |
 | `OpenClient.WeaponLabel(hash)` | the name to show, or `nil` | `shared/weapons.lua`, then the label of ox_inventory |
 | `OpenClient.HasMapItem()` | `true` when the player carries an item of `Config.Map.items` | di_core's `HasItem` |
 | `OpenClient.IsHidden()` | `true` hides the whole HUD for now | pause menu, faded screen, player switch, cutscene |
@@ -30,6 +35,16 @@ end
 
 Return `nil` for a value you do not have: its hexagon stays full.
 
+### Stress
+
+The HUD only shows the stress. For a stress resource with its own export:
+
+```lua
+function OpenClient.GetStress()
+    return exports.my_stress:GetStress()     -- 0 to 100, or nil: the hexagon stays hidden
+end
+```
+
 ### Voice
 
 For another voice system, return the same table:
@@ -38,9 +53,7 @@ For another voice system, return the same table:
 function OpenClient.GetVoice()
     return {
         talking = NetworkIsPlayerTalking(PlayerId()),
-        range = exports.my_voice:GetRange(),       -- 1, 2, 3: the colour from Config.Voice.ranges
-        radio = exports.my_voice:IsOnRadio(),
-        radioTalking = exports.my_voice:IsRadioTalking(),
+        range = exports.my_voice:GetRange(),       -- 1, 2, 3: how many range bars light up
     }
 end
 ```
@@ -50,6 +63,26 @@ end
 ```lua
 function OpenClient.GetFuel(vehicle)
     return exports.my_fuel:GetFuel(vehicle)
+end
+```
+
+### Dashboard lights
+
+For your own seatbelt, cruise control or nitro resource:
+
+```lua
+function OpenClient.GetSeatbelt()
+    return exports.my_seatbelt:IsBuckled()     -- true, false, 'harness', or nil to hide the light
+end
+
+function OpenClient.GetCruise(vehicle)
+    return exports.my_cruise:IsActive()        -- true while it holds the speed
+end
+
+function OpenClient.GetNitro(vehicle)
+    local level = exports.my_nitro:GetLevel(vehicle)
+    if not level then return nil end
+    return { level = level, active = exports.my_nitro:IsBurning(vehicle) }
 end
 ```
 
@@ -129,7 +162,7 @@ exports.di_hud:SetOdometer('ABC 123', 48250)
 
 ## Texts
 
-`locales/en.lua` and `locales/de.lua` hold the compass letters, the speed units and the line `/hud` writes. For your own language, copy `locales/en.lua`, name it after your code and change `Locales.en` to that code.
+`locales/en.lua` and `locales/de.lua` hold the compass letters, the speed and height units, the label of the height and the line `/hud` writes. For your own language, copy `locales/en.lua`, name it after your code and change `Locales.en` to that code.
 
 ## The page
 

@@ -10,14 +10,16 @@ HUD (`di_hud`) ist die ganze Bildschirmanzeige deines Servers im Look von Cloud 
 ## Funktionen
 
 - **Oben rechts:** Uhrzeit und Datum, die Server-ID des Spielers, die Spieler online und dein Server-Logo.
-- **Voice und Funk:** ein Mikrofon, das aufleuchtet, solange der Spieler spricht, mit einem Punkt in der Farbe der Sprachreichweite, und ein Funkgerät, das in einem Kanal aufleuchtet, mit einem Punkt, der grün wird, solange der Spieler funkt. Gelesen aus pma-voice.
+- **Voice:** ein Mikrofon, das aufleuchtet, solange der Spieler spricht, mit Balken darunter für die Sprachreichweite (wie das Signal des Handys). Gelesen aus pma-voice.
 - **Waffe:** der Name der Waffe in der Hand, die Schuss im Magazin und die übrigen Schuss. Nahkampfwaffen zeigen nur den Namen.
-- **Minimap:** Die Minimap des Spiels sitzt im Rahmen unten links. Sie zeigt immer, nur im Fahrzeug (wie ein Navi) oder nur mit Handy oder GPS im Inventar.
-- **Leben und Rüstung:** zwei Balken unter der Karte. Wenig Leben blinkt.
+- **Minimap:** die Minimap des Spiels unten links, an ihrem Platz, in ihrer Größe und mit ihren Balken für Leben und Rüstung. Sie zeigt immer, nur im Fahrzeug (wie ein Navi) oder nur mit Handy oder GPS im Inventar.
 - **Hunger und Durst:** zwei Hexagone, die sich von oben leeren. Unter 20 Prozent blinken sie. Gelesen aus Qbox und esx_status.
+- **Stress:** ein drittes Hexagon, das sich mit dem Stress des Spielers füllt und nur erscheint, solange er welchen hat. Ab 80 Prozent blinkt es. Das HUD zeigt nur den Wert, den dein Framework führt (Qbox-Metadaten oder esx_status).
 - **Bargeld:** das Bargeld des Spielers, mit "+ 250" oder "- 250" für ein paar Sekunden, wenn es sich ändert.
 - **Ort:** die Straße, das Gebiet und ein Kompass-Buchstabe (N, NO, O ...) der Blickrichtung.
 - **Tacho:** die Geschwindigkeit mit führenden Nullen, ein Ring, der sich bis zur Höchstgeschwindigkeit des Fahrzeugs füllt, ein Tankring, der Kilometerzähler und Symbole für den Motor (gelb bei Schaden, rot kurz vor dem Ausfall, blass bei aus), offene Türen und wenig Sprit.
+- **Kontrollleuchten:** über der Geschwindigkeit wie im echten Auto: der Gurt (rot, solange der Spieler nicht angeschnallt ist, weiß mit Renngurt), der Tempomat, solange er die Geschwindigkeit hält, und das Nitro (blau, solange es brennt). Jede Leuchte erscheint nur, wenn dein Server das hat (qbx_seatbelt, qbx_cruise, ein Nitro-Script).
+- **Flughöhe:** im Hubschrauber oder Flugzeug zeigt das Feld des Kilometerzählers die Höhe über dem Meer.
 - **Kilometerzähler:** Jedes Fahrzeug zählt die gefahrene Strecke, pro Kennzeichen auf dem Server gespeichert. Der nächste Fahrer desselben Autos sieht sie auch, ohne Datenbank.
 - **Punktetafel:** zwei Teams mit Punkten und einem Timer oben in der Mitte, für Gangkriege, Paintball und andere Runden. Andere Resources zeigen sie mit einem Export.
 - Gebietsname, Straßenname, Fahrzeugname, Bargeld und Waffensymbol des Spiels werden ausgeblendet.
@@ -29,7 +31,7 @@ HUD (`di_hud`) ist die ganze Bildschirmanzeige deines Servers im Look von Cloud 
 
 - [di_core](../di_core/README.md)
 - Qbox, ESX oder Standalone
-- Optional: pma-voice für Voice und Funk, ox_fuel, LegacyFuel oder jede Tank-Resource mit dem State Bag `fuel` oder einem Export `GetFuel`, esx_status auf ESX
+- Optional: pma-voice für die Voice-Anzeige, ox_fuel, LegacyFuel oder jede Tank-Resource mit dem State Bag `fuel` oder einem Export `GetFuel`, esx_status auf ESX, qbx_seatbelt und qbx_cruise (oder dein eigener Gurt und Tempomat) für die Kontrollleuchten
 
 ## Installation
 
@@ -41,7 +43,7 @@ ensure di_core
 ensure di_hud
 ```
 
-3. Stoppe jede andere HUD-Resource (qbx_hud, esx_hud und ähnliche). Zwei HUDs zeichnen übereinander und verschieben beide die Minimap.
+3. Stoppe jede andere HUD-Resource (qbx_hud, esx_hud und ähnliche), zum Beispiel mit `stop qbx_hud` nach ihrer `ensure`-Zeile. Zwei HUDs zeichnen übereinander, und qbx_hud und esx_hud blenden die Minimap zu Fuß aus. Solange qbx_hud, esx_hud, qb-hud oder ps-hud läuft, meldet di_hud das in der Serverkonsole.
 4. Starte deinen Server neu.
 
 > [!NOTE]
@@ -58,5 +60,5 @@ ensure di_hud
 
 ## Seiten
 
-- [Konfiguration](./configuration.md): jeder Teil des HUD, die Karten-Modi, der Tacho und die Farben.
-- [Anpassung](./customization.md): eigene Voice-, Tank- und Hunger-Systeme, Waffennamen, die Punktetafel und die übrigen Exports.
+- [Konfiguration](./configuration.md): jeder Teil des HUD, die Karten-Modi, der Tacho mit seinen Leuchten und die Farben.
+- [Anpassung](./customization.md): eigene Voice-, Tank-, Hunger-, Stress-, Gurt-, Tempomat- und Nitro-Systeme, Waffennamen, die Punktetafel und die übrigen Exports.

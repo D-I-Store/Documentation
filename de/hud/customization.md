@@ -11,8 +11,13 @@ order: 2
 | Hook | Rückgabe | Standard |
 |------|----------|----------|
 | `OpenClient.GetStatus()` | `hunger, thirst` von 0 bis 100, oder `nil` für einen Wert, den dein Server nicht hat | esx_status, dann die Metadaten des Spielers (Qbox) |
-| `OpenClient.GetVoice()` | `{ talking, range, radio, radioTalking }` | pma-voice |
+| `OpenClient.GetStress()` | der Stress von 0 bis 100, oder `nil`, wenn dein Server keinen hat | esx_status, dann die Metadaten `stress` des Spielers (Qbox) |
+| `OpenClient.GetVoice()` | `{ talking, range }` | pma-voice |
 | `OpenClient.GetFuel(vehicle)` | der Sprit von 0 bis 100 | der State Bag `fuel` (ox_fuel und andere), dann LegacyFuel, cdn-fuel, ps-fuel oder lj-fuel, dann der Wert des Spiels |
+| `OpenClient.GetSeatbelt()` | `true` angeschnallt, `'harness'`, `false` nicht angeschnallt, oder `nil` ohne Gurte | die State Bags `harness` und `seatbelt` des Spielers (qbx_seatbelt) |
+| `OpenClient.GetCruise(vehicle)` | `true`, solange der Tempomat die Geschwindigkeit hält | der State Bag `cruise` des Spielers, dann das Event von qbx_cruise |
+| `OpenClient.GetNitro(vehicle)` | `{ level, active }`, oder `nil`, wenn das Fahrzeug kein Nitro hat | die State Bags `nitro` und `nitroFlames` des Fahrzeugs, dann das Event `hud:client:UpdateNitrous` |
+| `OpenClient.LeftVehicle()` | nichts; wird aufgerufen, wenn der Spieler ein Fahrzeug verlässt | vergisst Tempomat und Nitro |
 | `OpenClient.WeaponLabel(hash)` | der angezeigte Name, oder `nil` | `shared/weapons.lua`, dann das Label von ox_inventory |
 | `OpenClient.HasMapItem()` | `true`, wenn der Spieler ein Item aus `Config.Map.items` dabeihat | `HasItem` von di_core |
 | `OpenClient.IsHidden()` | `true` blendet das ganze HUD vorerst aus | Pausenmenü, ausgeblendeter Bildschirm, Spielerwechsel, Zwischensequenz |
@@ -30,6 +35,16 @@ end
 
 Gib `nil` für einen Wert zurück, den du nicht hast: Sein Hexagon bleibt voll.
 
+### Stress
+
+Das HUD zeigt den Stress nur an. Für eine Stress-Resource mit eigenem Export:
+
+```lua
+function OpenClient.GetStress()
+    return exports.my_stress:GetStress()     -- 0 bis 100, oder nil: das Hexagon bleibt ausgeblendet
+end
+```
+
 ### Voice
 
 Für ein anderes Voice-System gibst du dieselbe Tabelle zurück:
@@ -38,9 +53,7 @@ Für ein anderes Voice-System gibst du dieselbe Tabelle zurück:
 function OpenClient.GetVoice()
     return {
         talking = NetworkIsPlayerTalking(PlayerId()),
-        range = exports.my_voice:GetRange(),       -- 1, 2, 3: die Farbe aus Config.Voice.ranges
-        radio = exports.my_voice:IsOnRadio(),
-        radioTalking = exports.my_voice:IsRadioTalking(),
+        range = exports.my_voice:GetRange(),       -- 1, 2, 3: wie viele Reichweiten-Balken leuchten
     }
 end
 ```
@@ -50,6 +63,26 @@ end
 ```lua
 function OpenClient.GetFuel(vehicle)
     return exports.my_fuel:GetFuel(vehicle)
+end
+```
+
+### Kontrollleuchten
+
+Für deine eigene Gurt-, Tempomat- oder Nitro-Resource:
+
+```lua
+function OpenClient.GetSeatbelt()
+    return exports.my_seatbelt:IsBuckled()     -- true, false, 'harness', oder nil, um die Leuchte auszublenden
+end
+
+function OpenClient.GetCruise(vehicle)
+    return exports.my_cruise:IsActive()        -- true, solange er die Geschwindigkeit hält
+end
+
+function OpenClient.GetNitro(vehicle)
+    local level = exports.my_nitro:GetLevel(vehicle)
+    if not level then return nil end
+    return { level = level, active = exports.my_nitro:IsBurning(vehicle) }
 end
 ```
 
@@ -129,7 +162,7 @@ exports.di_hud:SetOdometer('ABC 123', 48250)
 
 ## Texte
 
-`locales/en.lua` und `locales/de.lua` enthalten die Kompass-Buchstaben, die Geschwindigkeitseinheiten und die Zeile, die `/hud` schreibt. Für deine eigene Sprache kopierst du `locales/en.lua`, benennst sie nach deinem Code und änderst `Locales.en` auf diesen Code.
+`locales/en.lua` und `locales/de.lua` enthalten die Kompass-Buchstaben, die Einheiten für Geschwindigkeit und Höhe, die Beschriftung der Höhe und die Zeile, die `/hud` schreibt. Für deine eigene Sprache kopierst du `locales/en.lua`, benennst sie nach deinem Code und änderst `Locales.en` auf diesen Code.
 
 ## Die Seite
 
