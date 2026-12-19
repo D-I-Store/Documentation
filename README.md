@@ -49,6 +49,7 @@ Installation, configuration and reference for every D.I-Store resource. All of t
 - [Workbench](./workbench/README.md): a gunsmith workbench with weapons, tools and ammunition as one prop, and how Crafting uses it.
 - [Server & Crypto Racks](./racks/README.md): a server cabinet, a GPU mining frame and three shelves of miners and computers as props.
 - [Vending Machines](./vending-props/README.md): three vending machines with made-up brands, each stocked and sold out.
+- [Military Airdrop Pallet](./airdrop-v2/README.md): a strapped supply pallet under its parachute, on the ground and opened.
 
 ## How these pages are organised
 
