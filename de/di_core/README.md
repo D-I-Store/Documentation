@@ -37,6 +37,7 @@ Laufen mehrere Inventare, hat `di_inventory` Vorrang (auch während es noch star
 - **Standalone.** Ohne Framework arbeitet `di_core` mit FiveM-Natives, und du kannst deine eigenen Geld- und Job-Systeme anbinden. Siehe [Standalone](./standalone.md).
 - **Eine Spracheinstellung.** `Config.Locale` legt die Sprache jedes D.I-Store Scripts fest, dessen eigene Sprache auf `'auto'` steht.
 - **Ein Selbsttest.** `/dicore_selftest` prüft jede Funktion auf deinem Server. Siehe [Selbsttest](./selftest.md).
+- **Eingebaute Tests für jedes Script.** `/ditest` führt die Prüfungen aus, die jedes D.I-Store Script mitbringt, auf dem Server und in deinem Spiel. Siehe [Eingebaute Tests](./ditest.md).
 
 ## Änderungen in 0.7.0
 
@@ -68,5 +69,6 @@ Ressourcen von D.I-Store können mit dem Cfx Asset Escrow geschützt sein. Diese
 - [Standalone](./standalone.md): Betrieb ohne Framework und wie du dein eigenes Geld und deine Jobs anbindest.
 - [API](./api.md): die Funktionen und Events, die Scripts nutzen.
 - [Selbsttest](./selftest.md): deine Installation im Spiel prüfen.
+- [Eingebaute Tests](./ditest.md): `/ditest`, die Prüfungen jedes D.I-Store Scripts und wie du eigene schreibst.
 
 Neu bei D.I-Store? Fang mit [Erste Schritte](../getting-started/README.md) an.

@@ -37,6 +37,7 @@ When several inventories run, `di_inventory` wins (also while it is still starti
 - **Standalone support.** Without a framework, `di_core` works with FiveM natives and lets you connect your own money and job systems. See [Standalone](./standalone.md).
 - **A language setting.** `Config.Locale` sets the language of every D.I-Store script whose own locale is `'auto'`.
 - **A selftest.** `/dicore_selftest` checks every function against your server. See [Selftest](./selftest.md).
+- **Built-in tests for every script.** `/ditest` runs the checks every D.I-Store script brings, on the server and in your game. See [Built-in tests](./ditest.md).
 
 ## Changes in 0.7.0
 
@@ -68,5 +69,6 @@ D.I-Store resources can be protected with Cfx asset escrow. These `di_core` file
 - [Standalone](./standalone.md): running without a framework and connecting your own money and jobs.
 - [API](./api.md): the functions and events scripts use.
 - [Selftest](./selftest.md): checking your installation in-game.
+- [Built-in tests](./ditest.md): `/ditest`, the checks of every D.I-Store script, and how to write your own.
 
 New to D.I-Store? Start with [Getting started](../getting-started/README.md).
