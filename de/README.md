@@ -45,6 +45,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Tracer](./tracer/README.md): eine ausblendende Linie vom Lauf zum Einschlag für jeden Schuss, in einer Farbe, die jeder Spieler wählt.
 - [Drohne](./drone/README.md): eine Aufklärungsdrohne, die Spieler über ein Item fliegen, mit Verfolger- und Gimbal-Kamera, Akku und Reichweite, für alle sichtbar und abschießbar.
 - [Weapon Mods](./weaponmods/README.md): ein Vollbild-Editor für die Waffe in der Hand, mit Aufsätzen, Varianten, Skins und Farben an einem drehbaren 3D-Modell, pro Charakter gespeichert.
+- [Elite Crate](./elite-crate/README.md): eine verschlossene Kiste mit Laptop, ein Hack-Countdown auf dem Bildschirm für alle Spieler und ein Event für dein Loot-Script.
 
 ## Aufbau der Seiten
 
