@@ -138,6 +138,7 @@ Config.Notify = {
     max = 5,
     duration = 5000,
     scale = 1.0,
+    kindTitle = true,
 }
 ```
 
@@ -147,6 +148,9 @@ Config.Notify = {
 | `max` | `5` | Wie viele Karten gleichzeitig stehen. Kommt eine dazu, geht die älteste. |
 | `duration` | `5000` | Wie lange eine Karte steht, in Millisekunden, wenn ein Script keine Zeit nennt. |
 | `scale` | `1.0` | Die Größe der Karten. |
+| `kindTitle` | `true` | Eine Karte, die ohne Überschrift kommt, bekommt den Namen ihrer Art als Überschrift (Info, Erfolg, Warnung, Fehler; die Texte `notify_inform`, `notify_success`, `notify_warning` und `notify_error` in `locales/`). `false`: nur die Nachricht, in der Zeile der Überschrift. |
+
+Jede Karte hat eine kurze Überschrift und darunter die Nachricht. Die D-I Store Scripts schicken ihren eigenen Namen als Überschrift, zum Beispiel "Garage" oder "Tankstelle": den Text `notify_title` in den `locales/` des jeweiligen Scripts, den du dort ändern kannst.
 
 Die Art einer Benachrichtigung bestimmt die Farbe ihres Hexagons und ihres Rings: Blau für Info, Grün für Erfolg, Gelb für eine Warnung und Rot für einen Fehler.
 

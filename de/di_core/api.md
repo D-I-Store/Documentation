@@ -317,6 +317,8 @@ local result = DI.RegisterItems({
 
 `kind` ist `'inform'` (Standard), `'success'`, `'error'` oder `'warning'`. `'info'` und `'warn'` werden auch akzeptiert. Jeder andere Wert wird zu `'inform'`. `duration` ist in Millisekunden.
 
+`title` ist die kurze Überschrift über der Nachricht. Ein Script, das `@di_core/import.lua` lädt und keinen `title` nennt, bekommt dort seinen eigenen kurzen Namen: den Text `notify_title` aus seinen Locales (zum Beispiel `notify_title = 'Garage'`). Das gilt für `DI.Notify` auf dem Server und auf dem Client.
+
 `Notify` sendet das Client-Event `di_core:client:notify` mit den Argumenten `(message, kind, duration, title)`. Du kannst es aus jedem Server-Script auslösen:
 
 ```lua

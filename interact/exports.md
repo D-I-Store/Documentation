@@ -110,7 +110,7 @@ exports.di_interact:Notify('The door is open.', 'success', 5000, 'Garage')
 exports.di_interact:Notify({ title = 'Garage', description = 'The door is open.', type = 'success' })   -- ox_lib's format works too
 ```
 
-`kind` is `'inform'` (or `'info'`), `'success'`, `'warning'` or `'error'`; anything else is `'inform'`. `duration` is in milliseconds and defaults to `Config.Notify.duration`. Without a title the text takes the title line.
+`kind` is `'inform'` (or `'info'`), `'success'`, `'warning'` or `'error'`; anything else is `'inform'`. `duration` is in milliseconds and defaults to `Config.Notify.duration`. Without a title the card takes the name of its kind as its heading (Info, Success, Warning, Error) and the text stands under it; with `Config.Notify.kindTitle = false` the text takes the heading line.
 
 From a server script:
 

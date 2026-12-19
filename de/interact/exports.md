@@ -110,7 +110,7 @@ exports.di_interact:Notify('Das Tor ist offen.', 'success', 5000, 'Garage')
 exports.di_interact:Notify({ title = 'Garage', description = 'Das Tor ist offen.', type = 'success' })   -- das Format von ox_lib geht auch
 ```
 
-`kind` ist `'inform'` (oder `'info'`), `'success'`, `'warning'` oder `'error'`; alles andere wird `'inform'`. `duration` ist in Millisekunden, Standard ist `Config.Notify.duration`. Ohne Titel steht der Text in der Titelzeile.
+`kind` ist `'inform'` (oder `'info'`), `'success'`, `'warning'` oder `'error'`; alles andere wird `'inform'`. `duration` ist in Millisekunden, Standard ist `Config.Notify.duration`. Ohne Titel bekommt die Karte den Namen ihrer Art als Überschrift (Info, Erfolg, Warnung, Fehler) und der Text steht darunter; mit `Config.Notify.kindTitle = false` steht der Text in der Zeile der Überschrift.
 
 Aus einem Server-Script:
 

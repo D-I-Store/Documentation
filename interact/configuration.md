@@ -138,6 +138,7 @@ Config.Notify = {
     max = 5,
     duration = 5000,
     scale = 1.0,
+    kindTitle = true,
 }
 ```
 
@@ -147,6 +148,9 @@ Config.Notify = {
 | `max` | `5` | How many cards show at once. The oldest goes when one more comes. |
 | `duration` | `5000` | How long a card shows, in milliseconds, when a script names no time. |
 | `scale` | `1.0` | The size of the cards. |
+| `kindTitle` | `true` | A card that comes without a heading takes the name of its kind as its heading (Info, Success, Warning, Error; the texts `notify_inform`, `notify_success`, `notify_warning` and `notify_error` in `locales/`). `false`: the message alone, in the heading line. |
+
+Every card has a short heading and the message under it. The D-I Store scripts send their own name as the heading, for example "Garage" or "Gas station": the text `notify_title` in the `locales/` of each script, which you can change there.
 
 The kind of a notification sets the colour of its hexagon and of its ring: blue for info, green for success, yellow for a warning and red for an error.
 

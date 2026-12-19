@@ -317,6 +317,8 @@ local result = DI.RegisterItems({
 
 `kind` is `'inform'` (default), `'success'`, `'error'` or `'warning'`. `'info'` and `'warn'` are accepted as well. Any other value becomes `'inform'`. `duration` is in milliseconds.
 
+`title` is the short heading over the message. A script that loads `@di_core/import.lua` and names no `title` gets its own short name there: the text `notify_title` of its locales (for example `notify_title = 'Garage'`). This holds for `DI.Notify` on the server and on the client.
+
 `Notify` sends the client event `di_core:client:notify` with the arguments `(message, kind, duration, title)`. You can trigger it from any server script:
 
 ```lua
