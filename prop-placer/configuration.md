@@ -491,7 +491,7 @@ An item price ignores the factor. Staff never pay. See [Prices and payment](./de
 
 Staff with the right `categories` open **Place > Manage categories**:
 
-- **New category**: an id (fixed, `a-z`, `0-9` and `_`) and a name.
+- **New category**: a name, then an id (fixed, `a-z`, `0-9` and `_`). The id starts as the name in these letters.
 - Each category made in the game: **Name**, **Access** (who sees it and may place its props, a [filter](#filters)), **Show it to everyone again**, **Price**, the list of its props and **Delete the category**. Each prop has its own **Price** (empty: the category's) and **Take out of the category**.
 - A category of `categories.lua` shows as **From the file**. It is changed only in the file: the game refuses with `That category comes from categories.lua and is changed there.`
 

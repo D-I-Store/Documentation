@@ -62,7 +62,7 @@ Eine neue Zone startet mit: wer einrichten darf `{ admin = true }`, wer ihre Tü
 |-------|---------------|
 | **Name** | Das Label. |
 | **Hierher verschieben** | Der Ursprung wandert zu deinem Ped. Die Props wandern mit. |
-| Zeilen der Form | Größe, Radius oder Höhe der Form. |
+| Zeilen der Form | Größe (je eine Zeile für x, y und z), Radius oder Höhe der Form. |
 | **Routing-Bucket** | Der Bucket der Zone. |
 | **Wer einrichten darf** | Der Filter `build`. |
 | **Wer ihre Türen benutzen darf** | Der Filter `doors`. |

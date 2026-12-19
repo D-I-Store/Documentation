@@ -62,7 +62,7 @@ A new zone starts with: who may decorate `{ admin = true }`, who may use its doo
 |-----|--------------|
 | **Name** | The label. |
 | **Move it here** | The origin moves to your ped. The props move with it. |
-| Shape rows | The size, radius or height of the shape. |
+| Shape rows | The size (one row each for x, y and z), the radius or the height of the shape. |
 | **Routing bucket** | The bucket of the zone. |
 | **Who may decorate** | The `build` filter. |
 | **Who may use its doors** | The `doors` filter. |

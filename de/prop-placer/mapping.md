@@ -48,9 +48,9 @@ Nach dem Veröffentlichen ist jede Änderung sofort live. Um ein Live-Projekt im
 - Die Ergebnisse kommen in Seiten zu `Config.Props.results` (50). **Mehr Ergebnisse** zeigt die nächste Seite.
 - Namen, die dein Spiel nicht hat (zum Beispiel ein DLC-Prop auf einem älteren Spiel-Build), bleiben draußen.
 
-In einer Prop-Zeile startet `Enter` das Platzieren, links oder rechts markiert sie als Favoriten. Wenn du über eine Zeile fährst, wechselt das Prop an deinem Fadenkreuz. Favoriten und zuletzt platzierte Props werden pro Spieler gespeichert. Welche Teile das Menü zeigt, legt `Config.Props.parts` fest.
+In einer Prop-Zeile startet `Enter` das Platzieren, links oder rechts markiert sie als Favoriten. Wenn du über eine Zeile fährst, wechselt das Prop an deinem Zeiger. Favoriten und zuletzt platzierte Props werden pro Spieler gespeichert. Welche Teile das Menü zeigt, legt `Config.Props.parts` fest.
 
-Beim Platzieren folgt eine durchscheinende Kopie des Props (der Geist) deinem Fadenkreuz. Sie liegt mit ihrer Unterseite auf der Fläche, auf die du zielst, und rastet in x und y im Raster ein. Ein grüner Umriss heißt, das Prop lässt sich setzen. Ein roter heißt, es würde abgelehnt (zum Beispiel, weil es zu weit weg ist).
+Beim Platzieren folgt eine durchscheinende Kopie des Props (der Geist) deinem Mauszeiger. Sie liegt mit ihrer Unterseite auf der Fläche unter dem Zeiger, und rastet in x und y im Raster ein. Ein grüner Umriss heißt, das Prop lässt sich setzen. Ein roter heißt, es würde abgelehnt (zum Beispiel, weil es zu weit weg ist).
 
 - Ein Klick setzt das Prop ab. Du setzt dasselbe Prop so lange, bis du `X` drückst.
 - Das Mausrad dreht das Prop um den Winkelschritt.
@@ -71,8 +71,8 @@ Klick auf ein Prop, um es auszuwählen. `Strg` und Klick fügt weitere hinzu. `X
 
 | Zeile | Was sie macht |
 |-------|---------------|
-| **Position** | x, y und z eintippen. Nur ein Prop. |
-| **Drehung** | Nicken (x), Rollen (y) und Richtung (z) in Grad eintippen. Nur ein Prop. |
+| **Position** | Je eine Zeile für x, y und z: `Enter` oder ein Klick tippt die Zahl ein. Nur ein Prop. |
+| **Drehung** | Je eine Zeile für Nicken (x), Rollen (y) und Richtung (z) in Grad: `Enter` oder ein Klick tippt die Zahl ein. Nur ein Prop. |
 | **Gizmo** | Das Gizmo an oder aus (auch `G`). |
 | **Auf den Boden setzen** | Setzt die Auswahl auf das, was darunter liegt (auch `Ende`). |
 | **An der Fläche ausrichten** | Setzt die Auswahl auf die Fläche darunter und dreht sie passend dazu. |
@@ -84,11 +84,13 @@ Klick auf ein Prop, um es auszuwählen. `Strg` und Klick fügt weitere hinzu. `X
 | **Tür** | Nur ein Prop, Recht `doors`. Siehe [Türen](#türen). |
 | **Gruppe** | Auswahl gruppieren, aus der Gruppe nehmen, Gruppe auflösen (die Props bleiben), ganze Gruppe auswählen. |
 | **In Projekt verschieben** | Die Auswahl wandert in ein anderes Projekt. |
-| **Duplizieren** | Eine Kopie folgt dem Fadenkreuz, ein Klick setzt sie ab. |
-| **Kopieren** | Kopiert die Auswahl. `V` fügt sie am Fadenkreuz ein. |
+| **Duplizieren** | Eine Kopie folgt dem Zeiger, ein Klick setzt sie ab. |
+| **Kopieren** | Kopiert die Auswahl. `V` fügt sie am Zeiger ein. |
 | **Reihe** | Kopien in einer Linie entlang der Seite des Props: Anzahl 2–200, der Abstand startet bei der Breite des Props plus 5 cm. |
 | **Raster** | Kopien in Reihen und Spalten: je 1–50, mit einem Abstand in x und y. |
 | **Kreis** | Kopien im Kreis, jede nach außen gedreht: Anzahl 2–200, Radius (Standard 3 m). |
+
+**Reihe**, **Raster** und **Kreis** öffnen ein Menü mit einer Zeile je Zahl: Links und rechts ändern sie, `Enter` oder ein Klick tippt sie ein. **Kopien erstellen** setzt sie.
 | **Löschen** | Löscht die Auswahl, Recht `delete`. Auch die Taste `Entf`. |
 | **Auswahl aufheben** | Hebt die Auswahl auf. |
 
@@ -98,7 +100,7 @@ Eine Anfrage enthält höchstens `Config.Editor.batch` Props (200). Eine größe
 
 Das Gizmo ist das eigene Editor-Gizmo des Spiels: Pfeile verschieben die Auswahl, Ringe drehen sie. `R` wechselt zwischen Verschieben und Drehen, `L` zwischen Welt- und eigenen Achsen. Halte die rechte Maustaste, um dich kurz umzusehen. Was das Gizmo liefert, rastet im Rasterschritt und im Winkelschritt ein.
 
-Das Gizmo nutzt eine Native, die Cfx als nicht für den direkten Gebrauch gedacht markiert. Wenn sie auf deinem Spielstand nicht klappt, sagt der Editor das und arbeitet ohne Gizmo weiter: Platzieren am Fadenkreuz und die Feinschritt-Tasten können alles.
+Das Gizmo nutzt eine Native, die Cfx als nicht für den direkten Gebrauch gedacht markiert. Wenn sie auf deinem Spielstand nicht klappt, sagt der Editor das und arbeitet ohne Gizmo weiter: Platzieren mit dem Zeiger und die Feinschritt-Tasten können alles.
 
 ### Feinschritte
 
@@ -118,7 +120,7 @@ Unter **Einstellungen** stehen der Rasterschritt (`0`, `0,05`, `0,1`, `0,25`, `0
 
 `H` schaltet die Freecam an. Der Ped bleibt, wo er stand.
 
-- Maus: umsehen.
+- Rechte Maustaste gehalten: umsehen.
 - `W`, `A`, `S`, `D`: fliegen. `E` hoch, `Q` runter.
 - `Shift`: schneller (`Config.Freecam.fast`), `Strg`: langsamer (`Config.Freecam.slow`).
 - Das Mausrad stellt das Tempo ein (1–80), solange du nicht platzierst. Es steht auch unter **Einstellungen > Freecam-Tempo**.
@@ -150,7 +152,7 @@ Der Verlauf hält `Config.History.days` Tage (30). Ältere Einträge werden beim
 Eine Tür lässt sich abschließen und öffnen. Es gibt zwei Arten:
 
 - Eine **gesetzte Tür**: ein gesetztes Prop mit einem Türmodell. Wähle es aus, öffne **Tür** (Recht `doors`) und drück **Zur abschließbaren Tür machen**. Die Kategorie **Türen und Tore** der `categories.lua` enthält Türmodelle. Nach 1,5 s warnt der Editor mit `Das Türsystem hat dieses Modell nicht angenommen. Es ist wohl keine Tür.`, wenn das Türsystem des Spiels es nicht angenommen hat.
-- Eine **Tür der Map**: Öffne **Türen > Tür der Map abschließbar machen** (Recht `worldDoors`) und ziele auf die Tür, höchstens 30 m entfernt.
+- Eine **Tür der Map**: Öffne **Türen > Tür der Map abschließbar machen** (Recht `worldDoors`) und klicke dann auf die Tür, höchstens 30 m entfernt. `Rücktaste` bricht ab. Mit den Tasten: Zeige mit dem Zeiger auf die Tür und drücke `Enter` auf der Zeile.
 
 Eine neue Tür übernimmt `Config.Doors.locked` (abgeschlossen) und `Config.Doors.distance` (2 m). **Türen > Türen in der Nähe** zeigt die Türen im Umkreis von 50 m (höchstens 40). Das Tür-Untermenü:
 
@@ -183,7 +185,7 @@ Türen, die vor dem Start von ox_doorlock entstanden sind, bleiben eingebaute T�
 
 **Map-Objekte ausblenden** (Recht `hide`) blendet Objekte aus, die zur Map gehören.
 
-- **Objekt am Fadenkreuz ausblenden**: Ziele darauf, höchstens 60 m entfernt. Das Modell wird im Umkreis von 0,5 m um diesen Punkt ausgeblendet.
+- **Objekt der Map ausblenden**: Wähle es aus und klicke dann auf das Objekt, höchstens 60 m entfernt. `Rücktaste` bricht ab. Das Modell wird im Umkreis von 0,5 m um diesen Punkt ausgeblendet.
 - **Ausgeblendet in der Nähe** zeigt die ausgeblendeten Objekte um dich herum (höchstens 50), benannt nach ihrem Modell-Hash. `Enter` zeigt eines wieder.
 
 Ein ausgeblendetes Map-Objekt gehört zum offenen Projekt. Es ist ausgeblendet, solange die Props des Projekts zu sehen sind: nur für seine Bearbeiter, solange es ein Entwurf oder nicht sichtbar ist, und für alle, sobald es live ist. Es ist nur im Bucket des Projekts ausgeblendet. Ein gesperrtes oder exportiertes Projekt kann keine Objekte aus- oder einblenden.

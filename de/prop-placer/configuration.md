@@ -491,7 +491,7 @@ Ein Item-Preis ignoriert den Faktor. Das Team zahlt nie. Siehe [Preise und Bezah
 
 Teammitglieder mit dem Recht `categories` öffnen **Platzieren > Kategorien verwalten**:
 
-- **Neue Kategorie**: eine ID (fest, `a-z`, `0-9` und `_`) und ein Name.
+- **Neue Kategorie**: ein Name, dann eine ID (fest, `a-z`, `0-9` und `_`). Die ID startet als der Name in diesen Zeichen.
 - Jede im Spiel angelegte Kategorie: **Name**, **Zugang** (wer sie sieht und ihre Props setzen darf, ein [Filter](#filter)), **Wieder allen zeigen**, **Preis**, die Liste ihrer Props und **Kategorie löschen**. Jedes Prop hat einen eigenen **Preis** (leer: der der Kategorie) und **Aus der Kategorie nehmen**.
 - Eine Kategorie der `categories.lua` steht als **Aus der Datei** da. Sie wird nur in der Datei geändert: Das Spiel lehnt ab mit `Diese Kategorie kommt aus categories.lua und wird dort geändert.`
 

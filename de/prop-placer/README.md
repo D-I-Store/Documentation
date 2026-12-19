@@ -13,7 +13,8 @@ Prop Placer (`di_propplacer`) lässt dich live im Spiel mappen und lässt Spiele
 ## Funktionen
 
 - Projekte: Entwürfe, Veröffentlichen, Sichtbar, Gesperrt, Duplizieren, Löschen. Ein Projekt namens `General` gibt es immer.
-- Platzieren mit dem Gizmo des Spiels (Pfeile verschieben, Ringe drehen) oder im Fadenkreuz-Modus: Das Prop folgt deinem Blick und liegt auf der Fläche auf.
+- Platzieren mit dem Gizmo des Spiels (Pfeile verschieben, Ringe drehen) oder mit dem Mauszeiger: Das Prop folgt dem Zeiger und liegt auf der Fläche auf.
+- Das Menü geht mit der Maus und mit den Tasten: auf eine Zeile zeigen, sie anklicken, durch die Zeilen scrollen, ins Suchfeld klicken.
 - Einrasten in Raster und Winkel, auf den Boden setzen, an einer Fläche ausrichten, genaue Zahlen per Eingabe, Tasten für Feinschritte, ein Messwerkzeug.
 - Eine Freecam für das Team (und für Spieler in ihrer Zone, wenn du es erlaubst).
 - Mehrfachauswahl, Gruppen, Kopieren und Einfügen, Reihen, Raster und Kreise.
@@ -105,7 +106,7 @@ Das Menü steht am Rand des Bildschirms, mit einer Info-Leiste. Sie zeigt den Mo
 | **Projekte** | Neues Projekt und die Liste der Projekte, jedes mit Öffnen, Umbenennen, Sichtbar, Gesperrt, Veröffentlichen, Duplizieren, Schnappschuss und Löschen. | `place` |
 | **Türen** | Eine Tür der Map abschließbar machen, und die Türen in der Nähe. | `doors` |
 | **Zonen** | Neue Zone, Zonen zeigen und jede Zone mit ihren Einstellungen. | `zones` |
-| **Map-Objekte ausblenden** | Das Objekt am Fadenkreuz ausblenden, und die ausgeblendeten Objekte in der Nähe. | `hide` |
+| **Map-Objekte ausblenden** | Ein Objekt der Map per Klick ausblenden, und die ausgeblendeten Objekte in der Nähe. | `hide` |
 | **YMAP** | Exportieren, Props zurückholen, Dateien, Import und Maps neu laden. | `export`, `import` oder `reloadMaps` |
 | **Verlauf** | Schnappschüsse, die letzten Änderungen und ältere Änderungen. | `history` |
 | **Einstellungen** | Rasterschritt, Winkelschritt, Ausrichten, Boxen, Zonen, Freecam, Messen, die Tasten. | |
@@ -120,9 +121,9 @@ Jede Taste unten ist eine Tastenbelegung. Jeder Spieler kann sie unter **Einstel
 |----------|----------|---------------|
 | Team-Modus öffnen | keine (`Config.Staff.key`) | Öffnet und schließt den Team-Modus. |
 | Spielermodus öffnen | keine | Öffnet und schließt den Spielermodus. |
-| Suche | `TAB` | Sucht im Menü. |
+| Suche | `TAB` | Sucht im Menü. Ein Klick ins Suchfeld tut dasselbe. |
 | In eine Kategorie | `K` | Fügt das ausgewählte Prop des Menüs **Platzieren** einer Kategorie hinzu, die im Spiel angelegt wurde. Recht `categories`. |
-| Klick | Linke Maustaste | Platzieren, auswählen, ziehen. Mit `Strg` zur Auswahl hinzufügen. |
+| Klick | Linke Maustaste | Platzieren, auswählen, ziehen, und die Zeilen des Menüs. Mit `Strg` zur Auswahl hinzufügen. |
 | Rückgängig / Wiederholen | `Z` / `Y` | Deine eigenen Schritte zurücknehmen und wiederholen. |
 | Kopieren / Einfügen | `C` / `V` | Die Auswahl kopieren und einfügen. |
 | Löschen | `Entf` | Die Auswahl löschen. |
@@ -142,6 +143,17 @@ Jede Taste unten ist eine Tastenbelegung. Jeder Spieler kann sie unter **Einstel
 Halte `Shift` für feine Schritte: 1° und 0,01 m. Das Mausrad dreht das Prop beim Platzieren (um den Winkelschritt, oder um 5°, wenn der Schritt aus ist). In der Freecam stellt das Mausrad das Tempo ein.
 
 Das Menü selbst nutzt feste Tasten des Spiels: Die Pfeiltasten bewegen und ändern Werte, `Enter` öffnet, `Rücktaste` geht zurück und schließt ganz oben den Editor. `Esc` und das Pausenmenü sind aus, solange der Editor offen ist.
+
+### Maus
+
+Der Mauszeiger ist zu sehen, solange der Editor offen ist.
+
+- Halte die rechte Maustaste, um dich umzusehen. Der Zeiger verschwindet, ein Punkt markiert die Bildmitte.
+- Auf dem Menü: Zeigen wählt eine Zeile aus, ein Klick öffnet sie, das Mausrad bewegt durch die Zeilen. Ein Klick auf eine Zeile mit Liste (`<` Wert `>`) zeigt den nächsten Wert, ein Klick auf ihren linken Pfeil den vorigen.
+- Ein Klick ins Suchfeld schreibt hinein. `Enter` oder `Esc` gibt die Tasten an den Editor zurück.
+- Überall sonst zielt der Zeiger: Platzieren, Auswählen, Messen und die Türen und Objekte der Map folgen ihm.
+
+Ein Dialog, der nach einer Zahl fragt, hat ein Feld. Zeilen mit mehreren Zahlen (eine Position, eine Drehung, die Kopien von **Reihe**, **Raster** und **Kreis**, die Größe einer Zone) zeigen eine Zeile je Zahl.
 
 ## Wenn etwas abgelehnt wird
 

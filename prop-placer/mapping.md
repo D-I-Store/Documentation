@@ -48,9 +48,9 @@ Open **Place** (right `place`). Before you type, it lists **Favourites**, **Rece
 - Results come in pages of `Config.Props.results` (50). **More results** shows the next page.
 - Names your game does not have (for example a DLC prop on an older game build) are left out.
 
-In a prop row, `Enter` starts placing and left or right marks it as a favourite. Moving over a row swaps the prop at your crosshair. Favourites and recently placed are kept per player. Which parts the menu shows is set in `Config.Props.parts`.
+In a prop row, `Enter` starts placing and left or right marks it as a favourite. Moving over a row swaps the prop at your cursor. Favourites and recently placed are kept per player. Which parts the menu shows is set in `Config.Props.parts`.
 
-While you place, a see-through copy of the prop (the ghost) follows your crosshair. It rests on the surface you aim at with its bottom, and snaps to the grid in x and y. A green outline means it can be placed, a red one means it would be refused (for example too far away).
+While you place, a see-through copy of the prop (the ghost) follows your cursor. It rests with its bottom on the surface under the cursor, and snaps to the grid in x and y. A green outline means it can be placed, a red one means it would be refused (for example too far away).
 
 - Click to place. You keep placing the same prop until you press `X`.
 - The scroll wheel turns the prop by the angle step.
@@ -71,8 +71,8 @@ Click a prop to select it. `Ctrl` and click adds more props. `X` clears the sele
 
 | Row | What it does |
 |-----|--------------|
-| **Position** | Type x, y and z. One prop only. |
-| **Rotation** | Type pitch (x), roll (y) and heading (z) in degrees. One prop only. |
+| **Position** | One row each for x, y and z: `Enter` or a click types the number. One prop only. |
+| **Rotation** | One row each for pitch (x), roll (y) and heading (z) in degrees: `Enter` or a click types the number. One prop only. |
 | **Gizmo** | The gizmo on or off (also `G`). |
 | **Snap to the ground** | Puts the selection on what lies below it (also `End`). |
 | **Align to the surface** | Puts the selection on the surface below it and turns it to that surface. |
@@ -84,11 +84,13 @@ Click a prop to select it. `Ctrl` and click adds more props. `X` clears the sele
 | **Door** | One prop only, right `doors`. See [Doors](#doors). |
 | **Group** | Group the selection, take a prop out of its group, dissolve the group (the props stay), select the whole group. |
 | **Move to project** | The selection moves into another project. |
-| **Duplicate** | A copy follows the crosshair, a click places it. |
-| **Copy** | Copies the selection. `V` pastes it at the crosshair. |
+| **Duplicate** | A copy follows the cursor, a click places it. |
+| **Copy** | Copies the selection. `V` pastes it at the cursor. |
 | **Row** | Copies in a line along the side of the prop: count 2–200, the spacing starts at the prop's width plus 5 cm. |
 | **Grid** | Copies in rows and columns: 1–50 each, with a spacing in x and y. |
 | **Circle** | Copies in a circle, each turned to face outwards: count 2–200, radius (default 3 m). |
+
+**Row**, **Grid** and **Circle** open a menu with one row per number: left and right change it, `Enter` or a click types it. **Make the copies** places them.
 | **Delete** | Deletes the selection, right `delete`. Also the `Delete` key. |
 | **Deselect** | Clears the selection. |
 
@@ -98,7 +100,7 @@ A request holds at most `Config.Editor.batch` props (200). A larger row, grid or
 
 The gizmo is the game's own editor gizmo: arrows move the selection, rings turn it. `R` switches between move and rotate, `L` between world and local axes. Hold the right mouse button to look around for a moment. What the gizmo returns snaps to the grid step and the angle step.
 
-The gizmo uses a native that Cfx marks as not meant for direct use. If it fails on your game build, the editor says so and works without it: crosshair placing and the nudge keys do everything.
+The gizmo uses a native that Cfx marks as not meant for direct use. If it fails on your game build, the editor says so and works without it: placing with the cursor and the nudge keys do everything.
 
 ### Nudging
 
@@ -118,7 +120,7 @@ The step is the grid step and the angle step, or 0.01 m and 1° with `Shift`. Re
 
 `H` turns the freecam on. The ped stays where it stood.
 
-- Mouse: look around.
+- Right mouse button held: look around.
 - `W`, `A`, `S`, `D`: fly. `E` up, `Q` down.
 - `Shift`: faster (`Config.Freecam.fast`), `Ctrl`: slower (`Config.Freecam.slow`).
 - The scroll wheel sets the speed (1–80) while you are not placing. It is also in **Settings > Freecam speed**.
@@ -150,7 +152,7 @@ The history keeps `Config.History.days` days (30). Older entries are removed at 
 A door locks and opens. There are two kinds:
 
 - A **placed door**: a placed prop of a door model. Select it, open **Door** (right `doors`) and press **Make it a lockable door**. The category **Doors and gates** of `categories.lua` holds door models. After 1.5 s the editor warns `The door system did not take this model. It may not be a door.` when the game's door system did not accept it.
-- A **door of the map**: open **Doors > Make a door of the map lockable** (right `worldDoors`) and aim at the door, within 30 m.
+- A **door of the map**: open **Doors > Make a door of the map lockable** (right `worldDoors`), then click the door, within 30 m. `Backspace` stops. With the keys: point the cursor at the door and press `Enter` on the row.
 
 A new door takes `Config.Doors.locked` (locked) and `Config.Doors.distance` (2 m). **Doors > Doors nearby** lists the doors within 50 m (at most 40). The door submenu:
 
@@ -183,7 +185,7 @@ Doors made before ox_doorlock started stay built-in doors. ox_doorlock doors who
 
 **Hide map objects** (right `hide`) hides objects that are part of the map.
 
-- **Hide the object at the crosshair**: aim at it, within 60 m. The model is hidden within 0.5 m of that point.
+- **Hide an object of the map**: choose it, then click the object, within 60 m. `Backspace` stops. The model is hidden within 0.5 m of that point.
 - **Hidden nearby** lists the hidden objects around you (at most 50), named by their model hash. `Enter` shows one again.
 
 A hidden map object belongs to the open project. It is hidden while the project's props show: only for its editors while it is a draft or not visible, for everyone once it is live. It is hidden only in the project's bucket. A locked or exported project cannot hide or show objects.

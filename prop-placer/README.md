@@ -13,7 +13,8 @@ Prop Placer (`di_propplacer`) lets you map live in the game and lets players dec
 ## Features
 
 - Projects: drafts, publish, visible, locked, duplicate, delete. A project named `General` always exists.
-- Placing with the game's own gizmo (arrows to move, rings to turn) or in crosshair mode: the prop follows your view and rests on the surface.
+- Placing with the game's own gizmo (arrows to move, rings to turn) or with the mouse cursor: the prop follows the cursor and rests on the surface.
+- The menu works with the mouse and with the keys: point at a row, click it, scroll through the rows, click into the search field.
 - Grid and angle snapping, snap to the ground, align to a surface, exact numbers by input dialog, nudge keys, a measuring tool.
 - A freecam for staff (and for players inside their zone, when you allow it).
 - Multi-select, groups, copy and paste, rows, grids and circles.
@@ -105,7 +106,7 @@ The menu sits on the side of the screen, with an info panel that shows the mode,
 | **Projects** | New project and the list of projects, each with open, rename, visible, locked, publish, duplicate, snapshot and delete. | `place` |
 | **Doors** | Make a door of the map lockable, and the doors nearby. | `doors` |
 | **Zones** | New zone, show zones, and every zone with its settings. | `zones` |
-| **Hide map objects** | Hide the object at the crosshair, and the hidden objects nearby. | `hide` |
+| **Hide map objects** | Hide an object of the map with a click, and the hidden objects nearby. | `hide` |
 | **YMAP** | Export, bring the props back, files, import and reload maps. | `export`, `import` or `reloadMaps` |
 | **History** | Snapshots, the last changes and older changes. | `history` |
 | **Settings** | Grid step, angle step, align, boxes, zones, freecam, measure, the keys. | |
@@ -120,9 +121,9 @@ Every key below is a key mapping. Each player can change it in **Settings > Key 
 |---------|---------|--------------|
 | Open staff mode | none (`Config.Staff.key`) | Opens and closes staff mode. |
 | Open player mode | none | Opens and closes player mode. |
-| Search | `TAB` | Search in the menu. |
+| Search | `TAB` | Search in the menu. A click into the search field does the same. |
 | Add to a category | `K` | Adds the selected prop of the **Place** menu to a category made in the game. Right `categories`. |
-| Click | Left mouse button | Place, select, drag. Hold `Ctrl` to add to the selection. |
+| Click | Left mouse button | Place, select, drag, and the rows of the menu. Hold `Ctrl` to add to the selection. |
 | Undo / Redo | `Z` / `Y` | Undo and redo your own steps. |
 | Copy / Paste | `C` / `V` | Copy the selection and paste it. |
 | Delete | `Delete` | Delete the selection. |
@@ -142,6 +143,17 @@ Every key below is a key mapping. Each player can change it in **Settings > Key 
 Hold `Shift` for fine steps: 1° turns and 0.01 m moves. The scroll wheel turns the prop while placing (by the angle step, or 5° when the step is off). In the freecam, the scroll wheel sets the speed.
 
 The menu itself uses fixed game keys: the arrow keys move and change values, `Enter` opens, `Backspace` goes back and closes the editor at the top. `Esc` and the pause menu are off while the editor is open.
+
+### Mouse
+
+The cursor shows the whole time the editor is open.
+
+- Hold the right mouse button to look around. The cursor hides and a dot marks the middle of the screen.
+- On the menu: pointing at a row selects it, a click opens it, the scroll wheel moves through the rows. A click on a row with a list (`<` value `>`) shows the next value, a click on its left arrow the one before.
+- A click into the search field types into it. `Enter` or `Esc` gives the keys back to the editor.
+- Anywhere else the cursor aims: placing, selecting, measuring and the doors and objects of the map follow it.
+
+A dialog that asks for a number has one field. Rows that hold several numbers (a position, a rotation, the copies of **Row**, **Grid** and **Circle**, the size of a zone) show one row per number.
 
 ## When something is refused
 
