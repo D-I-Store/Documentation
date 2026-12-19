@@ -50,6 +50,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Server & Crypto Racks](./racks/README.md): ein Serverschrank, ein GPU-Mining-Rahmen und drei Regale mit Minern und Computern als Props.
 - [Vending Machines](./vending-props/README.md): drei Verkaufsautomaten mit erfundenen Marken, jeder befüllt und ausverkauft.
 - [Military Airdrop Pallet](./airdrop-v2/README.md): eine verzurrte Versorgungspalette am Fallschirm, am Boden und geöffnet.
+- [Military Crates](./military-crates/README.md): eine Gewehr-, eine Versorgungs- und eine Munitionskiste, jede geschlossen und offen.
 
 ## Aufbau der Seiten
 
