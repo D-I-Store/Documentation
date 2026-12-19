@@ -137,10 +137,31 @@ Eine Funktion eines Eintrags (`label`, `description`, `action`, `canShow`, `disa
 | Eintrag | Erscheint | Was er tut |
 |---------|-----------|------------|
 | **Motor an / aus** | Als Fahrer, nicht auf einem Fahrrad | Startet oder stoppt den Motor. Zum Starten braucht es den Schlüssel, siehe [`OpenClient.HasKeys`](./customization.md#client-hooks). Die zweite Zeile sagt **An** oder **Aus**. |
+| **Tempomat** | Als Fahrer, nicht auf einem Fahrrad, Boot oder Luftfahrzeug | Hält die Geschwindigkeit, die das Fahrzeug gerade hat, ab etwa 10 km/h vorwärts. Gas geben fährt eine Weile schneller. Bremsen, die Handbremse, ein Unfall, ein ausgehender Motor oder das Verlassen des Sitzes schalten ihn aus. di_hud zeigt seine Leuchte. |
+| **Ab- / aufschließen** | In einem Fahrzeug, wenn der Spieler es abschließen darf | Schließt das Fahrzeug ab oder auf, die Lichter blinken und es piept. Wer darf: [`OpenClient.CanLock`](./customization.md#client-hooks). Die zweite Zeile sagt **Abgeschlossen** oder **Offen**. |
+| **Warnblinker** | Als Fahrer, nicht auf einem Fahrrad | Schaltet beide Blinker an oder aus. |
 | **Türen** | Als Fahrer | Öffnet oder schließt eine Tür, die Motorhaube oder den Kofferraum, angeordnet wie das Fahrzeug von oben. Es erscheinen nur die Türen, die das Fahrzeug hat, jede mit **Offen** oder **Zu**. |
 | **Fenster** | Als Fahrer | Fährt ein Fenster herunter oder hoch, das Fahrerfenster oben, dann im Uhrzeigersinn. Es erscheinen nur die Fenster, die das Fahrzeug hat, jedes mit **Oben** oder **Unten**. |
 | **Sitze** | In einem Fahrzeug | Setzt den Spieler auf einen anderen Sitz, wenn er frei ist und das Fahrzeug langsam genug fährt ([`Config.SeatChangeSpeed`](./configuration.md#sitz-wechseln)). Es erscheinen nur die Sitze, die das Fahrzeug hat, der eigene Sitz ist ausgegraut. |
 | **Extras** | Als Fahrer | Schaltet ein Extra des Fahrzeugs an oder aus, zum Beispiel einen Lichtbalken oder einen Dachträger. Es erscheinen nur die Extras, die das Fahrzeug hat, jedes mit **An** oder **Aus**. Die Schäden am Fahrzeug bleiben, wie sie sind. |
+
+### Am Fahrzeug, zu Fuß
+
+**Fahrzeug** erscheint, solange der Spieler ein Fahrzeug in der Nähe ansieht ([`Config.Target`](./configuration.md#der-spieler-und-das-fahrzeug-im-blick)).
+
+| Eintrag | Erscheint | Was er tut |
+|---------|-----------|------------|
+| **Ab- / aufschließen** | Wenn der Spieler es abschließen darf | Wie im Fahrzeug, mit dem Funkschlüssel in der Hand. |
+| **Kofferraum**, **Motorhaube** | Wenn das Fahrzeug eine hat | Öffnet oder schließt sie. Nicht, solange das Fahrzeug abgeschlossen ist. Die zweite Zeile sagt **Offen** oder **Zu**. |
+| **Im Kofferraum verstecken** | Wenn der Kofferraum Platz hat ([`Config.Trunk`](./configuration.md#der-kofferraum)) | Öffnet die Klappe eines offenen Fahrzeugs und legt den Spieler hinein. Drinnen öffnet **Aus dem Kofferraum** oder `E` zuerst die Klappe und bringt ihn dann heraus. |
+
+### Sprache, Emotes und Interaktion
+
+| Eintrag | Erscheint | Was er tut |
+|---------|-----------|------------|
+| **Sprachreichweite** | Solange `pma-voice` läuft | Schaltet zur nächsten Sprachreichweite, wie seine eigene Taste (`F11`). Die zweite Zeile nennt die Reichweite: **Flüstern**, **Normal** oder **Rufen**. |
+| **Emotes** | Zu Fuß, solange scully_emotemenu, rpemotes oder dpemotes läuft | Öffnet das Emote-Menü (`/emotemenu`). |
+| **Interaktion** | Für den Spieler im Blick, solange `qbx_police` läuft | Ausrauben, Entführen, Abführen, Fesseln / lösen, Ins Fahrzeug setzen, Aus dem Fahrzeug holen. qbx_police prüft jede Aktion: Ausrauben braucht erhobene Hände oder einen bewusstlosen Spieler, Fesseln braucht Handschellen. |
 
 ### Kleidung
 
@@ -170,9 +191,9 @@ Die Job-Menüs der Polizei- und Rettungsdienst-Scripts, die ein Server schon nut
 
 | Script | Einträge |
 |--------|----------|
-| `qbx_police` (Qbox) | Fesseln / lösen, Abführen, Ins Fahrzeug setzen, Aus dem Fahrzeug holen, Durchsuchen (für den Spieler im Blick), Notrufknopf. |
+| `qbx_police` (Qbox) | Fesseln / lösen, Abführen, Ins Fahrzeug setzen, Aus dem Fahrzeug holen, Durchsuchen, Ins Gefängnis, Zustand prüfen (mit qbx_ambulancejob) für den Spieler im Blick. Objekte zu Fuß: Pylone, Absperrung, Straßenschild, Zelt, Flutlicht, Nagelband, Objekt entfernen. Notrufknopf. |
 | `esx_policejob` (ESX) | Fesseln / lösen, Abführen, Ins Fahrzeug setzen, Aus dem Fahrzeug holen (für den Spieler im Blick). |
-| `qbx_ambulancejob` (Qbox) | Zustand prüfen, Wiederbeleben, Wunden versorgen (für den Spieler im Blick), Notrufknopf. |
+| `qbx_ambulancejob` (Qbox) | Zustand prüfen, Wiederbeleben, Wunden versorgen, Abführen (mit qbx_police) für den Spieler im Blick, Notrufknopf. |
 | `esx_ambulancejob` (ESX) | Wiederbeleben, Kleine Wunden versorgen, Schwere Wunden versorgen, Ins Fahrzeug setzen (für den Spieler im Blick). |
 
 - Die Einträge für qbx_police und qbx_ambulancejob lösen die eigenen Client-Events dieser Scripts aus. Diese wirken auf den Spieler, der dem Polizisten oder Sanitäter am nächsten steht, wie in qbx_radialmenu.
@@ -180,6 +201,8 @@ Die Job-Menüs der Polizei- und Rettungsdienst-Scripts, die ein Server schon nut
 - Für esx_ambulancejob läuft die Animation in den [Aktionen `revive` und `heal`](./customization.md#deine-eigenen-aktionen) des Menüs: 13,5 Sekunden Herzdruckmassage oder 10 Sekunden Versorgen im Knien, beides kann der Spieler abbrechen. Danach bekommt sein Server-Event die Server-ID des Spielers im Blick. Vor der Animation braucht der Spieler ein Medikit (Wiederbeleben, schwere Wunden) oder einen Verband (kleine Wunden). esx_ambulancejob nimmt das Item auf dem Server (ab ESX Legacy 1.16).
 
 Entferne einen Eintrag aus `Config.Items`, um ihn aus dem Menü zu nehmen. Die Labels sind Texte in `locales/`.
+
+Am Ende von `Config.Items` stehen Beispiele, die du einschaltest, indem du die zwei Striche vor ihren Zeilen entfernst: der Abschleppdienst und das Taxameter von qbx_towjob und qbx_taxijob sowie der Straßenverkauf von qbx_drugs. Ihre Texte stehen schon in `locales/`.
 
 ## Mehr Einträge, als der Ring fasst
 

@@ -17,29 +17,36 @@ Alle Einstellungen von Radial Menu stehen in der `config.lua`. Die Liste der Ein
 
 ```lua
 Config.Menu = {
-    key = 'F1',
+    key = 'X',
     hold = true,
-    tapTime = 250,
+    openDelay = 0,
+    inVehicle = 'vehicle',
     maxSlots = 8,
     keys = true,
     command = false,
+    replaceOxRadial = true,
 }
 ```
 
 | Option | Bedeutung |
 |--------|-----------|
 | `key` | Die Standardtaste. Jeder Spieler kann seine eigene festlegen, unter **Einstellungen > Tastenbelegung > FiveM**. [Tastennamen](https://docs.fivem.net/docs/game-references/input-mapper-parameter-ids/keyboard/). `''` setzt keine Standardtaste. |
-| `hold` | `true`: Taste halten, auf einen Eintrag zeigen und loslassen, um ihn auszulösen. Ein kurzes Antippen lässt das Menü für einen Klick offen. `false`: Die Taste öffnet und schließt das Menü, ein Eintrag braucht einen Klick. |
-| `tapTime` | Millisekunden. Wird die Taste früher losgelassen, während die Maus auf keinem Eintrag steht, war es ein Antippen: Das Menü bleibt offen. Wird sie später auf keinem Eintrag losgelassen, schließt sich das Menü. |
+| `hold` | `true`: Taste halten, auf eine Aktion zeigen und loslassen löst sie aus. Loslassen auf einem Eintrag mit Untermenü öffnet das Untermenü, und es bleibt für einen Klick offen. Loslassen in der Mitte oder auf nichts schließt das Menü. `false`: Die Taste öffnet und schließt das Menü, ein Eintrag braucht einen Klick. |
+| `openDelay` | Millisekunden. Mit `hold` öffnet sich ein Untermenü, wenn die Maus so lange auf seinem Eintrag steht, während die Taste noch gehalten wird. `0` (Standard) schaltet das aus. |
+| `inVehicle` | Die id eines Eintrags in `Config.Items`. Im Fahrzeug zeigt das Menü nur dessen Untermenü, direkt oben: mit `'vehicle'` Motor, Tempomat, Abschließen, Warnblinker, Türen, Fenster, Sitze und Extras. `false` zeigt das ganze Menü wie zu Fuß. |
 | `maxSlots` | So viele Stücke hat ein Ring höchstens, von 3 bis 12. Bei mehr Einträgen ist das letzte Stück **Mehr**. |
 | `keys` | `true`: Die Pfeiltasten bewegen die Markierung und Enter löst den Eintrag aus. Das Spiel und deine anderen Scripts bekommen diese Tasten ebenfalls, während das Menü offen ist. Setze also `false`, wenn eines davon auf sie reagiert. |
 | `command` | Ein Chat-Befehl, der das Menü ebenfalls öffnet und schließt, zum Beispiel `'radial'`. `false` für keinen. |
+| `replaceOxRadial` | `true` schaltet das eigene Radialmenü von ox_lib (Taste `Z`, auf einer deutschen Tastatur `Y`) aus, solange Radial Menu läuft. So haben Spieler ein einziges Radialmenü. Was andere Scripts in das Radialmenü von ox_lib legen, ist dann nicht mehr erreichbar: qbx_garages (einparken, Garage öffnen), illenium-appearance (Umkleiden) und scully_emotemenu tun das. Stoppe auch qbx_radialmenu in deiner `server.cfg`: Die Konsole warnt, solange es läuft. `false` behält beide Menüs. |
 
 > [!WARNING]
 > Lege das Menü nicht auf Escape, die Rücktaste, Enter oder eine Pfeiltaste. Das Menü nutzt diese Tasten selbst, eine solche Taste würde also zurückgehen oder einen Eintrag auslösen, statt das Menü zu schließen.
 
 > [!NOTE]
 > Eine Taste, die ein Spieler schon festgelegt hat, bleibt, wenn du `key` änderst. FiveM speichert die Belegung pro Spieler. Die neue Standardtaste erreicht nur Spieler, die das Script noch nie gestartet haben.
+
+> [!NOTE]
+> Das Menü öffnet sich nicht, solange ein Fortschrittsbalken von ox_lib oder di_interact läuft: ox_lib bricht seine Balken mit `X` ab, der Taste des Menüs. Auch scully_emotemenu bricht ein Emote mit `X` ab. Gib die Taste mit `setr scully_emotemenu:emoteCancelKey ""` frei, bevor scully_emotemenu startet, oder gib dem Menü eine andere Taste.
 
 ## Das Aussehen
 
@@ -76,6 +83,27 @@ Config.Target = {
 "Im Blick" heißt: Das Ziel ist sichtbar, und keine Wand und kein Objekt steht zwischen den beiden. Sind mehrere Ziele im Blick, zählt das, das der Blickrichtung am nächsten liegt. Ein Fahrzeug versperrt den Blick nicht, Einträge für einen Spieler funktionieren also auch aus einem Auto heraus.
 
 Solange nichts markiert ist, nennt die Mitte den Spieler im Blick (`ID 12`), sonst das Fahrzeug im Blick (sein Kennzeichen). Ändere diesen Text mit [`OpenClient.TargetLabel`](./customization.md#client-hooks).
+
+## Der Kofferraum
+
+Der Eintrag **Im Kofferraum verstecken** legt den Spieler in den Kofferraum des Fahrzeugs im Blick. Das Fahrzeug darf nicht abgeschlossen sein, und im Kofferraum darf noch niemand liegen. Der Spieler fährt mit und ist versteckt, solange die Klappe zu ist. Drinnen öffnet `E` die Klappe (nicht, solange das Fahrzeug abgeschlossen ist). Ist sie offen, bringt `E` den Spieler hinter das Fahrzeug, nur solange es steht.
+
+```lua
+Config.Trunk = {
+    classes = {
+        [0] = { forward = 0.6, up = 0.0 },     -- compacts
+        [1] = { forward = 0.5, up = 0.0 },     -- sedans
+        [2] = { forward = 1.3, up = 0.25 },    -- SUVs
+        -- ...
+    },
+    noModels = { 'adder', 'zentorno', ... },
+}
+```
+
+| Option | Bedeutung |
+|--------|-----------|
+| `classes` | Die [Fahrzeugklassen](https://docs.fivem.net/natives/?_0x29439776AAA00A62), in die eine Person passt, und wo sie liegt: `forward` in Metern vom Heck nach vorne, `up` von der Mitte nach oben. Eine fehlende Klasse hat keinen Platz: Motorräder, Fahrräder, Boote, Hubschrauber, Flugzeuge und Züge. |
+| `noModels` | Modelle mit dem Motor hinten. Die Klappe dort deckt den Motor ab, keinen Kofferraum. |
 
 ## Sitz wechseln
 

@@ -59,8 +59,10 @@ White pictures fit best: an icon is white on the dark ring and on the lit piece.
 
 | Hook | When it runs |
 |------|--------------|
-| `OpenClient.CanOpen()` | Before the menu opens, a few times a second while it is open and when an item is chosen. Return `false` to keep it closed or to close it. The default refuses downed and handcuffed players. An error in it closes the menu. |
+| `OpenClient.CanOpen()` | Before the menu opens, a few times a second while it is open and when an item is chosen. Return `false` to keep it closed or to close it. The default refuses downed and handcuffed players, and stays shut while a progress bar of ox_lib or di_interact runs. An error in it closes the menu. |
 | `OpenClient.HasKeys(vehicle)` | Before the menu starts an engine. Return `false` to refuse. The default asks qbx_vehiclekeys when it runs. |
+| `OpenClient.CanLock(vehicle)` | Whether **Lock / unlock** shows and works for this vehicle. The default asks qbx_vehiclekeys when it runs; without a key script, only the vehicle the player sits in or drove last. |
+| `OpenClient.SetLocked(vehicle, locked)` | Locks (`true`) or unlocks (`false`) the vehicle. The default goes through qbx_vehiclekeys when it runs, otherwise it sets the game's own lock. Call your key script's export or event here. |
 | `OpenClient.TargetLabel(kind, id, entity)` | Returns what the centre calls a target: alone while nothing is in focus, and as the second line of an item on that target. `kind` is `'player'` (`id` is the server id, `entity` the ped) or `'vehicle'` (`entity` is the vehicle). Return `nil` for no text. |
 | `OpenClient.OnSelect(item, ctx)` | Before an item does its work. Return `false` to stop it. An error in it stops the item as well. |
 | `OpenClient.OnOpen()` | The menu appeared, for example to hide your HUD. |
@@ -83,6 +85,14 @@ The same for your key script:
 ```lua
 function OpenClient.HasKeys(vehicle)
     return exports.my_keys:HasKey(GetVehicleNumberPlateText(vehicle))
+end
+
+function OpenClient.CanLock(vehicle)
+    return OpenClient.HasKeys(vehicle)
+end
+
+function OpenClient.SetLocked(vehicle, locked)
+    TriggerServerEvent('my_keys:server:setLocked', NetworkGetNetworkIdFromEntity(vehicle), locked)
 end
 ```
 

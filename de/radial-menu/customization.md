@@ -59,8 +59,10 @@ Weiße Bilder passen am besten: Ein Symbol ist weiß auf dem dunklen Ring und au
 
 | Hook | Wann er läuft |
 |------|---------------|
-| `OpenClient.CanOpen()` | Bevor sich das Menü öffnet, ein paar Mal pro Sekunde, während es offen ist, und wenn ein Eintrag gewählt wird. Gib `false` zurück, um es geschlossen zu halten oder zu schließen. Der Standard lehnt bewusstlose und gefesselte Spieler ab. Ein Fehler darin schließt das Menü. |
+| `OpenClient.CanOpen()` | Bevor sich das Menü öffnet, ein paar Mal pro Sekunde, während es offen ist, und wenn ein Eintrag gewählt wird. Gib `false` zurück, um es geschlossen zu halten oder zu schließen. Der Standard lehnt bewusstlose und gefesselte Spieler ab und bleibt zu, solange ein Fortschrittsbalken von ox_lib oder di_interact läuft. Ein Fehler darin schließt das Menü. |
 | `OpenClient.HasKeys(vehicle)` | Bevor das Menü einen Motor startet. Gib `false` zurück, um abzulehnen. Der Standard fragt qbx_vehiclekeys, wenn es läuft. |
+| `OpenClient.CanLock(vehicle)` | Ob **Ab- / aufschließen** für dieses Fahrzeug erscheint und funktioniert. Der Standard fragt qbx_vehiclekeys, wenn es läuft. Ohne Schlüssel-Script nur das Fahrzeug, in dem der Spieler sitzt oder das er zuletzt gefahren ist. |
+| `OpenClient.SetLocked(vehicle, locked)` | Schließt das Fahrzeug ab (`true`) oder auf (`false`). Der Standard geht über qbx_vehiclekeys, wenn es läuft, sonst setzt er das Schloss des Spiels selbst. Rufe hier den Export oder das Event deines Schlüssel-Scripts auf. |
 | `OpenClient.TargetLabel(kind, id, entity)` | Gibt zurück, wie die Mitte ein Ziel nennt: allein, solange nichts markiert ist, und als zweite Zeile eines Eintrags für dieses Ziel. `kind` ist `'player'` (`id` ist die Server-ID, `entity` der Ped) oder `'vehicle'` (`entity` ist das Fahrzeug). Gib `nil` zurück für keinen Text. |
 | `OpenClient.OnSelect(item, ctx)` | Bevor ein Eintrag seine Arbeit tut. Gib `false` zurück, um ihn zu stoppen. Ein Fehler darin stoppt den Eintrag ebenfalls. |
 | `OpenClient.OnOpen()` | Das Menü ist erschienen, zum Beispiel um dein HUD auszublenden. |
@@ -83,6 +85,14 @@ Genauso für dein Schlüssel-Script:
 ```lua
 function OpenClient.HasKeys(vehicle)
     return exports.my_keys:HasKey(GetVehicleNumberPlateText(vehicle))
+end
+
+function OpenClient.CanLock(vehicle)
+    return OpenClient.HasKeys(vehicle)
+end
+
+function OpenClient.SetLocked(vehicle, locked)
+    TriggerServerEvent('my_keys:server:setLocked', NetworkGetNetworkIdFromEntity(vehicle), locked)
 end
 ```
 

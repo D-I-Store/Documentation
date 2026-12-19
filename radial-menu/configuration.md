@@ -17,29 +17,36 @@ All Radial Menu settings are in `config.lua`. The list of items has its own page
 
 ```lua
 Config.Menu = {
-    key = 'F1',
+    key = 'X',
     hold = true,
-    tapTime = 250,
+    openDelay = 0,
+    inVehicle = 'vehicle',
     maxSlots = 8,
     keys = true,
     command = false,
+    replaceOxRadial = true,
 }
 ```
 
 | Option | Meaning |
 |--------|---------|
 | `key` | The default key. Every player can set their own under **Settings > Key Bindings > FiveM**. [Key names](https://docs.fivem.net/docs/game-references/input-mapper-parameter-ids/keyboard/). `''` sets no default key. |
-| `hold` | `true`: hold the key, point at an item and let go to run it. A short tap leaves the menu open for a click. `false`: the key opens and closes the menu, an item needs a click. |
-| `tapTime` | Milliseconds. The key let go sooner than this, with the mouse on no item, was a tap: the menu stays open. Let go later on no item, the menu closes. |
+| `hold` | `true`: hold the key, point at an action and let go to run it. Let go on an item with a sub menu and the sub menu opens and stays for a click. Let go on the centre or on nothing and the menu closes. `false`: the key opens and closes the menu, an item needs a click. |
+| `openDelay` | Milliseconds. With `hold`, pointing this long at an item with a sub menu opens it while the key is still held. `0` (the default) turns this off. |
+| `inVehicle` | The id of an item in `Config.Items`. In a vehicle the menu shows only that item's sub menu, right at the top: with `'vehicle'` the engine, cruise control, lock, hazard lights, doors, windows, seats and extras. `false` shows the whole menu as on foot. |
 | `maxSlots` | The most pieces one ring has, from 3 to 12. With more items, the last piece is **More**. |
 | `keys` | `true`: the arrow keys move the highlight and Enter runs the item. The game and your other scripts get these keys as well while the menu is open, so set `false` if one of them acts on them. |
 | `command` | A chat command that opens and closes the menu as well, for example `'radial'`. `false` for none. |
+| `replaceOxRadial` | `true` switches off ox_lib's own radial menu (key `Z`, `Y` on a German keyboard) while Radial Menu runs, so players have one radial menu. What other scripts put into ox_lib's radial menu is out of reach then: qbx_garages (park, open the garage), illenium-appearance (clothing rooms) and scully_emotemenu do. Stop qbx_radialmenu in your `server.cfg` as well: the console warns while it runs. `false` keeps both menus. |
 
 > [!WARNING]
 > Do not put the menu on Escape, Backspace, Enter or an arrow key. The menu uses these keys itself, so such a key would go back or run an item instead of closing the menu.
 
 > [!NOTE]
 > A key a player has already set stays as it is when you change `key`. FiveM stores the binding per player. The new default only reaches players who have not started the script before.
+
+> [!NOTE]
+> The menu does not open while a progress bar of ox_lib or di_interact runs: ox_lib cancels its bars with `X`, the menu's key. scully_emotemenu cancels an emote with `X` as well. Free it with `setr scully_emotemenu:emoteCancelKey ""` before scully_emotemenu starts, or give the menu another key.
 
 ## The look
 
@@ -76,6 +83,27 @@ Config.Target = {
 "In view" means the target is visible and no wall or object stands between the two. With several targets in view, the one closest to the line of sight counts. A vehicle does not block the view, so items on a player work from inside a car as well.
 
 While nothing is in focus, the centre names the player in view (`ID 12`), or else the vehicle in view (its plate). Change that text with [`OpenClient.TargetLabel`](./customization.md#client-hooks).
+
+## The trunk
+
+The item **Hide in the trunk** puts the player into the trunk of the vehicle in view. The vehicle must not be locked, and nobody may lie in its trunk already. The player rides along, hidden while the lid is shut. Inside, `E` opens the lid (not while the vehicle is locked), and once it is open, `E` gets the player out behind the vehicle, only while it stands still.
+
+```lua
+Config.Trunk = {
+    classes = {
+        [0] = { forward = 0.6, up = 0.0 },     -- compacts
+        [1] = { forward = 0.5, up = 0.0 },     -- sedans
+        [2] = { forward = 1.3, up = 0.25 },    -- SUVs
+        -- ...
+    },
+    noModels = { 'adder', 'zentorno', ... },
+}
+```
+
+| Option | Meaning |
+|--------|---------|
+| `classes` | The [vehicle classes](https://docs.fivem.net/natives/?_0x29439776AAA00A62) a person fits into, and where they lie: `forward` in metres from the rear end of the vehicle, `up` from its centre. A class that is missing has no room: motorcycles, cycles, boats, helicopters, planes and trains. |
+| `noModels` | Models with the engine at the back. The lid there covers the engine, not a trunk. |
 
 ## Changing seats
 
