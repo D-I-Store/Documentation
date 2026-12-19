@@ -46,6 +46,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Drohne](./drone/README.md): eine Aufklärungsdrohne, die Spieler über ein Item fliegen, mit Verfolger- und Gimbal-Kamera, Akku und Reichweite, für alle sichtbar und abschießbar.
 - [Weapon Mods](./weaponmods/README.md): ein Vollbild-Editor für die Waffe in der Hand, mit Aufsätzen, Varianten, Skins und Farben an einem drehbaren 3D-Modell, pro Charakter gespeichert.
 - [Elite Crate](./elite-crate/README.md): eine verschlossene Kiste mit Laptop, ein Hack-Countdown auf dem Bildschirm für alle Spieler und ein Event für dein Loot-Script.
+- [Workbench](./workbench/README.md): eine Büchsenmacher-Werkbank mit Waffen, Werkzeug und Munition als ein Prop, und wie Crafting sie nutzt.
 
 ## Aufbau der Seiten
 

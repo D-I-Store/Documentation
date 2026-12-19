@@ -46,6 +46,7 @@ Installation, configuration and reference for every D.I-Store resource. All of t
 - [Drone](./drone/README.md): a recon drone players fly from an item, with a chase and a gimbal camera, a battery and a range, seen and shot at by everyone.
 - [Weapon Mods](./weaponmods/README.md): a full-screen editor for the weapon in hand, with attachments, variants, skins and tints on a turning 3D model, saved per character.
 - [Elite Crate](./elite-crate/README.md): a locked crate with a laptop, a hack countdown on its screen for every player and an event for your loot script.
+- [Workbench](./workbench/README.md): a gunsmith workbench with weapons, tools and ammunition as one prop, and how Crafting uses it.
 
 ## How these pages are organised
 
