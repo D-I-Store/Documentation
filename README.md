@@ -52,6 +52,7 @@ Installation, configuration and reference for every D.I-Store resource. All of t
 - [Military Airdrop Pallet](./airdrop-v2/README.md): a strapped supply pallet under its parachute, on the ground and opened.
 - [Military Crates](./military-crates/README.md): a rifle, a supply and an ammunition crate, each closed and open.
 - [Weapon Locker](./weapon-locker/README.md): a steel weapons cabinet, closed, open with long guns and open with gear.
+- [Cover Set](./cover-set/README.md): sandbag walls, a sandbag corner, a concrete barrier, a tank trap and a barbed wire coil.
 
 ## How these pages are organised
 

@@ -52,6 +52,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Military Airdrop Pallet](./airdrop-v2/README.md): eine verzurrte Versorgungspalette am Fallschirm, am Boden und geöffnet.
 - [Military Crates](./military-crates/README.md): eine Gewehr-, eine Versorgungs- und eine Munitionskiste, jede geschlossen und offen.
 - [Weapon Locker](./weapon-locker/README.md): ein Waffenschrank aus Stahl, geschlossen, offen mit Langwaffen und offen mit Ausrüstung.
+- [Cover Set](./cover-set/README.md): Sandsackwände, eine Sandsack-Ecke, eine Betonbarriere, eine Panzersperre und eine Stacheldrahtrolle.
 
 ## Aufbau der Seiten
 
