@@ -71,7 +71,7 @@ Shops = {
         },
         blip = true,
         vehicles = {
-            models = { 'blista', 'futo', 'sultan', 'buffalo', 'dominator', 'elegy2', 'comet2', 'granger', 'bati', 'zentorno' },
+            models = { 'blista', 'sentinel', 'sultan', 'buffalo', 'dominator', 'elegy2', 'comet2', 'granger', 'bati', 'zentorno' },
             except = { 'boats', 'helicopters', 'planes', 'cycles' },
         },
     },
