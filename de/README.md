@@ -51,6 +51,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Vending Machines](./vending-props/README.md): drei Verkaufsautomaten mit erfundenen Marken, jeder befüllt und ausverkauft.
 - [Military Airdrop Pallet](./airdrop-v2/README.md): eine verzurrte Versorgungspalette am Fallschirm, am Boden und geöffnet.
 - [Military Crates](./military-crates/README.md): eine Gewehr-, eine Versorgungs- und eine Munitionskiste, jede geschlossen und offen.
+- [Weapon Locker](./weapon-locker/README.md): ein Waffenschrank aus Stahl, geschlossen, offen mit Langwaffen und offen mit Ausrüstung.
 
 ## Aufbau der Seiten
 

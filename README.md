@@ -51,6 +51,7 @@ Installation, configuration and reference for every D.I-Store resource. All of t
 - [Vending Machines](./vending-props/README.md): three vending machines with made-up brands, each stocked and sold out.
 - [Military Airdrop Pallet](./airdrop-v2/README.md): a strapped supply pallet under its parachute, on the ground and opened.
 - [Military Crates](./military-crates/README.md): a rifle, a supply and an ammunition crate, each closed and open.
+- [Weapon Locker](./weapon-locker/README.md): a steel weapons cabinet, closed, open with long guns and open with gear.
 
 ## How these pages are organised
 
