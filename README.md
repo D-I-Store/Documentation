@@ -54,6 +54,7 @@ Installation, configuration and reference for every D.I-Store resource. All of t
 - [Weapon Locker](./weapon-locker/README.md): a steel weapons cabinet, closed, open with long guns and open with gear.
 - [Cover Set](./cover-set/README.md): sandbag walls, a sandbag corner, a concrete barrier, a tank trap and a barbed wire coil.
 - [Medical Cabinet](./medical-cabinet/README.md): a medical supply cabinet, closed and open with first aid kits on four shelves.
+- [Building Kit](./building-kit/README.md): wood, stone and metal with 18 pieces each on one 3 m grid, and the base furniture.
 
 ## How these pages are organised
 

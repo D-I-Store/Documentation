@@ -54,6 +54,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Weapon Locker](./weapon-locker/README.md): ein Waffenschrank aus Stahl, geschlossen, offen mit Langwaffen und offen mit Ausrüstung.
 - [Cover Set](./cover-set/README.md): Sandsackwände, eine Sandsack-Ecke, eine Betonbarriere, eine Panzersperre und eine Stacheldrahtrolle.
 - [Medical Cabinet](./medical-cabinet/README.md): ein Sanitätsschrank, geschlossen und offen mit Erste-Hilfe-Koffern auf vier Ablagen.
+- [Building Kit](./building-kit/README.md): Holz, Stein und Metall mit je 18 Teilen auf einem 3-m-Raster, dazu die Einrichtung für die Basis.
 
 ## Aufbau der Seiten
 
