@@ -48,6 +48,7 @@ Installation, configuration and reference for every D.I-Store resource. All of t
 - [Elite Crate](./elite-crate/README.md): a locked crate with a laptop, a hack countdown on its screen for every player and an event for your loot script.
 - [Workbench](./workbench/README.md): a gunsmith workbench with weapons, tools and ammunition as one prop, and how Crafting uses it.
 - [Server & Crypto Racks](./racks/README.md): a server cabinet, a GPU mining frame and three shelves of miners and computers as props.
+- [Vending Machines](./vending-props/README.md): three vending machines with made-up brands, each stocked and sold out.
 
 ## How these pages are organised
 
