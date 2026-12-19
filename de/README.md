@@ -53,6 +53,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Military Crates](./military-crates/README.md): eine Gewehr-, eine Versorgungs- und eine Munitionskiste, jede geschlossen und offen.
 - [Weapon Locker](./weapon-locker/README.md): ein Waffenschrank aus Stahl, geschlossen, offen mit Langwaffen und offen mit Ausrüstung.
 - [Cover Set](./cover-set/README.md): Sandsackwände, eine Sandsack-Ecke, eine Betonbarriere, eine Panzersperre und eine Stacheldrahtrolle.
+- [Medical Cabinet](./medical-cabinet/README.md): ein Sanitätsschrank, geschlossen und offen mit Erste-Hilfe-Koffern auf vier Ablagen.
 
 ## Aufbau der Seiten
 
