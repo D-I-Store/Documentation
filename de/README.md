@@ -47,6 +47,7 @@ Installation, Konfiguration und Referenz für jede Ressource von D.I-Store. Alle
 - [Weapon Mods](./weaponmods/README.md): ein Vollbild-Editor für die Waffe in der Hand, mit Aufsätzen, Varianten, Skins und Farben an einem drehbaren 3D-Modell, pro Charakter gespeichert.
 - [Elite Crate](./elite-crate/README.md): eine verschlossene Kiste mit Laptop, ein Hack-Countdown auf dem Bildschirm für alle Spieler und ein Event für dein Loot-Script.
 - [Workbench](./workbench/README.md): eine Büchsenmacher-Werkbank mit Waffen, Werkzeug und Munition als ein Prop, und wie Crafting sie nutzt.
+- [Server & Crypto Racks](./racks/README.md): ein Serverschrank, ein GPU-Mining-Rahmen und drei Regale mit Minern und Computern als Props.
 
 ## Aufbau der Seiten
 
