@@ -35,6 +35,7 @@ With two entries in `args`, the first is the name in front, in `color`. With one
 - **Colour codes.** `^1` and the other console codes are taken out of a message. The colour of a name comes from `color`.
 - **Modes.** `registerMode` adds no channel: the chat has one. `setRouting` and `setSeObject` of a message hook have no effect. Who gets a line is set by `Config.Chat.range` and `Open.GetAudience`.
 - **Commands.** A line that starts with `/` is run as a command on the player's game, as in FiveM's chat. It never reaches the server as a chat line.
+- **ESX and esx_rpchat.** `esx_rpchat` cancels the server event `chatMessage` for every line and sends the line itself to all players as an OOC line. With it running, a player's line never shows as a line of this chat (no range, no tags). Either set `Config.Compat.legacyEvent = false` or stop `esx_rpchat`; its commands (`/me`, `/do`, `/twt` and so on) keep working without the event.
 
 ## Exports
 

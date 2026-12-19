@@ -35,6 +35,7 @@ Mit zwei Einträgen in `args` ist der erste der Name vorne, in `color`. Mit eine
 - **Farbcodes.** `^1` und die anderen Konsolen-Codes werden aus einer Nachricht entfernt. Die Farbe eines Namens kommt aus `color`.
 - **Modi.** `registerMode` legt keinen Kanal an: Der Chat hat einen. `setRouting` und `setSeObject` eines Message-Hooks haben keine Wirkung. Wer eine Zeile bekommt, bestimmen `Config.Chat.range` und `Open.GetAudience`.
 - **Befehle.** Eine Zeile, die mit `/` beginnt, wird als Befehl im Spiel des Spielers ausgeführt, wie im Chat von FiveM. Sie erreicht den Server nie als Chat-Zeile.
+- **ESX und esx_rpchat.** `esx_rpchat` bricht das Server-Event `chatMessage` für jede Zeile ab und schickt die Zeile selbst als OOC-Zeile an alle Spieler. Läuft es, erscheint die Zeile eines Spielers nie als Zeile dieses Chats (keine Reichweite, keine Tags). Entweder `Config.Compat.legacyEvent = false` setzen oder `esx_rpchat` stoppen; seine Befehle (`/me`, `/do`, `/twt` und so weiter) funktionieren auch ohne das Event.
 
 ## Exports
 
