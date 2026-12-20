@@ -29,10 +29,20 @@ The `spot` of a line in `parts.lua` says where:
 | `'engine'` | At the engine, with the hood open. On a vehicle with its engine at the rear, behind it. | 1 |
 | `'trunk'` | At the rear, with the trunk open. | 1 |
 | `'interior'` | At the driver's door, with the door open. | 1 |
-| `'wheels'` | At every wheel. | 4, on a bike 2 |
+| `'wheels'` | At every wheel. | 4, on a bike 2 (new rims: 8 and 4) |
 | `'paint'` | On the left and on the right side. | 2 |
 
 Wheels, brakes, suspension, hydraulics, the wheel colour and the tyre smoke ship with the spot `'wheels'`: the mechanic goes from wheel to wheel.
+
+## New rims
+
+New rims are swapped like in a real shop:
+
+1. First every old wheel comes off: `[E] Take the old wheel off (1/4)`. The wheel is gone from the vehicle and lies on the floor next to it.
+2. Only when all of them are off do the marks for the new wheels show: `[E] Mount: Wheels (1/4)`. The new rims show with the first one.
+3. If the work is called off before the last wheel, the old rims are back on.
+
+The wheels that are off and the wheels on the floor are seen by the mechanic only. Everybody sees the new rims. `swapWheels.enabled = false` mounts new rims with one step per wheel.
 
 ## Options
 
@@ -50,6 +60,7 @@ Wheels, brakes, suspension, hydraulics, the wheel colour and the tyre smoke ship
 | `timeout` | `20` | Minutes. After that the work ends. |
 | `cancelCommand` | `'canceltuning'` | The command that calls the work off. |
 | `tool` | `false` | An item the mechanic needs for every step, for example `'toolbox'`. It is not used up. |
+| `swapWheels` | `{ enabled = true, prop = 'prop_wheel_tyre' }` | New rims: every old wheel off first, then the new ones on (see above). `prop` is the old wheel on the floor, `false` leaves the floor empty. `enabled = false`: one step per wheel. |
 | `animations` | see `config.lua` | What the mechanic does at a spot: an animation (`{ dict, clip, flag }`) or a scenario (`{ scenario = '...' }`), with a prop in the hand if you like. `fallback` plays instead when the game build of the server does not have the animation. The paint is sprayed with a can (game build 2802 or newer); on an older build its fallback only shakes the can. |
 
 ## Money back

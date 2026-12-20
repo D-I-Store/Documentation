@@ -29,10 +29,20 @@ Der `spot` einer Zeile in `parts.lua` legt die Stelle fest:
 | `'engine'` | Am Motor, mit offener Haube. Bei einem Fahrzeug mit Heckmotor dahinter. | 1 |
 | `'trunk'` | Am Heck, mit offenem Kofferraum. | 1 |
 | `'interior'` | An der Fahrertür, mit offener Tür. | 1 |
-| `'wheels'` | An jedem Rad. | 4, bei einem Motorrad 2 |
+| `'wheels'` | An jedem Rad. | 4, bei einem Motorrad 2 (neue Felgen: 8 und 4) |
 | `'paint'` | An der linken und an der rechten Seite. | 2 |
 
 Felgen, Bremsen, Fahrwerk, Hydraulik, die Felgenfarbe und der Reifenqualm kommen mit dem Spot `'wheels'`: Es geht von Rad zu Rad.
+
+## Neue Felgen
+
+Neue Felgen werden wie in einer echten Werkstatt gewechselt:
+
+1. Zuerst kommt jedes alte Rad ab: `[E] Altes Rad abnehmen (1/4)`. Das Rad ist weg vom Fahrzeug und liegt daneben auf dem Boden.
+2. Erst wenn alle ab sind, erscheinen die Markierungen für die neuen Räder: `[E] Einbauen: Felgen (1/4)`. Die neuen Felgen zeigen sich mit dem ersten.
+3. Wird die Arbeit vor dem letzten Rad abgebrochen, sind die alten Felgen wieder dran.
+
+Die abgenommenen Räder und die Räder auf dem Boden sieht nur der Mechaniker. Die neuen Felgen sehen alle. `swapWheels.enabled = false` baut neue Felgen mit einem Schritt pro Rad ein.
 
 ## Optionen
 
@@ -50,6 +60,7 @@ Felgen, Bremsen, Fahrwerk, Hydraulik, die Felgenfarbe und der Reifenqualm kommen
 | `timeout` | `20` | Minuten. Danach endet die Arbeit. |
 | `cancelCommand` | `'canceltuning'` | Der Befehl, der die Arbeit abbricht. |
 | `tool` | `false` | Ein Item, das für jeden Schritt gebraucht wird, zum Beispiel `'toolbox'`. Es wird nicht verbraucht. |
+| `swapWheels` | `{ enabled = true, prop = 'prop_wheel_tyre' }` | Neue Felgen: zuerst jedes alte Rad ab, dann die neuen dran (siehe oben). `prop` ist das alte Rad auf dem Boden, `false` lässt den Boden leer. `enabled = false`: ein Schritt pro Rad. |
 | `animations` | siehe `config.lua` | Was an einem Spot getan wird: eine Animation (`{ dict, clip, flag }`) oder ein Szenario (`{ scenario = '...' }`), auf Wunsch mit einem Prop in der Hand. `fallback` läuft stattdessen, wenn der Game-Build des Servers die Animation nicht hat. Der Lack wird mit einer Dose gesprüht (ab Game-Build 2802); auf einem älteren Build schüttelt der Fallback nur die Dose. |
 
 ## Geld zurück
