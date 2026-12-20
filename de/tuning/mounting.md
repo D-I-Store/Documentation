@@ -50,7 +50,7 @@ Felgen, Bremsen, Fahrwerk, Hydraulik, die Felgenfarbe und der Reifenqualm kommen
 | `timeout` | `20` | Minuten. Danach endet die Arbeit. |
 | `cancelCommand` | `'canceltuning'` | Der Befehl, der die Arbeit abbricht. |
 | `tool` | `false` | Ein Item, das für jeden Schritt gebraucht wird, zum Beispiel `'toolbox'`. Es wird nicht verbraucht. |
-| `animations` | siehe `config.lua` | Was an einem Spot getan wird: eine Animation (`{ dict, clip, flag }`) oder ein Szenario (`{ scenario = '...' }`), auf Wunsch mit einem Prop in der Hand. |
+| `animations` | siehe `config.lua` | Was an einem Spot getan wird: eine Animation (`{ dict, clip, flag }`) oder ein Szenario (`{ scenario = '...' }`), auf Wunsch mit einem Prop in der Hand. `fallback` läuft stattdessen, wenn der Game-Build des Servers die Animation nicht hat. Der Lack wird mit einer Dose gesprüht (ab Game-Build 2802); auf einem älteren Build schüttelt der Fallback nur die Dose. |
 
 ## Geld zurück
 

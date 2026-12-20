@@ -50,7 +50,7 @@ Wheels, brakes, suspension, hydraulics, the wheel colour and the tyre smoke ship
 | `timeout` | `20` | Minutes. After that the work ends. |
 | `cancelCommand` | `'canceltuning'` | The command that calls the work off. |
 | `tool` | `false` | An item the mechanic needs for every step, for example `'toolbox'`. It is not used up. |
-| `animations` | see `config.lua` | What the mechanic does at a spot: an animation (`{ dict, clip, flag }`) or a scenario (`{ scenario = '...' }`), with a prop in the hand if you like. |
+| `animations` | see `config.lua` | What the mechanic does at a spot: an animation (`{ dict, clip, flag }`) or a scenario (`{ scenario = '...' }`), with a prop in the hand if you like. `fallback` plays instead when the game build of the server does not have the animation. The paint is sprayed with a can (game build 2802 or newer); on an older build its fallback only shakes the can. |
 
 ## Money back
 
