@@ -60,7 +60,7 @@ Every client export is there: `getCurrentWeapon`, `setStashTarget`, `openInvento
 
 ### Statebags
 
-The player statebags `invBusy`, `invOpen`, `invHotkeys`, `canUseWeapons`, `instance`, `dead` and `loadInventory` work as in ox_inventory. On Qbox, the entity statebag `vehicleid` names the owned vehicle of a trunk. `canSteal` is set by the server: a player can be searched while they are dead, cuffed or have their hands up (see `OpenServer` in [Customization](./customization.md#server-hooks)).
+The player statebags `invBusy`, `invOpen`, `invHotkeys`, `canUseWeapons`, `instance`, `dead` and `loadInventory` work as in ox_inventory. On Qbox, the entity statebag `vehicleid` names the owned vehicle of a trunk. Without it, the plate is looked up in qbx_vehicles. If that lookup fails while qbx_vehicles runs, the trunk or glovebox does not open (as on ESX), instead of opening as a vehicle nobody owns. `canSteal` is set by the server: a player can be searched while they are dead, cuffed or have their hands up (see `OpenServer` in [Customization](./customization.md#server-hooks)).
 
 ### Convars
 

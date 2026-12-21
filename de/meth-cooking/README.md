@@ -45,7 +45,7 @@ ensure di_core
 ensure di_methlab
 ```
 
-3. Starte deinen Server neu. Die Tabelle `di_methlab` wird beim ersten Start angelegt, und die Konsole zeigt, wie viele Labore geladen wurden. Solange es kein Rezept gibt, folgt ein Hinweis:
+3. Starte deinen Server neu. Die Tabelle `di_methlab` wird beim ersten Start angelegt, und die Konsole zeigt, wie viele Labore geladen wurden. Ist die Datenbank noch nicht da, versucht es das Script alle 10 Sekunden erneut (höchstens eine Konsolenzeile pro Minute), und die Labore melden bis dahin, dass sie noch laden. Solange es kein Rezept gibt, folgt ein Hinweis:
 
 ```bash
 [di_methlab] 0 labs loaded
@@ -81,7 +81,7 @@ Mit dem Beispielrezept dauert eine Charge viereinhalb Minuten. Zum Testen kürzt
 | Ein Kochvorgang pro Labor | Ein zweiter Spieler an einem Labor mit laufendem Kochvorgang steigt als Helfer ein, und der Koch kann ihn wegschicken. Ein dritter findet es besetzt. |
 | Esc | Verlässt den Bildschirm. Der Kochvorgang läuft 20 Sekunden weiter und kann am Labor wieder aufgenommen werden. |
 | Verlassen | Weggehen, in ein Fahrzeug steigen, den Motor starten, sterben oder die Verbindung verlieren beendet den Kochvorgang. Ab 60 % Gefahr brennt die Charge dabei, als hätte sie 100 erreicht (`Config.Danger.abandonAt`). |
-| Das Blech | Wartet 10 Minuten im Labor auf den Koch und wird über den Bildschirm mitgenommen. So lange startet im Labor kein neuer Kochvorgang. |
+| Das Blech | Wartet 10 Minuten im Labor auf den Koch und wird über den Bildschirm mitgenommen. So lange startet im Labor kein neuer Kochvorgang, und das Labor kann nicht entfernt werden. |
 | Ein Neustart | Labore sind gespeichert. Ein laufender Kochvorgang ist es nicht: Ein Neustart beendet ihn. Wird nur diese Ressource gestoppt, kommen die Zutaten laufender Kochvorgänge zurück, und ein fertiges Blech, das noch wartet, geht an seinen Koch. Ein Blech, das nicht übergeben werden kann (sein Koch ist nicht auf dem Server oder hat keinen Platz), wird in der Server-Konsole genannt. Die Cooldowns beginnen neu. |
 
 ## Seiten

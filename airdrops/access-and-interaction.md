@@ -68,7 +68,7 @@ access = {
 |-------|---------|
 | `name` | Item the player must carry. May be one name per framework, see [Rewards](./rewards.md#item-names-per-framework). |
 | `count` | How many the player needs. Default `1`. |
-| `remove` | `true` removes the item (`count` of them) after a loot that paid something. `false` or left out keeps it. |
+| `remove` | `true` removes the item (`count` of them) once per box, by its first loot that pays something. The player who gave it up collects the rest of that box without a second one; everyone else still has to carry it, but it is not taken again. `false` or left out keeps it. |
 
 Without the item, the player sees `You need: Lockpick` with the item label from your inventory.
 

@@ -39,8 +39,8 @@ Der Bildschirm bekommt seine Texte aus derselben Datei. Die Namen der Zeilen sin
 | `Open.CanUse(src, action, shop, vehicle)` | Vor jeder Aktion, nach allen eingebauten Prüfungen. `action` ist `'open'` (der Bildschirm), `'buy'` oder `'mount'` (ein Schritt des Einbaus von Hand). Gib `false` und eine Meldung zurück, um abzulehnen. |
 | `Open.GetPrice(src, shop, part, value, price)` | Gibt zurück, was ein Teil diesen Spieler kostet. `price` ist der Preis aus `parts.lua`. Der Bildschirm zeigt den zurückgegebenen Preis, und dieser Preis wird abgebucht. |
 | `Open.Charge(src, method, amount, reason)` | Nimmt den Preis eines Warenkorbs von einem Konto. Gib `true` zurück, wenn bezahlt ist. |
-| `Open.Refund(src, method, amount, reason)` | Gibt Geld zurück für Teile, die bezahlt und nicht eingebaut wurden. |
-| `Open.Deposit(src, shop, amount)` | Läuft, nachdem ein Warenkorb bezahlt wurde: Schicke das Geld hier auf das Konto des Werkstatt-Jobs. Standard: nirgendwohin. |
+| `Open.Refund(src, method, amount, reason)` | Gibt Geld zurück für Teile, die bezahlt und nicht eingebaut wurden, und für einen Kauf, der nicht in der Fahrzeugtabelle gespeichert werden konnte. |
+| `Open.Deposit(src, shop, amount)` | Läuft, nachdem ein Warenkorb bezahlt wurde (nicht für einen Kauf, der zurückgebucht wird, weil er nicht gespeichert werden konnte): Schicke das Geld hier auf das Konto des Werkstatt-Jobs. Standard: nirgendwohin. |
 | `Open.FindVehicle(plate)` | Mit `Config.Storage = 'custom'`: Gib `{ owner = <identifier> }` für ein Fahrzeug deiner Tabelle zurück, oder `nil`. |
 | `Open.SaveVehicle(plate, changes, removed, props)` | Mit `Config.Storage = 'custom'`: Schreibe das Tuning. `changes` ist das Gekaufte in den Namen von ox_lib und ESX (`{ modEngine = 2, color1 = 27 }`), `removed` die Namen, die aus dem gespeicherten Zustand entfernt werden, `props` der ganze Zustand des Fahrzeugs. Gib `true` zurück, wenn gespeichert ist. |
 | `Open.Log(src, action, data)` | Für deine Logs oder einen Discord-Webhook. `action` ist `'buy'`, `'mount'`, `'refund'` oder `'owed'`. |

@@ -53,12 +53,14 @@ Everything is in `config.lua`.
 | `Config.OpenTime` | `5 * 60` | Seconds the crate shows OPEN before it can be hacked again. `0` keeps it open until a restart. |
 | `Config.InteractDistance` | `2.0` | Metres from the crate to start the hack. |
 | `Config.DrawDistance` | `20.0` | The screen is drawn while you are this close to a crate. |
+| `Config.StartCooldown` | `60` | Seconds a player waits after starting a hack before they can start another. `0` = no wait. It is kept over a rejoin. |
+| `Config.Spots` | empty | Optional: the coords of your crates (`vector3`, as your map places them, to 0.5 m). When set, players can only hack these crates. The `StartHack` export is not bound to it. |
 | `Config.Interaction` | `'auto'` | `'auto'`: ox_target when it runs, else the E prompt. `'target'` or `'key'` force one of them. |
 | `Config.Beep` | | The beep while a hack runs: `interval` (3 seconds), `distance` (25 m), and the GTA sound as `name` and `set`. `false` turns it off. |
 | `Config.HackScreen` | `true` | The animated screen: padlock and terminal, a separate one on every crate. `false` shows only the plain timer, which is the same on all crates near you. |
 | `Config.Screen` | | The look of the screen: `background`, `green` and `dim` colours (three numbers 0 to 255), and for the plain timer `font`, the size and line start of the timer (`timerScale`, `timerY`) and of the label below it (`labelScale`, `labelY`). A line start is `0` at the top of the screen and `1` at the bottom. |
 | `Config.Loot` | no rewards | The built-in loot: `mode` (`'panel'` or `'direct'`), `duration` of the progress bar (5 seconds), the `animation`, the panel's `slots`, the `moneyItems` and the `rewards` list. With no rewards the crate only opens. See [Built-in loot](#built-in-loot). |
-| `Config.Text` | | The heading of the messages (`title`, used with di_core), the prompts, the target labels, the messages and the three screen labels `LOCKED`, `HACKING` and `OPEN`. A long label is written smaller so it stays on the screen. `started` takes the minutes as `%d` (rounded up, at least 1), `looted` and `partial` take what the player got as `%s`, `money` an amount as `%d`. |
+| `Config.Text` | | The heading of the messages (`title`, used with di_core), the prompts, the target labels, the messages and the three screen labels `LOCKED`, `HACKING` and `OPEN`. A long label is written smaller so it stays on the screen. `started` takes the minutes as `%d` (rounded up, at least 1), `looted` and `partial` take what the player got as `%s`, `money` an amount as `%d`. `notHere` is the message at a crate that is not in `Config.Spots`, `wait` the one during `Config.StartCooldown`, with the seconds as `%d`. |
 | `Config.TestCommand` | `true` | `/elitecrate` spawns a crate in front of you. Set `false` on a live server. |
 
 Leave `Config.Model` and `Config.RenderTarget` as they are: they name the model and its screen.
@@ -85,6 +87,7 @@ Config.Loot = {
 - `min` to `max` is how many. `chance` (0 to 1) decides whether the entry is in the crate at all; without it the entry is always there.
 - A name can differ per framework: `name = { esx = 'weapon_pistol', qbox = 'WEAPON_PISTOL', default = 'weapon_pistol' }`.
 - The crate is rolled once, when it opens. Every player can loot it while something is left. When the crate locks again after `Config.OpenTime`, the rest is gone.
+- A crate looted empty disappears for every player until it locks again (after `Config.OpenTime`, the `Reset` export or a restart). Then it stands there again.
 - `mode = 'panel'`: with [ox_inventory](https://overextended.dev/ox_inventory) or [di_inventory](../inventory/README.md) the crate opens as a panel next to the player's inventory, where the ground usually is, and players take what they want. The loot lies in a stash of the inventory, one per crate. Money is an item there: `moneyItems` names the item per account, and an account without one uses the cash item. `slots` is the size of the panel, at least one slot per reward.
 - With other inventories, or with `mode = 'direct'`, the loot goes straight into the player's inventory. What does not fit stays in the crate for the next one.
 - An item your inventory does not know is skipped with a warning in the server console.
@@ -115,10 +118,10 @@ exports.di_elite_crate:Reset(coords)                -- lock the crate again
 local loot = exports.di_elite_crate:GetLoot(coords)  -- what is left with built-in loot, or nil
 ```
 
-Two coordinates less than 0.5 m apart count as the same crate.
+Two coordinates less than 0.5 m apart count as the same crate. Without `Config.Spots`, a start within 2 m of a running or open crate counts as that crate: no second hack starts.
 
 > [!WARNING]
-> The server checks that the player stands near the coordinates they send. It cannot see map-placed props, so if a cheater could gain from a fake hack, check in your loot script that a crate really stands at `coords`.
+> The server checks that the player stands near the coordinates they send. It cannot see map-placed props, so if a cheater could gain from a fake hack, list your crates in `Config.Spots`, or check in your loot script that a crate really stands at `coords`.
 
 ## Built-in tests
 

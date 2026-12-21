@@ -66,7 +66,7 @@ Keep every `%s`: it is replaced with a number. A text you leave out shows in Eng
 |------|--------------|
 | `Open.CanPing(src, kind, position)` | Before a ping is placed, after every built-in check. Return `false` to refuse, for example while the player is handcuffed. |
 | `Open.GetAudience(src)` | When a ping is placed. Returns extra server ids that see it. See [Who sees a ping](./sharing.md#your-own-party-or-squad-script). |
-| `Open.OnPing(src, mark, recipients)` | After a ping was placed. `mark` holds `id`, `ownerId`, `ownerName`, `kind`, `position`, `durationMs` and `onMate`. `recipients` holds the server ids that got it. Strangers among them got the mark without the name (see [Teammates and strangers](./sharing.md#teammates-and-strangers)). `onMate` is `true` on an enemy ping that marked a teammate and became a location ping. |
+| `Open.OnPing(src, mark, recipients)` | After a ping was placed. `mark` holds `id`, `ownerId`, `ownerName`, `kind`, `position`, `durationMs` and `onMate`. `ownerId` is for the server only: no player gets it. `recipients` holds the server ids that got it. Strangers among them got the mark without the name (see [Teammates and strangers](./sharing.md#teammates-and-strangers)). `onMate` is `true` on an enemy ping that marked a teammate and became a location ping. |
 | `Open.IsDead(src)` | Whether the player counts as dead. By default it checks the ped's health, the death metadata of Qbox and the `isDead` / `dead` state bags. If your death script uses another check, add it here. |
 
 ## Client hooks
@@ -79,7 +79,7 @@ Keep every `%s`: it is replaced with a number. A text you leave out shows in Eng
 | `OpenClient.CanPing()` | Before the ping key does anything. Return `false` to block it. |
 | `OpenClient.CanShowCompass()` | Twice a second. Return `false` to hide the compass, for example when your HUD's compass setting is off. |
 | `OpenClient.IsDead()` | Whether this player is dead or downed. By default it checks the ped's health, the `isDead` / `dead` state bags and the death metadata of Qbox (`isdead`, `inlaststand`), like `Open.IsDead` on the server. |
-| `OpenClient.OnPing(mark)` | A ping reached this player, their own included. `mark` is the same as in `Open.OnPing`. `ownerName` is empty when this player is a stranger to the pinger. |
+| `OpenClient.OnPing(mark)` | A ping reached this player, their own included. `mark` is the same as in `Open.OnPing`, but without `ownerId`: on the player's own ping it holds `mine = true` instead. `ownerName` is empty when this player is a stranger to the pinger. |
 
 ## Exports and events
 
@@ -95,7 +95,7 @@ exports.di_compass:IsCompassVisible()        -- whether it is on screen right no
 exports.di_compass:GetPings()                -- the pings this player sees
 ```
 
-`GetPings` returns a list of `{ id, ownerId, ownerName, kind, position, expiresIn }`, with `expiresIn` in milliseconds. `ownerName` is empty for pings of players this player is a stranger to.
+`GetPings` returns a list of `{ id, mine, ownerName, kind, position, expiresIn }`, with `expiresIn` in milliseconds. `mine` is `true` on the player's own pings; other players never get the pinger's server id. `ownerName` is empty for pings of players this player is a stranger to.
 
 ### Server
 

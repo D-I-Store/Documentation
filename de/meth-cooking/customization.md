@@ -257,7 +257,8 @@ local isLab = exports.di_methlab:HasLab('ABC 123')
 local ok, why = exports.di_methlab:CreateLab('ABC 123', source, 'journey')
 
 -- Server: baut ein Set endgültig aus, ohne das Item zurückzugeben. Ein Kochvorgang darin endet.
--- True, wenn es da war.
+-- True, wenn es da war. False und 'tray_waiting', solange ein fertiges Blech darin wartet:
+-- Sein Koch muss das Blech erst herausnehmen.
 exports.di_methlab:RemoveLab('ABC 123')
 
 -- Server: der Kochvorgang, den ein Spieler führt oder bei dem er hilft, oder nil.

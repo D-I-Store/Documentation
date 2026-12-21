@@ -105,6 +105,7 @@ places = {
 | `label` | The title of the screen. |
 | `coords` | Where the cook stands. |
 | `radius` | Metres around it in which the lab opens and the cook has to stay (plus `Config.Lab.leave`). |
+| `bucket` | Optional. The routing bucket (instance) the lab is in: only players in it can use it. Default `0`, the normal world. |
 
 A fixed lab cannot be taken out and is never lost in a fire. It has its own cooldown, like every lab.
 
@@ -555,7 +556,7 @@ For admins (di_core's `Config.AdminAce`). `false` in place of a name turns that 
 | Command | What it does |
 |---------|--------------|
 | `/methlabs` | Lists the vehicle labs with their plate, owner and whether a cook runs in them, with a waypoint and a button to remove each (the first 60, sorted by plate). In the server console it prints the whole list. |
-| `/methlabremove <plate>` | Removes the lab of that plate, without giving a kit back. A cook that runs in it ends. Works in the server console too. |
+| `/methlabremove <plate>` | Removes the lab of that plate, without giving a kit back. A cook that runs in it ends. Works in the server console too. While a finished tray waits in the lab, the command and the button of `/methlabs` refuse with a message: its cook has to take the tray out first. |
 
 ## Security
 

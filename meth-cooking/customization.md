@@ -257,7 +257,8 @@ local isLab = exports.di_methlab:HasLab('ABC 123')
 local ok, why = exports.di_methlab:CreateLab('ABC 123', source, 'journey')
 
 -- Server: takes a kit out for good, without giving the item back. A cook that runs in it ends.
--- True when it was there.
+-- True when it was there. False and 'tray_waiting' while a finished tray waits in it:
+-- its cook has to take the tray out first.
 exports.di_methlab:RemoveLab('ABC 123')
 
 -- Server: the cook a player runs or helps in, or nil. And every cook that runs right now.

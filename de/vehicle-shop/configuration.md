@@ -299,4 +299,4 @@ Config.Security = {
 | `burst`, `perSecond` | Wie viele Anfragen ein Spieler auf einmal schicken darf und wie viele pro Sekunde nachgefüllt werden. |
 | `invalidLimit`, `invalidWindow` | Fehlerhafte Anfragen innerhalb so vieler Sekunden. Über dem Limit werden die Anfragen des Spielers so lange ignoriert, und die Konsole nennt ihn. |
 
-Ändere diese nur, wenn du weißt, warum.
+Ändere diese nur, wenn du weißt, warum. Eine Zeile, die fehlt oder keine brauchbare Zahl ist, nimmt ihren Standardwert, und die Konsole nennt sie einmal beim Start.

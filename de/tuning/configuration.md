@@ -116,6 +116,8 @@ Ein Fahrzeug, das in keiner Tabelle steht (ein Mietwagen, ein Dienstfahrzeug), w
 
 Im gespeicherten Zustand eines Fahrzeugs wird nur geändert, was gekauft wurde. Alles andere darin (Tank, Schäden, Extras) bleibt, wie dein Garagen-Script es geschrieben hat.
 
+Ohne den Einbau von Hand werden die Teile direkt nach dem Bezahlen in die Tabelle von Qbox oder ESX geschrieben. Schlägt das fehl, wird der Kauf über `Open.Refund` zurückgebucht, und der Spieler liest, dass das Tuning nicht gespeichert werden konnte. Die Server-Konsole nennt es, ebenso Geld, das nicht zurückgegeben werden kann.
+
 ## Die Ansicht
 
 `Config.Camera`:

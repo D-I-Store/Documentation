@@ -68,7 +68,7 @@ access = {
 |------|-----------|
 | `name` | Item, das der Spieler dabeihaben muss. Ein Name je Framework ist möglich, siehe [Belohnungen](./rewards.md#item-namen-je-framework). |
 | `count` | Wie viele der Spieler braucht. Standard `1`. |
-| `remove` | `true` entfernt das Item (`count` Stück) nach einem Plündern, das etwas ausgezahlt hat. Bei `false` oder ohne Angabe behält der Spieler es. |
+| `remove` | `true` entfernt das Item (`count` Stück) einmal pro Box, beim ersten Plündern, das etwas auszahlt. Wer es abgegeben hat, holt den Rest dieser Box ohne ein zweites. Alle anderen müssen es weiter dabeihaben, es wird aber nicht noch einmal genommen. Bei `false` oder ohne Angabe behält der Spieler es. |
 
 Ohne das Item sieht der Spieler `Dafür brauchst du: Lockpick`, mit dem Item-Label aus deinem Inventar.
 

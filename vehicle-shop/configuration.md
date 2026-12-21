@@ -299,4 +299,4 @@ Config.Security = {
 | `burst`, `perSecond` | How many requests a player may send at once, and how many are refilled per second. |
 | `invalidLimit`, `invalidWindow` | Malformed requests within this many seconds. Past the limit the player's requests are ignored for that long, and the console names them. |
 
-Only change these if you know why.
+Only change these if you know why. A line that is missing or no usable number takes its shipped value, and the console names it once at the start.

@@ -53,12 +53,14 @@ Alles steht in der `config.lua`.
 | `Config.OpenTime` | `5 * 60` | Sekunden, die die Kiste OPEN zeigt, bevor sie wieder gehackt werden kann. `0` lässt sie bis zu einem Neustart offen. |
 | `Config.InteractDistance` | `2.0` | Meter von der Kiste, ab denen der Hack startet. |
 | `Config.DrawDistance` | `20.0` | Der Bildschirm wird gezeichnet, solange du so nah an einer Kiste bist. |
+| `Config.StartCooldown` | `60` | Sekunden, die ein Spieler nach dem Start eines Hacks wartet, bevor er einen weiteren starten kann. `0` = keine Wartezeit. Sie bleibt über einen Rejoin erhalten. |
+| `Config.Spots` | leer | Optional: die Koordinaten deiner Kisten (`vector3`, so wie deine Map sie platziert, auf 0,5 m genau). Ist die Liste gefüllt, können Spieler nur diese Kisten hacken. Der Export `StartHack` ist nicht daran gebunden. |
 | `Config.Interaction` | `'auto'` | `'auto'`: ox_target, wenn es läuft, sonst der E-Hinweis. `'target'` oder `'key'` erzwingen eines davon. |
 | `Config.Beep` | | Der Piepton, während ein Hack läuft: `interval` (3 Sekunden), `distance` (25 m) und der GTA-Sound als `name` und `set`. `false` schaltet ihn ab. |
 | `Config.HackScreen` | `true` | Der animierte Bildschirm mit Schloss und Terminal, auf jeder Kiste ein eigener. `false` zeigt nur die einfache Zeit, die auf allen Kisten in deiner Nähe gleich ist. |
 | `Config.Screen` | | Das Aussehen des Bildschirms: die Farben `background`, `green` und `dim` (drei Zahlen von 0 bis 255), und für die einfache Zeit `font` sowie Größe und Zeilenbeginn der Zeit (`timerScale`, `timerY`) und des Labels darunter (`labelScale`, `labelY`). Ein Zeilenbeginn ist `0` oben am Bildschirm und `1` unten. |
 | `Config.Loot` | keine Belohnungen | Der eingebaute Loot: `mode` (`'panel'` oder `'direct'`), `duration` des Ladebalkens (5 Sekunden), die `animation`, die `slots` des Panels, die `moneyItems` und die Liste `rewards`. Ohne Belohnungen öffnet sich die Kiste nur. Siehe [Eingebauter Loot](#eingebauter-loot). |
-| `Config.Text` | | Die Überschrift der Meldungen (`title`, mit di_core), die Hinweise, die Target-Labels, die Meldungen und die drei Bildschirm-Labels `LOCKED`, `HACKING` und `OPEN`. Ein langes Label wird kleiner geschrieben, damit es auf dem Bildschirm bleibt. `started` bekommt die Minuten als `%d` (aufgerundet, mindestens 1), `looted` und `partial` bekommen als `%s`, was der Spieler erhalten hat, `money` einen Betrag als `%d`. |
+| `Config.Text` | | Die Überschrift der Meldungen (`title`, mit di_core), die Hinweise, die Target-Labels, die Meldungen und die drei Bildschirm-Labels `LOCKED`, `HACKING` und `OPEN`. Ein langes Label wird kleiner geschrieben, damit es auf dem Bildschirm bleibt. `started` bekommt die Minuten als `%d` (aufgerundet, mindestens 1), `looted` und `partial` bekommen als `%s`, was der Spieler erhalten hat, `money` einen Betrag als `%d`. `notHere` ist die Meldung an einer Kiste, die nicht in `Config.Spots` steht, `wait` die während `Config.StartCooldown`, mit den Sekunden als `%d`. |
 | `Config.TestCommand` | `true` | `/elitecrate` spawnt eine Kiste vor dir. Auf einem Live-Server auf `false` setzen. |
 
 Lass `Config.Model` und `Config.RenderTarget`, wie sie sind: Sie benennen das Modell und seinen Bildschirm.
@@ -85,6 +87,7 @@ Config.Loot = {
 - `min` bis `max` ist die Anzahl. `chance` (0 bis 1) entscheidet, ob der Eintrag überhaupt in der Kiste liegt; ohne sie ist er immer dabei.
 - Ein Name kann je Framework anders sein: `name = { esx = 'weapon_pistol', qbox = 'WEAPON_PISTOL', default = 'weapon_pistol' }`.
 - Die Kiste wird einmal ausgewürfelt, wenn sie sich öffnet. Jeder Spieler kann sie plündern, solange etwas übrig ist. Verschließt sich die Kiste nach `Config.OpenTime` wieder, ist der Rest weg.
+- Eine leer geplünderte Kiste verschwindet für jeden Spieler, bis sie sich wieder verschließt (nach `Config.OpenTime`, mit dem Export `Reset` oder bei einem Neustart). Dann steht sie wieder da.
 - `mode = 'panel'`: Mit [ox_inventory](https://overextended.dev/ox_inventory) oder [di_inventory](../inventory/README.md) öffnet sich die Kiste als Panel neben dem Inventar des Spielers, dort, wo sonst der Boden ist, und Spieler nehmen sich, was sie wollen. Der Loot liegt in einem Stash des Inventars, einem pro Kiste. Geld ist dort ein Item: `moneyItems` nennt das Item je Konto, ein Konto ohne Eintrag nimmt das Bargeld-Item. `slots` ist die Größe des Panels, mindestens ein Platz pro Belohnung.
 - Mit anderen Inventaren oder mit `mode = 'direct'` landet der Loot direkt im Inventar des Spielers. Was nicht mehr passt, bleibt für den Nächsten in der Kiste.
 - Ein Item, das dein Inventar nicht kennt, wird mit einer Warnung in der Server-Konsole übersprungen.
@@ -115,10 +118,10 @@ exports.di_elite_crate:Reset(coords)                -- die Kiste wieder verschli
 local loot = exports.di_elite_crate:GetLoot(coords)  -- was beim eingebauten Loot übrig ist, oder nil
 ```
 
-Zwei Koordinaten, die weniger als 0,5 m auseinanderliegen, gelten als dieselbe Kiste.
+Zwei Koordinaten, die weniger als 0,5 m auseinanderliegen, gelten als dieselbe Kiste. Ohne `Config.Spots` zählt ein Start weniger als 2 m neben einer laufenden oder offenen Kiste als diese Kiste: Es startet kein zweiter Hack.
 
 > [!WARNING]
-> Der Server prüft, dass der Spieler nahe an den Koordinaten steht, die er schickt. Props aus der Map sieht er nicht. Wenn ein Cheater von einem gefälschten Hack profitieren könnte, prüfe in deinem Loot-Script, dass bei `coords` wirklich eine Kiste steht.
+> Der Server prüft, dass der Spieler nahe an den Koordinaten steht, die er schickt. Props aus der Map sieht er nicht. Wenn ein Cheater von einem gefälschten Hack profitieren könnte, trag deine Kisten in `Config.Spots` ein, oder prüfe in deinem Loot-Script, dass bei `coords` wirklich eine Kiste steht.
 
 ## Eingebaute Tests
 

@@ -45,7 +45,7 @@ ensure di_core
 ensure di_methlab
 ```
 
-3. Restart your server. The table `di_methlab` is created on the first start, and the console shows how many labs were loaded. As long as there is no recipe, one hint follows:
+3. Restart your server. The table `di_methlab` is created on the first start, and the console shows how many labs were loaded. If the database is not there yet, the script tries again every 10 seconds (one console line a minute at most), and the labs answer "still loading" until then. As long as there is no recipe, one hint follows:
 
 ```bash
 [di_methlab] 0 labs loaded
@@ -81,7 +81,7 @@ With the example recipe one batch takes four and a half minutes. For testing, sh
 | One cook per lab | A second player at a lab with a running cook joins as the helper, and the cook can send them away. A third finds it in use. |
 | Esc | Leaves the screen. The cook runs on for 20 seconds and can be picked up again at the lab. |
 | Leaving | Walking away, getting into a vehicle, starting the engine, dying or disconnecting ends the cook. With the danger at 60 % or more the batch burns as if it had reached 100 (`Config.Danger.abandonAt`). |
-| The tray | Waits in the lab for the cook for 10 minutes and is taken through the screen. No new cook starts in the lab meanwhile. |
+| The tray | Waits in the lab for the cook for 10 minutes and is taken through the screen. No new cook starts in the lab meanwhile, and the lab cannot be removed. |
 | A restart | Labs are stored. A running cook is not: a restart ends it. Stopping only this resource gives the ingredients of running cooks back and hands a finished tray that still waits to its cook. A tray that cannot be handed over (its cook is not on the server, or has no room) is named in the server console. The cooldowns start anew. |
 
 ## Pages

@@ -60,7 +60,7 @@ Jeder Client-Export ist da: `getCurrentWeapon`, `setStashTarget`, `openInventory
 
 ### Statebags
 
-Die Spieler-Statebags `invBusy`, `invOpen`, `invHotkeys`, `canUseWeapons`, `instance`, `dead` und `loadInventory` funktionieren wie bei ox_inventory. Auf Qbox nennt das Entity-Statebag `vehicleid` das Besitzfahrzeug eines Kofferraums. `canSteal` setzt der Server: Ein Spieler lässt sich durchsuchen, solange er tot oder gefesselt ist oder die Hände hebt (siehe `OpenServer` unter [Anpassung](./customization.md#server-hooks)).
+Die Spieler-Statebags `invBusy`, `invOpen`, `invHotkeys`, `canUseWeapons`, `instance`, `dead` und `loadInventory` funktionieren wie bei ox_inventory. Auf Qbox nennt das Entity-Statebag `vehicleid` das Besitzfahrzeug eines Kofferraums. Ohne es wird das Kennzeichen in qbx_vehicles nachgeschlagen. Schlägt das fehl, während qbx_vehicles läuft, öffnet sich der Kofferraum oder das Handschuhfach nicht (wie auf ESX), statt als Fahrzeug ohne Besitzer aufzugehen. `canSteal` setzt der Server: Ein Spieler lässt sich durchsuchen, solange er tot oder gefesselt ist oder die Hände hebt (siehe `OpenServer` unter [Anpassung](./customization.md#server-hooks)).
 
 ### Convars
 

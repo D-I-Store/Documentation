@@ -116,6 +116,8 @@ A vehicle that is in no table (a rental, a job vehicle) is tuned all the same wh
 
 Only what was bought is changed in the stored state of a vehicle. Everything else in it (fuel, damage, extras) stays as your garage script wrote it.
 
+Without the work by hand, the parts are written to the Qbox or ESX table right after the payment. When that write fails, the purchase is booked back through `Open.Refund`, and the player reads that the tuning could not be saved. The server console names it, and money that cannot be given back as well.
+
 ## The view
 
 `Config.Camera`:

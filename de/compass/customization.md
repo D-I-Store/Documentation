@@ -66,7 +66,7 @@ Behalte jedes `%s`: Es wird durch eine Zahl ersetzt. Ein Text, den du weglässt,
 |------|---------------|
 | `Open.CanPing(src, kind, position)` | Bevor ein Ping gesetzt wird, nach jeder eingebauten Prüfung. Gib `false` zurück, um abzulehnen, zum Beispiel während der Spieler Handschellen trägt. |
 | `Open.GetAudience(src)` | Wenn ein Ping gesetzt wird. Gibt zusätzliche Server-IDs zurück, die ihn sehen. Siehe [Wer einen Ping sieht](./sharing.md#dein-eigenes-party-script-oder-squad-script). |
-| `Open.OnPing(src, mark, recipients)` | Nachdem ein Ping gesetzt wurde. `mark` enthält `id`, `ownerId`, `ownerName`, `kind`, `position`, `durationMs` und `onMate`. `recipients` enthält die Server-IDs, die ihn bekommen haben. Fremde darunter haben die Markierung ohne den Namen bekommen (siehe [Teammitglieder und Fremde](./sharing.md#teammitglieder-und-fremde)). `onMate` ist `true` bei einem Gegner-Ping, der ein Teammitglied markiert hat und zum Orts-Ping wurde. |
+| `Open.OnPing(src, mark, recipients)` | Nachdem ein Ping gesetzt wurde. `mark` enthält `id`, `ownerId`, `ownerName`, `kind`, `position`, `durationMs` und `onMate`. `ownerId` gibt es nur auf dem Server: Kein Spieler bekommt diese ID. `recipients` enthält die Server-IDs, die ihn bekommen haben. Fremde darunter haben die Markierung ohne den Namen bekommen (siehe [Teammitglieder und Fremde](./sharing.md#teammitglieder-und-fremde)). `onMate` ist `true` bei einem Gegner-Ping, der ein Teammitglied markiert hat und zum Orts-Ping wurde. |
 | `Open.IsDead(src)` | Ob der Spieler als tot gilt. Standardmäßig prüft der Hook die Gesundheit des Peds, die Todes-Metadaten von Qbox und die State Bags `isDead` / `dead`. Nutzt dein Death-Script eine andere Prüfung, ergänze sie hier. |
 
 ## Client-Hooks
@@ -79,7 +79,7 @@ Behalte jedes `%s`: Es wird durch eine Zahl ersetzt. Ein Text, den du weglässt,
 | `OpenClient.CanPing()` | Bevor die Ping-Taste etwas tut. Gib `false` zurück, um sie zu sperren. |
 | `OpenClient.CanShowCompass()` | Zweimal pro Sekunde. Gib `false` zurück, um den Kompass auszublenden, zum Beispiel wenn die Kompass-Einstellung deines HUDs aus ist. |
 | `OpenClient.IsDead()` | Ob dieser Spieler tot oder am Boden ist. Standardmäßig prüft der Hook die Gesundheit des Peds, die State Bags `isDead` / `dead` und die Todes-Metadaten von Qbox (`isdead`, `inlaststand`), wie `Open.IsDead` auf dem Server. |
-| `OpenClient.OnPing(mark)` | Ein Ping hat diesen Spieler erreicht, auch sein eigener. `mark` ist dasselbe wie in `Open.OnPing`. `ownerName` ist leer, wenn dieser Spieler für den Absender ein Fremder ist. |
+| `OpenClient.OnPing(mark)` | Ein Ping hat diesen Spieler erreicht, auch sein eigener. `mark` ist dasselbe wie in `Open.OnPing`, aber ohne `ownerId`: Beim eigenen Ping des Spielers steht stattdessen `mine = true` darin. `ownerName` ist leer, wenn dieser Spieler für den Absender ein Fremder ist. |
 
 ## Exports und Events
 
@@ -95,7 +95,7 @@ exports.di_compass:IsCompassVisible()        -- ob er gerade auf dem Bildschirm 
 exports.di_compass:GetPings()                -- die Pings, die dieser Spieler sieht
 ```
 
-`GetPings` gibt eine Liste aus `{ id, ownerId, ownerName, kind, position, expiresIn }` zurück, mit `expiresIn` in Millisekunden. `ownerName` ist leer bei Pings von Spielern, für die dieser Spieler ein Fremder ist.
+`GetPings` gibt eine Liste aus `{ id, mine, ownerName, kind, position, expiresIn }` zurück, mit `expiresIn` in Millisekunden. `mine` ist `true` bei den eigenen Pings des Spielers; andere Spieler bekommen nie die Server-ID des Absenders. `ownerName` ist leer bei Pings von Spielern, für die dieser Spieler ein Fremder ist.
 
 ### Server
 

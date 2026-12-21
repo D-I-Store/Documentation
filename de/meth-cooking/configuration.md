@@ -105,6 +105,7 @@ places = {
 | `label` | Der Titel des Bildschirms. |
 | `coords` | Wo der Koch steht. |
 | `radius` | Meter darum, in denen sich das Labor öffnet und der Koch bleiben muss (plus `Config.Lab.leave`). |
+| `bucket` | Optional. Der Routing-Bucket (die Instanz), in dem das Labor liegt: Nur Spieler darin können es nutzen. Standard `0`, die normale Welt. |
 
 Ein festes Labor kann nicht ausgebaut werden und geht bei einem Brand nie verloren. Es hat seinen eigenen Cooldown, wie jedes Labor.
 
@@ -555,7 +556,7 @@ Für Admins (`Config.AdminAce` von di_core). `false` anstelle eines Namens schal
 | Befehl | Was er tut |
 |--------|------------|
 | `/methlabs` | Listet die Fahrzeuglabore mit Kennzeichen, Besitzer und der Angabe, ob darin gekocht wird, mit einem Wegpunkt und einer Schaltfläche zum Entfernen (die ersten 60, nach Kennzeichen sortiert). In der Server-Konsole gibt er die ganze Liste aus. |
-| `/methlabremove <Kennzeichen>` | Entfernt das Labor mit diesem Kennzeichen, ohne ein Set zurückzugeben. Ein Kochvorgang darin endet. Funktioniert auch in der Server-Konsole. |
+| `/methlabremove <Kennzeichen>` | Entfernt das Labor mit diesem Kennzeichen, ohne ein Set zurückzugeben. Ein Kochvorgang darin endet. Funktioniert auch in der Server-Konsole. Solange ein fertiges Blech im Labor wartet, lehnen der Befehl und die Schaltfläche von `/methlabs` mit einer Meldung ab: Sein Koch muss das Blech erst herausnehmen. |
 
 ## Sicherheit
 

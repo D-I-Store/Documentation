@@ -72,7 +72,7 @@ Config.BuyBack = {
 }
 ```
 
-Ein Shop in dieser Liste kauft seine eigenen Waren zurück, hier für die Hälfte des Preises, ausgezahlt in bar. Die Liste ist im Standard leer, der Eintrag oben ist ein Beispiel. Der Schlüssel ist der Name des Shops in seiner Quelle: der Schlüssel in der `shops.lua` bei ox_inventory und `config`, die Zone bei esx_shops (`TwentyFourSeven`). Das Fenster zeigt dann eine Liste **Ankauf** mit dem, was der Spieler dabeihat. **Verkaufen** verkauft alle Stücke eines Items. Ein Verkauf lässt den Warenkorb unverändert.
+Ein Shop in dieser Liste kauft seine eigenen Waren zurück, hier für die Hälfte des Preises, ausgezahlt in bar. Der Wert ist ein Anteil am Preis von 0 bis 1 (`0.5` = die Hälfte). Mehr als 1 zählt als 1 und weniger als 0 als 0, ein Wert, der keine Zahl ist, als kein Ankauf; die Konsole nennt so einen Eintrag einmal beim Start. Die Liste ist im Standard leer, der Eintrag oben ist ein Beispiel. Der Schlüssel ist der Name des Shops in seiner Quelle: der Schlüssel in der `shops.lua` bei ox_inventory und `config`, die Zone bei esx_shops (`TwentyFourSeven`). Das Fenster zeigt dann eine Liste **Ankauf** mit dem, was der Spieler dabeihat. **Verkaufen** verkauft alle Stücke eines Items. Ein Verkauf lässt den Warenkorb unverändert.
 
 ## Interaktion
 

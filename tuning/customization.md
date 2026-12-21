@@ -39,8 +39,8 @@ The screen gets its texts from the same file. The names of the rows are the text
 | `Open.CanUse(src, action, shop, vehicle)` | Before each action, after every built-in check. `action` is `'open'` (the screen), `'buy'` or `'mount'` (one step of the work by hand). Return `false` and a message to refuse. |
 | `Open.GetPrice(src, shop, part, value, price)` | Returns what a part costs this player. `price` is the price of `parts.lua`. The screen shows the returned price, and that price is charged. |
 | `Open.Charge(src, method, amount, reason)` | Takes the price of a cart from an account. Return `true` when paid. |
-| `Open.Refund(src, method, amount, reason)` | Gives money back for parts that were paid and not mounted. |
-| `Open.Deposit(src, shop, amount)` | Runs after a cart was paid: send the money to the account of the workshop's job here. Default: nowhere. |
+| `Open.Refund(src, method, amount, reason)` | Gives money back for parts that were paid and not mounted, and for a purchase that could not be saved in the vehicle table. |
+| `Open.Deposit(src, shop, amount)` | Runs after a cart was paid (not for a purchase that is booked back because it could not be saved): send the money to the account of the workshop's job here. Default: nowhere. |
 | `Open.FindVehicle(plate)` | With `Config.Storage = 'custom'`: return `{ owner = <identifier> }` for a vehicle of your table, or `nil`. |
 | `Open.SaveVehicle(plate, changes, removed, props)` | With `Config.Storage = 'custom'`: write the tuning. `changes` is what was bought in the names ox_lib and ESX use (`{ modEngine = 2, color1 = 27 }`), `removed` the names to take out of the stored state, `props` the whole state of the vehicle. Return `true` when stored. |
 | `Open.Log(src, action, data)` | For your logs or a Discord webhook. `action` is `'buy'`, `'mount'`, `'refund'` or `'owed'`. |

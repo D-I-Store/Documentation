@@ -72,7 +72,7 @@ Config.BuyBack = {
 }
 ```
 
-A shop in this list buys its own goods back, here for half of its price, paid in cash. The list is empty by default; the entry above is an example. The key is the shop's name in its source: the key in `shops.lua` for ox_inventory and `config`, the zone for esx_shops (`TwentyFourSeven`). The window then shows a **Buy-back** list with what the player carries. **Sell** sells all of one item. Selling leaves the basket as it is.
+A shop in this list buys its own goods back, here for half of its price, paid in cash. The value is a share of the price from 0 to 1 (`0.5` = half). More than 1 counts as 1 and less than 0 as 0, a value that is no number as no buy-back; the console names such an entry once at the start. The list is empty by default; the entry above is an example. The key is the shop's name in its source: the key in `shops.lua` for ox_inventory and `config`, the zone for esx_shops (`TwentyFourSeven`). The window then shows a **Buy-back** list with what the player carries. **Sell** sells all of one item. Selling leaves the basket as it is.
 
 ## Interaction
 
