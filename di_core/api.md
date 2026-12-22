@@ -211,7 +211,7 @@ Item functions need an inventory. Without one, they return `0`, `false` or an em
 | `HasItem(src, item, count?, metadata?)` | `true` when the player has at least `count` (default `1`). |
 | `CanCarryItem(src, item, count?, metadata?)` | `true` when the player can carry `count` (default `1`) more. |
 | `AddItem(src, item, count, metadata?)` | `true` when it worked. `count` must be above `0`. |
-| `RemoveItem(src, item, count, metadata?)` | `true` when it worked. `false` when the player has fewer: nothing is removed then. |
+| `RemoveItem(src, item, count, metadata?, slot?)` | `true` when it worked. `false` when the player has fewer: nothing is removed then. With `slot` the items come out of that slot, on inventories that have slots. |
 | `GetInventory(src)` | List of `Item`. |
 | `GetItems()` | All registered items: `{ [name] = { name, label, weight } }`. |
 | `GetItemData(item)` | `{ name, label, weight }` or `nil`. |

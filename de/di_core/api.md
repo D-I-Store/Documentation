@@ -211,7 +211,7 @@ Item-Funktionen brauchen ein Inventar. Ohne Inventar liefern sie `0`, `false` od
 | `HasItem(src, item, count?, metadata?)` | `true`, wenn der Spieler mindestens `count` hat (Standard `1`). |
 | `CanCarryItem(src, item, count?, metadata?)` | `true`, wenn der Spieler `count` weitere tragen kann (Standard `1`). |
 | `AddItem(src, item, count, metadata?)` | `true`, wenn es geklappt hat. `count` muss über `0` liegen. |
-| `RemoveItem(src, item, count, metadata?)` | `true`, wenn es geklappt hat. `false`, wenn der Spieler weniger hat: Dann wird nichts entfernt. |
+| `RemoveItem(src, item, count, metadata?, slot?)` | `true`, wenn es geklappt hat. `false`, wenn der Spieler weniger hat: Dann wird nichts entfernt. Mit `slot` kommen die Items aus diesem Slot, bei Inventaren mit Slots. |
 | `GetInventory(src)` | Liste von `Item`. |
 | `GetItems()` | Alle registrierten Items: `{ [name] = { name, label, weight } }`. |
 | `GetItemData(item)` | `{ name, label, weight }` oder `nil`. |
