@@ -140,7 +140,7 @@ Die Tattoos kommen aus `data/tattoos.json`, derselben Liste, die der Char Creato
 | Wert | Wo |
 |------|----|
 | `'auto'` | Das erste aus der Liste unten, das auf deinem Server läuft. |
-| `'di_charcreator'` | Über den [Char Creator](../char-creator/README.md) ab 1.1.0 (seine Exports `GetLook` und `SaveLook`). Der Char Creator speichert das Aussehen dort, wo sein eigenes `Config.Appearance` es sagt. |
+| `'di_charcreator'` | Über den [Char Creator](../char-creator/README.md) (seine Exports `GetLook` und `SaveLook`). Der Char Creator speichert das Aussehen dort, wo sein eigenes `Config.Appearance` es sagt. |
 | `'illenium'` | Der Datensatz von illenium-appearance: `playerskins` auf Qbox, `users.skin` auf ESX. Ein Haar-Fade und die Deckkraft der Tattoos bleiben, wie sie sind. |
 | `'esx_skin'` | Der ESX-Skin, über esx_skin. Tattoos haben in einem ESX-Skin keinen Platz: dieses Script speichert sie selbst und setzt sie nach dem Einloggen. |
 | `'own'` | Dieses Script speichert Kleidung und Tattoos selbst (pro Charakter) und setzt sie nach dem Einloggen. |

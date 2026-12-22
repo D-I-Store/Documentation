@@ -26,7 +26,7 @@ Clothing & Tattoos (`di_clothing`) gives your clothing stores and tattoo parlors
 - [di_core](../di_core/README.md), the free D.I-Store bridge, on Qbox, ESX or standalone.
 - [ox_lib](https://github.com/overextended/ox_lib) and [oxmysql](https://github.com/overextended/oxmysql).
 - A freemode character (`mp_m_freemode_01` or `mp_f_freemode_01`). A ped model cannot shop.
-- Optional: [Char Creator](../char-creator/README.md) 1.1.0 or newer, illenium-appearance or esx_skin. Without any of them the script stores looks itself.
+- Optional: [Char Creator](../char-creator/README.md), illenium-appearance or esx_skin. Without any of them the script stores looks itself.
 
 ## Installation
 
