@@ -140,6 +140,7 @@ Config.Reach = { trunk = 2.5, drop = 2.5, closeExtra = 1.5, trunkFacing = 72 }
 |--------|---------|---------|
 | `Config.Vehicles.source` | `'auto'` | Where trunk and glovebox sizes come from. `'auto'`: the sizes of your old inventory. `'ox'`: ox_inventory's `data/vehicles.lua`. `'own'`: the sizes of `di_inventory`. |
 | `keepUnowned` | `false` | Keeps the trunk of a vehicle nobody owns in memory after the last player closed it. |
+| `npc` | `false` | `false`: cars of the game's traffic have no trunk and no glovebox. Cars a script spawned (owned, job, rental) keep theirs. |
 | `gloveboxSeatRestriction` | `'auto'` | `true`: only the driver and the front passenger open the glovebox. `'auto'`: the `inventory:gloveboxseatrestriction` convar. |
 
 Without a framework, a trunk's size depends on the vehicle class, at most 60 slots and 500 kg. Empty trunk rows are deleted.

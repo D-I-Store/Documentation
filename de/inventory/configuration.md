@@ -140,6 +140,7 @@ Config.Reach = { trunk = 2.5, drop = 2.5, closeExtra = 1.5, trunkFacing = 72 }
 |--------|----------|-----------|
 | `Config.Vehicles.source` | `'auto'` | Woher die Größen von Kofferraum und Handschuhfach kommen. `'auto'`: die Größen deines alten Inventars. `'ox'`: `data/vehicles.lua` von ox_inventory. `'own'`: die Größen von `di_inventory`. |
 | `keepUnowned` | `false` | Behält den Kofferraum eines Fahrzeugs ohne Besitzer im Speicher, nachdem der letzte Spieler ihn geschlossen hat. |
+| `npc` | `false` | `false`: Autos aus dem Verkehr des Spiels haben keinen Kofferraum und kein Handschuhfach. Autos, die ein Script gespawnt hat (eigene, Job, Miete), behalten beides. |
 | `gloveboxSeatRestriction` | `'auto'` | `true`: Nur Fahrer und Beifahrer öffnen das Handschuhfach. `'auto'`: die Convar `inventory:gloveboxseatrestriction`. |
 
 Ohne Framework hängt die Größe eines Kofferraums von der Fahrzeugklasse ab, höchstens 60 Slots und 500 kg. Leere Kofferraum-Zeilen werden gelöscht.
