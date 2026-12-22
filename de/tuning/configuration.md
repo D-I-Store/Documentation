@@ -112,7 +112,7 @@ bennys = {
 | `'custom'` | Deine eigene Tabelle, über `Open.FindVehicle` und `Open.SaveVehicle` in `server/open.lua`. |
 | `'none'` | Es wird nichts geschrieben. Die Teile sind am Fahrzeug, bis es entfernt wird. |
 
-Ein Fahrzeug, das in keiner Tabelle steht (ein Mietwagen, ein Dienstfahrzeug), wird trotzdem getunt, wenn `allowed` es zulässt. Seine Teile sind dran, bis es entfernt wird.
+Ein Fahrzeug, das in keiner Tabelle steht (ein Mietwagen, ein Dienstfahrzeug), wird trotzdem getunt, wenn `allowed` es zulässt. Seine Teile sind dran, bis es entfernt wird. Das gilt auch für ein Fahrzeug mit dem Kennzeichen eines anderen Modells: Das gespeicherte Fahrzeug mit diesem Kennzeichen ändert sich nicht.
 
 Im gespeicherten Zustand eines Fahrzeugs wird nur geändert, was gekauft wurde. Alles andere darin (Tank, Schäden, Extras) bleibt, wie dein Garagen-Script es geschrieben hat.
 

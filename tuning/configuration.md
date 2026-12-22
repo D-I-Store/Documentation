@@ -112,7 +112,7 @@ bennys = {
 | `'custom'` | Your own table, through `Open.FindVehicle` and `Open.SaveVehicle` in `server/open.lua`. |
 | `'none'` | Nothing is written. The parts are on the vehicle until it is removed. |
 
-A vehicle that is in no table (a rental, a job vehicle) is tuned all the same when `allowed` lets it in. Its parts are on it until it is removed.
+A vehicle that is in no table (a rental, a job vehicle) is tuned all the same when `allowed` lets it in. Its parts are on it until it is removed. The same goes for a vehicle that wears the plate of another model: the stored vehicle with that plate is not changed.
 
 Only what was bought is changed in the stored state of a vehicle. Everything else in it (fuel, damage, extras) stays as your garage script wrote it.
 

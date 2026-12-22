@@ -74,7 +74,7 @@ Teile, die bezahlt und nicht eingebaut wurden, werden auf das Konto erstattet, v
 
 Teile, die schon eingebaut sind, bleiben am Fahrzeug und bleiben bezahlt.
 
-Verlässt jemand mitten in der Arbeit den Server, werden die offenen Teile eines Fahrzeugs aus deiner Qbox- oder ESX-Tabelle hineingeschrieben, sie sind also dran, wenn es das nächste Mal ausgeparkt wird. Bei jedem anderen Fahrzeug nennt die Server-Konsole den Betrag, der noch offen ist, und `Open.Log` bekommt die Aktion `'owed'`.
+Verlässt jemand mitten in der Arbeit den Server, werden die offenen Teile eines Fahrzeugs aus deiner Qbox- oder ESX-Tabelle hineingeschrieben, sie sind also dran, wenn es das nächste Mal ausgeparkt wird. Steht das Fahrzeug noch da, bekommt es sie sofort. Bei jedem anderen Fahrzeug nennt die Server-Konsole den Betrag, der noch offen ist, und `Open.Log` bekommt die Aktion `'owed'`.
 
 ## Dein eigenes Minispiel
 

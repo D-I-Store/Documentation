@@ -74,7 +74,7 @@ Parts that were paid and not mounted are paid back to the account they were paid
 
 Parts that are already mounted stay on the vehicle and stay paid.
 
-When the mechanic leaves the server in the middle of the work, the open parts of a vehicle in your Qbox or ESX table are written to it, so they are on it the next time it is taken out. For every other vehicle the server console names the amount that is owed, and `Open.Log` gets the action `'owed'`.
+When the mechanic leaves the server in the middle of the work, the open parts of a vehicle in your Qbox or ESX table are written to it, so they are on it the next time it is taken out. A vehicle that still stands there gets them at once. For every other vehicle the server console names the amount that is owed, and `Open.Log` gets the action `'owed'`.
 
 ## Your own minigame
 
