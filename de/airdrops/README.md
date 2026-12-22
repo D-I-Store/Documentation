@@ -5,7 +5,7 @@ icon: i-lucide-package-open
 
 # Airdrops
 
-Airdrops (`di_airdrop`) wirft Versorgungskisten am Fallschirm ab, und wer eine Kiste als Erster fertig plündert, bekommt ihre Belohnungen. Drops startest du per Admin-Befehl, per Timer oder mit Items, mit denen deine Spieler eine Kiste rufen.
+Airdrops (`di_airdrop`) bringt Versorgungskisten per Helikopter: Er fliegt heran, wirft sie ab, und sie kommen am Fallschirm herunter. Wer eine Kiste als Erster fertig plündert, bekommt ihre Belohnungen. Drops startest du per Admin-Befehl, zu zufälligen Zeiten an Orten, die du einträgst, oder mit Items, mit denen deine Spieler eine Kiste rufen.
 
 ![Ein Versorgungs-Drop im Anflug](../../airdrops/images/airdrop-cover.webp)
 
@@ -15,12 +15,13 @@ Airdrops (`di_airdrop`) wirft Versorgungskisten am Fallschirm ab, und wer eine K
 - Auf Wunsch mehrere Boxen pro Drop (`multipleLootboxes`), jede wird einzeln geplündert.
 - Geld- und Item-Belohnungen mit Chance und Mengenbereich. Item-Namen können je Framework abweichen. Was nicht ins Inventar passt, bleibt in der Box.
 - Ruf-Items: Jedes Item kann einen Drop rufen, mit Abklingzeiten, Job-Voraussetzungen und Platzierungsregeln.
-- Admin-Befehle und automatische Drops an zufälligen Orten.
+- Ein Helikopter fliegt heran und wirft die Kiste ab, für alle Spieler gleich, mit Modell, Pilot, Tempo und Anflug in der Config.
+- Admin-Befehle und automatische Drops zu zufälligen Zeiten in einem Intervall, auf Wunsch nur in einem Zeitfenster des Tages, an den Orten, die du einträgst. Der Timer bleibt über Server-Neustarts erhalten.
 - Zugangsregeln: erlaubte Jobs (mit Mindestrang und Dienst), gesperrte Jobs, Gangs und ein benötigtes Item.
 - Plündern per Taste oder per Target (ox_target).
 - Karten-Blip mit Gebietskreis, roter Rauch an der gelandeten Kiste und eine serverweite Ankündigung mit Straßenname.
 - Der Server misst bei jedem Plündern die Zeit und prüft jede Sekunde, ob der Spieler lebt, zu Fuß ist und an der Box steht.
-- Wer später beitritt, sieht eine fallende Kiste an ihrer aktuellen Position und gelandete Kisten sofort.
+- Wer später beitritt, sieht den Helikopter und eine fallende Kiste an ihrer aktuellen Position und gelandete Kisten sofort.
 - Englische und deutsche Texte sind dabei. Du kannst eine eigene Sprache hinzufügen.
 
 ## Voraussetzungen
@@ -55,9 +56,9 @@ Betritt deinen Server als Admin und führe aus:
 /airdrop
 ```
 
-Eine Kiste vom Typ `default` beginnt an deiner Position zu fallen, und ein Blip markiert sie auf der Karte. Nach 30 Sekunden landet sie, und roter Rauch steigt auf. Geh hin und drücke `E`, um sie zu plündern.
+Ein Helikopter fliegt mit einer Kiste vom Typ `default` heran, und ein Blip markiert deine Position auf der Karte. Nach 40 Sekunden ist er über dir und wirft die Kiste ab. Nach weiteren 30 Sekunden landet sie, und roter Rauch steigt auf. Geh hin und drücke `E`, um sie zu plündern.
 
-Der zweite mitgelieferte Kisten-Typ, mit 10 Sekunden Verzögerung vor dem Fall:
+Der zweite mitgelieferte Kisten-Typ, mit 10 Sekunden Verzögerung, bevor der Helikopter startet:
 
 ```bash
 /airdrop military 10

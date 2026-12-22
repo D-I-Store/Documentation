@@ -12,7 +12,7 @@ A call item is a usable item that calls a crate down where the player stands, li
 2. The server checks cooldowns, the item, access, required jobs online and the place.
 3. The client checks that the player is not inside an interior and plays the use animation with a progress bar.
 4. The server checks again that the player has not moved more than 5 metres and that the place is still valid, then takes the item.
-5. Red smoke marks the spot. After `delay` seconds the crate starts to fall, and the announcement goes out to every player.
+5. Red smoke marks the spot, and the player learns when the crate arrives (`delay` plus the helicopter's flight). After `delay` seconds the helicopter takes off, and the announcement goes out to every player.
 
 The use comes from your framework's usable item system on the server, so a client cannot fake it. If a check fails or the player cancels the progress bar, the player keeps the item and no cooldown starts.
 
@@ -81,7 +81,7 @@ Config.CallItems = {
 |--------|---------|---------|
 | `item` | (required) | Item name, or one name per framework. |
 | `crate` | `'default'` | Crate type from `Config.Crates`. An unknown type logs a warning and the item is not registered. |
-| `delay` | `30` | Seconds from use until the crate starts to fall. |
+| `delay` | `30` | Seconds from use until the helicopter takes off. |
 | `consume` | `true` | Remove one item on use. `false` = the player keeps it. |
 | `cooldown` | `10 * 60` | Seconds before the same player can call again with this item. `0` = none. |
 | `globalCooldown` | `0` | Seconds before anyone can call again with this item. `0` = none. |
@@ -115,7 +115,7 @@ While the progress bar runs, movement, vehicle and combat controls are blocked.
 
 ### signal
 
-The signal uses the smoke effect from `Config.Flare` and burns until the crate lands (the delay plus the crate's fall time). There is no signal when `delay` is `0` or when `Config.Flare.enabled` is `false`.
+The signal uses the smoke effect from `Config.Flare` and burns until the crate lands (the delay, the helicopter's flight and the crate's fall time). There is no signal when `delay` is `0` or when `Config.Flare.enabled` is `false`.
 
 ## Cooldowns
 

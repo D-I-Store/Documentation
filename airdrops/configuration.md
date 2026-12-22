@@ -4,7 +4,7 @@ order: 1
 
 # Configuration
 
-All Airdrops settings live in `config.lua`. This page covers the general options, crate types and their defaults, and the security and visual settings.
+All Airdrops settings live in `config.lua`. This page covers the general options, crate types and their defaults, the helicopter, and the security and visual settings.
 
 ## General options
 
@@ -106,11 +106,26 @@ The defaults are GTA props. Any streamed model works. [Airdrop Props](../airdrop
 > [!IMPORTANT]
 > The wooden crate is a DLC prop and needs a recent game build (`sv_enforceGameBuild` in your `server.cfg`). On an older build, set `models.falling` and `models.landed` to `'prop_drop_armscrate_01b'`. If a model cannot be loaded, the client prints a warning: without a falling model the crate skips the fall, without a landed model the box can still be looted at its spot.
 
+### helicopter
+
+A helicopter flies in at `fall.height` above the target, drops the crate when it is right above it and flies on. The crate then falls on its parachute. Every player sees the same flight at the same place. The helicopter is not networked, so it cannot be shot down or entered.
+
+| Option | Default | Meaning |
+|--------|---------|---------|
+| `helicopter.model` | `'cargobob'` | Helicopter model. `false` = no helicopter: the crate falls from the sky at once. `helicopter = false` does the same. |
+| `helicopter.pilot` | `'s_m_m_pilot_02'` | Pilot in the seat. `false` = no pilot. |
+| `helicopter.speed` | `30.0` | Metres per second. |
+| `helicopter.distance` | `1200.0` | Metres it flies in from, and away again. |
+
+The flight takes `distance / speed` seconds before the fall starts, 40 seconds with the defaults. The server counts it in: a loot before the landing is refused, and the lifetime starts at the landing.
+
+The helicopter comes from a random direction, or from the `heading` of an automatic drop's spot (see [Commands](./commands.md#spots)). It flies a straight line and does not avoid terrain, so give a spot a heading where the way in crosses hills or tall buildings, or raise `fall.height`.
+
 ### fall
 
 | Option | Default | Meaning |
 |--------|---------|---------|
-| `fall.height` | `200.0` | Metres above the target where the crate starts. |
+| `fall.height` | `200.0` | Metres above the target where the crate starts. The helicopter flies at this height. |
 | `fall.duration` | `30` | Seconds the fall takes. `0` = the crate lands at once. |
 
 The server refuses any loot before the fall time is over.
@@ -216,7 +231,7 @@ Formats and examples: [Access and interaction](./access-and-interaction.md#who-m
 
 ## Announcement
 
-`Config.Announce` sends a message to every player when a crate starts to fall.
+`Config.Announce` sends a message to every player when the helicopter takes off, or without a helicopter when the crate starts to fall.
 
 | Option | Default | Meaning |
 |--------|---------|---------|
@@ -225,7 +240,7 @@ Formats and examples: [Access and interaction](./access-and-interaction.md#who-m
 | `type` | `'inform'` | Notification type. |
 | `duration` | `10000` | Milliseconds the notification stays. |
 
-With a delay (from the command, an automatic drop or a call item), the announcement comes when the fall starts, not when the drop is requested.
+With a delay (from the command, an automatic drop or a call item), the announcement comes when the helicopter takes off after the delay, not when the drop is requested.
 
 ## Other sections
 

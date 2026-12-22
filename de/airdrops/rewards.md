@@ -39,7 +39,7 @@ Die `rewards`-Liste einer Kiste ersetzt die Liste in `Config.CrateDefaults`, die
 
 ## Chance und Menge
 
-Die Belohnungen einer Box werden einmal ausgewürfelt, wenn die Kiste zu fallen beginnt. Für jeden Eintrag gilt:
+Die Belohnungen einer Box werden einmal ausgewürfelt, wenn der Drop startet (der Helikopter abhebt). Für jeden Eintrag gilt:
 
 1. Der Eintrag muss seine `chance` bestehen. Mit `chance = 0.25` droppt er in etwa einer von vier Kisten.
 2. Die Menge ist eine zufällige ganze Zahl zwischen `min` und `max`, beide eingeschlossen.

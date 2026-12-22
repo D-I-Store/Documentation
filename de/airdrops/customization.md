@@ -96,7 +96,7 @@ Ein Text, den du weglässt, erscheint auf Englisch. Die Konsole nennt jeden fehl
 
 `server/open.lua` enthält Funktionen, die das Script auf dem Server aufruft. Ändere ihren Inhalt, behalte ihre Namen.
 
-Der `drop`, den die Hooks bekommen, enthält `id`, `crate` (den Namen des Typs), `label`, `position` (das Ziel) und `boxes`, eine Liste mit einem Eintrag pro Box (`position`, `rewards`, `looted`).
+Der `drop`, den die Hooks bekommen, enthält `id`, `crate` (den Namen des Typs), `label`, `position` (das Ziel), `heading` (die Himmelsrichtung, aus der der Helikopter kommt) und `boxes`, eine Liste mit einem Eintrag pro Box (`position`, `rewards`, `looted`).
 
 ### Open.CanCollect
 
@@ -133,7 +133,7 @@ function Open.OnSpawned(drop)
 end
 ```
 
-Wird aufgerufen, wenn eine Kiste zu fallen beginnt, nach einer möglichen Verzögerung.
+Wird aufgerufen, wenn ein Drop unterwegs ist, nach einer möglichen Verzögerung: wenn sein Helikopter startet, ohne Helikopter, wenn die Kiste zu fallen beginnt.
 
 Beispiel: jeden Drop in der Serverkonsole protokollieren.
 
@@ -189,7 +189,7 @@ end
 | Hook | Wann er läuft |
 |------|---------------|
 | `OpenClient.Notify(message, kind)` | Jede Airdrop-Meldung an diesen Spieler: Ergebnisse des Plünderns und Ablehnungen. |
-| `OpenClient.Announce(label, message, street, position)` | Eine Kiste beginnt zu fallen. `street` kann `nil` sein. |
+| `OpenClient.Announce(label, message, street, position)` | Ein Drop ist unterwegs (der Helikopter startet). `street` kann `nil` sein. |
 | `OpenClient.Progress(options)` | Der Fortschrittsbalken für Plündern und Ruf-Items. Muss warten und `true` zurückgeben, wenn er durchgelaufen ist, `false` bei Abbruch. |
 | `OpenClient.CancelProgress()` | Ein laufendes Plündern wird gestoppt. |
 | `OpenClient.ShowPrompt(text, entity)` | Der Hinweis `[E] Airdrop plündern` im Tastenmodus. `entity` ist das, wozu der Hinweis gehört (di_interact umrandet es), oder `nil`. |
@@ -222,7 +222,8 @@ Andere Server-Scripts können Drops über Exporte steuern.
 local id, reason = exports.di_airdrop:Spawn({
     crate = 'military',          -- Kisten-Typ, Standard 'default'
     position = vec3(x, y, z),    -- Zielposition
-    delay = 0,                   -- Sekunden vor dem Fall
+    delay = 0,                   -- Sekunden, bevor der Helikopter startet
+    heading = nil,               -- Himmelsrichtung, aus der der Helikopter kommt, standardmäßig zufällig
     rewards = nil,               -- optionale Belohnungstabelle, ersetzt die Belohnungen der Kiste
 })
 
@@ -233,7 +234,7 @@ exports.di_airdrop:GetDrops()    -- Liste der aktiven Drops
 
 `Spawn` gibt die Drop-ID zurück, oder `nil` und einen Grund: `'unknown_crate'`, `'max_active'` oder `'denied'` (keine gültige Position). `rewards` nutzt das Format aus [Belohnungen](./rewards.md#die-belohnungstabelle).
 
-`GetDrops` gibt einen Eintrag pro Drop zurück, der zu fallen begonnen hat, mit `id`, `crate`, `position`, `boxes` (`x`, `y`, `z`, `looted`) und `fallMs` (Millisekunden Fall, die noch übrig sind).
+`GetDrops` gibt einen Eintrag pro Drop zurück, der unterwegs ist, mit `id`, `crate`, `position`, `boxes` (`x`, `y`, `z`, `looted`), `heading`, `flightTotal` (Millisekunden des Anflugs), `flightMs` (Millisekunden, bis sich die Kiste löst), `elapsedMs` (Millisekunden seit dem Start des Helikopters) und `fallMs` (Millisekunden, bis sie gelandet ist, Flug und Fall zusammen).
 
 ## Events
 
@@ -241,7 +242,7 @@ Das Script löst diese Server-Events aus. Höre mit `AddEventHandler` in einem a
 
 | Event | Argumente | Wann |
 |-------|-----------|------|
-| `di_airdrop:server:spawned` | `id, data` | Eine Kiste beginnt zu fallen. `data` hat dieselben Felder wie ein Eintrag von `GetDrops`. |
+| `di_airdrop:server:spawned` | `id, data` | Ein Drop ist unterwegs (der Helikopter startet). `data` hat dieselben Felder wie ein Eintrag von `GetDrops`. |
 | `di_airdrop:server:collected` | `id, src, paid, box` | Eine Box wurde vollständig geplündert. `box` ist ihre Nummer. |
 | `di_airdrop:server:removed` | `id, looterName` | Ein Drop ist weg. `looterName` ist gesetzt, wenn die letzte Box geplündert wurde, und `nil`, wenn er abgelaufen ist oder entfernt wurde. |
 | `di_airdrop:server:called` | `id, src, itemName` | Ein Spieler hat mit einem Ruf-Item einen Drop gerufen. |

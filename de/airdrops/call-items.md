@@ -12,7 +12,7 @@ Ein Ruf-Item ist ein benutzbares Item, das eine Kiste dorthin ruft, wo der Spiel
 2. Der Server prüft Abklingzeiten, das Item, den Zugang, die nötigen Jobs online und den Ort.
 3. Der Client prüft, dass der Spieler nicht in einem Interior ist, und spielt die Benutzen-Animation mit einem Fortschrittsbalken ab.
 4. Der Server prüft erneut, dass sich der Spieler nicht mehr als 5 Meter bewegt hat und der Ort noch gültig ist, dann nimmt er das Item.
-5. Roter Rauch markiert die Stelle. Nach `delay` Sekunden beginnt die Kiste zu fallen, und die Ankündigung geht an jeden Spieler.
+5. Roter Rauch markiert die Stelle, und der Spieler erfährt, wann die Kiste ankommt (`delay` plus der Flug des Helikopters). Nach `delay` Sekunden startet der Helikopter, und die Ankündigung geht an jeden Spieler.
 
 Die Benutzung kommt serverseitig aus dem System für benutzbare Items deines Frameworks, ein Client kann sie also nicht fälschen. Schlägt eine Prüfung fehl oder bricht der Spieler den Fortschrittsbalken ab, behält er das Item, und keine Abklingzeit startet.
 
@@ -81,7 +81,7 @@ Config.CallItems = {
 |--------|----------|-----------|
 | `item` | (Pflicht) | Item-Name oder ein Name je Framework. |
 | `crate` | `'default'` | Kisten-Typ aus `Config.Crates`. Ein unbekannter Typ erzeugt eine Warnung, und das Item wird nicht registriert. |
-| `delay` | `30` | Sekunden von der Benutzung, bis die Kiste zu fallen beginnt. |
+| `delay` | `30` | Sekunden von der Benutzung, bis der Helikopter startet. |
 | `consume` | `true` | Entfernt bei der Benutzung ein Item. `false` = der Spieler behält es. |
 | `cooldown` | `10 * 60` | Sekunden, bis derselbe Spieler mit diesem Item wieder rufen kann. `0` = keine. |
 | `globalCooldown` | `0` | Sekunden, bis irgendjemand mit diesem Item wieder rufen kann. `0` = keine. |
@@ -115,7 +115,7 @@ Solange der Fortschrittsbalken läuft, sind Bewegung, Fahrzeugsteuerung und Kamp
 
 ### signal
 
-Das Signal nutzt den Rauch-Effekt aus `Config.Flare` und brennt, bis die Kiste landet (die Verzögerung plus die Fallzeit der Kiste). Es gibt kein Signal, wenn `delay` auf `0` steht oder `Config.Flare.enabled` auf `false`.
+Das Signal nutzt den Rauch-Effekt aus `Config.Flare` und brennt, bis die Kiste landet (die Verzögerung, der Flug des Helikopters und die Fallzeit der Kiste). Es gibt kein Signal, wenn `delay` auf `0` steht oder `Config.Flare.enabled` auf `false`.
 
 ## Abklingzeiten
 

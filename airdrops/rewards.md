@@ -39,7 +39,7 @@ A crate's `rewards` list replaces the list in `Config.CrateDefaults`, which is e
 
 ## Chance and amount
 
-The loot of a box is rolled once, when the crate starts to fall. For every entry:
+The loot of a box is rolled once, when the drop starts (the helicopter takes off). For every entry:
 
 1. The entry must pass its `chance`. With `chance = 0.25` it drops in about one of four crates.
 2. The amount is a random whole number between `min` and `max`, both included.

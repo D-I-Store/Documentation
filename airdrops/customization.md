@@ -96,7 +96,7 @@ A text you leave out is shown in English. The console names each missing text on
 
 `server/open.lua` holds functions the script calls on the server. Change their bodies, keep their names.
 
-The `drop` passed to the hooks holds `id`, `crate` (the type name), `label`, `position` (the target) and `boxes`, a list with one entry per box (`position`, `rewards`, `looted`).
+The `drop` passed to the hooks holds `id`, `crate` (the type name), `label`, `position` (the target), `heading` (the compass direction the helicopter comes from) and `boxes`, a list with one entry per box (`position`, `rewards`, `looted`).
 
 ### Open.CanCollect
 
@@ -133,7 +133,7 @@ function Open.OnSpawned(drop)
 end
 ```
 
-Called when a crate starts to fall, after any delay.
+Called when a drop is on its way, after any delay: when its helicopter takes off, or without a helicopter when the crate starts to fall.
 
 Example: log every drop in the server console.
 
@@ -189,7 +189,7 @@ end
 | Hook | When it runs |
 |------|--------------|
 | `OpenClient.Notify(message, kind)` | Every airdrop message to this player: loot results and refusals. |
-| `OpenClient.Announce(label, message, street, position)` | A crate starts to fall. `street` can be `nil`. |
+| `OpenClient.Announce(label, message, street, position)` | A drop is on its way (the helicopter takes off). `street` can be `nil`. |
 | `OpenClient.Progress(options)` | The loot and call item progress bar. Must wait and return `true` when completed, `false` when cancelled. |
 | `OpenClient.CancelProgress()` | A loot in progress is stopped. |
 | `OpenClient.ShowPrompt(text, entity)` | The `[E] Loot airdrop` prompt in key mode. `entity` is what it belongs to (outlined by di_interact) or `nil`. |
@@ -222,7 +222,8 @@ Other server scripts can control drops through exports.
 local id, reason = exports.di_airdrop:Spawn({
     crate = 'military',          -- crate type, default 'default'
     position = vec3(x, y, z),    -- target position
-    delay = 0,                   -- seconds before the fall
+    delay = 0,                   -- seconds before the helicopter takes off
+    heading = nil,               -- compass direction the helicopter comes from, random by default
     rewards = nil,               -- optional loot table that replaces the crate's rewards
 })
 
@@ -233,7 +234,7 @@ exports.di_airdrop:GetDrops()    -- list of active drops
 
 `Spawn` returns the drop id, or `nil` and a reason: `'unknown_crate'`, `'max_active'` or `'denied'` (no valid position). `rewards` uses the format from [Rewards](./rewards.md#the-loot-table).
 
-`GetDrops` returns one entry per drop that has started to fall, with `id`, `crate`, `position`, `boxes` (`x`, `y`, `z`, `looted`) and `fallMs` (milliseconds of fall still left).
+`GetDrops` returns one entry per drop that is on its way, with `id`, `crate`, `position`, `boxes` (`x`, `y`, `z`, `looted`), `heading`, `flightTotal` (milliseconds of the helicopter's flight in), `flightMs` (milliseconds until the crate comes loose), `elapsedMs` (milliseconds since the helicopter took off) and `fallMs` (milliseconds until it has landed, flight and fall together).
 
 ## Events
 
@@ -241,7 +242,7 @@ The script triggers these server events. Listen to them with `AddEventHandler` i
 
 | Event | Arguments | When |
 |-------|-----------|------|
-| `di_airdrop:server:spawned` | `id, data` | A crate starts to fall. `data` has the same fields as a `GetDrops` entry. |
+| `di_airdrop:server:spawned` | `id, data` | A drop is on its way (the helicopter takes off). `data` has the same fields as a `GetDrops` entry. |
 | `di_airdrop:server:collected` | `id, src, paid, box` | A box was looted completely. `box` is its number. |
 | `di_airdrop:server:removed` | `id, looterName` | A drop is gone. `looterName` is set when the last box was looted, `nil` when it expired or was cleared. |
 | `di_airdrop:server:called` | `id, src, itemName` | A player called a drop with a call item. |

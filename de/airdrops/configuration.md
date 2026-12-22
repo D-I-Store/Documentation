@@ -4,7 +4,7 @@ order: 1
 
 # Konfiguration
 
-Alle Einstellungen von Airdrops stehen in der `config.lua`. Diese Seite behandelt die allgemeinen Optionen, die Kisten-Typen mit ihren Standardwerten sowie die Einstellungen für Sicherheit und Darstellung.
+Alle Einstellungen von Airdrops stehen in der `config.lua`. Diese Seite behandelt die allgemeinen Optionen, die Kisten-Typen mit ihren Standardwerten, den Helikopter sowie die Einstellungen für Sicherheit und Darstellung.
 
 ## Allgemeine Optionen
 
@@ -106,11 +106,26 @@ Die Standardwerte sind GTA-Props. Jedes gestreamte Modell funktioniert. [Airdrop
 > [!IMPORTANT]
 > Die Holzkiste ist ein DLC-Prop und braucht einen aktuellen Game Build (`sv_enforceGameBuild` in deiner `server.cfg`). Auf einem älteren Build setzt du `models.falling` und `models.landed` auf `'prop_drop_armscrate_01b'`. Lässt sich ein Modell nicht laden, gibt der Client eine Warnung aus: Ohne fallendes Modell überspringt die Kiste den Fall, ohne gelandetes Modell lässt sich die Box an ihrer Stelle trotzdem plündern.
 
+### helicopter
+
+Ein Helikopter fliegt in `fall.height` über dem Ziel heran, wirft die Kiste ab, sobald er genau darüber ist, und fliegt weiter. Danach fällt die Kiste am Fallschirm. Alle Spieler sehen denselben Flug an derselben Stelle. Der Helikopter ist nicht vernetzt, man kann ihn also weder abschießen noch einsteigen.
+
+| Option | Standard | Bedeutung |
+|--------|---------|---------|
+| `helicopter.model` | `'cargobob'` | Modell des Helikopters. `false` = kein Helikopter: Die Kiste fällt sofort vom Himmel. `helicopter = false` bewirkt dasselbe. |
+| `helicopter.pilot` | `'s_m_m_pilot_02'` | Pilot auf dem Sitz. `false` = kein Pilot. |
+| `helicopter.speed` | `30.0` | Meter pro Sekunde. |
+| `helicopter.distance` | `1200.0` | Meter, aus denen er heranfliegt und wieder wegfliegt. |
+
+Der Flug dauert `distance / speed` Sekunden, bevor der Fall beginnt, mit den Standardwerten 40 Sekunden. Der Server rechnet ihn mit ein: Plündern vor der Landung wird abgelehnt, und die Lebensdauer beginnt mit der Landung.
+
+Der Helikopter kommt aus einer zufälligen Richtung oder aus dem `heading` des Ortes eines automatischen Drops (siehe [Befehle](./commands.md#orte)). Er fliegt eine gerade Linie und weicht dem Gelände nicht aus. Gib einem Ort also ein `heading`, wo der Weg über Hügel oder hohe Gebäude führt, oder erhöhe `fall.height`.
+
 ### fall
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
-| `fall.height` | `200.0` | Meter über dem Ziel, in denen die Kiste startet. |
+| `fall.height` | `200.0` | Meter über dem Ziel, in denen die Kiste startet. Der Helikopter fliegt in dieser Höhe. |
 | `fall.duration` | `30` | Sekunden, die der Fall dauert. `0` = die Kiste landet sofort. |
 
 Vor Ablauf der Fallzeit lehnt der Server jedes Plündern ab.
@@ -216,7 +231,7 @@ Formate und Beispiele: [Zugang und Interaktion](./access-and-interaction.md#wer-
 
 ## Ankündigung
 
-`Config.Announce` schickt eine Nachricht an jeden Spieler, wenn eine Kiste zu fallen beginnt.
+`Config.Announce` schickt eine Nachricht an jeden Spieler, wenn der Helikopter startet, ohne Helikopter, wenn die Kiste zu fallen beginnt.
 
 | Option | Standard | Bedeutung |
 |--------|----------|-----------|
@@ -225,7 +240,7 @@ Formate und Beispiele: [Zugang und Interaktion](./access-and-interaction.md#wer-
 | `type` | `'inform'` | Typ der Benachrichtigung. |
 | `duration` | `10000` | Millisekunden, die die Benachrichtigung sichtbar bleibt. |
 
-Mit einer Verzögerung (durch den Befehl, einen automatischen Drop oder ein Ruf-Item) kommt die Ankündigung, wenn der Fall beginnt, nicht wenn der Drop angefordert wird.
+Mit einer Verzögerung (durch den Befehl, einen automatischen Drop oder ein Ruf-Item) kommt die Ankündigung, wenn der Helikopter nach der Verzögerung startet, nicht wenn der Drop angefordert wird.
 
 ## Weitere Abschnitte
 
