@@ -166,7 +166,7 @@ Die App säubert jedes Feld: Eine Zeile ohne Item-Namen oder ganzen Preis fällt
 
 | Hook | Wann er läuft |
 |------|---------------|
-| `Open.FactionMembers(kind, name, limit)` | Jedes Mitglied eines Jobs oder einer Gang, online oder nicht, als `{ identifier, name, grade }`. Standard: die Tabelle `players` von Qbox (der Hauptjob eines Charakters) und `users` von ESX. |
+| `Open.FactionMembers(kind, name, limit)` | Jedes Mitglied eines Jobs oder einer Gang, online oder nicht, als `{ identifier, name, grade }`. Standard: die Tabelle `players` von Qbox (der Hauptjob eines Charakters) und `users` von ESX. Gib `nil` zurück, wenn dein Framework es nicht weiß: Wer in einer Liste fehlt, gilt als ausgeschieden und verliert Gehalt und Rechte. |
 | `Open.FactionSetGrade(kind, name, identifier, grade)` | Gibt einem Mitglied, das offline ist, einen anderen Rang. Gib genau `true` zurück, wenn es gespeichert ist. Standard: `SetJob` / `SetGang` von qbx_core auf Qbox, die Tabelle `users` auf ESX, auf Standalone abgelehnt. Auf ESX nur, solange das Mitglied den Job oder die Gang noch hat. |
 | `Open.FactionDismiss(kind, name, identifier)` | Entfernt ein Mitglied, das offline ist. Gib genau `true` zurück, wenn es gespeichert ist. Standard: wie oben, auf `Config.Faction.dismissJob` (oder `dismissGang`). |
 | `Open.OnFactionPayday(kind, name, identifier, payday, src)` | Ein Verwalter hat ein Gehalt gesetzt. `payday` ist eine ganze Zahl, oder `nil` für das Gehalt des Rangs. Gib es hier an dein Gehalts-Script weiter, oder lass das Script `GetFactionPayday` fragen. |

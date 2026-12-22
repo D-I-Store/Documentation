@@ -166,7 +166,7 @@ The app cleans every field: a row without an item name or a whole price is left 
 
 | Hook | When it runs |
 |------|--------------|
-| `Open.FactionMembers(kind, name, limit)` | Every member of a job or gang, online or not, as `{ identifier, name, grade }`. Default: the `players` table of Qbox (the main job of a character) and ESX's `users` table. |
+| `Open.FactionMembers(kind, name, limit)` | Every member of a job or gang, online or not, as `{ identifier, name, grade }`. Default: the `players` table of Qbox (the main job of a character) and ESX's `users` table. Return `nil` when your framework cannot tell: a member missing from a list counts as gone and loses their payday and rights. |
 | `Open.FactionSetGrade(kind, name, identifier, grade)` | Gives an offline member another grade. Return exactly `true` when saved. Default: qbx_core's `SetJob` / `SetGang` on Qbox, the `users` table on ESX, refused on standalone. On ESX only while the member still has that job or gang. |
 | `Open.FactionDismiss(kind, name, identifier)` | Removes an offline member. Return exactly `true` when saved. Default: as above, to `Config.Faction.dismissJob` (or `dismissGang`). |
 | `Open.OnFactionPayday(kind, name, identifier, payday, src)` | A manager set a payday. `payday` is a whole number, or `nil` for the pay of the rank. Hand it to your salary script here, or let that script ask `GetFactionPayday`. |
