@@ -57,7 +57,7 @@ Beim Platzieren folgt eine durchscheinende Kopie des Props (der Geist) deinem Ma
 - `Bild auf` und `Bild ab` heben und senken es um den Rasterschritt (0,05 m, wenn das Raster aus ist).
 - `Shift` gibt feine Schritte: 1° und 0,01 m.
 
-Ein Prop, das nicht in der Liste des Spiels steht, zum Beispiel eines, das eine andere Ressource streamt, setzt du über seinen genauen Namen: Tipp den ganzen Namen, dann erscheint die Zeile `Modell <Name> platzieren`. Das braucht `Config.Props.custom`, und jeder Spieler braucht das Modell. Der Server lehnt Modelle aus `Config.Models.block` ab, und mit gesetztem `Config.Models.allowOnly` jedes Modell, das weder auf dieser Liste noch in einer Kategorie steht. Diese Regeln gelten für jedes Modell, das das Team setzt, auch beim Kopieren und Einfügen.
+Ein Prop, das nicht in der Liste des Spiels steht, zum Beispiel eines, das eine andere Ressource streamt, setzt du über seinen genauen Namen: Tipp den ganzen Namen, dann erscheint die Zeile `Modell <Name> platzieren`, sobald dein Spiel das Modell hat (die Ressource, die es streamt, läuft). Das braucht `Config.Props.custom`, und jeder Spieler braucht das Modell. Der Server lehnt Modelle aus `Config.Models.block` ab, und mit gesetztem `Config.Models.allowOnly` jedes Modell, das weder auf dieser Liste noch in einer Kategorie steht. Diese Regeln gelten für jedes Modell, das das Team setzt, auch beim Kopieren und Einfügen.
 
 Mit dem Recht `categories` legt `K` die ausgewählte Zeile des Menüs **Platzieren** in eine Kategorie, die im Spiel angelegt wurde, oder in eine neue. **Platzieren > Kategorien verwalten** legt diese Kategorien an, ändert und löscht sie. Siehe [Kategorien aus dem Spiel](./configuration.md#kategorien-aus-dem-spiel).
 

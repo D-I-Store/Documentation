@@ -120,7 +120,7 @@ The refund goes to the prop's owner, also when the zone owner removed it. The ow
 
 ### Owners who are offline
 
-A refund for a player who is not online is stored in `di_propplacer_payouts`. It is paid at the player's next login, with `You got $ 300 back for decorations of a place that was removed.` If a payment fails, a `lost` line goes to `Open.Log`, which always prints in the console.
+A refund for a player who is not online, or whose pockets have no room for the item, is stored in `di_propplacer_payouts`. It is paid at the player's next login, with `You got $ 300 back for decorations of a place that was removed.` If a payment at login fails, it waits for the login after that. If a refund cannot be stored, a `lost` line goes to `Open.Log`, which always prints in the console.
 
 ### A new owner
 

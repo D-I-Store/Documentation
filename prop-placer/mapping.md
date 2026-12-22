@@ -57,7 +57,7 @@ While you place, a see-through copy of the prop (the ghost) follows your cursor.
 - `Page Up` and `Page Down` lift and lower it by the grid step (0.05 m when the grid is off).
 - `Shift` gives fine steps: 1° and 0.01 m.
 
-A prop that is not in the game list, for example one another resource streams, is placed by its exact name: type the whole name, and a row **Place model** with that name appears. It needs `Config.Props.custom`, and every player must have the model. The server refuses models in `Config.Models.block`, and with `Config.Models.allowOnly` set, every model that is neither on that list nor in a category. These rules count for every model staff place, also for copies and pastes.
+A prop that is not in the game list, for example one another resource streams, is placed by its exact name: type the whole name, and a row **Place model** with that name appears once your game has that model (the resource that streams it runs). It needs `Config.Props.custom`, and every player must have the model. The server refuses models in `Config.Models.block`, and with `Config.Models.allowOnly` set, every model that is neither on that list nor in a category. These rules count for every model staff place, also for copies and pastes.
 
 With the right `categories`, `K` adds the selected row of the **Place** menu to a category made in the game, or to a new one. **Place > Manage categories** makes, changes and deletes these categories. See [Categories made in the game](./configuration.md#categories-made-in-the-game).
 

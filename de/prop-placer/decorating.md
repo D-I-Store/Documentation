@@ -120,7 +120,7 @@ Die Erstattung geht an den Besitzer des Props, auch wenn der Besitzer der Zone e
 
 ### Besitzer, die offline sind
 
-Eine Erstattung für einen Spieler, der nicht online ist, wird in `di_propplacer_payouts` gespeichert. Sie wird beim nächsten Login des Spielers ausgezahlt, mit `Du hast $ 300 für die Einrichtung eines entfernten Orts zurückbekommen.` Scheitert eine Zahlung, geht eine `lost`-Zeile an `Open.Log`, die immer in der Konsole erscheint.
+Eine Erstattung für einen Spieler, der nicht online ist oder keinen Platz für das Item hat, wird in `di_propplacer_payouts` gespeichert. Sie wird beim nächsten Login des Spielers ausgezahlt, mit `Du hast $ 300 für die Einrichtung eines entfernten Orts zurückbekommen.` Scheitert eine Auszahlung beim Login, wartet sie auf den nächsten. Lässt sich eine Erstattung nicht speichern, geht eine `lost`-Zeile an `Open.Log`, die immer in der Konsole erscheint.
 
 ### Ein neuer Besitzer
 

@@ -150,7 +150,7 @@ Der Mauszeiger ist zu sehen, solange der Editor offen ist.
 
 - Halte die rechte Maustaste, um dich umzusehen. Der Zeiger verschwindet, ein Punkt markiert die Bildmitte.
 - Auf dem Menü: Zeigen wählt eine Zeile aus, ein Klick öffnet sie, das Mausrad bewegt durch die Zeilen. Ein Klick auf eine Zeile mit Liste (`<` Wert `>`) zeigt den nächsten Wert, ein Klick auf ihren linken Pfeil den vorigen.
-- Ein Klick ins Suchfeld schreibt hinein. `Enter` oder `Esc` gibt die Tasten an den Editor zurück.
+- Ein Klick ins Suchfeld schreibt hinein. Während du tippst, zeigst du auf ein Ergebnis und klickst es an: Der Editor nimmt es und bekommt seine Tasten zurück. `Enter`, `Esc` oder ein Klick neben das Menü gibt die Tasten ebenfalls zurück.
 - Überall sonst zielt der Zeiger: Platzieren, Auswählen, Messen und die Türen und Objekte der Map folgen ihm.
 
 Ein Dialog, der nach einer Zahl fragt, hat ein Feld. Zeilen mit mehreren Zahlen (eine Position, eine Drehung, die Kopien von **Reihe**, **Raster** und **Kreis**, die Größe einer Zone) zeigen eine Zeile je Zahl.

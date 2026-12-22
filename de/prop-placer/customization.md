@@ -42,7 +42,7 @@ Die Namen der Kategorien und ihrer Props stehen in der `categories.lua` (`label 
 | `Open.CanUseDoor(src, door, allowed)` | Ein Spieler will eine eingebaute Tür ab- oder aufschließen, und wenn der Server entscheidet, wem er den Hinweis einer Tür zeigt. `door` ist `{ id, prop, model, pos, label, locked, zone }` (`zone` ist der Schlüssel der Zone oder `nil`). `allowed` ist die eingebaute Antwort. | Die endgültige Antwort, `true` oder `false`. Alles andere behält `allowed`. | `allowed` |
 | `Open.IsDead(src)` | Bei jeder Anfrage und jede Sekunde für Spieler mit offenem Editor. | `true` bei tot oder am Boden. Ein Fehler zählt als tot. | Gesundheit des Peds, die State Bags `isDead` und `dead`, die Metadaten `isdead` und `inlaststand` von Qbox. |
 | `Open.TakePayment(src, price, reason)` | Ein Spieler setzt ein Prop, das etwas kostet. `price` ist `{ money, account }` oder `{ item }`. | Genau `true`, wenn bezahlt. | `DI.RemoveItem(src, item, 1)` oder `DI.RemoveMoney(src, account, money, reason)`. |
-| `Open.Refund(src, price, reason)` | Geld oder ein Item geht an einen Spieler zurück, der online ist: ein entferntes Prop, eine entfernte Zone, ein neuer Besitzer mit `'refund'`, eine Auszahlung beim Login. Gleicher `price` wie oben. | Genau `true`, wenn gegeben. Alles andere wird als `lost` geloggt. | `DI.AddItem(src, item, 1)` oder `DI.AddMoney(src, account, money, reason)`. |
+| `Open.Refund(src, price, reason)` | Geld oder ein Item geht an einen Spieler zurück, der online ist: ein entferntes Prop, eine entfernte Zone, ein neuer Besitzer mit `'refund'`, eine Auszahlung beim Login. Gleicher `price` wie oben. | Genau `true`, wenn gegeben. Bei allem anderen wartet sie auf den nächsten Login des Spielers. | `DI.AddItem(src, item, 1)` oder `DI.AddMoney(src, account, money, reason)`. |
 | `Open.Log(src, action, data)` | Etwas hat sich geändert. Siehe unten. | Wird ignoriert. | Konsole und Webhook, siehe unten. |
 
 Beispiel: Eine Razzia der Polizei darf jede Tür öffnen.
@@ -216,7 +216,7 @@ Prop Placer legt diese Tabellen beim ersten Start an. Der Server lädt sie beim 
 | `di_propplacer_hides` | Ausgeblendete Map-Objekte: `id`, `project`, `hash`, `x`, `y`, `z`, `radius`. |
 | `di_propplacer_zones` | Zonen: `zone_key`, `label`, `ox`, `oy`, `oz`, `oh`, `shape`, `bucket`, `build`, `doors`, `owner`, `limits`, `categories`, `search`, `prices`, `refund`, `source`, `persistent`. |
 | `di_propplacer_categories` | Im Spiel angelegte Kategorien: `id`, `label`, `access`, `price`, `props` (JSON), `sort`, `created_by`, `updated_at`. |
-| `di_propplacer_payouts` | Erstattungen, die auf einen Spieler warten, der offline ist: `id`, `identifier`, `amount`, `account`, `item`, `reason`, `at`. |
+| `di_propplacer_payouts` | Erstattungen, die auf den nächsten Login eines Spielers warten: `id`, `identifier`, `amount`, `account`, `item`, `reason`, `at`. |
 
 ### Charakter-Identifier
 

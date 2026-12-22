@@ -150,7 +150,7 @@ The cursor shows the whole time the editor is open.
 
 - Hold the right mouse button to look around. The cursor hides and a dot marks the middle of the screen.
 - On the menu: pointing at a row selects it, a click opens it, the scroll wheel moves through the rows. A click on a row with a list (`<` value `>`) shows the next value, a click on its left arrow the one before.
-- A click into the search field types into it. `Enter` or `Esc` gives the keys back to the editor.
+- A click into the search field types into it. While you type, point at a result and click it: the editor takes it and gets its keys back. `Enter`, `Esc` or a click outside the menu also gives the keys back.
 - Anywhere else the cursor aims: placing, selecting, measuring and the doors and objects of the map follow it.
 
 A dialog that asks for a number has one field. Rows that hold several numbers (a position, a rotation, the copies of **Row**, **Grid** and **Circle**, the size of a zone) show one row per number.

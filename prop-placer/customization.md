@@ -42,7 +42,7 @@ The names of the categories and their props are in `categories.lua` (`label = { 
 | `Open.CanUseDoor(src, door, allowed)` | A player wants to lock or unlock a built-in door, and when the server decides whom to show a door's prompt. `door` is `{ id, prop, model, pos, label, locked, zone }` (`zone` is the zone key or `nil`). `allowed` is the built-in answer. | The final answer, `true` or `false`. Anything else keeps `allowed`. | `allowed` |
 | `Open.IsDead(src)` | On every request, and every second for players with the editor open. | `true` when dead or downed. An error counts as dead. | Ped health, the `isDead` and `dead` state bags, the `isdead` and `inlaststand` metadata of Qbox. |
 | `Open.TakePayment(src, price, reason)` | A player places a prop that costs something. `price` is `{ money, account }` or `{ item }`. | Exactly `true` when paid. | `DI.RemoveItem(src, item, 1)` or `DI.RemoveMoney(src, account, money, reason)`. |
-| `Open.Refund(src, price, reason)` | Money or an item goes back to an online player: a removed prop, a removed zone, a new owner with `'refund'`, a payout at login. Same `price` as above. | Exactly `true` when given. Anything else is logged as `lost`. | `DI.AddItem(src, item, 1)` or `DI.AddMoney(src, account, money, reason)`. |
+| `Open.Refund(src, price, reason)` | Money or an item goes back to an online player: a removed prop, a removed zone, a new owner with `'refund'`, a payout at login. Same `price` as above. | Exactly `true` when given. Anything else: it waits for the player's next login. | `DI.AddItem(src, item, 1)` or `DI.AddMoney(src, account, money, reason)`. |
 | `Open.Log(src, action, data)` | Something changed. See below. | Ignored. | Console and webhook, see below. |
 
 Example: a police raid may open every door.
@@ -216,7 +216,7 @@ Prop Placer creates these tables on the first start. The server loads them at th
 | `di_propplacer_hides` | Hidden map objects: `id`, `project`, `hash`, `x`, `y`, `z`, `radius`. |
 | `di_propplacer_zones` | Zones: `zone_key`, `label`, `ox`, `oy`, `oz`, `oh`, `shape`, `bucket`, `build`, `doors`, `owner`, `limits`, `categories`, `search`, `prices`, `refund`, `source`, `persistent`. |
 | `di_propplacer_categories` | Categories made in the game: `id`, `label`, `access`, `price`, `props` (JSON), `sort`, `created_by`, `updated_at`. |
-| `di_propplacer_payouts` | Refunds waiting for an offline player: `id`, `identifier`, `amount`, `account`, `item`, `reason`, `at`. |
+| `di_propplacer_payouts` | Refunds waiting for a player's next login: `id`, `identifier`, `amount`, `account`, `item`, `reason`, `at`. |
 
 ### Character identifiers
 
