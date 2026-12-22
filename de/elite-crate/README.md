@@ -5,7 +5,7 @@ icon: i-lucide-laptop
 
 # Elite Crate
 
-Elite Crate (`di_elite_crate`) ist eine verschlossene Kiste mit einem Laptop darauf. Ein Spieler hackt den Laptop, und auf dem Bildschirm läuft ein grüner Countdown, für jeden Spieler gleich. Bei null zeigt der Bildschirm OPEN. Dann plündern Spieler die Kiste aus deiner Loot-Tabelle (eingebaut, über di_core), oder der Server löst ein Event für dein eigenes Loot-Script aus.
+Elite Crate (`di_elite_crate`) ist eine verschlossene Kiste mit einem Laptop darauf. Ein Spieler hackt den Laptop, und auf dem Bildschirm läuft ein grüner Countdown, für jeden Spieler gleich. Bei null zeigt der Bildschirm OPEN. Dann plündern Spieler die Kiste aus deiner Loot-Tabelle (eingebaut, über di_core), oder der Server löst ein Event für dein eigenes Loot-Script aus. Helikopter-Drops bringen Kisten an Orte, die du einträgst: Ein Cargobob lässt die Kiste am Seil herab, per Befehl oder zufällig nach Timer.
 
 ## Modell
 
@@ -30,7 +30,7 @@ ensure di_elite_crate
 ```
 
 3. Platziere Kisten mit deinem Map-Editor oder spawne `di_elite_crate` aus einem Script.
-4. Test: `/elitecrate` spawnt eine Kiste vor dir. Der Befehl braucht das Ace `command.elitecrate`. Auf einem Live-Server schaltest du ihn mit `Config.TestCommand = false` ab.
+4. Test: `/elitecrate` spawnt eine Kiste vor dir. Der Befehl braucht das Ace `command.elitecrate`. Auf einem Live-Server schaltest du ihn mit `Config.TestCommand = false` ab. `/elitedrop` bringt eine Kiste per Helikopter an deine Position (Ace `command.elitedrop`), siehe [Helikopter-Drops](#helikopter-drops).
 
 ## So funktioniert es
 
@@ -60,7 +60,8 @@ Alles steht in der `config.lua`.
 | `Config.HackScreen` | `true` | Der animierte Bildschirm mit Schloss und Terminal, auf jeder Kiste ein eigener. `false` zeigt nur die einfache Zeit, die auf allen Kisten in deiner Nähe gleich ist. |
 | `Config.Screen` | | Das Aussehen des Bildschirms: die Farben `background`, `green` und `dim` (drei Zahlen von 0 bis 255), und für die einfache Zeit `font` sowie Größe und Zeilenbeginn der Zeit (`timerScale`, `timerY`) und des Labels darunter (`labelScale`, `labelY`). Ein Zeilenbeginn ist `0` oben am Bildschirm und `1` unten. |
 | `Config.Loot` | keine Belohnungen | Der eingebaute Loot: `mode` (`'panel'` oder `'direct'`), `duration` des Ladebalkens (5 Sekunden), die `animation`, die `slots` des Panels, die `moneyItems` und die Liste `rewards`. Ohne Belohnungen öffnet sich die Kiste nur. Siehe [Eingebauter Loot](#eingebauter-loot). |
-| `Config.Text` | | Die Überschrift der Meldungen (`title`, mit di_core), die Hinweise, die Target-Labels, die Meldungen und die drei Bildschirm-Labels `LOCKED`, `HACKING` und `OPEN`. Ein langes Label wird kleiner geschrieben, damit es auf dem Bildschirm bleibt. `started` bekommt die Minuten als `%d` (aufgerundet, mindestens 1), `looted` und `partial` bekommen als `%s`, was der Spieler erhalten hat, `money` einen Betrag als `%d`. `notHere` ist die Meldung an einer Kiste, die nicht in `Config.Spots` steht, `wait` die während `Config.StartCooldown`, mit den Sekunden als `%d`. |
+| `Config.Text` | | Die Überschrift der Meldungen (`title`, mit di_core), die Hinweise, die Target-Labels, die Meldungen und die drei Bildschirm-Labels `LOCKED`, `HACKING` und `OPEN`. Ein langes Label wird kleiner geschrieben, damit es auf dem Bildschirm bleibt. `started` bekommt die Minuten als `%d` (aufgerundet, mindestens 1), `looted` und `partial` bekommen als `%s`, was der Spieler erhalten hat, `money` einen Betrag als `%d`. `notHere` ist die Meldung an einer Kiste, die nicht in `Config.Spots` steht, `wait` die während `Config.StartCooldown`, mit den Sekunden als `%d`. `dropping` und `droppingStreet` kündigen einen Drop an (das Label und die Straße als `%s`); `notLanded`, `dropStarted`, `dropsCleared`, `unknownType`, `maxActive` und `noPermission` sind die Meldungen der Drops und ihrer Befehle. |
+| `Config.Drops` | | Die Helikopter-Drops: Helikopter, Drop-Typen, Blip, Ankündigung, automatische Drops und Befehle. Siehe [Helikopter-Drops](#helikopter-drops). |
 | `Config.TestCommand` | `true` | `/elitecrate` spawnt eine Kiste vor dir. Auf einem Live-Server auf `false` setzen. |
 
 Lass `Config.Model` und `Config.RenderTarget`, wie sie sind: Sie benennen das Modell und seinen Bildschirm.
@@ -94,6 +95,153 @@ Config.Loot = {
 - Der Server führt eine eigene Uhr: Die Kiste öffnet sich erst nach einem vollen Ladebalken, mit dem Spieler an der Kiste und nicht in einem Fahrzeug. Den Stash des Panels öffnet nur der Server, und das Inventar schließt ihn, wenn der Spieler weggeht.
 - Ohne di_core öffnet sich die Kiste ohne Loot, und die Server-Konsole sagt das einmal.
 
+## Helikopter-Drops
+
+Ein Cargobob fliegt einen Ort an und sinkt, bis die Kiste an seinem Seil ein paar Meter über dem Boden hängt. Dann lässt er los: Die Kiste fällt auf den Boden, und der Helikopter fliegt weiter. Alle Spieler sehen denselben Flug an derselben Stelle. Der Helikopter ist nicht vernetzt, man kann ihn also weder abschießen noch einsteigen. Steht die Kiste, ist sie eine Elite Crate wie jede andere: Spieler hacken sie, und wenn sie offen ist, plündern sie sie. Ist sie leer geplündert, ist ihre Offen-Zeit vorbei oder hat sie niemand innerhalb ihrer Lebensdauer gehackt, sind Kiste und Drop weg.
+
+Drops kommen per `/elitedrop`, über den Export `SpawnDrop` oder automatisch an den Orten in `Config.Drops.auto`. Mit den mitgelieferten Einstellungen erreicht der Helikopter den Ort nach 40 Sekunden, lässt nach 57 Sekunden los, und nach 110 Sekunden ist er weg. Ab dem Start markiert ein Blip den Ort, und jeder Spieler bekommt eine Nachricht mit der Straße.
+
+### Einstellungen
+
+Alles steht in `Config.Drops` in der `config.lua`.
+
+| Option | Standard | Was sie macht |
+| --- | --- | --- |
+| `maxActive` | `2` | Drops gleichzeitig. Ein weiterer wird abgelehnt. |
+| `helicopter.model` | `'cargobob4'` | Der Helikopter. `false` = kein Helikopter: Die Kiste steht sofort am Ort. |
+| `helicopter.pilot` | `'s_m_m_pilot_02'` | Der Pilot. `false` = keiner. |
+| `helicopter.speed` | `30.0` | Meter pro Sekunde. |
+| `helicopter.distance` | `1200.0` | Meter, aus denen er heranfliegt und wieder wegfliegt. |
+| `helicopter.height` | `120.0` | Flughöhe über dem Ort. Er fliegt eine gerade Linie und weicht dem Gelände nicht aus. |
+| `helicopter.rope` | `8.0` | Meter Seil zwischen Helikopter und Kiste. |
+| `helicopter.dropHeight` | `4.0` | Meter zwischen Boden und Unterkante der Kiste, wenn der Helikopter loslässt. So weit fällt die Kiste auf den Boden. |
+| `blip` | an | Ein Blip am Ort mit Gebietskreis: `sprite` (`94`), `color` (`5`), `scale`, `shortRange`, `radius` (`75.0`, `0` = kein Kreis), `radiusColor` und `radiusAlpha`. `enabled = false` schaltet ihn ab. |
+| `announce` | an | Eine Nachricht an jeden Spieler, wenn der Helikopter startet. `showStreet` fügt die Straße des Ortes hinzu, `duration` ist in Millisekunden. `enabled = false` schaltet sie ab. |
+| `commands` | | Die Namen der Befehle (`spawn = 'elitedrop'`, `clear = 'clearelitedrops'`) und das `ace` (`command.elitedrop`). Ein Name auf `false` wird nicht registriert, `commands = false` schaltet beide ab. |
+
+### Drop-Typen
+
+Jeder Drop hat einen Typ. Ein Typ startet mit `Config.Drops.defaults` und nennt nur, was abweicht.
+
+```lua
+defaults = {
+    label = 'Elite Crate',
+    model = nil,
+    hack = true,
+    duration = nil,
+    lifetime = 30 * 60,
+    openTime = nil,
+    rewards = nil,
+},
+
+types = {
+    elite = {},
+    -- supply = { label = 'Supply Crate', model = 'your_crate_prop', rewards = { ... } },
+},
+```
+
+| Feld | Standard | Was es macht |
+| --- | --- | --- |
+| `label` | `'Elite Crate'` | Der Name in der Ankündigung, am Blip und in den Nachrichten von `/elitedrop`. |
+| `model` | `nil` | `nil` = `di_elite_crate` mit Laptop. Der Name eines anderen Props gibt deinem eigenen Typ ein Prop, das du besitzt und selbst streamst. |
+| `hack` | `true` | `false` = die Kiste öffnet sich bei der Landung, und Spieler plündern sie sofort. |
+| `duration` | `nil` | Sekunden, die der Hack dauert. `nil` = `Config.Duration`. |
+| `lifetime` | `30 * 60` | Sekunden, die eine gelandete Kiste auf einen Hack wartet, bevor sie weg ist. Ein laufender Hack oder eine offene Kiste wird nie abgebrochen. `false` = sie wartet für immer. |
+| `openTime` | `nil` | Sekunden, die die offene Kiste bleibt, bevor sie weg ist. `nil` = `Config.OpenTime`. |
+| `rewards` | `nil` | Der Loot, im Format von `Config.Loot.rewards`. `nil` = `Config.Loot.rewards`. |
+
+Der mitgelieferte Typ `elite` nutzt alle Standardwerte. `/elitedrop` ohne Typ wirft ihn ab.
+
+**Dein eigenes Prop.** Ein eigenes Prop hat keinen Laptop, kann also nicht gehackt werden: Ein Typ mit eigenem `model` öffnet sich bei der Landung, auch mit `hack = true` (die Serverkonsole sagt das einmal). Spieler plündern ihn mit E oder der ox_target-Option, aus den Belohnungen des Typs. Ohne Belohnungen im Typ und in `Config.Loot` öffnet er sich nur, und dein Loot-Script bekommt `di_elite_crate:unlocked` wie bei jeder Kiste. Kann das Spiel das Prop nicht laden, wirft es stattdessen `di_elite_crate` ab und schreibt eine Warnung in die F8-Konsole.
+
+Beispiel: eine Versorgungskiste mit einem gekauften Prop und eine Kiste mit kürzerem Hack.
+
+```lua
+types = {
+    elite = {},
+    supply = {
+        label = 'Supply Crate',
+        model = 'my_supply_crate',
+        lifetime = 15 * 60,
+        rewards = {
+            { type = 'item', name = 'bandage', min = 2, max = 5, chance = 1.0 },
+            { type = 'money', account = 'cash', min = 1000, max = 2500 },
+        },
+    },
+    quick = { label = 'Quick Crate', duration = 5 * 60, openTime = 2 * 60 },
+},
+```
+
+### Automatische Drops
+
+```lua
+auto = {
+    enabled = false,
+    interval = { min = 180, max = 300 },
+    hours = nil,
+    minPlayers = 1,
+    types = { elite = 100 },
+    locations = {
+        -- vec3(1691.1, 3271.6, 41.0),
+    },
+},
+```
+
+| Option | Standard | Was sie macht |
+| --- | --- | --- |
+| `enabled` | `false` | Schaltet automatische Drops ein. |
+| `interval` | `{ min = 180, max = 300 }` | Minuten zwischen den Drops: für jede Wartezeit eine zufällige ganze Zahl zwischen `min` und `max`. Alle 4 Stunden: `{ min = 240, max = 240 }`. |
+| `hours` | `nil` | Ein Zeitfenster nach Serveruhr, zum Beispiel `{ from = 16, to = 24 }`. Drops kommen nur darin. `nil` = jederzeit. |
+| `minPlayers` | `1` | Spieler, die online sein müssen. |
+| `types` | `{ elite = 100 }` | Typen mit Gewicht. Ein höheres Gewicht wird öfter gewählt. |
+| `locations` | leer | Die Orte: `vec3(x, y, z)` auf freiem Gelände, das ein Helikopter erreicht, oder eine Tabelle `{ coords = vec3(x, y, z), heading = 90.0, type = 'supply' }`. |
+
+- `heading` ist die Himmelsrichtung, aus der der Helikopter kommt: `0` Norden, `90` Osten, `180` Süden, `270` Westen. `nil` = zufällig. Gib eine an, wo der Weg über Hügel oder hohe Gebäude führt.
+- `type` wirft an diesem Ort immer diesen Typ ab. `nil` = nach Gewichtung gewählt.
+- Setze z auf die Bodenhöhe oder etwas darüber, zum Beispiel deine eigene Position. Das Spiel stellt die Kiste auf den Boden.
+- Ein Ort mit einem aktiven Drop im Umkreis von 100 m wird übersprungen, zwei Drops landen also nie am selben Ort.
+
+So arbeitet der Timer:
+
+1. Das Script wählt eine zufällige Zeit ein Intervall voraus. Der erste automatische Drop kommt ein Intervall nach dem Start der Ressource, nicht sofort.
+2. Zu dieser Zeit prüft es `minPlayers` und ob ein Ort frei ist. Wenn ja, wählt es einen Typ nach Gewicht und einen zufälligen freien Ort, und der Helikopter startet.
+3. Wenn nicht, oder wenn `maxActive` erreicht ist, versucht das Script es 5 Minuten später erneut. Ohne Orte in `locations` kommt nie ein Drop.
+4. Mit `hours` wartet ein fälliger Drop außerhalb des Fensters auf das Fenster: Er kommt zu einer zufälligen Minute in dessen erster Stunde. `{ from = 22, to = 4 }` läuft über Mitternacht, von 22:00 bis 04:00 Uhr. `from` gleich `to` heißt jederzeit.
+5. Die Zeit des nächsten Drops wird gespeichert, ein Server-Neustart beginnt das Intervall also nicht von vorn. Ist diese Zeit verstrichen, während der Server aus war, kommt der Drop 5 bis 15 Minuten nach dem Start.
+
+### Befehle
+
+```bash
+/elitedrop [type] [x y z]
+/clearelitedrops
+```
+
+`/elitedrop` bringt eine Kiste des Typs (Standard `elite`) per Helikopter an deine Position oder an die Koordinaten. In der Serverkonsole gibst du alles an: `elitedrop elite 1691.1 3271.6 41.0`. `/clearelitedrops` entfernt jeden Drop mit seiner Kiste, auch eine Kiste mit laufendem Hack. Beide funktionieren für Spieler mit dem Ace `command.elitedrop`, für di_core-Admins, wenn di_core läuft, und in der Serverkonsole.
+
+```bash
+add_ace group.admin command.elitedrop allow
+```
+
+Der Server lehnt einen Hack ab, solange die Kiste noch am Helikopter hängt. Drops funktionieren auch mit gesetzten `Config.Spots`: Ihre Kisten müssen dort nicht stehen.
+
+### Exports und Events der Drops (Server)
+
+```lua
+local id, reason = exports.di_elite_crate:SpawnDrop({
+    type = 'elite',              -- ein Typ aus Config.Drops.types, Standard 'elite'
+    coords = vec3(x, y, z),      -- der Ort am Boden
+    heading = nil,               -- Himmelsrichtung, aus der der Helikopter kommt, standardmäßig zufällig
+})
+exports.di_elite_crate:RemoveDrop(id)              -- true, wenn es den Drop gab
+local drops = exports.di_elite_crate:GetDrops()    -- pro Drop: id, type, coords, heading, elapsedMs, landed, heli
+
+AddEventHandler('di_elite_crate:dropSpawned', function(id, coords, type) end)  -- der Helikopter ist gestartet
+AddEventHandler('di_elite_crate:dropLanded', function(id, coords) end)         -- die Kiste steht
+AddEventHandler('di_elite_crate:dropRemoved', function(id) end)                -- der Drop ist weg
+```
+
+`SpawnDrop` gibt die Drop-ID zurück, oder `nil` und einen Grund: `'unknown_type'`, `'bad_coords'` oder `'max_active'`. Die Kiste eines Drops löst dieselben Events aus wie jede Kiste (`started`, `unlocked`, `opened`, `looted`), an den Koordinaten des Drops.
+
 ## Events und Exports (Server)
 
 ```lua
@@ -125,4 +273,4 @@ Zwei Koordinaten, die weniger als 0,5 m auseinanderliegen, gelten als dieselbe K
 
 ## Eingebaute Tests
 
-Mit installiertem [di_core](../di_core/README.md) prüft `/ditest di_elite_crate` die Config, die Exports und Events, die Loot-Tabelle, den Stash für das Panel sowie einen Hack, ein Plündern und das Panel an einer Kiste vor dir. Der Loot-Test zahlt 1 $ bar aus und nimmt ihn wieder weg. Ohne di_core läuft die Ressource genauso, nur ohne die Tests. Siehe [Eingebaute Tests](../di_core/ditest.md).
+Mit installiertem [di_core](../di_core/README.md) prüft `/ditest di_elite_crate` die Config, die Drop-Einstellungen, die Helikopter- und Prop-Modelle der Drops, die Exports und Events, die Loot-Tabelle, den Stash für das Panel sowie einen Hack, ein Plündern und das Panel an einer Kiste vor dir. Der Loot-Test zahlt 1 $ bar aus und nimmt ihn wieder weg. Ohne di_core läuft die Ressource genauso, nur ohne die Tests. Siehe [Eingebaute Tests](../di_core/ditest.md).
